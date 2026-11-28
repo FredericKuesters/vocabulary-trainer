@@ -25,6 +25,7 @@ This repository acts as an educational project to understand complex state behav
 ## 🛠️ Tech Stack & Current Architecture
 
 * **Core Application:** C++20 (Developed and tested using CLion)
+* **Architecture:** `src/Engine/` (pure logic), `src/Storage/` (file access), `src/Presentation/` (console UI). Engine and Storage form the `trainer_core` library used by the app and the tests.
 * **Data Layer:** File-based data storage parsing structured text strings containing definitions, hints, and example sentences.
 * **Build & Tests:** CMake (3.20+) with CTest.
 
@@ -55,6 +56,6 @@ ctest --test-dir build --output-on-failure
 
 The project is currently in a critical refactoring phase to transition from a monolithic script into a scalable application. The main objectives are:
 
-- [ ] **Architectural Separation (UI vs. Logic):** Redesigning the core structure by applying the multi-layer architecture used in my *Household Planner* project (separating into strict UI Presentation and Core Engine layers).
+- [x] **Architectural Separation (UI vs. Logic):** Redesigning the core structure by applying the multi-layer architecture used in my *Household Planner* project (separating into strict UI Presentation and Core Engine layers).
 - [x] **Online Generator Removed:** The experimental Python/API generator was dropped. Vocabulary now comes only from the project's own word database.
 - [ ] **Linguistic Categorization:** Overhauling the learning system to allow filtering and training by **specific topics/themes** instead of blindly grinding through entire Leitner boxes.

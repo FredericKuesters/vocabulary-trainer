@@ -8,7 +8,7 @@
 - **`src/Engine/`:** Pure business logic (Leitner boxes, Level Mode, unlocking, progress math). No console output, no file access.
 - **`src/Storage/`:** All file access (`data/`, `progress/`).
 - **`src/Presentation/`:** User interface only. Uses Engine and Storage through defined interfaces.
-- Current state: the legacy code still lives in `VokabelTrainer.cpp/.h`. It is split up in M1.
+- Engine and Storage build the `trainer_core` library (linked by the app and all tests). Presentation is only part of the app.
 
 ## Content (word lists)
 - Only our own word lists. Never use, copy or derive content from official lists (Instituto Cervantes, Goethe, Cambridge, DELE, DELF, …).
