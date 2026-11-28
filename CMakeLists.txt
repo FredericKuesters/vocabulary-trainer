@@ -10,6 +10,8 @@ add_library(trainer_core STATIC
         src/Engine/AnswerCheck.cpp
         src/Engine/Collisions.cpp
         src/Engine/Leitner.cpp
+        src/Engine/LevelChain.cpp
+        src/Engine/LevelProgress.cpp
         src/Engine/MyWords.cpp
         src/Engine/Progress.cpp
         src/Engine/StudyItem.cpp
