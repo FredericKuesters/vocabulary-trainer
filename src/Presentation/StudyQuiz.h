@@ -23,7 +23,8 @@ struct StudySummary {
 // Asks every item in order. Before answering only the example in the question language is shown,
 // the example in the answer language afterwards. "?" shows the hint. Answers are recorded in
 // `progress` with the Leitner rule (AlmostCorrect counts as wrong). Each answer is checked with
-// the profile of the item's answer language from `profiles`.
+// the profile of the item's answer language from `profiles`; the answers of colliding cards
+// (`otherAnswers`) count as well, but progress always goes to the asked card.
 StudySummary runStudyQuiz(const std::vector<StudyItem>& items, ProgressMap& progress,
                           const LanguageProfiles& profiles, std::istream& in, std::ostream& out);
 

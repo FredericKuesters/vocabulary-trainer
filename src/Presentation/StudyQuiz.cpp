@@ -35,17 +35,46 @@ std::optional<std::string> askAnswer(const StudyItem& item, const LanguageProfil
     }
 }
 
+// "das Wetter (also accepted: die Zeit)" for collisions, otherwise just the answer.
+std::string answerText(const StudyItem& item) {
+    std::string text = item.answer;
+    for (std::size_t i = 0; i < item.otherAnswers.size(); ++i) {
+        text += (i == 0 ? " (also accepted: " : ", ") + item.otherAnswers[i];
+    }
+    return item.otherAnswers.empty() ? text : text + ")";
+}
+
 void showResult(const StudyItem& item, AnswerResult result, std::ostream& out) {
+    const bool collision = !item.otherAnswers.empty();
+    const std::string label = collision ? "This card: " : "Correct answer: ";
     switch (result) {
-        case AnswerResult::Correct: out << "Correct!\n"; break;
-        case AnswerResult::AlmostCorrect:
-            out << "Almost - check the accents. Correct answer: " << item.answer << "\n";
+        case AnswerResult::Correct:
+            out << "Correct!";
+            if (collision) out << " " << label << answerText(item);
+            out << "\n";
             break;
-        case AnswerResult::Wrong: out << "Wrong. Correct answer: " << item.answer << "\n"; break;
+        case AnswerResult::AlmostCorrect:
+            out << "Almost - check the accents. " << label << answerText(item) << "\n";
+            break;
+        case AnswerResult::Wrong: out << "Wrong. " << label << answerText(item) << "\n"; break;
     }
     if (!item.answerExample.empty()) {
         out << "Example: " << item.answerExample << "\n";
     }
+}
+
+int rank(AnswerResult result) {
+    return result == AnswerResult::Correct ? 2 : result == AnswerResult::AlmostCorrect ? 1 : 0;
+}
+
+// Best result over the card's own answer and the answers of colliding cards.
+AnswerResult checkAllAnswers(const std::string& input, const StudyItem& item, const LanguageProfile& language) {
+    AnswerResult best = checkAnswer(input, item.answer, language);
+    for (const std::string& other : item.otherAnswers) {
+        const AnswerResult result = checkAnswer(input, other, language);
+        if (rank(result) > rank(best)) best = result;
+    }
+    return best;
 }
 
 void count(StudySummary& summary, AnswerResult result) {
@@ -67,7 +96,7 @@ StudySummary runStudyQuiz(const std::vector<StudyItem>& items, ProgressMap& prog
             summary.cancelled = true;
             break;
         }
-        const AnswerResult result = checkAnswer(*answer, item.answer, language);
+        const AnswerResult result = checkAllAnswers(*answer, item, language);
         showResult(item, result, out);
         recordAnswer(progress, item.id, countsAsCorrect(result));
         count(summary, result);

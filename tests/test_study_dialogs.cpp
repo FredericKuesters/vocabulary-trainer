@@ -92,6 +92,31 @@ void testQuestionShowsContext() {
     CHECK(out.str().find("Word: haben\n") != std::string::npos);  // no empty brackets
 }
 
+void testCollidingAnswersCountButProgressGoesToAskedCard() {
+    std::vector<StudyItem> items = {item("weather_0001", "el tiempo", "das Wetter", "de")};
+    items[0].otherAnswers = {"die Zeit"};
+    ProgressMap progress = {{"weather_0001", 2}};
+    std::istringstream in("Zeit\n");
+    std::ostringstream out;
+    const StudySummary summary = runStudyQuiz(items, progress, kProfiles, in, out);
+    CHECK_EQ(summary.correct, 1u);
+    CHECK_EQ(boxOf(progress, "weather_0001"), 3);
+    CHECK(progress.count("time_0001") == 0);  // the colliding card is not touched
+    CHECK(out.str().find("Correct! This card: das Wetter (also accepted: die Zeit)") != std::string::npos);
+}
+
+void testCollisionResultTexts() {
+    std::vector<StudyItem> items = {item("a", "der Kaffee", "el café", "es"), item("b", "der Kaffee", "el café", "es")};
+    items[0].otherAnswers = {"el cortado"};
+    items[1].otherAnswers = {"el cortado"};
+    ProgressMap progress;
+    std::istringstream in("el cortádo\nel té\n");
+    std::ostringstream out;
+    runStudyQuiz(items, progress, kProfiles, in, out);
+    CHECK(out.str().find("Almost - check the accents. This card: el café (also accepted: el cortado)") != std::string::npos);
+    CHECK(out.str().find("Wrong. This card: el café (also accepted: el cortado)") != std::string::npos);
+}
+
 // KI-3 (ported): end of input cancels the quiz; the current item keeps its box.
 void testQuizEndOfInputKeepsBox() {
     const std::vector<StudyItem> items = {
@@ -206,6 +231,8 @@ int main() {
     testQuestionExampleBeforeAnswerExampleAfter();
     testHintRequestIsNotAnAnswer();
     testQuestionShowsContext();
+    testCollidingAnswersCountButProgressGoesToAskedCard();
+    testCollisionResultTexts();
     testQuizEndOfInputKeepsBox();
     testReadNewMyWord();
     testNewWordRequiresBothWordsAndRejectsTabs();

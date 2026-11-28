@@ -1,5 +1,9 @@
 #include "Engine/StudyItem.h"
 
+std::string questionLanguageOf(Direction direction, const std::string& target, const std::string& native) {
+    return direction == Direction::TargetToNative ? target : native;
+}
+
 std::string answerLanguageOf(Direction direction, const std::string& target, const std::string& native) {
     return direction == Direction::TargetToNative ? native : target;
 }
@@ -18,6 +22,7 @@ StudyItem studyItemFromMyWord(const MyWord& word, Direction direction, const std
     item.hint = word.hint;
     item.questionExample = targetFirst ? word.targetExample : word.nativeExample;
     item.answerExample = targetFirst ? word.nativeExample : word.targetExample;
+    item.questionLanguage = questionLanguageOf(direction, target, native);
     item.answerLanguage = answerLanguageOf(direction, target, native);
     return item;
 }
@@ -35,6 +40,7 @@ StudyItem studyItemFromTerms(const Term& targetTerm, const Term& nativeTerm, Dir
     item.hint = expected.hint;
     item.questionExample = asked.exampleSentence;
     item.answerExample = expected.exampleSentence;
+    item.questionLanguage = questionLanguageOf(direction, target, native);
     item.answerLanguage = answerLanguageOf(direction, target, native);
     return item;
 }

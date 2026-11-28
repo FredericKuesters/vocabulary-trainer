@@ -19,6 +19,10 @@ enum class AnswerResult { Correct, AlmostCorrect, Wrong };
 // Splits a word field at " | " into trimmed, non-empty alternatives.
 std::vector<std::string> splitAlternatives(const std::string& field);
 
+// Form used to decide whether two texts count as the same answer in `language` (case, spaces,
+// article rule and spellings applied), as UTF-8.
+std::string comparisonForm(const std::string& text, const LanguageProfile& language);
+
 // Compares the input with every alternative in `expected` and returns the best result.
 AnswerResult checkAnswer(const std::string& input, const std::string& expected, const LanguageProfile& language);
 

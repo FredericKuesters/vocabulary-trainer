@@ -4,6 +4,7 @@
 #include "Engine/MyWords.h"
 
 #include <string>
+#include <vector>
 
 // What one quiz question needs, independent of where the word comes from
 // (master word lists in data/ or My Words). Pure logic, no I/O. Languages are language codes.
@@ -30,8 +31,15 @@ struct StudyItem {
     std::string hint;
     std::string questionExample;  // shown before answering (may be empty)
     std::string answerExample;    // shown after answering (may be empty)
+    std::string questionLanguage; // language code of the question
     std::string answerLanguage;   // language code whose profile checks the answer
+    // Answers of other cards that ask the same question (collisions, e.g. "el tiempo" ->
+    // das Wetter / die Zeit). They also count as correct; progress goes to this card's ID.
+    std::vector<std::string> otherAnswers;
 };
+
+// Code of the language the question is shown in.
+std::string questionLanguageOf(Direction direction, const std::string& target, const std::string& native);
 
 // Code of the language the learner answers in.
 std::string answerLanguageOf(Direction direction, const std::string& target, const std::string& native);

@@ -73,6 +73,10 @@ int rank(AnswerResult result) {
 
 } // namespace
 
+std::string comparisonForm(const std::string& text, const LanguageProfile& language) {
+    return encodeUtf8(comparisonKey(text, language));
+}
+
 std::vector<std::string> splitAlternatives(const std::string& field) {
     const std::string separator = " | ";
     std::vector<std::string> alternatives;

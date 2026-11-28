@@ -155,6 +155,19 @@ void testMenuTextsComeFromProfiles() {
     CHECK(contains(out, "Hint (German, must not reveal the answer)"));
 }
 
+void testMyWordsCollisionAcceptsBothAnswers() {
+    test_support::TempDir root;
+    // Two own words with the same Spanish word; ES -> DE, box 0, answer "Zeit" for both cards.
+    const std::string input = "1\n2\nel tiempo\ndas Wetter\n\n\n\n2\nel tiempo\ndie Zeit\n\n\n\n"
+                              "1\n0\nZeit\nZeit\n5\n4\n";
+    const std::string out = runSession(root.path(), input);
+    CHECK(contains(out, "You knew 2 of 2 words."));
+    CHECK(contains(out, "This card: das Wetter (also accepted: die Zeit)"));
+    const MyWordsLoad load = loadSpanish(root.path());
+    CHECK_EQ(boxOf(load.data.targetToNative, "custom_0001"), 1);
+    CHECK_EQ(boxOf(load.data.targetToNative, "custom_0002"), 1);
+}
+
 void testSwitchLanguageWithOneTarget() {
     test_support::TempDir root;
     const std::string out = runSession(root.path(), "3\n4\n");
@@ -176,6 +189,7 @@ void testSwitchLanguageChoosesOtherTarget() {
 
 int main() {
     testSwitchLanguageWithOneTarget();
+    testMyWordsCollisionAcceptsBothAnswers();
     testSwitchLanguageChoosesOtherTarget();
     testStartFailsWithoutProfiles();
     testMenuTextsComeFromProfiles();

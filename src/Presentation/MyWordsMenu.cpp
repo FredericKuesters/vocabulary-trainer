@@ -1,5 +1,6 @@
 #include "Presentation/MyWordsMenu.h"
 
+#include "Engine/Collisions.h"
 #include "Engine/Leitner.h"
 #include "Presentation/ConsoleInput.h"
 #include "Presentation/MyWordsDialogs.h"
@@ -69,15 +70,26 @@ void showBoxCounts(const Context& c, const ProgressMap& progress) {
     c.out << "\n";
 }
 
+StudyItem itemFor(const Context& c, const MyWord& word) {
+    return studyItemFromMyWord(word, c.session.direction, c.session.targetLanguage, c.session.nativeLanguage);
+}
+
+// Quiz items for the given words in random order. Collisions are searched in the whole list.
 std::vector<StudyItem> shuffledItems(const Context& c, std::vector<std::size_t> positions) {
     std::random_device seed;
     std::mt19937 random(seed());
     shufflePositions(positions, random);
     std::vector<StudyItem> items;
     for (std::size_t position : positions) {
-        items.push_back(studyItemFromMyWord(c.data.words[position], c.session.direction, c.session.targetLanguage,
-                                            c.session.nativeLanguage));
+        items.push_back(itemFor(c, c.data.words[position]));
     }
+    std::vector<StudyItem> pool;
+    for (const MyWord& word : c.data.words) {
+        pool.push_back(itemFor(c, word));
+    }
+    const std::string questionLanguage = questionLanguageOf(c.session.direction, c.session.targetLanguage,
+                                                            c.session.nativeLanguage);
+    attachCollidingAnswers(items, pool, c.session.profiles.at(questionLanguage));
     return items;
 }
 
