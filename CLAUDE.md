@@ -2,7 +2,6 @@
 
 ## Language
 - Everything in English: code, identifiers, comments, UI texts, README, commit messages.
-- Existing German code is renamed in its own milestone (M2), never mixed with logic changes.
 
 ## Architecture (strict)
 - **`src/Engine/`:** Pure business logic (Leitner boxes, Level Mode, unlocking, progress math). No console output, no file access.

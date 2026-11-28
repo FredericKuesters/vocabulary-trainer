@@ -3,7 +3,7 @@
 An advanced, logistically planned vocabulary training application based on the scientific **Leitner 6-box flashcard system**, fed exclusively by the project's own word lists.
 
 > **Status: Active Development / Major Refactoring Phase (WIP)**  
-> *Note: The core application logic and UI are currently implemented in German. The project is undergoing a structural overhaul to fix broken features and optimize the architecture.*
+> *Note: Code, comments and UI are in English. The project is undergoing a structural overhaul to fix broken features and optimize the architecture.*
 
 ## 🧠 Development Methodology & Learning Focus
 
