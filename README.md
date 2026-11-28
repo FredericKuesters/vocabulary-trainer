@@ -19,7 +19,7 @@ This repository acts as an educational project to understand complex state behav
 * **Rich Data Processing:** Parses structured vocabulary entries consisting of: *Target Word | Translation | Hint/Clue | Current Box (1-6) | Contextual Example Sentence*.
 * **Interactive Learning Modes:**
   * *Standard Box Review:* Learning by selecting specific Leitner boxes (1 to 6).
-  * *Blitz Mode:* A rapid-fire review session for quick, randomized vocabulary checks.
+  * *Blitz Mode (planned):* A rapid-fire review session for quick, randomized vocabulary checks. Not implemented yet.
 * **Smart Assist Features:** Provides dynamic hints during a session and displays contextual example sentences upon correct answers to reinforce learning.
 
 ## 🛠️ Tech Stack & Current Architecture
@@ -27,6 +27,30 @@ This repository acts as an educational project to understand complex state behav
 * **Core Application:** C++20 (Developed and tested using CLion)
 * **Data Layer:** File-based data storage parsing structured text strings containing definitions, hints, and example sentences.
 * **External Tooling:** Experimental Python script designed for AI prompting and data formatting.
+* **Build & Tests:** CMake (3.20+) with CTest.
+
+## 📥 Build & Run
+
+### Requirements
+* C++20 compiler (GCC 11+ or Clang 13+)
+* CMake 3.20 or newer
+
+### Build and start
+```bash
+cmake -S . -B build
+cmake --build build
+cd build && ./Vokabel_Trainer
+```
+
+### Run the tests
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+## 📄 License
+
+* **Source code:** MIT License (see [`LICENSE`](LICENSE)).
+* **Word lists (`data/`):** CC BY 4.0 (see [`data/LICENSE`](data/LICENSE)).
 
 ## 🚧 Current Major Challenges & Roadmap (Refactoring Goals)
 
