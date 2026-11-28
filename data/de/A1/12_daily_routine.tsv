@@ -1,26 +1,26 @@
-id	word	hint	example_sentence
-daily_routine_0001	aufstehen	das Bett am Morgen verlassen	Ich stehe um sieben Uhr auf.
-daily_routine_0002	aufwachen	nach dem Schlaf die Augen öffnen	Ich wache oft vor dem Wecker auf.
-daily_routine_0003	duschen	sich unter fließendem Wasser reinigen	Ich dusche jeden Morgen.
-daily_routine_0004	sich waschen	Hände und Körper mit Wasser und Seife reinigen	Das Kind wäscht sich die Hände.
-daily_routine_0005	sich anziehen	Kleidung an den Körper bringen	Ich ziehe mich schnell an.
-daily_routine_0006	sich ausziehen	Kleidung ablegen	Er zieht sich die Jacke aus.
-daily_routine_0007	sich kämmen	die Haare ordnen	Sie kämmt sich vor dem Spiegel.
-daily_routine_0008	Zähne putzen	Mund und Gebiss mit einer Bürste reinigen	Vor dem Schlafen putze ich die Zähne.
-daily_routine_0009	frühstücken	die erste Mahlzeit des Tages essen	Wir frühstücken um acht.
-daily_routine_0010	kochen	Essen warm zubereiten	Am Abend koche ich Nudeln.
-daily_routine_0011	putzen	sauber machen	Am Samstag putze ich die Wohnung.
-daily_routine_0012	aufräumen	Dinge an ihren Platz legen	Räum bitte dein Zimmer auf!
-daily_routine_0013	spülen	Geschirr mit Wasser sauber machen	Nach dem Essen spülen wir.
-daily_routine_0014	schlafen	nachts im Bett ruhen	Ich schlafe acht Stunden.
-daily_routine_0015	fernsehen	Sendungen auf dem Bildschirm anschauen	Am Abend sehe ich fern.
-daily_routine_0016	telefonieren	mit jemandem über das Handy sprechen	Ich telefoniere mit meiner Mutter.
-daily_routine_0017	sich ausruhen	eine Pause machen und entspannen	Nach der Arbeit ruhe ich mich aus.
-daily_routine_0018	der Alltag	das normale Leben an jedem Tag	Mein Alltag ist ziemlich ruhig.
-daily_routine_0019	der Wecker	Uhr, die morgens klingelt	Der Wecker klingelt um sechs.
-daily_routine_0020	das Handtuch	Stoff zum Abtrocknen	Das Handtuch ist nass.
-daily_routine_0021	die Zahnbürste	damit reinigt man das Gebiss	Ich brauche eine neue Zahnbürste.
-daily_routine_0022	die Seife	macht beim Waschen Schaum	Die Seife riecht gut.
-daily_routine_0023	das Handy	kleines Telefon für unterwegs	Mein Handy ist leer.
-daily_routine_0024	die Wäsche	Kleidung, die gewaschen werden muss	Ich mache heute die Wäsche.
-daily_routine_0025	der Müll	Abfall für die Tonne	Bringst du bitte den Müll raus?
+id	word	context	hint	example_sentence
+daily_routine_0001	aufstehen		das Bett am Morgen verlassen	Ich stehe um sieben Uhr auf.
+daily_routine_0002	aufwachen		nach dem Schlaf die Augen öffnen	Ich wache oft vor dem Wecker auf.
+daily_routine_0003	duschen		sich unter fließendem Wasser reinigen	Ich dusche jeden Morgen.
+daily_routine_0004	sich waschen		Hände und Körper mit Wasser und Seife reinigen	Das Kind wäscht sich die Hände.
+daily_routine_0005	sich anziehen		Kleidung an den Körper bringen	Ich ziehe mich schnell an.
+daily_routine_0006	sich ausziehen		Kleidung ablegen	Er zieht sich die Jacke aus.
+daily_routine_0007	sich kämmen		die Haare ordnen	Sie kämmt sich vor dem Spiegel.
+daily_routine_0008	Zähne putzen		Mund und Gebiss mit einer Bürste reinigen	Vor dem Schlafen putze ich die Zähne.
+daily_routine_0009	frühstücken		die erste Mahlzeit des Tages essen	Wir frühstücken um acht.
+daily_routine_0010	kochen		Essen warm zubereiten	Am Abend koche ich Nudeln.
+daily_routine_0011	putzen		sauber machen	Am Samstag putze ich die Wohnung.
+daily_routine_0012	aufräumen		Dinge an ihren Platz legen	Räum bitte dein Zimmer auf!
+daily_routine_0013	spülen		Geschirr mit Wasser sauber machen	Nach dem Essen spülen wir.
+daily_routine_0014	schlafen		nachts im Bett ruhen	Ich schlafe acht Stunden.
+daily_routine_0015	fernsehen		Sendungen auf dem Bildschirm anschauen	Am Abend sehe ich fern.
+daily_routine_0016	telefonieren		mit jemandem über das Handy sprechen	Ich telefoniere mit meiner Mutter.
+daily_routine_0017	sich ausruhen		eine Pause machen und entspannen	Nach der Arbeit ruhe ich mich aus.
+daily_routine_0018	der Alltag		das normale Leben an jedem Tag	Mein Alltag ist ziemlich ruhig.
+daily_routine_0019	der Wecker		Uhr, die morgens klingelt	Der Wecker klingelt um sechs.
+daily_routine_0020	das Handtuch		Stoff zum Abtrocknen	Das Handtuch ist nass.
+daily_routine_0021	die Zahnbürste		damit reinigt man das Gebiss	Ich brauche eine neue Zahnbürste.
+daily_routine_0022	die Seife		macht beim Waschen Schaum	Die Seife riecht gut.
+daily_routine_0023	das Handy		kleines Telefon für unterwegs	Mein Handy ist leer.
+daily_routine_0024	die Wäsche		Kleidung, die gewaschen werden muss	Ich mache heute die Wäsche.
+daily_routine_0025	der Müll		Abfall für die Tonne	Bringst du bitte den Müll raus?

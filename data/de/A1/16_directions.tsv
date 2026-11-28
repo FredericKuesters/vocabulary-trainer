@@ -1,26 +1,26 @@
-id	word	hint	example_sentence
-directions_0001	links	Gegenteil von rechts	Gehen Sie hier links.
-directions_0002	rechts	Gegenteil von links	Die Bank ist rechts.
-directions_0003	geradeaus	immer in dieselbe Richtung, ohne abzubiegen	Fahren Sie immer geradeaus.
-directions_0004	oben	an einer hohen Stelle	Das Buch liegt oben im Regal.
-directions_0005	unten	an einer tiefen Stelle	Der Keller ist unten.
-directions_0006	vorne	an der Spitze, am Anfang	Wir sitzen im Bus vorne.
-directions_0007	hinten	am Ende, an der Rückseite	Der Garten ist hinten.
-directions_0008	neben	direkt an der Seite von	Die Post ist neben der Bank.
-directions_0009	zwischen	in der Mitte von zwei Dingen	Das Café ist zwischen Kino und Hotel.
-directions_0010	gegenüber	auf der anderen Seite	Die Apotheke ist gegenüber.
-directions_0011	nah	nicht weit weg	Der Park ist ganz nah.
-directions_0012	weit	sehr entfernt	Der Flughafen ist weit.
-directions_0013	hier	an diesem Ort	Hier wohne ich.
-directions_0014	dort	an jenem Ort	Dort ist der Bahnhof.
-directions_0015	die Richtung	Norden, Süden, links oder rechts	In welche Richtung muss ich gehen?
-directions_0016	der Weg	führt von einem Ort zum anderen	Kennst du den Weg?
-directions_0017	die Ecke	Stelle, wo zwei Wände zusammenstoßen	Das Café ist an der Ecke.
-directions_0018	die Kreuzung	Stelle, wo sich Straßen treffen	An der Kreuzung links abbiegen.
-directions_0019	der Stadtplan	Karte eines Ortes mit allen Straßen	Hast du einen Stadtplan?
-directions_0020	der Norden	Himmelsrichtung, oben auf der Karte	Hamburg liegt im Norden.
-directions_0021	der Süden	Himmelsrichtung, unten auf der Karte	Im Süden ist es wärmer.
-directions_0022	der Osten	Himmelsrichtung, wo die Sonne aufgeht	Polen liegt im Osten.
-directions_0023	der Westen	Himmelsrichtung, wo die Sonne untergeht	Die Sonne geht im Westen unter.
-directions_0024	abbiegen	die Richtung ändern, z. B. nach links	Bitte an der Ampel rechts abbiegen.
-directions_0025	suchen	sich umschauen, bis man etwas findet	Ich suche den Bahnhof.
+id	word	context	hint	example_sentence
+directions_0001	links		Gegenteil von rechts	Gehen Sie hier links.
+directions_0002	rechts		Gegenteil von links	Die Bank ist rechts.
+directions_0003	geradeaus		immer in dieselbe Richtung, ohne abzubiegen	Fahren Sie immer geradeaus.
+directions_0004	oben		an einer hohen Stelle	Das Buch liegt oben im Regal.
+directions_0005	unten		an einer tiefen Stelle	Der Keller ist unten.
+directions_0006	vorne		an der Spitze, am Anfang	Wir sitzen im Bus vorne.
+directions_0007	hinten		am Ende, an der Rückseite	Der Garten ist hinten.
+directions_0008	neben		direkt an der Seite von	Die Post ist neben der Bank.
+directions_0009	zwischen		in der Mitte von zwei Dingen	Das Café ist zwischen Kino und Hotel.
+directions_0010	gegenüber		auf der anderen Seite	Die Apotheke ist gegenüber.
+directions_0011	nah		nicht weit weg	Der Park ist ganz nah.
+directions_0012	weit		sehr entfernt	Der Flughafen ist weit.
+directions_0013	hier		an diesem Ort	Hier wohne ich.
+directions_0014	dort		an jenem Ort	Dort ist der Bahnhof.
+directions_0015	die Richtung		Norden, Süden, links oder rechts	In welche Richtung muss ich gehen?
+directions_0016	der Weg		führt von einem Ort zum anderen	Kennst du den Weg?
+directions_0017	die Ecke		Stelle, wo zwei Wände zusammenstoßen	Das Café ist an der Ecke.
+directions_0018	die Kreuzung		Stelle, wo sich Straßen treffen	An der Kreuzung links abbiegen.
+directions_0019	der Stadtplan		Karte eines Ortes mit allen Straßen	Hast du einen Stadtplan?
+directions_0020	der Norden		Himmelsrichtung, oben auf der Karte	Hamburg liegt im Norden.
+directions_0021	der Süden		Himmelsrichtung, unten auf der Karte	Im Süden ist es wärmer.
+directions_0022	der Osten		Himmelsrichtung, wo die Sonne aufgeht	Polen liegt im Osten.
+directions_0023	der Westen		Himmelsrichtung, wo die Sonne untergeht	Die Sonne geht im Westen unter.
+directions_0024	abbiegen		die Richtung ändern, z. B. nach links	Bitte an der Ampel rechts abbiegen.
+directions_0025	suchen		sich umschauen, bis man etwas findet	Ich suche den Bahnhof.

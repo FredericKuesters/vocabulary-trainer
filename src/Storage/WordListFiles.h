@@ -11,7 +11,7 @@
 // Read-only access to the master word lists: data/<lang>/<level>/<NN_topic>.tsv
 // Level and chapter come from the path; chapters are ordered by file name.
 
-inline const std::vector<std::string> kWordListHeader = {"id", "word", "hint", "example_sentence"};
+inline const std::vector<std::string> kWordListHeader = {"id", "word", "context", "hint", "example_sentence"};
 inline const std::array<std::string, 6> kCefrLevels = {"A1", "A2", "B1", "B2", "C1", "C2"};
 
 struct Chapter {

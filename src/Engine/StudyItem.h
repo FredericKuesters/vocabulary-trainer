@@ -19,11 +19,13 @@ struct Term {
     std::string word;
     std::string hint;
     std::string exampleSentence;
+    std::string context;  // only for meaning pairs, e.g. "dauerhaft"; shown with the question
 };
 
 struct StudyItem {
     std::string id;
     std::string question;         // word shown to the learner
+    std::string questionContext;  // meaning note shown with the question, e.g. "dauerhaft" (may be empty)
     std::string answer;           // expected answer (may hold " | " alternatives)
     std::string hint;
     std::string questionExample;  // shown before answering (may be empty)

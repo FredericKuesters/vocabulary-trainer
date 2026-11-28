@@ -1,26 +1,26 @@
-id	word	hint	example_sentence
-basic_verbs_0001	sein	dauerhaft: Eigenschaft, Herkunft, Beruf	Ich bin Lehrerin.
-basic_verbs_0002	sein	vorübergehend: Zustand oder Ort	Ich bin heute müde.
-basic_verbs_0003	haben	etwas besitzen	Ich habe ein Fahrrad.
-basic_verbs_0004	heißen	einen bestimmten Namen tragen	Ich heiße Lena.
-basic_verbs_0005	kommen	sich hierher bewegen; auch: Herkunft angeben	Ich komme aus Italien.
-basic_verbs_0006	wohnen	an einem Ort zu Hause sein	Wir wohnen in Hamburg.
-basic_verbs_0007	machen	etwas tun	Was machst du am Samstag?
-basic_verbs_0008	gehen	sich zu Fuß bewegen	Ich gehe jetzt nach Hause.
-basic_verbs_0009	sprechen	Wörter laut sagen, reden	Sprechen Sie Deutsch?
-basic_verbs_0010	verstehen	die Bedeutung erkennen	Ich verstehe das nicht.
-basic_verbs_0011	wissen	eine Information im Kopf haben	Weißt du, wie spät es ist?
-basic_verbs_0012	kennen	mit jemandem oder etwas vertraut sein	Kennst du meinen Bruder?
-basic_verbs_0013	können	fähig sein, etwas zu tun	Ich kann gut schwimmen.
-basic_verbs_0014	müssen	etwas tun, weil es nötig ist	Ich muss heute lange arbeiten.
-basic_verbs_0015	wollen	einen Wunsch oder Plan haben	Wir wollen ins Kino gehen.
-basic_verbs_0016	möchten	höflich einen Wunsch äußern	Ich möchte einen Tee.
-basic_verbs_0017	brauchen	etwas nötig haben	Ich brauche einen Stift.
-basic_verbs_0018	geben	jemandem etwas in die Hand tun	Gibst du mir bitte das Salz?
-basic_verbs_0019	nehmen	etwas greifen oder wählen	Ich nehme den Bus um acht.
-basic_verbs_0020	sehen	mit den Augen wahrnehmen	Siehst du den Turm dort?
-basic_verbs_0021	hören	mit den Ohren wahrnehmen	Hörst du die Musik?
-basic_verbs_0022	sagen	etwas mit Worten mitteilen	Was sagst du dazu?
-basic_verbs_0023	fragen	um eine Antwort bitten	Darf ich etwas fragen?
-basic_verbs_0024	antworten	auf eine Frage reagieren	Bitte antworte mir bald.
-basic_verbs_0025	helfen	jemanden unterstützen	Kannst du mir helfen?
+id	word	context	hint	example_sentence
+basic_verbs_0001	sein		dauerhaft: Eigenschaft, Herkunft, Beruf	Ich bin Lehrerin.
+basic_verbs_0002	sein		vorübergehend: Zustand oder Ort	Ich bin heute müde.
+basic_verbs_0003	haben		etwas besitzen	Ich habe ein Fahrrad.
+basic_verbs_0004	heißen		einen bestimmten Namen tragen	Ich heiße Lena.
+basic_verbs_0005	kommen		sich hierher bewegen; auch: Herkunft angeben	Ich komme aus Italien.
+basic_verbs_0006	wohnen		an einem Ort zu Hause sein	Wir wohnen in Hamburg.
+basic_verbs_0007	machen		etwas tun	Was machst du am Samstag?
+basic_verbs_0008	gehen		sich zu Fuß bewegen	Ich gehe jetzt nach Hause.
+basic_verbs_0009	sprechen		Wörter laut sagen, reden	Sprechen Sie Deutsch?
+basic_verbs_0010	verstehen		die Bedeutung erkennen	Ich verstehe das nicht.
+basic_verbs_0011	wissen		eine Information im Kopf haben	Weißt du, wie spät es ist?
+basic_verbs_0012	kennen		mit jemandem oder etwas vertraut sein	Kennst du meinen Bruder?
+basic_verbs_0013	können		fähig sein, etwas zu tun	Ich kann gut schwimmen.
+basic_verbs_0014	müssen		etwas tun, weil es nötig ist	Ich muss heute lange arbeiten.
+basic_verbs_0015	wollen		einen Wunsch oder Plan haben	Wir wollen ins Kino gehen.
+basic_verbs_0016	möchten		höflich einen Wunsch äußern	Ich möchte einen Tee.
+basic_verbs_0017	brauchen		etwas nötig haben	Ich brauche einen Stift.
+basic_verbs_0018	geben		jemandem etwas in die Hand tun	Gibst du mir bitte das Salz?
+basic_verbs_0019	nehmen		etwas greifen oder wählen	Ich nehme den Bus um acht.
+basic_verbs_0020	sehen		mit den Augen wahrnehmen	Siehst du den Turm dort?
+basic_verbs_0021	hören		mit den Ohren wahrnehmen	Hörst du die Musik?
+basic_verbs_0022	sagen		etwas mit Worten mitteilen	Was sagst du dazu?
+basic_verbs_0023	fragen		um eine Antwort bitten	Darf ich etwas fragen?
+basic_verbs_0024	antworten		auf eine Frage reagieren	Bitte antworte mir bald.
+basic_verbs_0025	helfen		jemanden unterstützen	Kannst du mir helfen?

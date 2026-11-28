@@ -1,26 +1,26 @@
-id	word	hint	example_sentence
-city_0001	die Stadt	großer Ort mit vielen Häusern	Die Stadt hat einen schönen Park.
-city_0002	das Dorf	kleiner Ort auf dem Land	Meine Oma wohnt in einem Dorf.
-city_0003	die Straße	Weg für Autos zwischen Häusern	Die Straße ist sehr laut.
-city_0004	der Platz	offene Fläche in der Stadt	Auf dem Platz steht ein Brunnen.
-city_0005	der Park	Grünfläche mit Bäumen und Wegen	Wir gehen im Park spazieren.
-city_0006	der Bahnhof	hier fahren die Züge ab	Der Bahnhof ist nicht weit.
-city_0007	die Bank	Geldinstitut für Konto und Sparen	Ich gehe zur Bank.
-city_0008	die Post	hier schickt man Briefe und Pakete	Die Post ist neben dem Supermarkt.
-city_0009	die Apotheke	hier kauft man Medikamente	Die Apotheke ist an der Ecke.
-city_0010	das Krankenhaus	hier werden Patienten behandelt	Er liegt im Krankenhaus.
-city_0011	die Kirche	Gebäude für den Gottesdienst	Die Kirche ist sehr alt.
-city_0012	das Museum	hier sieht man Kunst und Geschichte	Das Museum ist montags geschlossen.
-city_0013	das Hotel	hier übernachtet man auf Reisen	Unser Hotel ist am Meer.
-city_0014	das Rathaus	Sitz der Stadtverwaltung	Das Rathaus ist im Zentrum.
-city_0015	die Polizei	sorgt für Sicherheit und Ordnung	Ruf die Polizei!
-city_0016	die Bäckerei	hier kauft man Brot und Brötchen	Die Bäckerei öffnet um sechs.
-city_0017	die Brücke	führt über einen Fluss	Wir gehen über die Brücke.
-city_0018	das Zentrum	Mitte der Stadt	Ich wohne im Zentrum.
-city_0019	das Gebäude	Bauwerk mit Wänden und Dach	Das Gebäude ist sehr hoch.
-city_0020	der Turm	hohes, schmales Bauwerk	Vom Turm sieht man die ganze Stadt.
-city_0021	die Bibliothek	hier leiht man Bücher aus	Ich lerne in der Bibliothek.
-city_0022	das Café	hier trinkt man Kaffee und isst Kuchen	Treffen wir uns im Café?
-city_0023	die Ampel	zeigt Rot oder Grün für den Verkehr	Die Ampel ist rot.
-city_0024	der Friseur	schneidet Haare	Ich gehe morgen zum Friseur.
-city_0025	die Toilette	WC	Entschuldigung, wo ist die Toilette?
+id	word	context	hint	example_sentence
+city_0001	die Stadt		großer Ort mit vielen Häusern	Die Stadt hat einen schönen Park.
+city_0002	das Dorf		kleiner Ort auf dem Land	Meine Oma wohnt in einem Dorf.
+city_0003	die Straße		Weg für Autos zwischen Häusern	Die Straße ist sehr laut.
+city_0004	der Platz		offene Fläche in der Stadt	Auf dem Platz steht ein Brunnen.
+city_0005	der Park		Grünfläche mit Bäumen und Wegen	Wir gehen im Park spazieren.
+city_0006	der Bahnhof		hier fahren die Züge ab	Der Bahnhof ist nicht weit.
+city_0007	die Bank		Geldinstitut für Konto und Sparen	Ich gehe zur Bank.
+city_0008	die Post		hier schickt man Briefe und Pakete	Die Post ist neben dem Supermarkt.
+city_0009	die Apotheke		hier kauft man Medikamente	Die Apotheke ist an der Ecke.
+city_0010	das Krankenhaus		hier werden Patienten behandelt	Er liegt im Krankenhaus.
+city_0011	die Kirche		Gebäude für den Gottesdienst	Die Kirche ist sehr alt.
+city_0012	das Museum		hier sieht man Kunst und Geschichte	Das Museum ist montags geschlossen.
+city_0013	das Hotel		hier übernachtet man auf Reisen	Unser Hotel ist am Meer.
+city_0014	das Rathaus		Sitz der Stadtverwaltung	Das Rathaus ist im Zentrum.
+city_0015	die Polizei		sorgt für Sicherheit und Ordnung	Ruf die Polizei!
+city_0016	die Bäckerei		hier kauft man Brot und Brötchen	Die Bäckerei öffnet um sechs.
+city_0017	die Brücke		führt über einen Fluss	Wir gehen über die Brücke.
+city_0018	das Zentrum		Mitte der Stadt	Ich wohne im Zentrum.
+city_0019	das Gebäude		Bauwerk mit Wänden und Dach	Das Gebäude ist sehr hoch.
+city_0020	der Turm		hohes, schmales Bauwerk	Vom Turm sieht man die ganze Stadt.
+city_0021	die Bibliothek		hier leiht man Bücher aus	Ich lerne in der Bibliothek.
+city_0022	das Café		hier trinkt man Kaffee und isst Kuchen	Treffen wir uns im Café?
+city_0023	die Ampel		zeigt Rot oder Grün für den Verkehr	Die Ampel ist rot.
+city_0024	der Friseur		schneidet Haare	Ich gehe morgen zum Friseur.
+city_0025	die Toilette		WC	Entschuldigung, wo ist die Toilette?

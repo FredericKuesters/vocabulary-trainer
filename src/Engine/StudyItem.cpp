@@ -30,6 +30,7 @@ StudyItem studyItemFromTerms(const Term& targetTerm, const Term& nativeTerm, Dir
     StudyItem item;
     item.id = targetTerm.id;
     item.question = asked.word;
+    item.questionContext = asked.context;
     item.answer = expected.word;
     item.hint = expected.hint;
     item.questionExample = asked.exampleSentence;

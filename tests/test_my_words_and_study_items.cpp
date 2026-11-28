@@ -93,8 +93,8 @@ void testStudyItemFromMyWordBothDirections() {
 }
 
 void testStudyItemFromTermsUsesHintOfAnswerLanguage() {
-    const Term es{"family_0001", "la madre", "feminin, regelmäßige Mehrzahl", "Mi madre cocina."};
-    const Term de{"family_0001", "die Mutter", "weibliches Elternteil", "Meine Mutter kocht."};
+    const Term es{"family_0001", "la madre", "feminin, regelmäßige Mehrzahl", "Mi madre cocina.", ""};
+    const Term de{"family_0001", "die Mutter", "weibliches Elternteil", "Meine Mutter kocht.", ""};
 
     const StudyItem esDe = studyItemFromTerms(es, de, Direction::TargetToNative, "es", "de");
     CHECK_EQ(esDe.question, std::string("la madre"));
@@ -109,6 +109,13 @@ void testStudyItemFromTermsUsesHintOfAnswerLanguage() {
     CHECK_EQ(deEs.answerLanguage, std::string("es"));
 }
 
+void testQuestionContextComesFromTheAskedTerm() {
+    const Term es{"verbs_0001", "ser", "unregelmäßig", "Soy profesor.", ""};
+    const Term de{"verbs_0001", "sein", "Eigenschaft, Herkunft", "Ich bin Lehrer.", "dauerhaft"};
+    CHECK_EQ(studyItemFromTerms(es, de, Direction::NativeToTarget, "es", "de").questionContext, std::string("dauerhaft"));
+    CHECK(studyItemFromTerms(es, de, Direction::TargetToNative, "es", "de").questionContext.empty());
+}
+
 } // namespace
 
 int main() {
@@ -121,5 +128,6 @@ int main() {
     testDirectionKey();
     testStudyItemFromMyWordBothDirections();
     testStudyItemFromTermsUsesHintOfAnswerLanguage();
+    testQuestionContextComesFromTheAskedTerm();
     return test_support::summary();
 }

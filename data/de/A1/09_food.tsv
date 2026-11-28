@@ -1,26 +1,26 @@
-id	word	hint	example_sentence
-food_0001	das Brot	gebacken aus Mehl, oft in Scheiben	Ich kaufe ein frisches Brot.
-food_0002	das Brötchen	kleines Gebäck zum Frühstück	Zum Frühstück esse ich zwei Brötchen.
-food_0003	die Butter	gelbes Fett aus Milch	Ich esse Brot mit Butter.
-food_0004	der Käse	aus Milch gemacht, z. B. Gouda	Der Käse kommt aus Holland.
-food_0005	die Wurst	Fleischprodukt, z. B. Salami	Möchtest du Wurst auf dem Brot?
-food_0006	das Fleisch	Lebensmittel von Tieren, z. B. vom Rind	Ich esse kein Fleisch.
-food_0007	der Fisch	als Essen: aus dem Meer auf den Teller	Heute gibt es Fisch mit Reis.
-food_0008	das Ei	kommt vom Huhn, oval	Ich esse jeden Morgen ein Ei.
-food_0009	der Reis	kleine weiße Körner, gekocht als Beilage	Der Reis ist gleich fertig.
-food_0010	die Nudeln	aus Teig, z. B. Spaghetti	Die Kinder essen gern Nudeln.
-food_0011	die Kartoffel	Knolle aus der Erde, auch für Pommes	Wir kochen Kartoffeln.
-food_0012	das Gemüse	z. B. Karotten, Erbsen, Paprika	Gemüse ist gesund.
-food_0013	das Obst	z. B. Äpfel, Birnen, Kirschen	Ich kaufe Obst auf dem Markt.
-food_0014	der Apfel	runde Frucht, rot oder grün	Der Apfel ist süß.
-food_0015	die Banane	lange gelbe Frucht	Ich esse eine Banane.
-food_0016	die Orange	runde Frucht, gibt viel Saft	Die Orange kommt aus Spanien.
-food_0017	die Tomate	rotes Gemüse für Salat und Soße	Die Tomaten sind reif.
-food_0018	der Salat	kalte Speise aus grünen Blättern	Ich mache einen Salat.
-food_0019	die Zwiebel	Gemüse, das beim Schneiden Tränen macht	Schneidest du bitte die Zwiebel?
-food_0020	der Zucker	macht Speisen und Getränke süß	Nimmst du Zucker in den Tee?
-food_0021	das Salz	weißes Gewürz, oft aus dem Meer	Die Suppe braucht noch Salz.
-food_0022	der Kuchen	süßes Gebäck, z. B. zum Geburtstag	Der Kuchen schmeckt sehr gut.
-food_0023	die Schokolade	süß und braun, aus Kakao	Kinder lieben Schokolade.
-food_0024	die Suppe	warmes, flüssiges Essen	Die Suppe ist heiß.
-food_0025	das Hähnchen	Geflügel, oft gegrillt	Heute essen wir Hähnchen mit Pommes.
+id	word	context	hint	example_sentence
+food_0001	das Brot		gebacken aus Mehl, oft in Scheiben	Ich kaufe ein frisches Brot.
+food_0002	das Brötchen		kleines Gebäck zum Frühstück	Zum Frühstück esse ich zwei Brötchen.
+food_0003	die Butter		gelbes Fett aus Milch	Ich esse Brot mit Butter.
+food_0004	der Käse		aus Milch gemacht, z. B. Gouda	Der Käse kommt aus Holland.
+food_0005	die Wurst		Fleischprodukt, z. B. Salami	Möchtest du Wurst auf dem Brot?
+food_0006	das Fleisch		Lebensmittel von Tieren, z. B. vom Rind	Ich esse kein Fleisch.
+food_0007	der Fisch		als Essen: aus dem Meer auf den Teller	Heute gibt es Fisch mit Reis.
+food_0008	das Ei		kommt vom Huhn, oval	Ich esse jeden Morgen ein Ei.
+food_0009	der Reis		kleine weiße Körner, gekocht als Beilage	Der Reis ist gleich fertig.
+food_0010	die Nudeln		aus Teig, z. B. Spaghetti	Die Kinder essen gern Nudeln.
+food_0011	die Kartoffel		Knolle aus der Erde, auch für Pommes	Wir kochen Kartoffeln.
+food_0012	das Gemüse		z. B. Karotten, Erbsen, Paprika	Gemüse ist gesund.
+food_0013	das Obst		z. B. Äpfel, Birnen, Kirschen	Ich kaufe Obst auf dem Markt.
+food_0014	der Apfel		runde Frucht, rot oder grün	Der Apfel ist süß.
+food_0015	die Banane		lange gelbe Frucht	Ich esse eine Banane.
+food_0016	die Orange		runde Frucht, gibt viel Saft	Die Orange kommt aus Spanien.
+food_0017	die Tomate		rotes Gemüse für Salat und Soße	Die Tomaten sind reif.
+food_0018	der Salat		kalte Speise aus grünen Blättern	Ich mache einen Salat.
+food_0019	die Zwiebel		Gemüse, das beim Schneiden Tränen macht	Schneidest du bitte die Zwiebel?
+food_0020	der Zucker		macht Speisen und Getränke süß	Nimmst du Zucker in den Tee?
+food_0021	das Salz		weißes Gewürz, oft aus dem Meer	Die Suppe braucht noch Salz.
+food_0022	der Kuchen		süßes Gebäck, z. B. zum Geburtstag	Der Kuchen schmeckt sehr gut.
+food_0023	die Schokolade		süß und braun, aus Kakao	Kinder lieben Schokolade.
+food_0024	die Suppe		warmes, flüssiges Essen	Die Suppe ist heiß.
+food_0025	das Hähnchen		Geflügel, oft gegrillt	Heute essen wir Hähnchen mit Pommes.

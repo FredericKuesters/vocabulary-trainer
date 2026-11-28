@@ -80,6 +80,18 @@ void testHintRequestIsNotAnAnswer() {
     CHECK(out.str().find("[Hint] No hint available.") != std::string::npos);
 }
 
+void testQuestionShowsContext() {
+    std::vector<StudyItem> items = {item("verbs_0001", "sein", "ser", "es")};
+    items[0].questionContext = "dauerhaft";
+    items.push_back(item("verbs_0002", "haben", "tener", "es"));
+    ProgressMap progress;
+    std::istringstream in("ser\ntener\n");
+    std::ostringstream out;
+    runStudyQuiz(items, progress, kProfiles, in, out);
+    CHECK(out.str().find("Word: sein (dauerhaft)\n") != std::string::npos);
+    CHECK(out.str().find("Word: haben\n") != std::string::npos);  // no empty brackets
+}
+
 // KI-3 (ported): end of input cancels the quiz; the current item keeps its box.
 void testQuizEndOfInputKeepsBox() {
     const std::vector<StudyItem> items = {
@@ -193,6 +205,7 @@ int main() {
     testQuizGradesAndRecordsProgress();
     testQuestionExampleBeforeAnswerExampleAfter();
     testHintRequestIsNotAnAnswer();
+    testQuestionShowsContext();
     testQuizEndOfInputKeepsBox();
     testReadNewMyWord();
     testNewWordRequiresBothWordsAndRejectsTabs();

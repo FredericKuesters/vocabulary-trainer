@@ -29,7 +29,7 @@ bool isZeroBytes(const fs::path& path) {
 }
 
 Term termFromRow(const std::vector<std::string>& row) {
-    return Term{row[0], row[1], row[2], row[3]};
+    return Term{row[0], row[1], row[3], row[4], row[2]};
 }
 
 } // namespace

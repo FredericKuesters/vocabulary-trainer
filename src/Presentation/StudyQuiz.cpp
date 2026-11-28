@@ -8,7 +8,11 @@
 namespace {
 
 void showQuestion(const StudyItem& item, std::ostream& out) {
-    out << "\nWord: " << item.question << "\n";
+    out << "\nWord: " << item.question;
+    if (!item.questionContext.empty()) {
+        out << " (" << item.questionContext << ")";
+    }
+    out << "\n";
     if (!item.questionExample.empty()) {
         out << "Example: " << item.questionExample << "\n";
     }

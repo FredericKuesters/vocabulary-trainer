@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import validate_data  # noqa: E402
 
-HEADER = "id\tword\thint\texample_sentence\n"
+HEADER = "id\tword\tcontext\thint\texample_sentence\n"
 DE_PROFILE = ("key\tvalue\nname\tGerman\narticle\tder\narticle\tdie\narticle\tdas\narticle\tein\n"
               "answer_article\toptional\nspelling\tä=ae\nspelling\tß=ss\n")
 ES_PROFILE = "key\tvalue\nname\tSpanish\narticle\tel\narticle\tla\nanswer_article\trequired\naccent\tá=a\n"
@@ -58,16 +58,16 @@ class ValidatorTestCase(unittest.TestCase):
 
 class ValidDataTests(ValidatorTestCase):
     def test_valid_master_and_translation(self) -> None:
-        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\tweibliches Elternteil\tMeine Mutter kocht.")
-        self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\tfeminin\tMi madre cocina.")
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tMeine Mutter kocht.")
+        self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\t\tfeminin\tMi madre cocina.")
         report = self.data.validate()
         self.assertClean(report)
         self.assertEqual(report.warnings, [])
 
     def test_untranslated_master_ids_are_a_warning(self) -> None:
-        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\tweibliches Elternteil\tSatz.",
-                          "family_0002\tder Vater\tmännliches Elternteil\tSatz.")
-        self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\tfeminin\tFrase.")
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.",
+                          "family_0002\tder Vater\t\tmännliches Elternteil\tSatz.")
+        self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\t\tfeminin\tFrase.")
         report = self.data.validate()
         self.assertClean(report)
         self.assertTrue(any("1 master ids not translated" in w for w in report.warnings))
@@ -89,11 +89,11 @@ class FileStructureTests(ValidatorTestCase):
         self.data.write("de/A1/02_food.tsv", HEADER + "food_0001\tdas Brot\tGebäck\n")
         report = self.data.validate()
         self.assertError(report, "01_family.tsv:1: header must be")
-        self.assertError(report, "02_food.tsv:2: expected 4 fields, found 3")
+        self.assertError(report, "02_food.tsv:2: expected 5 fields, found 3")
 
     def test_empty_fields_and_spaces(self) -> None:
-        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tSatz.",
-                          "family_0002\t der Vater\tmännliches Elternteil\tSatz.")
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\t\tSatz.",
+                          "family_0002\t der Vater\t\tmännliches Elternteil\tSatz.")
         report = self.data.validate()
         self.assertError(report, "'hint' is empty")
         self.assertError(report, "'word' has spaces at the start or end")
@@ -106,8 +106,8 @@ class FileStructureTests(ValidatorTestCase):
         self.assertError(report, "02_food.tsv: chapter has no words")
 
     def test_file_and_folder_names(self) -> None:
-        self.data.chapter("de", "1_family.tsv", "family_0001\tdie Mutter\tweibliches Elternteil\tSatz.")
-        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\tweibliches Elternteil\tSatz.",
+        self.data.chapter("de", "1_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.",
                           level="Z9")
         self.data.write("de/A1/notes.txt", "x")
         report = self.data.validate()
@@ -118,22 +118,22 @@ class FileStructureTests(ValidatorTestCase):
 
 class IdTests(ValidatorTestCase):
     def test_id_pattern_and_topic(self) -> None:
-        self.data.chapter("de", "01_family.tsv", "family_1\tdie Mutter\tweibliches Elternteil\tSatz.",
-                          "food_0001\tder Vater\tmännliches Elternteil\tSatz.")
+        self.data.chapter("de", "01_family.tsv", "family_1\tdie Mutter\t\tweibliches Elternteil\tSatz.",
+                          "food_0001\tder Vater\t\tmännliches Elternteil\tSatz.")
         report = self.data.validate()
         self.assertError(report, "id 'family_1' must look like family_0001")
         self.assertError(report, "must start with the file topic 'family_'")
 
     def test_duplicate_ids(self) -> None:
-        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\tweibliches Elternteil\tSatz.",
-                          "family_0001\tder Vater\tmännliches Elternteil\tSatz.")
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.",
+                          "family_0001\tder Vater\t\tmännliches Elternteil\tSatz.")
         self.assertError(self.data.validate(), "duplicate id family_0001")
 
     def test_translation_ids_must_match_master(self) -> None:
-        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\tweibliches Elternteil\tSatz.")
-        self.data.chapter("de", "02_food.tsv", "food_0001\tdas Brot\tGebäck aus Mehl\tSatz.")
-        self.data.chapter("es", "01_family.tsv", "family_0009\tla tía\tfeminin\tFrase.")
-        self.data.chapter("es", "02_food.tsv", "food_0001\tel pan\tmaskulin\tFrase.", level="A2")
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
+        self.data.chapter("de", "02_food.tsv", "food_0001\tdas Brot\t\tGebäck aus Mehl\tSatz.")
+        self.data.chapter("es", "01_family.tsv", "family_0009\tla tía\t\tfeminin\tFrase.")
+        self.data.chapter("es", "02_food.tsv", "food_0001\tel pan\t\tmaskulin\tFrase.", level="A2")
         report = self.data.validate()
         self.assertError(report, "id family_0009 does not exist in the master list")
         self.assertError(report, "id food_0001 belongs to de/A1/02_food.tsv")
@@ -141,31 +141,31 @@ class IdTests(ValidatorTestCase):
 
 class DuplicateWordTests(ValidatorTestCase):
     def test_same_word_with_same_hint_is_an_error(self) -> None:
-        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\tElternteil\tSatz.")
-        self.data.chapter("de", "02_people.tsv", "people_0001\tMutter\tElternteil\tSatz.")
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tElternteil\tSatz.")
+        self.data.chapter("de", "02_people.tsv", "people_0001\tMutter\t\tElternteil\tSatz.")
         self.assertError(self.data.validate(), "'Mutter' already exists as family_0001")
 
     def test_same_alternative_twice_in_one_entry(self) -> None:
-        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mama | die Mama\tElternteil\tSatz.")
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mama | die Mama\t\tElternteil\tSatz.")
         self.assertError(self.data.validate(), "appears twice in family_0001")
 
     def test_meaning_split_with_different_hints_is_a_note(self) -> None:
         self.data.chapter("de", "03_basic_verbs.tsv",
-                          "basic_verbs_0001\tsein\tdauerhaft: Eigenschaft, Herkunft\tIch bin Lehrer.",
-                          "basic_verbs_0002\tsein\tvorübergehend: Zustand, Ort\tIch bin müde.")
+                          "basic_verbs_0001\tsein\t\tdauerhaft: Eigenschaft, Herkunft\tIch bin Lehrer.",
+                          "basic_verbs_0002\tsein\t\tvorübergehend: Zustand, Ort\tIch bin müde.")
         report = self.data.validate()
         self.assertClean(report)
         self.assertTrue(any("meaning split 'sein'" in n for n in report.notes))
 
     def test_spelling_variants_count_as_duplicates(self) -> None:
-        self.data.chapter("de", "01_people.tsv", "people_0001\tdas Mädchen\tjunges weibliches Kind\tSatz.",
-                          "people_0002\tdas Maedchen\tjunges weibliches Kind\tSatz.")
+        self.data.chapter("de", "01_people.tsv", "people_0001\tdas Mädchen\t\tjunges weibliches Kind\tSatz.",
+                          "people_0002\tdas Maedchen\t\tjunges weibliches Kind\tSatz.")
         self.assertError(self.data.validate(), "'das Maedchen' already exists")
 
 
 class HintTests(ValidatorTestCase):
     def check_hint(self, word: str, hint: str) -> validate_data.Report:
-        self.data.chapter("de", "01_test.tsv", f"test_0001\t{word}\t{hint}\tSatz.")
+        self.data.chapter("de", "01_test.tsv", f"test_0001\t{word}\t\t{hint}\tSatz.")
         return self.data.validate()
 
     def test_hint_with_answer_word(self) -> None:
@@ -199,14 +199,14 @@ class HintTests(ValidatorTestCase):
         self.assertError(self._fresh("die U-Bahn", "Bahn unter der Erde").validate(), "reveals the answer")
 
     def test_spanish_hint_uses_spanish_articles(self) -> None:
-        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\tweibliches Elternteil\tSatz.")
-        self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\tfeminin, Mehrzahl: las madres\tFrase.")
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
+        self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\t\tfeminin, Mehrzahl: las madres\tFrase.")
         self.assertError(self.data.validate(), "es/A1/01_family.tsv:2: hint 'feminin, Mehrzahl: las madres'")
 
     def _fresh(self, word: str, hint: str) -> DataFolder:
         folder = DataFolder()
         self.addCleanup(folder.close)
-        folder.chapter("de", "01_test.tsv", f"test_0001\t{word}\t{hint}\tSatz.")
+        folder.chapter("de", "01_test.tsv", f"test_0001\t{word}\t\t{hint}\tSatz.")
         return folder
 
 
@@ -232,13 +232,13 @@ class ProfileTests(ValidatorTestCase):
 
 class CommandLineTests(ValidatorTestCase):
     def test_exit_codes_and_summary(self) -> None:
-        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\tweibliches Elternteil\tSatz.")
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
         output = io.StringIO()
         with redirect_stdout(output):
             self.assertEqual(validate_data.main([str(self.data.root)]), 0)
         self.assertIn("de: 1 words in 1 chapters", output.getvalue())
 
-        self.data.chapter("de", "02_food.tsv", "food_0001\tdas Brot\tBrot aus Mehl\tSatz.")
+        self.data.chapter("de", "02_food.tsv", "food_0001\tdas Brot\t\tBrot aus Mehl\tSatz.")
         with redirect_stdout(io.StringIO()):
             self.assertEqual(validate_data.main([str(self.data.root)]), 1)
 

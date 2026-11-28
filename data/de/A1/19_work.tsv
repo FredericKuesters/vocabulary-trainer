@@ -1,26 +1,26 @@
-id	word	hint	example_sentence
-work_0001	die Arbeit	Tätigkeit, für die man Geld bekommt	Die Arbeit macht mir Spaß.
-work_0002	arbeiten	einer Tätigkeit gegen Lohn nachgehen	Ich arbeite in einem Büro.
-work_0003	der Beruf	z. B. Lehrer, Koch oder Arzt	Was sind Sie von Beruf?
-work_0004	das Büro	Raum mit Schreibtisch und Computer	Mein Büro ist im dritten Stock.
-work_0005	der Chef	leitet die Firma oder das Team	Mein Chef ist sehr nett.
-work_0006	der Kollege	Person aus derselben Firma	Mein Kollege hilft mir oft.
-work_0007	die Firma	Unternehmen, in dem Menschen arbeiten	Die Firma hat hundert Mitarbeiter.
-work_0008	der Kellner	bringt im Restaurant das Essen	Der Kellner bringt die Speisekarte.
-work_0009	der Koch	bereitet in der Küche das Essen zu	Der Koch macht eine gute Suppe.
-work_0010	der Verkäufer	bedient Kunden im Geschäft	Der Verkäufer ist sehr freundlich.
-work_0011	der Ingenieur	plant Maschinen und Gebäude	Mein Bruder ist Ingenieur.
-work_0012	der Polizist	sorgt auf der Straße für Sicherheit	Der Polizist zeigt mir den Weg.
-work_0013	der Termin	verabredete Zeit, z. B. beim Arzt	Ich habe um drei einen Termin.
-work_0014	die Pause	kurze Zeit zum Ausruhen	Um zwölf machen wir Pause.
-work_0015	das Gehalt	Geld für die Arbeit, jeden Monat	Das Gehalt kommt am Monatsende.
-work_0016	verdienen	Geld für Arbeit bekommen	Sie verdient gut.
-work_0017	die Besprechung	Treffen, um über die Arbeit zu reden	Die Besprechung dauert eine Stunde.
-work_0018	der Computer	Gerät zum Schreiben, Rechnen und Surfen	Mein Computer ist zu langsam.
-work_0019	die E-Mail	Nachricht über das Internet	Ich schreibe dir eine E-Mail.
-work_0020	der Feierabend	Ende des Arbeitstages	Um fünf habe ich Feierabend.
-work_0021	anfangen	mit etwas beginnen	Die Arbeit fängt um acht an.
-work_0022	aufhören	mit etwas Schluss machen	Ich höre um sechs auf.
-work_0023	der Mechaniker	repariert Autos	Der Mechaniker repariert mein Auto.
-work_0024	der Pfleger	kümmert sich im Krankenhaus um Patienten	Der Pfleger bringt das Essen.
-work_0025	der Fahrer	steuert ein Auto, einen Bus oder ein Taxi	Der Fahrer wartet vor dem Hotel.
+id	word	context	hint	example_sentence
+work_0001	die Arbeit		Tätigkeit, für die man Geld bekommt	Die Arbeit macht mir Spaß.
+work_0002	arbeiten		einer Tätigkeit gegen Lohn nachgehen	Ich arbeite in einem Büro.
+work_0003	der Beruf		z. B. Lehrer, Koch oder Arzt	Was sind Sie von Beruf?
+work_0004	das Büro		Raum mit Schreibtisch und Computer	Mein Büro ist im dritten Stock.
+work_0005	der Chef		leitet die Firma oder das Team	Mein Chef ist sehr nett.
+work_0006	der Kollege		Person aus derselben Firma	Mein Kollege hilft mir oft.
+work_0007	die Firma		Unternehmen, in dem Menschen arbeiten	Die Firma hat hundert Mitarbeiter.
+work_0008	der Kellner		bringt im Restaurant das Essen	Der Kellner bringt die Speisekarte.
+work_0009	der Koch		bereitet in der Küche das Essen zu	Der Koch macht eine gute Suppe.
+work_0010	der Verkäufer		bedient Kunden im Geschäft	Der Verkäufer ist sehr freundlich.
+work_0011	der Ingenieur		plant Maschinen und Gebäude	Mein Bruder ist Ingenieur.
+work_0012	der Polizist		sorgt auf der Straße für Sicherheit	Der Polizist zeigt mir den Weg.
+work_0013	der Termin		verabredete Zeit, z. B. beim Arzt	Ich habe um drei einen Termin.
+work_0014	die Pause		kurze Zeit zum Ausruhen	Um zwölf machen wir Pause.
+work_0015	das Gehalt		Geld für die Arbeit, jeden Monat	Das Gehalt kommt am Monatsende.
+work_0016	verdienen		Geld für Arbeit bekommen	Sie verdient gut.
+work_0017	die Besprechung		Treffen, um über die Arbeit zu reden	Die Besprechung dauert eine Stunde.
+work_0018	der Computer		Gerät zum Schreiben, Rechnen und Surfen	Mein Computer ist zu langsam.
+work_0019	die E-Mail		Nachricht über das Internet	Ich schreibe dir eine E-Mail.
+work_0020	der Feierabend		Ende des Arbeitstages	Um fünf habe ich Feierabend.
+work_0021	anfangen		mit etwas beginnen	Die Arbeit fängt um acht an.
+work_0022	aufhören		mit etwas Schluss machen	Ich höre um sechs auf.
+work_0023	der Mechaniker		repariert Autos	Der Mechaniker repariert mein Auto.
+work_0024	der Pfleger		kümmert sich im Krankenhaus um Patienten	Der Pfleger bringt das Essen.
+work_0025	der Fahrer		steuert ein Auto, einen Bus oder ein Taxi	Der Fahrer wartet vor dem Hotel.

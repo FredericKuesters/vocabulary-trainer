@@ -51,13 +51,30 @@ void testInvalidFileIsReportedAndSkipped() {
     test_support::TempDir folder;
     const auto level = folder.path() / "es" / "A1";
     std::filesystem::create_directories(level);
-    std::ofstream(level / "01_ok.tsv") << "id\tword\thint\texample_sentence\na\tb\tc\td\n";
+    std::ofstream(level / "01_ok.tsv") << "id\tword\tcontext\thint\texample_sentence\na\tb\t\tc\td\n";
     std::ofstream(level / "02_broken.tsv") << "id\tword\n";
 
     const LevelLoadResult result = loadLevel(folder.path(), "es", "A1");
     CHECK_EQ(result.chapters.size(), 1u);
     CHECK_EQ(result.errors.size(), 1u);
     CHECK(result.errors.at(0).find("02_broken.tsv:1:") != std::string::npos);
+}
+
+void testContextColumnIsRead() {
+    test_support::TempDir folder;
+    const auto level = folder.path() / "de" / "A1";
+    std::filesystem::create_directories(level);
+    std::ofstream(level / "01_verbs.tsv") << "id\tword\tcontext\thint\texample_sentence\n"
+                                          << "verbs_0001\tsein\tdauerhaft\tEigenschaft\tIch bin Lehrer.\n"
+                                          << "verbs_0002\thaben\t\tbesitzen\tIch habe Zeit.\n";
+    const LevelLoadResult result = loadLevel(folder.path(), "de", "A1");
+    CHECK(result.errors.empty());
+    CHECK_EQ(result.chapters.at(0).terms.at(0).context, std::string("dauerhaft"));
+    CHECK_EQ(result.chapters.at(0).terms.at(0).hint, std::string("Eigenschaft"));
+    CHECK(result.chapters.at(0).terms.at(1).context.empty());
+
+    std::ofstream(level / "02_old.tsv") << "id\tword\thint\texample_sentence\nold_0001\ta\tb\tc\n";
+    CHECK_EQ(loadLevel(folder.path(), "de", "A1").errors.size(), 1u);  // old 4-column format is rejected
 }
 
 // The shipped master list must load in the program exactly as the validator sees it.
@@ -82,6 +99,7 @@ void testShippedMasterListLoads() {
 
 int main() {
     testShippedMasterListLoads();
+    testContextColumnIsRead();
     testTopicFromFileName();
     testAvailableLevelsInCefrOrder();
     testLoadLevelSkipsEmptyFilesAndKeepsOrder();

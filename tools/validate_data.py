@@ -7,7 +7,8 @@ Checks
   profiles     data/<lang>/language.tsv: header, allowed keys, name and answer_article once,
                valid x=y pairs (same rules as the C++ program)
   files        data/<lang>/<level>/<NN_topic>.tsv: CEFR level folder, file name pattern,
-               exact header, field count, no empty field, no empty file
+               exact header (id, word, context, hint, example_sentence), field count,
+               no empty field except the optional context, no empty file
   ids          <topic>_<NNNN> matching the file's topic, unique per language
   master       every ID of a target language exists in the native language, in the same
                level and chapter file; native IDs without translation are warnings
@@ -26,7 +27,8 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-WORD_LIST_HEADER = ["id", "word", "hint", "example_sentence"]
+WORD_LIST_HEADER = ["id", "word", "context", "hint", "example_sentence"]
+OPTIONAL_COLUMNS = {"context"}
 PROFILE_HEADER = ["key", "value"]
 CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
 CHAPTER_NAME = re.compile(r"^(\d\d)_([a-z0-9]+(?:_[a-z0-9]+)*)\.tsv$")
@@ -49,6 +51,7 @@ class Profile:
 class Entry:
     id: str
     word: str
+    context: str
     hint: str
     example: str
     level: str
@@ -165,10 +168,10 @@ def check_chapter_file(path: Path, report: Report) -> str | None:
 def check_row(path: Path, number: int, fields: list[str], topic: str, report: Report) -> bool:
     ok = True
     for column, value in zip(WORD_LIST_HEADER, fields):
-        if not value.strip():
+        if not value.strip() and column not in OPTIONAL_COLUMNS:
             report.error(f"{path}:{number}: '{column}' is empty")
             ok = False
-        elif value != value.strip():
+        elif value and value != value.strip():
             report.error(f"{path}:{number}: '{column}' has spaces at the start or end")
             ok = False
     match = ID_PATTERN.match(fields[0])
