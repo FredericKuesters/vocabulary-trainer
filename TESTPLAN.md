@@ -82,3 +82,8 @@ Start with `./build/vocabulary_trainer` (or pass a test folder as argument to ke
 - [ ] `python3 tools/validate_data.py` lists 5 "meaning pair" notes with their contexts and 0 errors.
 - [ ] My Words: add `el tiempo – das Wetter` and `el tiempo – die Zeit`, learn ES -> DE box 0, answer `Zeit` for both: both correct, the output says "This card: das Wetter (also accepted: die Zeit)".
 - [ ] In a test copy, give `sein` (basic_verbs_0002) the same context as basic_verbs_0001: the validator reports "needs different contexts".
+
+## M5 – Spanish translation A1
+- [ ] `python3 tools/validate_data.py`: `de: 602` and `es: 602` words, 0 errors, 0 warnings, 7 meaning pairs and 9 collisions (el tiempo, querer, ir, no, el número, la dirección, la mañana, la noche, buenas noches).
+- [ ] Spot check 2–3 Spanish chapters in `data/es/A1/`: translations, accents, articles, example sentences; hints do not reveal the Spanish word.
+- [ ] Latin American variants are accepted as alternatives (e.g. `el carro`, `la papa`, `el celular`) – visible once Level Mode exists (M7).
