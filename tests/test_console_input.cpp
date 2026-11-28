@@ -19,31 +19,6 @@ void testReadLineKeepsSpacesAndStopsAtLineBreak() {
     CHECK(!readInputLine(in));  // end of input
 }
 
-void testReadNewCardReadsAllFields() {
-    std::istringstream in("perro\nder Hund\nmasculine\nEl perro duerme.\n");
-    std::ostringstream out;
-    const std::optional<Card> card = readNewCard(in, out);
-    CHECK(card.has_value());
-    CHECK_EQ(card.value_or(Card{}).foreignWord, std::string("perro"));
-    CHECK_EQ(card.value_or(Card{}).translation, std::string("der Hund"));
-    CHECK_EQ(card.value_or(Card{}).hint, std::string("masculine"));
-    CHECK_EQ(card.value_or(Card{}).exampleSentence, std::string("El perro duerme."));
-    CHECK_EQ(card.value_or(Card{}).box, 1);
-    CHECK(out.str().find("Foreign word: ") != std::string::npos);
-}
-
-// KI-1: after choosing "1. Add word" the first field must not be lost.
-void testAddWordAfterMenuChoiceKeepsFirstField() {
-    std::istringstream in("1\nnew\nNew\nhint\nsentence\n");
-    std::ostringstream out;
-    CHECK_EQ(readMenuNumber(in), 1);
-    const Card card = readNewCard(in, out).value_or(Card{});
-    CHECK_EQ(card.foreignWord, std::string("new"));
-    CHECK_EQ(card.translation, std::string("New"));
-    CHECK_EQ(card.hint, std::string("hint"));
-    CHECK_EQ(card.exampleSentence, std::string("sentence"));
-}
-
 void testReadMenuNumberConsumesWholeLine() {
     std::istringstream in("3\nnext\n");
     CHECK_EQ(readMenuNumber(in), 3);
@@ -111,8 +86,6 @@ void testReadMenuTextTrimsAndDetectsEnd() {
 int main() {
     testReadMenuNumberReadsValidNumber();
     testReadLineKeepsSpacesAndStopsAtLineBreak();
-    testReadNewCardReadsAllFields();
-    testAddWordAfterMenuChoiceKeepsFirstField();
     testReadMenuNumberConsumesWholeLine();
     testInvalidMenuInputIsRejectedAndAskedAgain();
     testInvalidInputPrintsErrorEachTime();

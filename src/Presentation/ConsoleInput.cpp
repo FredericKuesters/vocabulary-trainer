@@ -1,10 +1,7 @@
 #include "Presentation/ConsoleInput.h"
 
-#include "Engine/Leitner.h"
-
 #include <cctype>
 #include <charconv>
-#include <utility>
 
 namespace {
 
@@ -72,24 +69,4 @@ std::optional<std::string> readInputLine(std::istream& in) {
         return std::nullopt;
     }
     return line;
-}
-
-std::optional<Card> readNewCard(std::istream& in, std::ostream& out) {
-    Card card;
-    const std::pair<const char*, std::string*> fields[] = {
-        {"Foreign word: ", &card.foreignWord},
-        {"German translation: ", &card.translation},
-        {"Grammar hint: ", &card.hint},
-        {"Example sentence: ", &card.exampleSentence},
-    };
-    for (const auto& [prompt, field] : fields) {
-        out << prompt;
-        const std::optional<std::string> line = readInputLine(in);
-        if (!line) {
-            return std::nullopt;
-        }
-        *field = *line;
-    }
-    card.box = kStartBox;
-    return card;
 }
