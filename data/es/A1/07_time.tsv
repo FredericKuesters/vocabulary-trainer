@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+time_0001	el tiempo		maskulin, bedeutet auch Wetter	Hoy no tengo tiempo.
+time_0002	el reloj		maskulin, das j am Ende ist stumm	El reloj de la pared está roto.
+time_0003	la hora		feminin, das h wird nicht gesprochen	La película dura dos horas.
+time_0004	el minuto		maskulin, endet auf -o	Llego en cinco minutos.
+time_0005	el segundo		maskulin, bedeutet auch »zweiter«	¡Espera un segundo!
+time_0006	la mañana		feminin, mit ñ, mit Artikel	Por la mañana tomo café.
+time_0007	la mañana		feminin, mit ñ; gilt für den ganzen Vormittag	Por la mañana tengo un curso.
+time_0008	el mediodía		maskulin, zusammengesetzt aus Mitte und Tag	Al mediodía comemos juntos.
+time_0009	la tarde		feminin, mit Artikel	Por la tarde voy a pasear.
+time_0010	la noche		feminin, mit Artikel; für Abend und Nacht	Por la noche veo la tele.
+time_0011	la noche		feminin, mit Artikel	Por la noche hay silencio.
+time_0012	hoy		Adverb, drei Buchstaben, h am Anfang	Hoy es lunes.
+time_0013	mañana		Adverb ohne Artikel, mit ñ	Mañana voy a Berlín.
+time_0014	ayer		Adverb, vier Buchstaben	Ayer fui al cine.
+time_0015	ahora		Adverb, h in der Mitte	Ahora tengo una pausa.
+time_0016	temprano		Adverb, endet auf -ano	Me levanto temprano.
+time_0017	tarde		Adverb ohne Artikel	Ya es tarde.
+time_0018	pronto		Adverb, endet auf -to	El autobús llega pronto.
+time_0019	siempre		Adverb, endet auf -pre	Él siempre es amable.
+time_0020	nunca		Adverb, Gegenteil von immer	Nunca bebo alcohol.
+time_0021	a menudo		Adverb aus zwei Wörtern	A menudo vamos a nadar.
+time_0022	a veces		Adverb aus zwei Wörtern, Mehrzahl	A veces cocino yo.
+time_0023	ya		Adverb, zwei Buchstaben	¿Ya has terminado?
+time_0024	todavía		Adverb mit Akzent auf dem i	Todavía duermo.
+time_0025	puntual		Adjektiv, endet auf -al	El tren es puntual.
