@@ -11,15 +11,16 @@ add_library(trainer_core STATIC
         src/Storage/LegacyCardFile.cpp)
 target_include_directories(trainer_core PUBLIC src)
 
-# Console input helpers (stream based, testable without a terminal).
-add_library(console_input STATIC
-        src/Presentation/ConsoleInput.cpp)
-target_link_libraries(console_input PUBLIC trainer_core)
+# Stream-based console input and dialogs (testable without a terminal).
+add_library(console_io STATIC
+        src/Presentation/ConsoleInput.cpp
+        src/Presentation/CardDialogs.cpp)
+target_link_libraries(console_io PUBLIC trainer_core)
 
 add_executable(vocabulary_trainer
         main.cpp
         src/Presentation/ConsoleUI.cpp)
-target_link_libraries(vocabulary_trainer PRIVATE trainer_core console_input)
+target_link_libraries(vocabulary_trainer PRIVATE trainer_core console_io)
 
 enable_testing()
 add_subdirectory(tests)

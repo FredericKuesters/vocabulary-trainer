@@ -1,6 +1,7 @@
 #include "Presentation/ConsoleUI.h"
 
 #include "Engine/Leitner.h"
+#include "Presentation/CardDialogs.h"
 #include "Presentation/ConsoleInput.h"
 #include "Storage/LegacyCardFile.h"
 
@@ -21,41 +22,7 @@ std::string languageName(const std::string& fileName) {
     return fileName.substr(0, fileName.find('.'));
 }
 
-// ---------- Learning ----------
-
-// Keeps asking until the input is not a hint request ("?").
-std::string askCard(const Card& card) {
-    std::string input;
-    while (true) {
-        std::cout << "\nWhat does this word mean: " << card.foreignWord << "?\n";
-        std::cout << "Your answer (German) [or type ? for a hint]: ";
-        input = readLine(std::cin);
-        if (input != "?") {
-            return input;
-        }
-        std::cout << "\n [? Help ?]\n";
-        std::cout << "Meaning/definition: " << card.hint << "\n";
-    }
-}
-
-void showResult(const Card& card, bool correct) {
-    if (correct) {
-        std::cout << "Correct! Well done!\n";
-        if (!card.exampleSentence.empty()) {
-            std::cout << "Example sentence: " << card.exampleSentence << "\n";
-        }
-    } else {
-        std::cout << "Wrong. The correct answer is: " << card.translation << "\n";
-    }
-}
-
 // ---------- Editing ----------
-
-void editField(std::string& field, const std::string& prompt, const std::string& message) {
-    std::cout << prompt << " (current: " << field << "):\n";
-    field = readLine(std::cin);
-    std::cout << "[Info] " << message << "\n";
-}
 
 void showEditMenu(const Card& card) {
     std::cout << "\n --- Edit entry ---\n";
@@ -66,17 +33,6 @@ void showEditMenu(const Card& card) {
     std::cout << "5. Save/cancel editing and return to the main menu.\n";
     std::cout << "6. Save/cancel editing and return to the list.\n";
     std::cout << "Your choice: ";
-}
-
-// Performs one field edit. Returns true if a field was changed.
-bool applyEdit(Card& card, int choice) {
-    switch (choice) {
-        case 1: editField(card.foreignWord, "New foreign word", "Foreign word updated!"); return true;
-        case 2: editField(card.translation, "New translation", "Translation updated!"); return true;
-        case 3: editField(card.hint, "New hint", "Hint updated!"); return true;
-        case 4: editField(card.exampleSentence, "New example sentence", "Example sentence updated!"); return true;
-        default: std::cout << "[Error] Invalid choice!\n"; return false;
-    }
 }
 
 // ---------- Finding ----------
@@ -219,7 +175,9 @@ void saveCards(const std::vector<Card>& cards, const std::string& fileName) {
 
 void addCardMenu(std::vector<Card>& cards, const std::string& languageFile) {
     std::cout << "\n--- Add a new word ---\n";
-    cards.push_back(readNewCard(std::cin, std::cout));
+    if (!addNewCard(cards, std::cin, std::cout)) {
+        return;
+    }
     saveCards(cards, languageFile);
     std::cout << "[Success] Word added!\n";
 }
@@ -242,21 +200,14 @@ void learnMenu(std::vector<Card>& cards, const std::string& languageFile) {
     }
 
     const std::vector<std::size_t> questions = indicesInBox(cards, box);
-    int correctAnswers = 0;
-    for (std::size_t index : questions) {
-        Card& card = cards[index];
-        const bool correct = isCorrectAnswer(card, askCard(card));
-        showResult(card, correct);
-        applyAnswer(card, correct);
-        if (correct) ++correctAnswers;
-    }
+    const QuizSummary summary = runQuiz(cards, questions, std::cin, std::cout);
 
     std::cout << "\n--- Quiz finished ---\n";
     if (questions.empty()) {
         std::cout << "[Info] Box " << box << " is currently empty!\n";
         return;
     }
-    std::cout << "You knew " << correctAnswers << " of " << questions.size() << " words!\n";
+    std::cout << "You knew " << summary.correct << " of " << summary.answered << " words!\n";
     saveCards(cards, languageFile);
 }
 
@@ -277,7 +228,7 @@ int editCardMenu(std::vector<Card>& cards, std::size_t selectedIndex, const std:
             if (changed) saveCards(cards, languageFile);
             return choice == 5 ? kBackToMainMenu : kBackToList;
         }
-        if (applyEdit(cards[selectedIndex], choice)) {
+        if (editCardField(cards[selectedIndex], choice, std::cin, std::cout) == EditOutcome::Changed) {
             changed = true;
         }
         if (changed) saveCards(cards, languageFile);
