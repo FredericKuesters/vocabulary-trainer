@@ -9,7 +9,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(trainer_core STATIC
         src/Engine/AnswerCheck.cpp
         src/Engine/Leitner.cpp
+        src/Engine/MyWords.cpp
         src/Engine/Progress.cpp
+        src/Engine/StudyItem.cpp
         src/Engine/Utf8Text.cpp
         src/Storage/LegacyCardFile.cpp)
 target_include_directories(trainer_core PUBLIC src)

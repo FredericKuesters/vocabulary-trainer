@@ -1,0 +1,87 @@
+// Tests for src/Engine/MyWords.* and src/Engine/StudyItem.*
+#include "Engine/MyWords.h"
+#include "Engine/StudyItem.h"
+#include "test_support.h"
+
+namespace {
+
+MyWord myWord(const std::string& id) {
+    return MyWord{id, "el perro", "der Hund", "Haustier", "El perro duerme.", "Der Hund schläft."};
+}
+
+void testCustomIdNumber() {
+    CHECK(customIdNumber("custom_0042") == std::optional<int>(42));
+    CHECK(customIdNumber("custom_12345") == std::optional<int>(12345));
+    CHECK(!customIdNumber("custom_"));
+    CHECK(!customIdNumber("custom_12a"));
+    CHECK(!customIdNumber("food_0001"));
+    CHECK(!customIdNumber("custom_99999999999999"));  // too large
+}
+
+void testNextCustomId() {
+    CHECK_EQ(nextCustomId({}), std::string("custom_0001"));
+    CHECK_EQ(nextCustomId({myWord("custom_0001"), myWord("custom_0007")}), std::string("custom_0008"));
+    CHECK_EQ(nextCustomId({myWord("custom_9999")}), std::string("custom_10000"));
+    CHECK_EQ(nextCustomId({myWord("broken"), myWord("custom_0002")}), std::string("custom_0003"));
+}
+
+void testFindAndRemoveMyWord() {
+    std::vector<MyWord> words = {myWord("custom_0001"), myWord("custom_0002")};
+    CHECK(findMyWord(words, "custom_0002") == std::optional<std::size_t>(1));
+    CHECK(!findMyWord(words, "custom_0009"));
+    CHECK(removeMyWord(words, "custom_0001"));
+    CHECK(!removeMyWord(words, "custom_0001"));
+    CHECK_EQ(words.size(), 1u);
+    CHECK_EQ(words[0].id, std::string("custom_0002"));
+}
+
+void testDirectionKey() {
+    CHECK_EQ(directionKey("es", Direction::ForeignToGerman), std::string("es_de"));
+    CHECK_EQ(directionKey("es", Direction::GermanToForeign), std::string("de_es"));
+}
+
+void testStudyItemFromMyWordBothDirections() {
+    const MyWord word = myWord("custom_0001");
+    const StudyItem esDe = studyItemFromMyWord(word, Direction::ForeignToGerman, AnswerLanguage::Spanish);
+    CHECK_EQ(esDe.question, std::string("el perro"));
+    CHECK_EQ(esDe.answer, std::string("der Hund"));
+    CHECK_EQ(esDe.questionExample, std::string("El perro duerme."));
+    CHECK_EQ(esDe.answerExample, std::string("Der Hund schläft."));
+    CHECK(esDe.answerLanguage == AnswerLanguage::German);
+
+    const StudyItem deEs = studyItemFromMyWord(word, Direction::GermanToForeign, AnswerLanguage::Spanish);
+    CHECK_EQ(deEs.question, std::string("der Hund"));
+    CHECK_EQ(deEs.answer, std::string("el perro"));
+    CHECK_EQ(deEs.questionExample, std::string("Der Hund schläft."));
+    CHECK(deEs.answerLanguage == AnswerLanguage::Spanish);
+    CHECK_EQ(deEs.id, std::string("custom_0001"));
+}
+
+void testStudyItemFromTermsUsesHintOfAnswerLanguage() {
+    const Term es{"family_0001", "la madre", "feminin, Mehrzahl: las madres", "Mi madre cocina."};
+    const Term de{"family_0001", "die Mutter", "weibliches Elternteil", "Meine Mutter kocht."};
+
+    const StudyItem esDe = studyItemFromTerms(es, de, Direction::ForeignToGerman, AnswerLanguage::Spanish);
+    CHECK_EQ(esDe.question, std::string("la madre"));
+    CHECK_EQ(esDe.answer, std::string("die Mutter"));
+    CHECK_EQ(esDe.hint, std::string("weibliches Elternteil"));
+    CHECK_EQ(esDe.questionExample, std::string("Mi madre cocina."));
+
+    const StudyItem deEs = studyItemFromTerms(es, de, Direction::GermanToForeign, AnswerLanguage::Spanish);
+    CHECK_EQ(deEs.answer, std::string("la madre"));
+    CHECK_EQ(deEs.hint, std::string("feminin, Mehrzahl: las madres"));
+    CHECK_EQ(deEs.answerExample, std::string("Mi madre cocina."));
+    CHECK(deEs.answerLanguage == AnswerLanguage::Spanish);
+}
+
+} // namespace
+
+int main() {
+    testCustomIdNumber();
+    testNextCustomId();
+    testFindAndRemoveMyWord();
+    testDirectionKey();
+    testStudyItemFromMyWordBothDirections();
+    testStudyItemFromTermsUsesHintOfAnswerLanguage();
+    return test_support::summary();
+}
