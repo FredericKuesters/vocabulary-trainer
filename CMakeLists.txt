@@ -19,6 +19,7 @@ add_library(trainer_core STATIC
         src/Engine/Utf8Text.cpp
         src/Storage/LanguageProfileFile.cpp
         src/Storage/LevelChainLoader.cpp
+        src/Storage/LevelStore.cpp
         src/Storage/MyWordsFile.cpp
         src/Storage/MyWordsStore.cpp
         src/Storage/ProgressFile.cpp

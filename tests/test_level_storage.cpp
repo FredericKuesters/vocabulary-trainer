@@ -2,6 +2,7 @@
 #include "Engine/LevelProgress.h"
 #include "Storage/LevelChainLoader.h"
 #include "Storage/ProgressFile.h"
+#include "Storage/LevelStore.h"
 #include "Storage/UnlockFile.h"
 #include "test_support.h"
 
@@ -107,9 +108,68 @@ void testDirectionsAreSeparate() {
     CHECK(levelPercent(chain, "A1", loadedEsDe) != levelPercent(chain, "A1", loadedDeEs));
 }
 
+// A project folder whose data/ is the two-level chain fixture.
+void installChainData(const std::filesystem::path& root) {
+    std::filesystem::copy(kChainData, root / "data", std::filesystem::copy_options::recursive);
+}
+
+void testLevelStoreStartsWithChapterOne() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    const LevelLoad load = loadLevelData(root.path(), "es", "de", Direction::TargetToNative);
+    CHECK(load.ok);
+    CHECK(load.warnings.empty());
+    CHECK_EQ(load.data.chain.size(), 4u);
+    CHECK_EQ(load.data.unlocked, 1u);
+    CHECK(loadUnlockFile(unlockFilePath(root.path(), "es_de")).chapter ==
+          std::optional<ChapterRef>(ChapterRef{"A1", "family"}));  // stored right away
+}
+
+void testLevelStoreRecomputesAndNeverDecreases() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    saveProgressFile(progressFilePath(root.path(), "es_de"), {{"family_0001", 6}, {"family_0002", 6}});
+    LevelLoad load = loadLevelData(root.path(), "es", "de", Direction::TargetToNative);
+    CHECK_EQ(load.data.unlocked, 4u);
+
+    load.data.progress = {};  // all boxes dropped
+    CHECK(saveLevelProgress(root.path(), load.data));
+    const LevelLoad again = loadLevelData(root.path(), "es", "de", Direction::TargetToNative);
+    CHECK_EQ(again.data.unlocked, 4u);  // still unlocked
+}
+
+void testLevelStoreUnknownStoredChapter() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    saveUnlockFile(unlockFilePath(root.path(), "de_es"), {"A1", "removed"});
+    const LevelLoad load = loadLevelData(root.path(), "es", "de", Direction::NativeToTarget);
+    CHECK(load.ok);
+    CHECK_EQ(load.warnings.size(), 1u);
+    CHECK(load.warnings.at(0).find("A1 removed no longer exists") != std::string::npos);
+    CHECK_EQ(load.data.unlocked, 1u);
+}
+
+void testLevelStoreInvalidFilesAreNotTouched() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    const auto unlock = unlockFilePath(root.path(), "es_de");
+    writeRaw(unlock, "broken\n");
+    const LevelLoad load = loadLevelData(root.path(), "es", "de", Direction::TargetToNative);
+    CHECK(!load.ok);
+    CHECK_EQ(load.errors.size(), 1u);
+    std::ifstream file(unlock);
+    std::string content;
+    std::getline(file, content);
+    CHECK_EQ(content, std::string("broken"));
+}
+
 } // namespace
 
 int main() {
+    testLevelStoreStartsWithChapterOne();
+    testLevelStoreRecomputesAndNeverDecreases();
+    testLevelStoreUnknownStoredChapter();
+    testLevelStoreInvalidFilesAreNotTouched();
     testChainOverTwoLevels();
     testUnlockCrossesFromA1IntoA2();
     testUnlockFileRoundTrip();
