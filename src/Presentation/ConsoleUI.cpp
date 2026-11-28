@@ -1,12 +1,12 @@
 #include "Presentation/ConsoleUI.h"
 
 #include "Engine/Leitner.h"
+#include "Presentation/ConsoleInput.h"
 #include "Storage/LegacyCardFile.h"
 
 #include <algorithm>
 #include <filesystem>
 #include <iostream>
-#include <limits>
 #include <random>
 #include <stdexcept>
 
@@ -18,7 +18,7 @@ constexpr int kBackToList = 5;
 constexpr std::size_t kPageSize = 20;
 
 void discardInputLine() {
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    discardRestOfLine(std::cin);
 }
 
 std::string languageName(const std::string& fileName) {
@@ -33,7 +33,7 @@ std::string askCard(const Card& card) {
     while (true) {
         std::cout << "\nWhat does this word mean: " << card.foreignWord << "?\n";
         std::cout << "Your answer (German) [or type ? for a hint]: ";
-        std::getline(std::cin, input);
+        input = readLine(std::cin);
         if (input != "?") {
             return input;
         }
@@ -57,7 +57,7 @@ void showResult(const Card& card, bool correct) {
 
 void editField(std::string& field, const std::string& prompt, const std::string& message) {
     std::cout << prompt << " (current: " << field << "):\n";
-    std::getline(std::cin, field);
+    field = readLine(std::cin);
     std::cout << "[Info] " << message << "\n";
 }
 
@@ -93,7 +93,7 @@ void showEntry(std::size_t number, const Card& card) {
 void searchAndEdit(std::vector<Card>& cards, const std::string& languageFile) {
     std::cout << "Enter the word you are looking for (or part of it): ";
     std::string term;
-    std::getline(std::cin, term);
+    term = readLine(std::cin);
 
     std::cout << "\nMatches found: \n";
     const std::vector<std::size_t> hits = searchCards(cards, term);
@@ -107,8 +107,7 @@ void searchAndEdit(std::vector<Card>& cards, const std::string& languageFile) {
 
     while (true) {
         std::cout << "\nWhich match number do you want to edit? (0 to cancel): ";
-        std::string input;
-        std::cin >> input;
+        const std::string input = readToken(std::cin);
         if (input == "0") {
             std::cout << "[Info] Search cancelled. Back to the main menu.\n";
             return;
@@ -152,8 +151,7 @@ void browseAndEdit(std::vector<Card>& cards, const std::string& languageFile) {
     while (true) {
         showPage(cards, start);
         std::cout << "\n[Options]: Enter a number to edit, 'n' for next, 'p' for previous, 'q' to quit: ";
-        std::string input;
-        std::cin >> input;
+        const std::string input = readToken(std::cin);
 
         if (input == "n") {
             if (start + kPageSize < cards.size()) start += kPageSize;
@@ -179,9 +177,8 @@ void switchToLanguage(std::string& languageFile, std::vector<Card>& cards, const
 }
 
 void createLanguage(std::string& languageFile, std::vector<Card>& cards) {
-    std::string newLanguage;
     std::cout << "Name of the new language: ";
-    std::cin >> newLanguage;
+    const std::string newLanguage = readToken(std::cin);
 
     const std::string newFileName = newLanguage + ".txt";
     createEmptyLanguageFile(newFileName);
@@ -221,19 +218,8 @@ void saveCards(const std::vector<Card>& cards, const std::string& fileName) {
 }
 
 void addCardMenu(std::vector<Card>& cards, const std::string& languageFile) {
-    Card card;
     std::cout << "\n--- Add a new word ---\n";
-    std::cout << "Foreign word: ";
-    std::getline(std::cin, card.foreignWord);
-    std::cout << "German translation: ";
-    std::getline(std::cin, card.translation);
-    std::cout << "Grammar hint: ";
-    std::getline(std::cin, card.hint);
-    std::cout << "Example sentence: ";
-    std::getline(std::cin, card.exampleSentence);
-    card.box = kStartBox;
-
-    cards.push_back(card);
+    cards.push_back(readNewCard(std::cin, std::cout));
     saveCards(cards, languageFile);
     std::cout << "[Success] Word added!\n";
 }
@@ -250,9 +236,8 @@ void learnMenu(std::vector<Card>& cards, const std::string& languageFile) {
     shuffleCards(cards, random);
 
     std::cout << "\n--- Quiz starts ---\n";
-    int box = 1;
     std::cout << "Which box do you want to learn? (1-6): ";
-    std::cin >> box;
+    const int box = readMenuNumber(std::cin);
     discardInputLine();
 
     const std::vector<std::size_t> questions = indicesInBox(cards, box);
@@ -283,8 +268,7 @@ int editCardMenu(std::vector<Card>& cards, std::size_t selectedIndex, const std:
 
     while (true) {
         showEditMenu(cards[selectedIndex]);
-        int choice = 0;
-        std::cin >> choice;
+        const int choice = readMenuNumber(std::cin);
         discardInputLine();
 
         if (choice == 5 || choice == 6) {
@@ -307,8 +291,7 @@ void findCardMenu(std::vector<Card>& cards, const std::string& languageFile) {
     std::cout << "1. Search (find a specific word)\n";
     std::cout << "2. Browse the list (page by page)\n";
     std::cout << "Your choice: ";
-    int mode;
-    std::cin >> mode;
+    const int mode = readMenuNumber(std::cin);
     discardInputLine();
 
     if (mode == 1) searchAndEdit(cards, languageFile);
@@ -327,8 +310,7 @@ void switchLanguageMenu(std::string& languageFile, std::vector<Card>& cards) {
     const int newLanguageOption = static_cast<int>(files.size()) + 1;
     std::cout << newLanguageOption << ". Add a new language\n";
     std::cout << "Choose an option: ";
-    int choice;
-    std::cin >> choice;
+    const int choice = readMenuNumber(std::cin);
 
     if (choice >= 1 && choice < newLanguageOption) {
         switchToLanguage(languageFile, cards, files[choice - 1]);
@@ -341,7 +323,7 @@ void showMainMenu(std::vector<Card>& cards, std::string& languageFile) {
     int choice = 0;
     do {
         showMainMenuOptions(cards, languageFile);
-        std::cin >> choice;
+        choice = readMenuNumber(std::cin);
         switch (choice) {
             case 1: addCardMenu(cards, languageFile); break;
             case 2: learnMenu(cards, languageFile); break;
