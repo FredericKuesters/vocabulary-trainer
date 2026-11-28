@@ -10,7 +10,7 @@
 // File access for the legacy format: foreignWord#translation#hint#box#exampleSentence
 // No console output – messages are produced by the presentation layer.
 
-inline const std::string kNoExampleSentence = "Kein Beispielsatz vorhanden.";
+inline const std::string kNoExampleSentence = "No example sentence available.";
 
 // Splits a line from right to left. Lines with only 4 fields get kNoExampleSentence.
 // An invalid box becomes box 1.

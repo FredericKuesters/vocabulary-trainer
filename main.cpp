@@ -4,7 +4,7 @@
 #include <vector>
 
 int main() {
-    std::string languageFile = "Spanisch.txt";
+    std::string languageFile = "Spanish.txt";
     std::vector<Card> cards;
     loadCards(cards, languageFile);
     showMainMenu(cards, languageFile);

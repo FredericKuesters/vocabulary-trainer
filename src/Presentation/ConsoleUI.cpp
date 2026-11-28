@@ -31,55 +31,55 @@ std::string languageName(const std::string& fileName) {
 std::string askCard(const Card& card) {
     std::string input;
     while (true) {
-        std::cout << "\nWas bedeutet das Wort: " << card.foreignWord << "?\n";
-        std::cout << "Deine Antwort (Deutsch) [Oder geben Sie ? ein für einen Tipp]: ";
+        std::cout << "\nWhat does this word mean: " << card.foreignWord << "?\n";
+        std::cout << "Your answer (German) [or type ? for a hint]: ";
         std::getline(std::cin, input);
         if (input != "?") {
             return input;
         }
-        std::cout << "\n [? Hilfe ?]\n";
-        std::cout << "Bedeutung/Definition: " << card.hint << "\n";
+        std::cout << "\n [? Help ?]\n";
+        std::cout << "Meaning/definition: " << card.hint << "\n";
     }
 }
 
 void showResult(const Card& card, bool correct) {
     if (correct) {
-        std::cout << "Richtig! Gut gemacht!\n";
+        std::cout << "Correct! Well done!\n";
         if (!card.exampleSentence.empty()) {
-            std::cout << "Beispielsatz: " << card.exampleSentence << "\n";
+            std::cout << "Example sentence: " << card.exampleSentence << "\n";
         }
     } else {
-        std::cout << "Leider falsch. Die richtige Antwort ist: " << card.translation << "\n";
+        std::cout << "Wrong. The correct answer is: " << card.translation << "\n";
     }
 }
 
 // ---------- Editing ----------
 
 void editField(std::string& field, const std::string& prompt, const std::string& message) {
-    std::cout << prompt << " (aktuell: " << field << "):\n";
+    std::cout << prompt << " (current: " << field << "):\n";
     std::getline(std::cin, field);
     std::cout << "[Info] " << message << "\n";
 }
 
 void showEditMenu(const Card& card) {
-    std::cout << "\n --- Eintrag Bearbeiten ---\n";
-    std::cout << "1. Fremdwort   : " << card.foreignWord << "\n";
-    std::cout << "2. Übersetzung : " << card.translation << "\n";
-    std::cout << "3. Tipp         : " << card.hint << "\n";
-    std::cout << "4. Beispielsatz : " << card.exampleSentence << "\n\n";
-    std::cout << "5. Bearbeitung speichern/abbrechen und zurück zum Hauptmenü.\n";
-    std::cout << "6. Bearbeitung speichern/abbrechen und zurück zum Verzeichnis.\n";
-    std::cout << "Deine Wahl: ";
+    std::cout << "\n --- Edit entry ---\n";
+    std::cout << "1. Foreign word     : " << card.foreignWord << "\n";
+    std::cout << "2. Translation      : " << card.translation << "\n";
+    std::cout << "3. Hint             : " << card.hint << "\n";
+    std::cout << "4. Example sentence : " << card.exampleSentence << "\n\n";
+    std::cout << "5. Save/cancel editing and return to the main menu.\n";
+    std::cout << "6. Save/cancel editing and return to the list.\n";
+    std::cout << "Your choice: ";
 }
 
 // Performs one field edit. Returns true if a field was changed.
 bool applyEdit(Card& card, int choice) {
     switch (choice) {
-        case 1: editField(card.foreignWord, "Neues Fremdwort", "Fremdwort aktualisiert!"); return true;
-        case 2: editField(card.translation, "Neue Übersetzung", "Übersetzung aktualisiert!"); return true;
-        case 3: editField(card.hint, "Neuer Tipp", "Tipp aktualisiert!"); return true;
-        case 4: editField(card.exampleSentence, "Neuer Beispielsatz", "Beispielsatz aktualisiert!"); return true;
-        default: std::cout << "[Fehler] Ungültige Wahl!\n"; return false;
+        case 1: editField(card.foreignWord, "New foreign word", "Foreign word updated!"); return true;
+        case 2: editField(card.translation, "New translation", "Translation updated!"); return true;
+        case 3: editField(card.hint, "New hint", "Hint updated!"); return true;
+        case 4: editField(card.exampleSentence, "New example sentence", "Example sentence updated!"); return true;
+        default: std::cout << "[Error] Invalid choice!\n"; return false;
     }
 }
 
@@ -91,26 +91,26 @@ void showEntry(std::size_t number, const Card& card) {
 
 // Mode 1: targeted search, then pick one of the hits.
 void searchAndEdit(std::vector<Card>& cards, const std::string& languageFile) {
-    std::cout << "Geben Sie das gesuchte Wort (oder einen Teil davon) ein: ";
+    std::cout << "Enter the word you are looking for (or part of it): ";
     std::string term;
     std::getline(std::cin, term);
 
-    std::cout << "\nGefundene Treffer: \n";
+    std::cout << "\nMatches found: \n";
     const std::vector<std::size_t> hits = searchCards(cards, term);
     for (std::size_t i = 0; i < hits.size(); ++i) {
         showEntry(i + 1, cards[hits[i]]);
     }
     if (hits.empty()) {
-        std::cout << "[Info] Kein Wort mit diesem Suchbegriff gefunden.\n";
+        std::cout << "[Info] No word matches this search term.\n";
         return;
     }
 
     while (true) {
-        std::cout << "\nWelche Nummer aus den Treffern möchten Sie korrigieren? (oder 0 für Abbrechen): ";
+        std::cout << "\nWhich match number do you want to edit? (0 to cancel): ";
         std::string input;
         std::cin >> input;
         if (input == "0") {
-            std::cout << "[Info] Suche abgebrochen. Zurück zum Hauptmenü.\n";
+            std::cout << "[Info] Search cancelled. Back to the main menu.\n";
             return;
         }
         try {
@@ -119,15 +119,15 @@ void searchAndEdit(std::vector<Card>& cards, const std::string& languageFile) {
                 editCardMenu(cards, hits[number - 1], languageFile);
                 return; // Both exits (main menu / list) end here.
             }
-            std::cout << "[Fehler] Diese Nummer existiert nicht in den Treffern. Bitte versuchen Sie es erneut!\n";
+            std::cout << "[Error] This number is not in the list of matches. Please try again!\n";
         } catch (const std::exception&) {
-            std::cout << "[Fehler] Ungültige Eingabe! Bitte geben Sie eine Nummer ein.\n";
+            std::cout << "[Error] Invalid input! Please enter a number.\n";
         }
     }
 }
 
 void showPage(const std::vector<Card>& cards, std::size_t start) {
-    std::cout << "\n--- Vokabel Liste (Seite " << (start / kPageSize) + 1 << ") ---\n";
+    std::cout << "\n--- Word list (page " << (start / kPageSize) + 1 << ") ---\n";
     const std::size_t end = std::min(start + kPageSize, cards.size());
     for (std::size_t i = start; i < end; ++i) {
         showEntry(i + 1, cards[i]);
@@ -142,7 +142,7 @@ bool editByNumber(std::vector<Card>& cards, const std::string& input, const std:
             return editCardMenu(cards, number - 1, languageFile) == kBackToMainMenu;
         }
     } catch (const std::exception&) {
-        std::cout << "[Fehler] Ungültige Eingabe!\n";
+        std::cout << "[Error] Invalid input!\n";
     }
     return false;
 }
@@ -151,17 +151,17 @@ void browseAndEdit(std::vector<Card>& cards, const std::string& languageFile) {
     std::size_t start = 0;
     while (true) {
         showPage(cards, start);
-        std::cout << "\n[Optionen]: Tippen Sie die Zahl zum Korrigieren, 'w' für weiter, 'z' für zurück, 'a' für Abbrechen ein: ";
+        std::cout << "\n[Options]: Enter a number to edit, 'n' for next, 'p' for previous, 'q' to quit: ";
         std::string input;
         std::cin >> input;
 
-        if (input == "w") {
+        if (input == "n") {
             if (start + kPageSize < cards.size()) start += kPageSize;
-            else std::cout << "[Info] Sie sind schon auf der letzten Seite.\n";
-        } else if (input == "z") {
+            else std::cout << "[Info] You are already on the last page.\n";
+        } else if (input == "p") {
             if (start >= kPageSize) start -= kPageSize;
-            else std::cout << "[Info] Sie sind schon auf der ersten Seite.\n";
-        } else if (input == "a") {
+            else std::cout << "[Info] You are already on the first page.\n";
+        } else if (input == "q") {
             return;
         } else if (editByNumber(cards, input, languageFile)) {
             return;
@@ -173,35 +173,35 @@ void browseAndEdit(std::vector<Card>& cards, const std::string& languageFile) {
 
 void switchToLanguage(std::string& languageFile, std::vector<Card>& cards, const std::string& file) {
     languageFile = file;
-    std::cout << "Sprache gewechselt zu: " << languageName(languageFile) << "\n";
+    std::cout << "Language switched to: " << languageName(languageFile) << "\n";
     cards.clear();
     loadCards(cards, languageFile);
 }
 
 void createLanguage(std::string& languageFile, std::vector<Card>& cards) {
     std::string newLanguage;
-    std::cout << "Wie heißt die neue Sprache?: ";
+    std::cout << "Name of the new language: ";
     std::cin >> newLanguage;
 
     const std::string newFileName = newLanguage + ".txt";
     createEmptyLanguageFile(newFileName);
-    std::cout << "Datei " << newFileName << " wurde erfolgreich erstellt!\n";
+    std::cout << "File " << newFileName << " was created successfully!\n";
 
     languageFile = newFileName;
     cards.clear();
-    std::cout << "Sprache wurde auf die neue, leere Datei gewechselt.\n";
+    std::cout << "Switched to the new, empty file.\n";
 }
 
 void showMainMenuOptions(const std::vector<Card>& cards, const std::string& languageFile) {
-    std::cout << "\n--- Hauptmenü ---\n";
-    std::cout << "Aktive Sprache :" << languageName(languageFile) << "\n";
-    std::cout << "Aktuelle Vokabeln im System:" << cards.size() << "\n\n";
-    std::cout << "1. Vokabeln eingeben\n";
-    std::cout << "2. Vokabeln lernen\n";
-    std::cout << "3. Vokabeln korrigieren\n";
-    std::cout << "4. Sprachen wechseln\n";
-    std::cout << "5. Beenden\n";
-    std::cout << "Deine Wahl: ";
+    std::cout << "\n--- Main menu ---\n";
+    std::cout << "Active language: " << languageName(languageFile) << "\n";
+    std::cout << "Words loaded: " << cards.size() << "\n\n";
+    std::cout << "1. Add word\n";
+    std::cout << "2. Learn words\n";
+    std::cout << "3. Edit words\n";
+    std::cout << "4. Switch language\n";
+    std::cout << "5. Quit\n";
+    std::cout << "Your choice: ";
 }
 
 } // namespace
@@ -210,9 +210,9 @@ void showMainMenuOptions(const std::vector<Card>& cards, const std::string& lang
 
 void loadCards(std::vector<Card>& cards, const std::string& fileName) {
     if (loadLegacyFile(fileName, cards)) {
-        std::cout << "[Info] " << cards.size() << " Vokabeln erfolgreich geladen.\n";
+        std::cout << "[Info] " << cards.size() << " words loaded.\n";
     } else {
-        std::cout << "[Info] Keine Vokabeln gefunden. Es wird eine neue erstellt, sobald Sie Vokabeln speichern.\n";
+        std::cout << "[Info] No words found. A new file is created as soon as you save words.\n";
     }
 }
 
@@ -222,25 +222,25 @@ void saveCards(const std::vector<Card>& cards, const std::string& fileName) {
 
 void addCardMenu(std::vector<Card>& cards, const std::string& languageFile) {
     Card card;
-    std::cout << "\n--- Neue Vokabel hinzufügen ---\n";
-    std::cout << "Fremdwort eingeben: ";
+    std::cout << "\n--- Add a new word ---\n";
+    std::cout << "Foreign word: ";
     std::getline(std::cin, card.foreignWord);
-    std::cout << "Deutsche Übersetzung: ";
+    std::cout << "German translation: ";
     std::getline(std::cin, card.translation);
-    std::cout << "Grammatik-Tipp: ";
+    std::cout << "Grammar hint: ";
     std::getline(std::cin, card.hint);
-    std::cout << "Einen Beispielsatz eingeben: ";
+    std::cout << "Example sentence: ";
     std::getline(std::cin, card.exampleSentence);
     card.box = kStartBox;
 
     cards.push_back(card);
     saveCards(cards, languageFile);
-    std::cout << "[Erfolg] Vokabel wurde erfolgreich manuell hinzugefügt!\n";
+    std::cout << "[Success] Word added!\n";
 }
 
 void learnMenu(std::vector<Card>& cards, const std::string& languageFile) {
     if (cards.empty()) {
-        std::cout << "[Info] Es sind keine Vokabeln vorhanden. Bitte tragen Sie erst Vokabeln ein (Option 1).\n";
+        std::cout << "[Info] There are no words yet. Please add words first (option 1).\n";
         return;
     }
     discardInputLine();
@@ -249,9 +249,9 @@ void learnMenu(std::vector<Card>& cards, const std::string& languageFile) {
     std::mt19937 random(seed());
     shuffleCards(cards, random);
 
-    std::cout << "\n--- Vokabeltest startet ---\n";
+    std::cout << "\n--- Quiz starts ---\n";
     int box = 1;
-    std::cout << "Welches Fach möchten Sie lernen? (1-6): ";
+    std::cout << "Which box do you want to learn? (1-6): ";
     std::cin >> box;
     discardInputLine();
 
@@ -265,12 +265,12 @@ void learnMenu(std::vector<Card>& cards, const std::string& languageFile) {
         if (correct) ++correctAnswers;
     }
 
-    std::cout << "\n--- Vokabeltest beendet ---\n";
+    std::cout << "\n--- Quiz finished ---\n";
     if (questions.empty()) {
-        std::cout << "[Info] In Fach " << box << " befinden sich aktuell keine Vokabeln!\n";
+        std::cout << "[Info] Box " << box << " is currently empty!\n";
         return;
     }
-    std::cout << "Du hast " << correctAnswers << " von " << questions.size() << " Vokabeln gewusst!\n";
+    std::cout << "You knew " << correctAnswers << " of " << questions.size() << " words!\n";
     saveCards(cards, languageFile);
 }
 
@@ -300,33 +300,33 @@ int editCardMenu(std::vector<Card>& cards, std::size_t selectedIndex, const std:
 
 void findCardMenu(std::vector<Card>& cards, const std::string& languageFile) {
     if (cards.empty()) {
-        std::cout << "[Info] Keine Vokabeln zum Korrigieren vorhanden! Bitte tragen Sie erst Vokabeln ein (Option 1).\n";
+        std::cout << "[Info] There are no words to edit! Please add words first (option 1).\n";
         return;
     }
-    std::cout << "\n--- Wie möchten Sie die Vokabel finden? ---\n";
-    std::cout << "1. Suchen (Gezielte Wortsuche)\n";
-    std::cout << "2. Blättern im Verzeichnis (Seitenweise Ansicht)\n";
-    std::cout << "Deine Wahl: ";
+    std::cout << "\n--- How do you want to find the word? ---\n";
+    std::cout << "1. Search (find a specific word)\n";
+    std::cout << "2. Browse the list (page by page)\n";
+    std::cout << "Your choice: ";
     int mode;
     std::cin >> mode;
     discardInputLine();
 
     if (mode == 1) searchAndEdit(cards, languageFile);
     else if (mode == 2) browseAndEdit(cards, languageFile);
-    else std::cout << "[Fehler] Ungültige Option gewählt!\n";
+    else std::cout << "[Error] Invalid option!\n";
 }
 
 void switchLanguageMenu(std::string& languageFile, std::vector<Card>& cards) {
-    std::cout << "\n--- Sprachmenü ---\n";
-    std::cout << "Verfügbare Sprachen im Ordner :\n";
+    std::cout << "\n--- Language menu ---\n";
+    std::cout << "Languages in this folder:\n";
 
     const std::vector<std::string> files = findLanguageFiles(std::filesystem::current_path());
     for (std::size_t i = 0; i < files.size(); ++i) {
         std::cout << i + 1 << ". " << languageName(files[i]) << "\n";
     }
     const int newLanguageOption = static_cast<int>(files.size()) + 1;
-    std::cout << newLanguageOption << ". Neue Sprache hinzufügen\n";
-    std::cout << "Wähle eine Option: ";
+    std::cout << newLanguageOption << ". Add a new language\n";
+    std::cout << "Choose an option: ";
     int choice;
     std::cin >> choice;
 
@@ -347,8 +347,8 @@ void showMainMenu(std::vector<Card>& cards, std::string& languageFile) {
             case 2: learnMenu(cards, languageFile); break;
             case 3: findCardMenu(cards, languageFile); break;
             case 4: switchLanguageMenu(languageFile, cards); break;
-            case 5: std::cout << "[INFO] Du hast `Beenden` gewählt.\n"; break;
-            default: std::cout << "[Fehler] Ungültige Eingabe! Bitte erneut versuchen.\n"; break;
+            case 5: std::cout << "[Info] Goodbye!\n"; break;
+            default: std::cout << "[Error] Invalid input! Please try again.\n"; break;
         }
     } while (choice != 5);
 }

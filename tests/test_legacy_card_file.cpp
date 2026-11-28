@@ -13,29 +13,29 @@ void writeFile(const std::filesystem::path& path, const std::string& content) {
 }
 
 void testParseFiveFields() {
-    const Card v = parseLegacyLine("casa#Haus#feminin#3#La casa es grande.");
+    const Card v = parseLegacyLine("casa#Haus#feminine#3#La casa es grande.");
     CHECK_EQ(v.foreignWord, std::string("casa"));
     CHECK_EQ(v.translation, std::string("Haus"));
-    CHECK_EQ(v.hint, std::string("feminin"));
+    CHECK_EQ(v.hint, std::string("feminine"));
     CHECK_EQ(v.box, 3);
     CHECK_EQ(v.exampleSentence, std::string("La casa es grande."));
 }
 
 void testParseFourFieldsGetsPlaceholderSentence() {
-    const Card v = parseLegacyLine("perro#Hund#Tier#2");
+    const Card v = parseLegacyLine("perro#Hund#animal#2");
     CHECK_EQ(v.foreignWord, std::string("perro"));
     CHECK_EQ(v.box, 2);
     CHECK_EQ(v.exampleSentence, kNoExampleSentence);
 }
 
 void testParseInvalidBoxBecomesBox1() {
-    CHECK_EQ(parseLegacyLine("a#b#c#x#Satz").box, 1);
-    CHECK_EQ(parseLegacyLine("a#b#c##Satz").box, 1);
-    CHECK_EQ(parseLegacyLine("a#b#c#99999999999999#Satz").box, 1);  // out of range
+    CHECK_EQ(parseLegacyLine("a#b#c#x#sentence").box, 1);
+    CHECK_EQ(parseLegacyLine("a#b#c##sentence").box, 1);
+    CHECK_EQ(parseLegacyLine("a#b#c#99999999999999#sentence").box, 1);  // out of range
 }
 
 void testParseBrokenLinesDoNotCrash() {
-    const Card noSeparator = parseLegacyLine("nurText");
+    const Card noSeparator = parseLegacyLine("justText");
     CHECK(noSeparator.foreignWord.empty());
     CHECK_EQ(noSeparator.box, 1);
 
@@ -49,8 +49,8 @@ void testParseBrokenLinesDoNotCrash() {
 
 void testHashInSentenceShiftsFields() {
     // Known limitation of the legacy format (fixed by the TSV format in M3).
-    const Card v = parseLegacyLine("casa#Haus#Tipp#2#Satz # mit Raute");
-    CHECK_EQ(v.exampleSentence, std::string(" mit Raute"));
+    const Card v = parseLegacyLine("casa#Haus#hint#2#sentence # with hash");
+    CHECK_EQ(v.exampleSentence, std::string(" with hash"));
     CHECK(v.foreignWord != "casa");
 }
 
@@ -58,11 +58,11 @@ void testFormatAndParseRoundTrip() {
     Card v;
     v.foreignWord = "árbol";
     v.translation = "Baum";
-    v.hint = "männlich";
+    v.hint = "masculine";
     v.box = 6;
     v.exampleSentence = "El árbol es alto.";
     const std::string line = formatLegacyLine(v);
-    CHECK_EQ(line, std::string("árbol#Baum#männlich#6#El árbol es alto."));
+    CHECK_EQ(line, std::string("árbol#Baum#masculine#6#El árbol es alto."));
 
     const Card parsed = parseLegacyLine(line);
     CHECK_EQ(parsed.foreignWord, v.foreignWord);
@@ -74,7 +74,7 @@ void testFormatAndParseRoundTrip() {
 
 void testSaveAndLoad() {
     test_support::TempDir folder;
-    const std::string file = (folder.path() / "Spanisch.txt").string();
+    const std::string file = (folder.path() / "Spanish.txt").string();
 
     Card a;
     a.foreignWord = "casa"; a.translation = "Haus"; a.hint = "t"; a.box = 2; a.exampleSentence = "s";
@@ -95,7 +95,7 @@ void testSaveAndLoad() {
 
 void testLoadSkipsEmptyLinesAndReplacesList() {
     test_support::TempDir folder;
-    const auto file = folder.path() / "Spanisch.txt";
+    const auto file = folder.path() / "Spanish.txt";
     writeFile(file, "\ncasa#Haus#t#1#s\n\nperro#Hund#t#2\n\n");
 
     std::vector<Card> cards(3);  // old content must be replaced
@@ -107,21 +107,21 @@ void testLoadSkipsEmptyLinesAndReplacesList() {
 void testLoadMissingFileKeepsList() {
     test_support::TempDir folder;
     std::vector<Card> cards(2);
-    CHECK(!loadLegacyFile((folder.path() / "gibtsnicht.txt").string(), cards));
+    CHECK(!loadLegacyFile((folder.path() / "missing.txt").string(), cards));
     CHECK_EQ(cards.size(), 2u);
 }
 
 void testFindLanguageFiles() {
     test_support::TempDir folder;
-    writeFile(folder.path() / "Spanisch.txt", "");
-    writeFile(folder.path() / "Englisch.txt", "");
+    writeFile(folder.path() / "Spanish.txt", "");
+    writeFile(folder.path() / "English.txt", "");
     writeFile(folder.path() / "CMakeCache.txt", "");
-    writeFile(folder.path() / "notizen.md", "");
-    std::filesystem::create_directory(folder.path() / "ordner.txt");
+    writeFile(folder.path() / "notes.md", "");
+    std::filesystem::create_directory(folder.path() / "folder.txt");
 
     std::vector<std::string> files = findLanguageFiles(folder.path());
     std::sort(files.begin(), files.end());
-    CHECK(files == std::vector<std::string>({"Englisch.txt", "Spanisch.txt"}));
+    CHECK(files == std::vector<std::string>({"English.txt", "Spanish.txt"}));
 
     test_support::TempDir emptyFolder;
     CHECK(findLanguageFiles(emptyFolder.path()).empty());
@@ -129,11 +129,11 @@ void testFindLanguageFiles() {
 
 void testCreateEmptyLanguageFile() {
     test_support::TempDir folder;
-    const auto file = folder.path() / "Polnisch.txt";
+    const auto file = folder.path() / "Polish.txt";
     CHECK(createEmptyLanguageFile(file.string()));
     CHECK(std::filesystem::exists(file));
     CHECK_EQ(std::filesystem::file_size(file), 0u);
-    CHECK(!createEmptyLanguageFile((folder.path() / "fehlt" / "x.txt").string()));
+    CHECK(!createEmptyLanguageFile((folder.path() / "missing" / "x.txt").string()));
 }
 
 } // namespace
