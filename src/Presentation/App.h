@@ -13,7 +13,7 @@
 struct AppSession {
     std::filesystem::path root;               // folder that holds data/, user/ and progress/
     std::string language = "es";              // foreign language code
-    Direction direction = Direction::ForeignToGerman;
+    Direction direction = Direction::TargetToNative;
 };
 
 // "Spanish" for "es"; unknown codes are returned unchanged.

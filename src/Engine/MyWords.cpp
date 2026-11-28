@@ -63,9 +63,9 @@ std::vector<std::size_t> myWordsInBox(const std::vector<MyWord>& words, const Pr
 std::vector<std::size_t> searchMyWords(const std::vector<MyWord>& words, const std::string& term) {
     std::vector<std::size_t> positions;
     for (std::size_t i = 0; i < words.size(); ++i) {
-        const bool inForeign = words[i].foreignWord.find(term) != std::string::npos;
-        const bool inGerman = words[i].germanWord.find(term) != std::string::npos;
-        if (inForeign || inGerman) {
+        const bool inTarget = words[i].targetWord.find(term) != std::string::npos;
+        const bool inNative = words[i].nativeWord.find(term) != std::string::npos;
+        if (inTarget || inNative) {
             positions.push_back(i);
         }
     }

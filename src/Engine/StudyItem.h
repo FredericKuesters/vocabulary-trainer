@@ -10,8 +10,8 @@
 // (master word lists in data/ or My Words). Pure logic, no I/O.
 
 enum class Direction {
-    ForeignToGerman,  // e.g. ES -> DE: show the Spanish word, answer in German
-    GermanToForeign,  // e.g. DE -> ES
+    TargetToNative,  // e.g. ES -> DE: show the Spanish word, answer in German
+    NativeToTarget,  // e.g. DE -> ES
 };
 
 // One entry of a word list file data/<lang>/<level>/<NN_topic>.tsv.
@@ -32,15 +32,15 @@ struct StudyItem {
     AnswerLanguage answerLanguage = AnswerLanguage::German;
 };
 
-// Progress file key, e.g. ("es", ForeignToGerman) -> "es_de", ("es", GermanToForeign) -> "de_es".
-std::string directionKey(const std::string& foreignLanguage, Direction direction);
+// Progress file key, e.g. ("es", TargetToNative) -> "es_de", ("es", NativeToTarget) -> "de_es".
+std::string directionKey(const std::string& targetLanguage, Direction direction);
 
-// Question/answer for a My Words entry. `foreignLanguage` is used to check foreign answers.
-StudyItem studyItemFromMyWord(const MyWord& word, Direction direction, AnswerLanguage foreignLanguage);
+// Question/answer for a My Words entry. `targetLanguage` is used to check foreign answers.
+StudyItem studyItemFromMyWord(const MyWord& word, Direction direction, AnswerLanguage targetLanguage);
 
 // Question/answer for a master list entry (same ID in both languages).
 // The hint comes from the entry of the answer language, because it helps to find that answer.
-StudyItem studyItemFromTerms(const Term& foreign, const Term& german, Direction direction,
-                             AnswerLanguage foreignLanguage);
+StudyItem studyItemFromTerms(const Term& target, const Term& native, Direction direction,
+                             AnswerLanguage targetLanguage);
 
 #endif // VOCABULARY_TRAINER_ENGINE_STUDYITEM_H

@@ -16,8 +16,8 @@ void testEmptyRootLoadsNothing() {
     const MyWordsLoad load = loadMyWordsData(root.path(), "es");
     CHECK(load.ok);
     CHECK(load.data.words.empty());
-    CHECK(load.data.foreignToGerman.empty());
-    CHECK(load.data.germanToForeign.empty());
+    CHECK(load.data.targetToNative.empty());
+    CHECK(load.data.nativeToTarget.empty());
     CHECK_EQ(load.data.language, std::string("es"));
 }
 
@@ -26,12 +26,12 @@ void testSaveAndReloadWordsAndBothDirections() {
     MyWordsData data;
     data.language = "es";
     data.words = {{"custom_0001", "el perro", "der Hund", "Haustier", "", ""}};
-    data.progressFor(Direction::ForeignToGerman)["custom_0001"] = 4;
-    data.progressFor(Direction::GermanToForeign)["custom_0001"] = 1;
+    data.progressFor(Direction::TargetToNative)["custom_0001"] = 4;
+    data.progressFor(Direction::NativeToTarget)["custom_0001"] = 1;
 
     CHECK(saveMyWordsList(root.path(), data));
-    CHECK(saveMyWordsProgress(root.path(), data, Direction::ForeignToGerman));
-    CHECK(saveMyWordsProgress(root.path(), data, Direction::GermanToForeign));
+    CHECK(saveMyWordsProgress(root.path(), data, Direction::TargetToNative));
+    CHECK(saveMyWordsProgress(root.path(), data, Direction::NativeToTarget));
     CHECK(std::filesystem::exists(root.path() / "user" / "my_words_es.tsv"));
     CHECK(std::filesystem::exists(root.path() / "progress" / "es_de.tsv"));
     CHECK(std::filesystem::exists(root.path() / "progress" / "de_es.tsv"));
@@ -39,8 +39,8 @@ void testSaveAndReloadWordsAndBothDirections() {
     const MyWordsLoad load = loadMyWordsData(root.path(), "es");
     CHECK(load.ok);
     CHECK_EQ(load.data.words.size(), 1u);
-    CHECK_EQ(boxOf(load.data.foreignToGerman, "custom_0001"), 4);
-    CHECK_EQ(boxOf(load.data.germanToForeign, "custom_0001"), 1);
+    CHECK_EQ(boxOf(load.data.targetToNative, "custom_0001"), 4);
+    CHECK_EQ(boxOf(load.data.nativeToTarget, "custom_0001"), 1);
 }
 
 void testProgressOfOtherIdsIsKept() {
@@ -48,12 +48,12 @@ void testProgressOfOtherIdsIsKept() {
     writeRaw(root.path() / "progress" / "es_de.tsv", "id\tbox\nfamily_0001\t5\n");  // Level Mode entry
     MyWordsLoad load = loadMyWordsData(root.path(), "es");
     CHECK(load.ok);
-    load.data.foreignToGerman["custom_0001"] = 2;
-    CHECK(saveMyWordsProgress(root.path(), load.data, Direction::ForeignToGerman));
+    load.data.targetToNative["custom_0001"] = 2;
+    CHECK(saveMyWordsProgress(root.path(), load.data, Direction::TargetToNative));
 
     const MyWordsLoad again = loadMyWordsData(root.path(), "es");
-    CHECK_EQ(boxOf(again.data.foreignToGerman, "family_0001"), 5);
-    CHECK_EQ(boxOf(again.data.foreignToGerman, "custom_0001"), 2);
+    CHECK_EQ(boxOf(again.data.targetToNative, "family_0001"), 5);
+    CHECK_EQ(boxOf(again.data.targetToNative, "custom_0001"), 2);
 }
 
 void testInvalidFilesAreCollected() {

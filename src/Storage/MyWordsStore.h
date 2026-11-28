@@ -15,8 +15,8 @@
 struct MyWordsData {
     std::string language;          // foreign language code, e.g. "es"
     std::vector<MyWord> words;
-    ProgressMap foreignToGerman;   // progress/es_de.tsv
-    ProgressMap germanToForeign;   // progress/de_es.tsv
+    ProgressMap targetToNative;   // progress/es_de.tsv
+    ProgressMap nativeToTarget;   // progress/de_es.tsv
 
     ProgressMap& progressFor(Direction direction);
     const ProgressMap& progressFor(Direction direction) const;

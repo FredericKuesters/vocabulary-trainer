@@ -78,8 +78,8 @@ void testMyWordsRoundTrip() {
     const MyWordsLoadResult loaded = loadMyWordsFile(path, "es");
     CHECK(loaded.ok);
     CHECK_EQ(loaded.words.size(), 2u);
-    CHECK_EQ(loaded.words.at(1).germanWord, std::string("das Auto | der Wagen"));
-    CHECK_EQ(loaded.words.at(0).germanExample, std::string("Der Hund schläft."));
+    CHECK_EQ(loaded.words.at(1).nativeWord, std::string("das Auto | der Wagen"));
+    CHECK_EQ(loaded.words.at(0).nativeExample, std::string("Der Hund schläft."));
 }
 
 void testSaveRejectsTabsInWords() {

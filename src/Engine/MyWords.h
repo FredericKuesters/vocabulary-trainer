@@ -13,11 +13,11 @@
 
 struct MyWord {
     std::string id;              // custom_0001, custom_0002, ...
-    std::string foreignWord;     // may hold alternatives separated by " | "
-    std::string germanWord;
-    std::string hint;            // written in German
-    std::string foreignExample;  // optional
-    std::string germanExample;   // optional
+    std::string targetWord;      // word in the target language; may hold " | " alternatives
+    std::string nativeWord;      // word in the native language
+    std::string hint;            // written in the native language
+    std::string targetExample;   // optional
+    std::string nativeExample;   // optional
 };
 
 inline const std::string kCustomIdPrefix = "custom_";
@@ -40,7 +40,7 @@ std::vector<std::string> myWordIds(const std::vector<MyWord>& words);
 // Positions of the words whose box (in `progress`) equals `box`.
 std::vector<std::size_t> myWordsInBox(const std::vector<MyWord>& words, const ProgressMap& progress, int box);
 
-// Positions of the words whose foreign or German word contains `term` (case-sensitive substring).
+// Positions of the words whose target or native word contains `term` (case-sensitive substring).
 // An empty term matches every word.
 std::vector<std::size_t> searchMyWords(const std::vector<MyWord>& words, const std::string& term);
 

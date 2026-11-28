@@ -24,8 +24,8 @@ void showMainMenu(const AppSession& session, std::ostream& out) {
 }
 
 void switchDirection(AppSession& session, std::ostream& out) {
-    session.direction = session.direction == Direction::ForeignToGerman ? Direction::GermanToForeign
-                                                                         : Direction::ForeignToGerman;
+    session.direction = session.direction == Direction::TargetToNative ? Direction::NativeToTarget
+                                                                         : Direction::TargetToNative;
     out << "[Info] Direction is now " << directionLabel(session.language, session.direction) << ".\n";
 }
 
@@ -44,7 +44,7 @@ AnswerLanguage foreignAnswerLanguage(const std::string& code) {
 
 std::string directionLabel(const std::string& language, Direction direction) {
     const std::string foreign = upper(language);
-    return direction == Direction::ForeignToGerman ? foreign + " -> DE" : "DE -> " + foreign;
+    return direction == Direction::TargetToNative ? foreign + " -> DE" : "DE -> " + foreign;
 }
 
 void runApp(AppSession& session, std::istream& in, std::ostream& out) {

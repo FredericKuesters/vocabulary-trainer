@@ -101,11 +101,11 @@ void testReadNewMyWord() {
     CHECK(word.has_value());
     const MyWord w = word.value_or(MyWord{});
     CHECK_EQ(w.id, std::string("custom_0007"));
-    CHECK_EQ(w.foreignWord, std::string("el perro"));  // trimmed
-    CHECK_EQ(w.germanWord, std::string("der Hund"));
+    CHECK_EQ(w.targetWord, std::string("el perro"));  // trimmed
+    CHECK_EQ(w.nativeWord, std::string("der Hund"));
     CHECK_EQ(w.hint, std::string("Haustier"));
-    CHECK_EQ(w.foreignExample, std::string("El perro duerme."));
-    CHECK(w.germanExample.empty());
+    CHECK_EQ(w.targetExample, std::string("El perro duerme."));
+    CHECK(w.nativeExample.empty());
     CHECK(out.str().find("Spanish word: ") != std::string::npos);
 }
 
@@ -114,8 +114,8 @@ void testNewWordRequiresBothWordsAndRejectsTabs() {
     std::ostringstream out;
     const std::optional<MyWord> word = readNewMyWord("custom_0001", "Spanish", in, out);
     CHECK(word.has_value());
-    CHECK_EQ(word.value_or(MyWord{}).foreignWord, std::string("el perro"));
-    CHECK_EQ(word.value_or(MyWord{}).germanWord, std::string("der Hund"));
+    CHECK_EQ(word.value_or(MyWord{}).targetWord, std::string("el perro"));
+    CHECK_EQ(word.value_or(MyWord{}).nativeWord, std::string("der Hund"));
     CHECK(out.str().find("[Error] This field must not be empty.") != std::string::npos);
     CHECK(out.str().find("[Error] Tabs are not allowed.") != std::string::npos);
 }
@@ -125,7 +125,7 @@ void testNewWordAfterMenuChoiceKeepsFirstField() {
     std::istringstream in("2\nel gato\ndie Katze\n\n\n\n");
     std::ostringstream out;
     CHECK_EQ(readMenuNumber(in, out), 2);
-    CHECK_EQ(readNewMyWord("custom_0001", "Spanish", in, out).value_or(MyWord{}).foreignWord, std::string("el gato"));
+    CHECK_EQ(readNewMyWord("custom_0001", "Spanish", in, out).value_or(MyWord{}).targetWord, std::string("el gato"));
 }
 
 // KI-3 (ported): end of input while adding a word adds nothing.
@@ -155,7 +155,7 @@ void testEditRequiredFieldCannotBeEmptied() {
     std::istringstream in("\nla perra\n");
     std::ostringstream out;
     CHECK(editMyWordField(word, 1, "Spanish", in, out) == FieldEdit::Changed);
-    CHECK_EQ(word.foreignWord, std::string("la perra"));
+    CHECK_EQ(word.targetWord, std::string("la perra"));
 }
 
 // KI-3 (ported): end of input while editing leaves the word unchanged.
@@ -164,7 +164,7 @@ void testEditEndOfInputKeepsWord() {
     std::istringstream in("");
     std::ostringstream out;
     CHECK(editMyWordField(word, 2, "Spanish", in, out) == FieldEdit::Cancelled);
-    CHECK_EQ(word.germanWord, std::string("der Hund"));
+    CHECK_EQ(word.nativeWord, std::string("der Hund"));
 }
 
 // ---------- yes / no ----------

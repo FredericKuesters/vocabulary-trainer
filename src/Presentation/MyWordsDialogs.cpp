@@ -23,11 +23,11 @@ FieldSpec fieldSpec(int choice, const std::string& languageName) {
 
 std::string* fieldOf(MyWord& word, int choice) {
     switch (choice) {
-        case 1: return &word.foreignWord;
-        case 2: return &word.germanWord;
+        case 1: return &word.targetWord;
+        case 2: return &word.nativeWord;
         case 3: return &word.hint;
-        case 4: return &word.foreignExample;
-        case 5: return &word.germanExample;
+        case 4: return &word.targetExample;
+        case 5: return &word.nativeExample;
         default: return nullptr;
     }
 }

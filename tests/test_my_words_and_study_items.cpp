@@ -51,8 +51,8 @@ void testMyWordIdsAndBoxes() {
 
 void testSearchMyWords() {
     std::vector<MyWord> words = {myWord("custom_0001"), myWord("custom_0002")};
-    words[1].foreignWord = "el gato";
-    words[1].germanWord = "die Katze";
+    words[1].targetWord = "el gato";
+    words[1].nativeWord = "die Katze";
     CHECK(searchMyWords(words, "perro") == std::vector<std::size_t>({0}));
     CHECK(searchMyWords(words, "Katze") == std::vector<std::size_t>({1}));
     CHECK(searchMyWords(words, "el ") == std::vector<std::size_t>({0, 1}));
@@ -70,20 +70,20 @@ void testShufflePositionsKeepsAll() {
 }
 
 void testDirectionKey() {
-    CHECK_EQ(directionKey("es", Direction::ForeignToGerman), std::string("es_de"));
-    CHECK_EQ(directionKey("es", Direction::GermanToForeign), std::string("de_es"));
+    CHECK_EQ(directionKey("es", Direction::TargetToNative), std::string("es_de"));
+    CHECK_EQ(directionKey("es", Direction::NativeToTarget), std::string("de_es"));
 }
 
 void testStudyItemFromMyWordBothDirections() {
     const MyWord word = myWord("custom_0001");
-    const StudyItem esDe = studyItemFromMyWord(word, Direction::ForeignToGerman, AnswerLanguage::Spanish);
+    const StudyItem esDe = studyItemFromMyWord(word, Direction::TargetToNative, AnswerLanguage::Spanish);
     CHECK_EQ(esDe.question, std::string("el perro"));
     CHECK_EQ(esDe.answer, std::string("der Hund"));
     CHECK_EQ(esDe.questionExample, std::string("El perro duerme."));
     CHECK_EQ(esDe.answerExample, std::string("Der Hund schläft."));
     CHECK(esDe.answerLanguage == AnswerLanguage::German);
 
-    const StudyItem deEs = studyItemFromMyWord(word, Direction::GermanToForeign, AnswerLanguage::Spanish);
+    const StudyItem deEs = studyItemFromMyWord(word, Direction::NativeToTarget, AnswerLanguage::Spanish);
     CHECK_EQ(deEs.question, std::string("der Hund"));
     CHECK_EQ(deEs.answer, std::string("el perro"));
     CHECK_EQ(deEs.questionExample, std::string("Der Hund schläft."));
@@ -95,13 +95,13 @@ void testStudyItemFromTermsUsesHintOfAnswerLanguage() {
     const Term es{"family_0001", "la madre", "feminin, regelmäßige Mehrzahl", "Mi madre cocina."};
     const Term de{"family_0001", "die Mutter", "weibliches Elternteil", "Meine Mutter kocht."};
 
-    const StudyItem esDe = studyItemFromTerms(es, de, Direction::ForeignToGerman, AnswerLanguage::Spanish);
+    const StudyItem esDe = studyItemFromTerms(es, de, Direction::TargetToNative, AnswerLanguage::Spanish);
     CHECK_EQ(esDe.question, std::string("la madre"));
     CHECK_EQ(esDe.answer, std::string("die Mutter"));
     CHECK_EQ(esDe.hint, std::string("weibliches Elternteil"));
     CHECK_EQ(esDe.questionExample, std::string("Mi madre cocina."));
 
-    const StudyItem deEs = studyItemFromTerms(es, de, Direction::GermanToForeign, AnswerLanguage::Spanish);
+    const StudyItem deEs = studyItemFromTerms(es, de, Direction::NativeToTarget, AnswerLanguage::Spanish);
     CHECK_EQ(deEs.answer, std::string("la madre"));
     CHECK_EQ(deEs.hint, std::string("feminin, regelmäßige Mehrzahl"));
     CHECK_EQ(deEs.answerExample, std::string("Mi madre cocina."));

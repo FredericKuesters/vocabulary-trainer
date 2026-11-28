@@ -5,16 +5,16 @@
 
 namespace {
 
-constexpr Direction kDirections[] = {Direction::ForeignToGerman, Direction::GermanToForeign};
+constexpr Direction kDirections[] = {Direction::TargetToNative, Direction::NativeToTarget};
 
 } // namespace
 
 ProgressMap& MyWordsData::progressFor(Direction direction) {
-    return direction == Direction::ForeignToGerman ? foreignToGerman : germanToForeign;
+    return direction == Direction::TargetToNative ? targetToNative : nativeToTarget;
 }
 
 const ProgressMap& MyWordsData::progressFor(Direction direction) const {
-    return direction == Direction::ForeignToGerman ? foreignToGerman : germanToForeign;
+    return direction == Direction::TargetToNative ? targetToNative : nativeToTarget;
 }
 
 MyWordsLoad loadMyWordsData(const std::filesystem::path& root, const std::string& language) {

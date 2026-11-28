@@ -14,7 +14,7 @@
 namespace {
 
 constexpr std::size_t kPageSize = 20;
-constexpr Direction kDirections[] = {Direction::ForeignToGerman, Direction::GermanToForeign};
+constexpr Direction kDirections[] = {Direction::TargetToNative, Direction::NativeToTarget};
 
 // Everything one My Words visit works on.
 struct Context {
@@ -27,7 +27,7 @@ struct Context {
 };
 
 std::string entryText(const MyWord& word) {
-    return word.foreignWord + " - " + word.germanWord;
+    return word.targetWord + " - " + word.nativeWord;
 }
 
 // ---------- saving ----------
@@ -173,11 +173,11 @@ std::optional<std::size_t> chooseWord(Context& c) {
 void showEditMenu(const Context& c, const MyWord& word) {
     const auto show = [](const std::string& value) { return value.empty() ? std::string("(empty)") : value; };
     c.out << "\n--- Edit " << word.id << " ---\n";
-    c.out << "1. " << c.languageName() << " word: " << word.foreignWord << "\n";
-    c.out << "2. German word: " << word.germanWord << "\n";
+    c.out << "1. " << c.languageName() << " word: " << word.targetWord << "\n";
+    c.out << "2. German word: " << word.nativeWord << "\n";
     c.out << "3. Hint: " << show(word.hint) << "\n";
-    c.out << "4. " << c.languageName() << " example: " << show(word.foreignExample) << "\n";
-    c.out << "5. German example: " << show(word.germanExample) << "\n";
+    c.out << "4. " << c.languageName() << " example: " << show(word.targetExample) << "\n";
+    c.out << "5. German example: " << show(word.nativeExample) << "\n";
     c.out << "6. Back\nYour choice: ";
 }
 

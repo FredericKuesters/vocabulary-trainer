@@ -43,7 +43,7 @@ void testAddWordCreatesUserFile() {
     const MyWordsLoad load = loadMyWordsData(root.path(), "es");
     CHECK(load.ok);
     CHECK_EQ(load.data.words.size(), 1u);
-    CHECK_EQ(load.data.words.at(0).germanExample, std::string("Der Hund schläft."));
+    CHECK_EQ(load.data.words.at(0).nativeExample, std::string("Der Hund schläft."));
     CHECK(!std::filesystem::exists(root.path() / "data"));  // nothing is written to data/
 }
 
@@ -59,8 +59,8 @@ void testLearnBothDirectionsHasSeparateProgress() {
     CHECK(contains(out, "Example: El perro duerme."));
 
     const MyWordsLoad load = loadMyWordsData(root.path(), "es");
-    CHECK_EQ(boxOf(load.data.foreignToGerman, "custom_0001"), 1);
-    CHECK_EQ(boxOf(load.data.germanToForeign, "custom_0001"), 0);
+    CHECK_EQ(boxOf(load.data.targetToNative, "custom_0001"), 1);
+    CHECK_EQ(boxOf(load.data.nativeToTarget, "custom_0001"), 0);
 }
 
 void testAccentMistakeIsReported() {
@@ -103,8 +103,8 @@ void testDeleteNeedsConfirmationAndRemovesProgress() {
     CHECK(contains(out, "[Success] Word deleted."));
     const MyWordsLoad load = loadMyWordsData(root.path(), "es");
     CHECK(load.data.words.empty());
-    CHECK(load.data.foreignToGerman.empty());
-    CHECK(load.data.germanToForeign.empty());
+    CHECK(load.data.targetToNative.empty());
+    CHECK(load.data.nativeToTarget.empty());
 }
 
 void testInvalidFileIsNeverOverwritten() {

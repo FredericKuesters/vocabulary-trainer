@@ -21,8 +21,8 @@ MyWord wordFromRow(const std::vector<std::string>& row) {
 std::string problemOf(const MyWord& word, const std::set<std::string>& seenIds) {
     if (!customIdNumber(word.id)) return "id must look like custom_0001, found '" + word.id + "'";
     if (seenIds.count(word.id) > 0) return "duplicate id " + word.id;
-    if (word.foreignWord.empty()) return "foreign word is empty";
-    if (word.germanWord.empty()) return "German word is empty";
+    if (word.targetWord.empty()) return "foreign word is empty";
+    if (word.nativeWord.empty()) return "German word is empty";
     return "";
 }
 
@@ -61,7 +61,7 @@ MyWordsLoadResult loadMyWordsFile(const std::filesystem::path& path, const std::
 bool saveMyWordsFile(const std::filesystem::path& path, const std::string& language, const std::vector<MyWord>& words) {
     TsvTable table{myWordsHeader(language), {}};
     for (const MyWord& w : words) {
-        table.rows.push_back({w.id, w.foreignWord, w.germanWord, w.hint, w.foreignExample, w.germanExample});
+        table.rows.push_back({w.id, w.targetWord, w.nativeWord, w.hint, w.targetExample, w.nativeExample});
     }
     return writeTsvFile(path, table);
 }
