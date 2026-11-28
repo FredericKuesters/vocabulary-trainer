@@ -3,24 +3,28 @@
 
 #include "Engine/Card.h"
 
-#include <istream>
-#include <ostream>
+#include <iostream>
+#include <optional>
 #include <string>
 
 // Reading user input. Works on any stream so it can be tested without a console.
+// All menu input is read line by line, so no line break is ever left behind.
 
-// Reads one number with operator>> and discards the rest of that line.
-// Returns 0 if no number could be read.
-int readMenuNumber(std::istream& in);
+// Returned by readMenuNumber when the input has ended (e.g. Ctrl+D). Menus treat it as "back/quit".
+inline constexpr int kInputClosed = -1;
 
-// Reads one whitespace-separated word.
-std::string readToken(std::istream& in);
+// Parses a whole (trimmed) text as a non-negative number. Anything else returns nothing.
+std::optional<int> parseNumber(const std::string& text);
 
-// Reads the rest of the current line (without the line break).
+// Reads one menu line, trimmed. Returns nothing when the input has ended.
+std::optional<std::string> readMenuText(std::istream& in);
+
+// Reads menu lines until one is a valid number. Every invalid line prints an error to `out`
+// and asks again. Returns kInputClosed when the input has ended.
+int readMenuNumber(std::istream& in, std::ostream& out = std::cout);
+
+// Reads the rest of the current line (without the line break), untrimmed.
 std::string readLine(std::istream& in);
-
-// Skips everything up to and including the next line break.
-void discardRestOfLine(std::istream& in);
 
 // Asks for the fields of a new card (one line each) and returns it in box 1.
 Card readNewCard(std::istream& in, std::ostream& out);

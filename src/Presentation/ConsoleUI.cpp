@@ -7,8 +7,8 @@
 #include <algorithm>
 #include <filesystem>
 #include <iostream>
+#include <optional>
 #include <random>
-#include <stdexcept>
 
 namespace {
 
@@ -16,10 +16,6 @@ namespace {
 constexpr int kBackToMainMenu = 4;
 constexpr int kBackToList = 5;
 constexpr std::size_t kPageSize = 20;
-
-void discardInputLine() {
-    discardRestOfLine(std::cin);
-}
 
 std::string languageName(const std::string& fileName) {
     return fileName.substr(0, fileName.find('.'));
@@ -92,8 +88,7 @@ void showEntry(std::size_t number, const Card& card) {
 // Mode 1: targeted search, then pick one of the hits.
 void searchAndEdit(std::vector<Card>& cards, const std::string& languageFile) {
     std::cout << "Enter the word you are looking for (or part of it): ";
-    std::string term;
-    term = readLine(std::cin);
+    const std::string term = readLine(std::cin);
 
     std::cout << "\nMatches found: \n";
     const std::vector<std::size_t> hits = searchCards(cards, term);
@@ -107,21 +102,19 @@ void searchAndEdit(std::vector<Card>& cards, const std::string& languageFile) {
 
     while (true) {
         std::cout << "\nWhich match number do you want to edit? (0 to cancel): ";
-        const std::string input = readToken(std::cin);
-        if (input == "0") {
+        const int number = readMenuNumber(std::cin);
+        if (number == kInputClosed) {
+            return;
+        }
+        if (number == 0) {
             std::cout << "[Info] Search cancelled. Back to the main menu.\n";
             return;
         }
-        try {
-            const int number = std::stoi(input);
-            if (number >= 1 && static_cast<std::size_t>(number) <= hits.size()) {
-                editCardMenu(cards, hits[number - 1], languageFile);
-                return; // Both exits (main menu / list) end here.
-            }
-            std::cout << "[Error] This number is not in the list of matches. Please try again!\n";
-        } catch (const std::exception&) {
-            std::cout << "[Error] Invalid input! Please enter a number.\n";
+        if (static_cast<std::size_t>(number) <= hits.size()) {
+            editCardMenu(cards, hits[number - 1], languageFile);
+            return; // Both exits (main menu / list) end here.
         }
+        std::cout << "[Error] This number is not in the list of matches. Please try again!\n";
     }
 }
 
@@ -135,13 +128,13 @@ void showPage(const std::vector<Card>& cards, std::size_t start) {
 
 // Mode 2: browsing page by page. Returns true if the user wants to go back to the main menu.
 bool editByNumber(std::vector<Card>& cards, const std::string& input, const std::string& languageFile) {
-    try {
-        const int number = std::stoi(input);
-        if (number >= 1 && static_cast<std::size_t>(number) <= cards.size()) {
-            return editCardMenu(cards, number - 1, languageFile) == kBackToMainMenu;
-        }
-    } catch (const std::exception&) {
+    const std::optional<int> number = parseNumber(input);
+    if (!number) {
         std::cout << "[Error] Invalid input!\n";
+        return false;
+    }
+    if (*number >= 1 && static_cast<std::size_t>(*number) <= cards.size()) {
+        return editCardMenu(cards, *number - 1, languageFile) == kBackToMainMenu;
     }
     return false;
 }
@@ -151,7 +144,11 @@ void browseAndEdit(std::vector<Card>& cards, const std::string& languageFile) {
     while (true) {
         showPage(cards, start);
         std::cout << "\n[Options]: Enter a number to edit, 'n' for next, 'p' for previous, 'q' to quit: ";
-        const std::string input = readToken(std::cin);
+        const std::optional<std::string> line = readMenuText(std::cin);
+        if (!line) {
+            return;
+        }
+        const std::string& input = *line;
 
         if (input == "n") {
             if (start + kPageSize < cards.size()) start += kPageSize;
@@ -178,9 +175,12 @@ void switchToLanguage(std::string& languageFile, std::vector<Card>& cards, const
 
 void createLanguage(std::string& languageFile, std::vector<Card>& cards) {
     std::cout << "Name of the new language: ";
-    const std::string newLanguage = readToken(std::cin);
+    const std::optional<std::string> newLanguage = readMenuText(std::cin);
+    if (!newLanguage || newLanguage->empty()) {
+        return;
+    }
 
-    const std::string newFileName = newLanguage + ".txt";
+    const std::string newFileName = *newLanguage + ".txt";
     createEmptyLanguageFile(newFileName);
     std::cout << "File " << newFileName << " was created successfully!\n";
 
@@ -237,6 +237,9 @@ void learnMenu(std::vector<Card>& cards, const std::string& languageFile) {
     std::cout << "\n--- Quiz starts ---\n";
     std::cout << "Which box do you want to learn? (1-6): ";
     const int box = readMenuNumber(std::cin);
+    if (box == kInputClosed) {
+        return;
+    }
 
     const std::vector<std::size_t> questions = indicesInBox(cards, box);
     int correctAnswers = 0;
@@ -261,12 +264,14 @@ int editCardMenu(std::vector<Card>& cards, std::size_t selectedIndex, const std:
     if (selectedIndex >= cards.size()) {
         return 0;
     }
-    discardInputLine();
     bool changed = false;
 
     while (true) {
         showEditMenu(cards[selectedIndex]);
-        const int choice = readMenuNumber(std::cin);
+        int choice = readMenuNumber(std::cin);
+        if (choice == kInputClosed) {
+            choice = 5;  // input ended: save and leave
+        }
 
         if (choice == 5 || choice == 6) {
             if (changed) saveCards(cards, languageFile);
@@ -289,6 +294,9 @@ void findCardMenu(std::vector<Card>& cards, const std::string& languageFile) {
     std::cout << "2. Browse the list (page by page)\n";
     std::cout << "Your choice: ";
     const int mode = readMenuNumber(std::cin);
+    if (mode == kInputClosed) {
+        return;
+    }
 
     if (mode == 1) searchAndEdit(cards, languageFile);
     else if (mode == 2) browseAndEdit(cards, languageFile);
@@ -320,6 +328,9 @@ void showMainMenu(std::vector<Card>& cards, std::string& languageFile) {
     do {
         showMainMenuOptions(cards, languageFile);
         choice = readMenuNumber(std::cin);
+        if (choice == kInputClosed) {
+            choice = 5;  // input ended: quit
+        }
         switch (choice) {
             case 1: addCardMenu(cards, languageFile); break;
             case 2: learnMenu(cards, languageFile); break;
