@@ -12,7 +12,8 @@ std::u32string decodeUtf8(const std::string& text);
 // Encodes code points as UTF-8.
 std::string encodeUtf8(const std::u32string& text);
 
-// Lowercase for A-Z and U+00C0-U+00DE (except U+00D7 '×'). Other characters stay unchanged.
+// Lowercase for A-Z, U+00C0-U+00DE (except U+00D7 '×') and Latin Extended-A (U+0100-U+017F,
+// e.g. Œ, Ł, Č, Ő). Other characters stay unchanged.
 std::u32string toLowerLatin(const std::u32string& text);
 
 // Removes leading/trailing whitespace and turns every inner whitespace run into one space.

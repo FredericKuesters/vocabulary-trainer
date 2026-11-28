@@ -20,6 +20,8 @@ void testUtf8RoundTripAndLowercase() {
     CHECK_EQ(encodeUtf8(decodeUtf8(text)), text);
     CHECK_EQ(lower("ÄÖÜ ÁÉÍÓÚÑ HAUS"), std::string("äöü áéíóúñ haus"));
     CHECK_EQ(lower("×"), std::string("×"));  // multiplication sign is not a letter
+    CHECK_EQ(lower("ŒUVRE ŁÓDŹ ČEŠKÁ ŐZ Ÿ İ"), std::string("œuvre łódź češká őz ÿ i"));  // Latin Extended-A
+    CHECK_EQ(lower("œ ł ı ĸ ſ"), std::string("œ ł ı ĸ ſ"));  // already lower case or without pair
     CHECK_EQ(decodeUtf8("").size(), 0u);
 }
 

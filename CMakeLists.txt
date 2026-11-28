@@ -13,6 +13,7 @@ add_library(trainer_core STATIC
         src/Engine/Progress.cpp
         src/Engine/StudyItem.cpp
         src/Engine/Utf8Text.cpp
+        src/Storage/LanguageProfileFile.cpp
         src/Storage/MyWordsFile.cpp
         src/Storage/MyWordsStore.cpp
         src/Storage/ProgressFile.cpp

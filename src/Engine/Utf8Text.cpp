@@ -81,14 +81,36 @@ std::string encodeUtf8(const std::u32string& text) {
     return result;
 }
 
+namespace {
+
+bool inRange(char32_t c, char32_t first, char32_t last) {
+    return c >= first && c <= last;
+}
+
+// Latin Extended-A: upper and lower case alternate; the upper case letter is even in most
+// ranges and odd in U+0139-U+0148 and U+0179-U+017E.
+char32_t lowerExtendedA(char32_t c) {
+    if (c == 0x0130) return U'i';      // İ
+    if (c == 0x0178) return 0x00FF;    // Ÿ -> ÿ
+    const bool evenUpper = inRange(c, 0x0100, 0x012F) || inRange(c, 0x0132, 0x0137) || inRange(c, 0x014A, 0x0177);
+    const bool oddUpper = inRange(c, 0x0139, 0x0148) || inRange(c, 0x0179, 0x017E);
+    if ((evenUpper && c % 2 == 0) || (oddUpper && c % 2 == 1)) return c + 1;
+    return c;
+}
+
+char32_t lowerLatin(char32_t c) {
+    if (inRange(c, U'A', U'Z')) return c + 0x20;
+    if (inRange(c, 0xC0, 0xDE) && c != 0xD7) return c + 0x20;
+    if (inRange(c, 0x0100, 0x017F)) return lowerExtendedA(c);
+    return c;
+}
+
+} // namespace
+
 std::u32string toLowerLatin(const std::u32string& text) {
     std::u32string result = text;
     for (char32_t& c : result) {
-        const bool asciiUpper = c >= U'A' && c <= U'Z';
-        const bool latin1Upper = c >= 0xC0 && c <= 0xDE && c != 0xD7;
-        if (asciiUpper || latin1Upper) {
-            c += 0x20;
-        }
+        c = lowerLatin(c);
     }
     return result;
 }
