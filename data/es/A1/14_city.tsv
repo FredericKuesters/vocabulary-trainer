@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+city_0001	la ciudad		feminin, endet auf -dad	La ciudad tiene un parque bonito.
+city_0002	el pueblo		maskulin, kleiner Ort	Mi abuela vive en un pueblo.
+city_0003	la calle		feminin, mit doppeltem l	La calle es muy ruidosa.
+city_0004	la plaza		feminin, endet auf -aza	En la plaza hay una fuente.
+city_0005	el parque		maskulin, endet auf -que	Paseamos por el parque.
+city_0006	la estación		feminin, bedeutet auch Jahreszeit	La estación no está lejos.
+city_0007	el banco		maskulin, bedeutet auch Sitzbank	Voy al banco.
+city_0008	correos		ohne Artikel, Mehrzahl	Correos está al lado del supermercado.
+city_0009	la farmacia		feminin, endet auf -cia	La farmacia está en la esquina.
+city_0010	el hospital		maskulin, das h wird nicht gesprochen	Él está en el hospital.
+city_0011	la iglesia		feminin, endet auf -sia	La iglesia es muy antigua.
+city_0012	el museo		maskulin, endet auf -eo	El museo está cerrado los lunes.
+city_0013	el hotel		maskulin, das h wird nicht gesprochen	Nuestro hotel está junto al mar.
+city_0014	el ayuntamiento		maskulin, endet auf -miento	El ayuntamiento está en el centro.
+city_0015	la policía		feminin, mit Akzent auf dem i	¡Llama a la policía!
+city_0016	la panadería		feminin, verwandt mit Brot	La panadería abre a las seis.
+city_0017	el puente		maskulin, endet auf -ente	Cruzamos el puente.
+city_0018	el centro		maskulin, endet auf -tro	Vivo en el centro.
+city_0019	el edificio		maskulin, endet auf -cio	El edificio es muy alto.
+city_0020	la torre		feminin, mit doppeltem r	Desde la torre se ve toda la ciudad.
+city_0021	la biblioteca		feminin, Achtung: falscher Freund	Estudio en la biblioteca.
+city_0022	la cafetería		feminin, mit Akzent auf dem i	¿Nos vemos en la cafetería?
+city_0023	el semáforo		maskulin, mit Akzent auf dem a	El semáforo está en rojo.
+city_0024	el peluquero		maskulin, endet auf -ero	Mañana voy al peluquero.
+city_0025	el aseo | los servicios		WC	Perdón, ¿dónde está el aseo?

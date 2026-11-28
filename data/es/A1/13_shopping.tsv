@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+shopping_0001	hacer la compra | ir de compras		Ausdruck: Lebensmittel oder Kleidung besorgen	El sábado voy a hacer la compra.
+shopping_0002	comprar		Verb auf -ar	Compro un pan.
+shopping_0003	vender		Verb auf -er	Él vende su bicicleta vieja.
+shopping_0004	pagar		Verb auf -ar	¿Puedo pagar con tarjeta?
+shopping_0005	costar		Verb auf -ar, 3. Person: cuesta	¿Cuánto cuesta el libro?
+shopping_0006	el dinero		maskulin, endet auf -ero	No llevo dinero.
+shopping_0007	el euro		maskulin, wie im Deutschen	El billete cuesta tres euros.
+shopping_0008	el céntimo		maskulin, mit Akzent auf dem e	Son noventa céntimos.
+shopping_0009	el precio		maskulin, endet auf -cio	El precio está bien.
+shopping_0010	caro		Adjektiv, vier Buchstaben	El hotel es muy caro.
+shopping_0011	barato		Adjektiv, endet auf -ato	Hoy las manzanas están baratas.
+shopping_0012	la tienda		feminin, Ort zum Einkaufen	La tienda abre a las nueve.
+shopping_0013	el supermercado		maskulin, zusammengesetztes Wort	Compro leche en el supermercado.
+shopping_0014	el mercado		maskulin, Verkauf an Ständen	El miércoles hay mercado en la plaza.
+shopping_0015	la caja		feminin, bedeutet auch Kiste	Pague en la caja, por favor.
+shopping_0016	la bolsa		feminin, aus Papier oder Plastik	¿Necesita una bolsa?
+shopping_0017	la oferta		feminin, endet auf -erta	El queso está hoy en oferta.
+shopping_0018	el kilo		maskulin, wie im Deutschen	Un kilo de tomates, por favor.
+shopping_0019	el trozo | la pieza		ein einzelnes Teil	Me llevo dos trozos de pastel.
+shopping_0020	el paquete		maskulin, endet auf -ete	Un paquete de pasta, por favor.
+shopping_0021	la botella		feminin, mit doppeltem l	Compro una botella de agua.
+shopping_0022	en efectivo		Ausdruck aus zwei Wörtern	Pago en efectivo.
+shopping_0023	el cliente		maskulin, endet auf -ente	El cliente quiere zapatos.
+shopping_0024	abierto		Partizip, männliche Form	La farmacia está abierta hasta las ocho.
+shopping_0025	cerrado		Partizip, männliche Form	El domingo la tienda está cerrada.
