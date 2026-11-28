@@ -10,13 +10,20 @@
 
 // Pure learning logic: no console output, no file access.
 
-constexpr int kStartBox = 1;
+constexpr int kNewBox = 0;      // never answered correctly yet
+constexpr int kRelearnBox = 1;  // where a wrong answer sends a learned word
 constexpr int kMaxBox = 6;
+constexpr int kStartBox = kRelearnBox;  // legacy cards start here (removed with the legacy UI in M3b)
+
+// Leitner rule for boxes 0-6. Correct: one box up (at most kMaxBox).
+// Wrong: back to kRelearnBox, but a word in kNewBox stays there.
+// Out-of-range boxes are clamped to 0-6 first.
+int nextBox(int box, bool correct);
 
 // Exact comparison of the input with the translation.
 bool isCorrectAnswer(const Card& card, const std::string& input);
 
-// Correct: one box up (at most kMaxBox). Wrong: back to kStartBox.
+// Applies nextBox() to the card.
 void applyAnswer(Card& card, bool correct);
 
 // Positions of all cards that are in the given box.

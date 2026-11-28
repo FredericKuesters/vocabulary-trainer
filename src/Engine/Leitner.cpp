@@ -6,14 +6,16 @@ bool isCorrectAnswer(const Card& card, const std::string& input) {
     return input == card.translation;
 }
 
+int nextBox(int box, bool correct) {
+    const int current = std::clamp(box, kNewBox, kMaxBox);
+    if (correct) {
+        return std::min(current + 1, kMaxBox);
+    }
+    return current == kNewBox ? kNewBox : kRelearnBox;
+}
+
 void applyAnswer(Card& card, bool correct) {
-    if (!correct) {
-        card.box = kStartBox;
-        return;
-    }
-    if (card.box < kMaxBox) {
-        ++card.box;
-    }
+    card.box = nextBox(card.box, correct);
 }
 
 std::vector<std::size_t> indicesInBox(const std::vector<Card>& cards, int box) {

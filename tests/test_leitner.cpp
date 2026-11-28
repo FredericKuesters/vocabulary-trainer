@@ -37,6 +37,28 @@ void testWrongAnswerResetsToBox1() {
     CHECK_EQ(v.box, kStartBox);
 }
 
+void testNextBoxRules() {
+    CHECK_EQ(nextBox(0, true), 1);
+    CHECK_EQ(nextBox(0, false), 0);   // new word stays new
+    CHECK_EQ(nextBox(1, false), 1);
+    CHECK_EQ(nextBox(5, false), 1);
+    CHECK_EQ(nextBox(5, true), 6);
+    CHECK_EQ(nextBox(6, true), 6);    // upper limit
+    CHECK_EQ(nextBox(6, false), 1);
+    CHECK_EQ(nextBox(-3, true), 1);   // clamped to 0 first
+    CHECK_EQ(nextBox(-3, false), 0);
+    CHECK_EQ(nextBox(9, true), 6);    // clamped to 6 first
+    CHECK_EQ(nextBox(9, false), 1);
+}
+
+void testWrongAnswerInBox0StaysInBox0() {
+    Card v = card("casa", "Haus", 0);
+    applyAnswer(v, false);
+    CHECK_EQ(v.box, kNewBox);
+    applyAnswer(v, true);
+    CHECK_EQ(v.box, 1);
+}
+
 void testAnswerComparisonIsExact() {
     const Card v = card("casa", "Haus");
     CHECK(isCorrectAnswer(v, "Haus"));
@@ -88,6 +110,8 @@ int main() {
     testCorrectAnswerMovesUpOneBox();
     testBox6StaysOnCorrectAnswer();
     testWrongAnswerResetsToBox1();
+    testNextBoxRules();
+    testWrongAnswerInBox0StaysInBox0();
     testAnswerComparisonIsExact();
     testIndicesInBox();
     testSearchInForeignWordAndTranslation();
