@@ -7,6 +7,7 @@
 int readMenuNumber(std::istream& in) {
     int number = 0;
     in >> number;
+    discardRestOfLine(in);  // the menu line is used up completely (KI-1)
     return number;
 }
 

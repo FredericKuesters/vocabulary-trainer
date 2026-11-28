@@ -42,6 +42,24 @@ void testReadNewCardReadsAllFields() {
     CHECK(out.str().find("Foreign word: ") != std::string::npos);
 }
 
+// KI-1: after choosing "1. Add word" the first field must not be lost.
+void testAddWordAfterMenuChoiceKeepsFirstField() {
+    std::istringstream in("1\nnew\nNew\nhint\nsentence\n");
+    std::ostringstream out;
+    CHECK_EQ(readMenuNumber(in), 1);
+    const Card card = readNewCard(in, out);
+    CHECK_EQ(card.foreignWord, std::string("new"));
+    CHECK_EQ(card.translation, std::string("New"));
+    CHECK_EQ(card.hint, std::string("hint"));
+    CHECK_EQ(card.exampleSentence, std::string("sentence"));
+}
+
+void testReadMenuNumberConsumesRestOfLine() {
+    std::istringstream in("3 extra\nnext\n");
+    CHECK_EQ(readMenuNumber(in), 3);
+    CHECK_EQ(readLine(in), std::string("next"));
+}
+
 } // namespace
 
 int main() {
@@ -50,5 +68,7 @@ int main() {
     testReadLineKeepsSpacesAndStopsAtLineBreak();
     testDiscardRestOfLine();
     testReadNewCardReadsAllFields();
+    testAddWordAfterMenuChoiceKeepsFirstField();
+    testReadMenuNumberConsumesRestOfLine();
     return test_support::summary();
 }

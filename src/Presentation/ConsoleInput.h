@@ -9,7 +9,8 @@
 
 // Reading user input. Works on any stream so it can be tested without a console.
 
-// Reads one number with operator>>. Returns 0 if no number could be read.
+// Reads one number with operator>> and discards the rest of that line.
+// Returns 0 if no number could be read.
 int readMenuNumber(std::istream& in);
 
 // Reads one whitespace-separated word.

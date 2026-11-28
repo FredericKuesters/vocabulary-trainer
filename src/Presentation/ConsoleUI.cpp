@@ -229,7 +229,6 @@ void learnMenu(std::vector<Card>& cards, const std::string& languageFile) {
         std::cout << "[Info] There are no words yet. Please add words first (option 1).\n";
         return;
     }
-    discardInputLine();
 
     std::random_device seed;
     std::mt19937 random(seed());
@@ -238,7 +237,6 @@ void learnMenu(std::vector<Card>& cards, const std::string& languageFile) {
     std::cout << "\n--- Quiz starts ---\n";
     std::cout << "Which box do you want to learn? (1-6): ";
     const int box = readMenuNumber(std::cin);
-    discardInputLine();
 
     const std::vector<std::size_t> questions = indicesInBox(cards, box);
     int correctAnswers = 0;
@@ -269,7 +267,6 @@ int editCardMenu(std::vector<Card>& cards, std::size_t selectedIndex, const std:
     while (true) {
         showEditMenu(cards[selectedIndex]);
         const int choice = readMenuNumber(std::cin);
-        discardInputLine();
 
         if (choice == 5 || choice == 6) {
             if (changed) saveCards(cards, languageFile);
@@ -292,7 +289,6 @@ void findCardMenu(std::vector<Card>& cards, const std::string& languageFile) {
     std::cout << "2. Browse the list (page by page)\n";
     std::cout << "Your choice: ";
     const int mode = readMenuNumber(std::cin);
-    discardInputLine();
 
     if (mode == 1) searchAndEdit(cards, languageFile);
     else if (mode == 2) browseAndEdit(cards, languageFile);

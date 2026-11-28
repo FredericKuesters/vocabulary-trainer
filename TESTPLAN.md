@@ -5,7 +5,7 @@ This file collects the checks that need a human.
 
 ## Known issues
 Fixed right after M2, each as its own `fix:` commit with a regression test.
-- **KI-1 – Adding a word loses the first input:** Main menu option 1 reads the rest of the menu input line as the foreign word. The word stays empty and all fields shift (input `new / New / hint / sentence` is saved as `#new#New#1#hint`).
+- ✅ **Fixed** – **KI-1 – Adding a word loses the first input:** Main menu option 1 reads the rest of the menu input line as the foreign word. The word stays empty and all fields shift (input `new / New / hint / sentence` is saved as `#new#New#1#hint`).
 - **KI-2 – Endless loop on non-numeric menu input:** Typing letters where a number is expected leaves `std::cin` in a failed state; the menu repeats forever and the program must be killed.
 
 ## M0 – Project skeleton
@@ -24,4 +24,7 @@ Behaviour must be identical to before (except the removed AI generator menu item
 - [ ] All menus, prompts and messages are English; no German UI text left.
 - [ ] Default file is `Spanish.txt` (rename an old `Spanisch.txt` if you still have one).
 - [ ] Browsing uses `n` (next), `p` (previous), `q` (quit).
-- [ ] In CLion the targets are `vocabulary_trainer`, `test_harness`, `test_leitner`, `test_legacy_card_file`.
+- [ ] In CLion the targets are `vocabulary_trainer`, `test_harness`, `test_leitner`, `test_legacy_card_file`, `test_console_input`.
+
+## Fix KI-1 – adding a word
+- [ ] Main menu `1`, then enter `perro`, `der Hund`, `masculine`, `El perro duerme.`: the word list (option 3 → 2) shows `perro # der Hund`, all fields in the right place.
