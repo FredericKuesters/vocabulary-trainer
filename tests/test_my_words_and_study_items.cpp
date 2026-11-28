@@ -58,7 +58,7 @@ void testStudyItemFromMyWordBothDirections() {
 }
 
 void testStudyItemFromTermsUsesHintOfAnswerLanguage() {
-    const Term es{"family_0001", "la madre", "feminin, Mehrzahl: las madres", "Mi madre cocina."};
+    const Term es{"family_0001", "la madre", "feminin, regelmäßige Mehrzahl", "Mi madre cocina."};
     const Term de{"family_0001", "die Mutter", "weibliches Elternteil", "Meine Mutter kocht."};
 
     const StudyItem esDe = studyItemFromTerms(es, de, Direction::ForeignToGerman, AnswerLanguage::Spanish);
@@ -69,7 +69,7 @@ void testStudyItemFromTermsUsesHintOfAnswerLanguage() {
 
     const StudyItem deEs = studyItemFromTerms(es, de, Direction::GermanToForeign, AnswerLanguage::Spanish);
     CHECK_EQ(deEs.answer, std::string("la madre"));
-    CHECK_EQ(deEs.hint, std::string("feminin, Mehrzahl: las madres"));
+    CHECK_EQ(deEs.hint, std::string("feminin, regelmäßige Mehrzahl"));
     CHECK_EQ(deEs.answerExample, std::string("Mi madre cocina."));
     CHECK(deEs.answerLanguage == AnswerLanguage::Spanish);
 }
