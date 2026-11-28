@@ -1,4 +1,5 @@
 // Tests for src/Storage/WordListFiles.* (fixtures in tests/fixtures/data)
+#include "Storage/LanguageProfileFile.h"
 #include "Storage/WordListFiles.h"
 #include "test_support.h"
 
@@ -77,14 +78,15 @@ void testContextColumnIsRead() {
     CHECK_EQ(loadLevel(folder.path(), "de", "A1").errors.size(), 1u);  // old 4-column format is rejected
 }
 
-// The shipped master list must load in the program exactly as the validator sees it.
-void testShippedMasterListLoads() {
-    const std::filesystem::path data = VT_DATA_DIR;
-    for (const std::string& level : availableLevels(data, "de")) {
-        const LevelLoadResult result = loadLevel(data, "de", level);
+// The shipped word lists (master and every target language) must load in the program exactly as
+// the validator sees them.
+void checkShippedLanguage(const std::filesystem::path& data, const std::string& language) {
+    CHECK(!availableLevels(data, language).empty());
+    for (const std::string& level : availableLevels(data, language)) {
+        const LevelLoadResult result = loadLevel(data, language, level);
         CHECK(result.errors.empty());
         std::size_t files = 0;
-        for (const auto& entry : std::filesystem::directory_iterator(data / "de" / level)) {
+        for (const auto& entry : std::filesystem::directory_iterator(data / language / level)) {
             if (entry.path().extension() == ".tsv") ++files;
         }
         CHECK_EQ(result.chapters.size(), files);  // no file was skipped as empty or invalid
@@ -92,7 +94,16 @@ void testShippedMasterListLoads() {
             CHECK(!chapter.terms.empty());
         }
     }
-    CHECK(!availableLevels(data, "de").empty());
+}
+
+void testShippedMasterListLoads() {
+    const std::filesystem::path data = VT_DATA_DIR;
+    checkShippedLanguage(data, "de");
+    const TargetLanguagesLoad targets = loadTargetLanguages(data, "de");
+    CHECK(targets.errors.empty());
+    for (const LanguageProfile& profile : targets.profiles) {
+        checkShippedLanguage(data, profile.code);
+    }
 }
 
 } // namespace
