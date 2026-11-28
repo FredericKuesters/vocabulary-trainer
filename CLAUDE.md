@@ -29,6 +29,7 @@
 - **IDs are never reused:** Existing IDs never change. If a master entry is removed, its number stays unused, so existing progress in `progress/` never ends up on a different word (check the git history before picking a number). Prefer replacing a word's content over deleting the entry.
 - `data/` is licensed CC BY 4.0, code is MIT. `progress/` and `user/` are gitignored.
 - Progress per direction: `progress/<from>_<to>.tsv`, e.g. `es_de.tsv`, `de_es.tsv` (`id`, `box`). Boxes 0-6: new = 0; correct +1 (max 6); wrong → 1, but 0 stays 0. Percent = sum of boxes / (words × 6).
+- **Level Mode unlocking:** One chain over all levels (A1 01 … A1 24, A2 01 …), per direction. Only the first chapter is unlocked at the start. Highest unlocked chapter = maximum of (k + lowest box in k) over all unlocked chapters k, repeated until stable, limited to the chain; it never decreases. Stored in `progress/<from>_<to>_unlock.tsv` (`key`/`value`: `level`, `topic`). If the stored chapter no longer exists, warn and recompute from the boxes.
 - My Words: `user/my_words_<target>_<native>.tsv` with `id`, `<target>_word`, `<native>_word`, `hint`, `<target>_example`, `<native>_example`; IDs `custom_0001…`. Only this list is editable in the program; `data/` is read-only.
 - Never overwrite a file that failed to load; report the error instead.
 - The program reads `data/`, `user/` and `progress/` from the project folder (default: the source folder, or the first command line argument). Tests always use a temporary folder.

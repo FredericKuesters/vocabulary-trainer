@@ -87,3 +87,8 @@ Start with `./build/vocabulary_trainer` (or pass a test folder as argument to ke
 - [ ] `python3 tools/validate_data.py`: `de: 602` and `es: 602` words, 0 errors, 0 warnings, 7 meaning pairs and 9 collisions (el tiempo, querer, ir, no, el número, la dirección, la mañana, la noche, buenas noches).
 - [ ] Spot check 2–3 Spanish chapters in `data/es/A1/`: translations, accents, articles, example sentences; hints do not reveal the Spanish word.
 - [ ] Latin American variants are accepted as alternatives (e.g. `el carro`, `la papa`, `el celular`) – visible once Level Mode exists (M7).
+
+## M6 – Level Mode engine
+No visible change in the program yet (the Level Mode menu comes in M7).
+- [ ] All tests pass, including `test_level_progress` and `test_level_storage`.
+- [ ] `python3 tools/validate_data.py tests/fixtures/chain/data`: 0 errors (warnings for the two intentionally untranslated test entries).

@@ -26,7 +26,8 @@ This repository acts as an educational project to understand complex state behav
 * **Meaning Pairs and Collisions:** A word with two meanings is asked with a short note, e.g. "sein (dauerhaft)" / "sein (vorübergehend)". If two cards share the same question (el tiempo = das Wetter / die Zeit), every fitting answer counts.
 * **Hints and Examples:** `?` shows a hint that never reveals the answer. Before answering only the example sentence in the question language is shown, the one in the answer language afterwards.
 * **Progress in Percent:** sum of boxes / (number of words × 6), shown per direction.
-* **Planned:** *Level Mode* (CEFR A1–C2 chapters from the project's own word lists, unlocked step by step) and *Blitz Mode* (rapid randomized review).
+* **Level Mode (engine ready, menu follows):** All chapters of all levels form one chain. Chapter 1 is free; a chapter k unlocks up to k + (lowest box in k), so chapter 1 completely in box 6 unlocks chapters 1–7. Unlocked chapters stay unlocked. Progress in percent per chapter, level and language, separately per direction.
+* **Planned:** *Blitz Mode* (rapid randomized review).
 
 ## 🛠️ Tech Stack & Current Architecture
 
@@ -68,6 +69,7 @@ python3 tools/validate_data.py          # checks data/, exit code 1 on errors
 | `data/<lang>/<level>/<NN_topic>.tsv` | Master word lists (`id`, `word`, `context`, `hint`, `example_sentence`; `context` only for meaning pairs); level and chapter come from the path | yes (CC BY 4.0) |
 | `user/my_words_<target>_<native>.tsv` | My Words (`id`, `<target>_word`, `<native>_word`, `hint`, `<target>_example`, `<native>_example`), IDs `custom_0001…` | no |
 | `progress/<from>_<to>.tsv` | Box per word ID and direction (`id`, `box`), e.g. `es_de.tsv`, `de_es.tsv` | no |
+| `progress/<from>_<to>_unlock.tsv` | Highest unlocked Level Mode chapter per direction (`key`/`value`: `level`, `topic`) | no |
 
 **Adding a language:** create `data/<code>/language.tsv` (and later its word lists) – no code changes needed.
 
