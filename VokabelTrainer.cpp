@@ -542,46 +542,12 @@ void SpracheWechselnMenü(std::string& aktuelleSprachDatei, std::vector<Vokabel>
 }
 
 // ==============================================================================
-// 2. FUNKTION: DEN PYTHON-GENERATOR STARTEN (KI-BEFÜLLUNG)
-// ==============================================================================
-void datenbankFüllenLassenMenü(const std::string& aktuelleSprachDatei, std::vector<Vokabel>& liste) {
-    std::cout << "\n--- KI-Datenbank befüllen ---\n";
-    std::cout << "Wie viele Vokabeln möchten Sie generieren lassen? (z.B. 25/50/100): ";
-    int anzahl;
-    std::cin >> anzahl;
-
-    // Putzt den Eingabekanal komplett leer, um spätere getline-Abstürze zu verhindern
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-    std::cout << "[Info] Verbinde mit KI-Server... Bitte einen Moment Geduld.\n";
-
-    // Holt den reinen Sprachnamen aus dem Dateinamen (z.B. "Englisch.txt" -> "Englisch")
-    std::string sprache = aktuelleSprachDatei.substr(0, aktuelleSprachDatei.find('.'));
-
-    // DEIN DYNAMISCHES SCHLEIFEN-SYSTEM: Ruft das Skript auf und übergibt starr nur Sprache und Anzahl
-    // Ausgeführt wird z.B.: python3 ../vokabel_api.py Englisch 25
-    std::string befehl = "python3 ../vokabel_api.py " + sprache + " " + std::to_string(anzahl);
-
-    // Führt den Befehl im Terminal deines Betriebssystems aus und wartet auf das Ende von Python
-    int status = std::system(befehl.c_str());
-
-    // Wenn Python fehlerfrei mit dem Exit-Code 0 beendet wurde
-    if (status == 0) {
-        std::cout << "\n[Erfolg] Die KI hat die Datenbank erfolgreich befüllt!\n";
-        liste.clear(); // Bereinigt den RAM, bevor die neuen Daten eingelesen werden
-        VokabelnLaden(liste, aktuelleSprachDatei); // Liest die frisch generierte Datei sofort ein
-    } else {
-        // Falls Python abstürzt oder nicht im System registriert ist
-        std::cout << "\n[Fehler] KI - Generierung fehlgeschlagen. Ist Python im System-Pfad?\n";
-    }
-}
-
-// ==============================================================================
 // 3. FUNKTION: DAS HAUTPMENÜ (DASHBOARD)
 // ==============================================================================
 void zeigeMenü(std::vector<Vokabel>& vokabelliste, std::string& aktuelleSprachDatei) {
     int auswahl = 0;
 
-    // Die Do-While-Schleife läuft so lange, bis der Nutzer explizit die Option 6 wählt
+    // Die Do-While-Schleife läuft so lange, bis der Nutzer explizit die Option 5 wählt
     do {
         std::cout << "\n--- Hauptmenü ---\n";
         // Holt den reinen Namen der aktiven Sprache für das Dashboard
@@ -593,8 +559,7 @@ void zeigeMenü(std::vector<Vokabel>& vokabelliste, std::string& aktuelleSprachD
         std::cout << "2. Vokabeln lernen\n";
         std::cout << "3. Vokabeln korrigieren\n";
         std::cout << "4. Sprachen wechseln\n";
-        std::cout << "5. Datenbank Füllen lassen (KI)\n";
-        std::cout << "6. Beenden\n";
+        std::cout << "5. Beenden\n";
         std::cout << "Deine Wahl: ";
 
         std::cin >> auswahl;
@@ -614,9 +579,6 @@ void zeigeMenü(std::vector<Vokabel>& vokabelliste, std::string& aktuelleSprachD
                 SpracheWechselnMenü(aktuelleSprachDatei, vokabelliste);
                 break;
             case 5:
-                datenbankFüllenLassenMenü(aktuelleSprachDatei, vokabelliste);
-                break;
-            case 6:
                 std::cout << "[INFO] Du hast `Beenden` gewählt.\n";
                 break;
             default:
@@ -624,5 +586,5 @@ void zeigeMenü(std::vector<Vokabel>& vokabelliste, std::string& aktuelleSprachD
                 std::cout << "[Fehler] Ungültige Eingabe! Bitte erneut versuchen.\n";
                 break;
         }
-    } while (auswahl != 6); // Bedingung: Wenn auswahl == 6 wird die Schleife beendet
+    } while (auswahl != 5); // Bedingung: Wenn auswahl == 5 wird die Schleife beendet
 }

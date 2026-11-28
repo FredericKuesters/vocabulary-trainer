@@ -1,6 +1,6 @@
-# Smart Flashcard Vocabulary Trainer (C++20 & Python)
+# Smart Flashcard Vocabulary Trainer (C++20)
 
-An advanced, logistically planned vocabulary training application based on the scientific **Leitner 6-box flashcard system**, designed to be paired with an automated Python data-ingestion pipeline.
+An advanced, logistically planned vocabulary training application based on the scientific **Leitner 6-box flashcard system**, fed exclusively by the project's own word lists.
 
 > **Status: Active Development / Major Refactoring Phase (WIP)**  
 > *Note: The core application logic and UI are currently implemented in German. The project is undergoing a structural overhaul to fix broken features and optimize the architecture.*
@@ -26,7 +26,6 @@ This repository acts as an educational project to understand complex state behav
 
 * **Core Application:** C++20 (Developed and tested using CLion)
 * **Data Layer:** File-based data storage parsing structured text strings containing definitions, hints, and example sentences.
-* **External Tooling:** Experimental Python script designed for AI prompting and data formatting.
 * **Build & Tests:** CMake (3.20+) with CTest.
 
 ## 📥 Build & Run
@@ -57,5 +56,5 @@ ctest --test-dir build --output-on-failure
 The project is currently in a critical refactoring phase to transition from a monolithic script into a scalable application. The main objectives are:
 
 - [ ] **Architectural Separation (UI vs. Logic):** Redesigning the core structure by applying the multi-layer architecture used in my *Household Planner* project (separating into strict UI Presentation and Core Engine layers).
-- [ ] **API Pipeline Repair:** Debugging and fixing the integration of the Python script to successfully download, translate, and pipe dynamic AI-generated vocabulary data from the web into the C++ engine.
+- [x] **Online Generator Removed:** The experimental Python/API generator was dropped. Vocabulary now comes only from the project's own word database.
 - [ ] **Linguistic Categorization:** Overhauling the learning system to allow filtering and training by **specific topics/themes** instead of blindly grinding through entire Leitner boxes.

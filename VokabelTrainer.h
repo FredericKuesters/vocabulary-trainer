@@ -27,7 +27,6 @@ void VokabelnLernen(std::vector<Vokabel>& liste);
 int VokabelnKorrigieren(std::vector<Vokabel>& liste);
 void VokabelnFinden(std::vector<Vokabel>& liste);
 void SpracheWechselnMenü(std::string& aktuelleSprachDatei, std::vector<Vokabel>& liste );
-void datenbankFüllenLassenMenü(const std::string& aktuelleSprachDatei, std::vector<Vokabel>& liste);
 void zeigeMenü(std::vector<Vokabel>& vokabelliste, std::string& aktuelleSprachDatei);
 
 
