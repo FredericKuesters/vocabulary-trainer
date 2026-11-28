@@ -1,0 +1,26 @@
+id	word	hint	example_sentence
+transport_0001	der Bus	großes Fahrzeug für viele Fahrgäste	Der Bus kommt um acht.
+transport_0002	der Zug	fährt auf Schienen von Stadt zu Stadt	Der Zug nach München hat Verspätung.
+transport_0003	das Auto | der Wagen	Fahrzeug mit vier Rädern und Motor	Mein Auto ist rot.
+transport_0004	das Fahrrad	hat zwei Räder, man tritt in die Pedale	Ich fahre mit dem Fahrrad zur Arbeit.
+transport_0005	die U-Bahn	fährt unter der Erde in großen Städten	Die U-Bahn ist sehr schnell.
+transport_0006	die Straßenbahn	fährt auf Schienen durch die Stadt	Ich nehme die Straßenbahn.
+transport_0007	das Taxi	Auto mit Fahrer, man zahlt pro Kilometer	Wir nehmen ein Taxi zum Hotel.
+transport_0008	das Flugzeug	fliegt mit Passagieren durch die Luft	Das Flugzeug landet pünktlich.
+transport_0009	der Flughafen	Ort zum Starten und Landen in der Luft	Wir fahren zum Flughafen.
+transport_0010	die Haltestelle	hier steigt man in den Bus ein	Die Haltestelle ist vor dem Haus.
+transport_0011	das Ticket | die Fahrkarte	Papier für Bus oder Zug, das man kauft	Ich kaufe ein Ticket am Automaten.
+transport_0012	fahren	sich mit Auto, Bus oder Zug bewegen	Ich fahre nach Hamburg.
+transport_0013	fliegen	durch die Luft reisen	Im Sommer fliegen wir nach Spanien.
+transport_0014	einsteigen	in den Bus oder Zug hineingehen	Bitte schnell einsteigen!
+transport_0015	aussteigen	den Bus oder Zug verlassen	Wir steigen am Bahnhof aus.
+transport_0016	umsteigen	von einem Zug in einen anderen wechseln	In Köln müssen wir umsteigen.
+transport_0017	ankommen	am Ziel sein	Wann kommt der Zug an?
+transport_0018	abfahren	den Bahnhof verlassen (Zug, Bus)	Der Bus fährt in fünf Minuten ab.
+transport_0019	die Reise	Fahrt an einen anderen Ort, oft im Urlaub	Die Reise war lang.
+transport_0020	der Koffer	Gepäckstück mit Griff und Rollen	Mein Koffer ist zu schwer.
+transport_0021	der Pass	Ausweis für Reisen ins Ausland	Vergiss deinen Pass nicht!
+transport_0022	der Urlaub	freie Tage ohne Arbeit	Im August habe ich Urlaub.
+transport_0023	das Gleis	hier hält der Zug am Bahnhof	Der Zug fährt von Gleis drei.
+transport_0024	der Verkehr	alle Autos, Busse und Räder auf der Straße	Am Morgen ist viel Verkehr.
+transport_0025	die Verspätung	der Zug kommt später als geplant	Der Bus hat zehn Minuten Verspätung.
