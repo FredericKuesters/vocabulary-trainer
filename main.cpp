@@ -1,8 +1,7 @@
-#include <iostream>
+#include "Presentation/KonsolenUI.h"
+
+#include <string>
 #include <vector>
-
-#include "VokabelTrainer.h"
-
 
 int main() {
     std::string aktuelleSprachDatei = "Spanisch.txt";
