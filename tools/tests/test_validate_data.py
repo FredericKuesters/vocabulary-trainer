@@ -140,27 +140,69 @@ class IdTests(ValidatorTestCase):
 
 
 class DuplicateWordTests(ValidatorTestCase):
-    def test_same_word_with_same_hint_is_an_error(self) -> None:
+    def test_same_word_without_context_is_an_error(self) -> None:
         self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tElternteil\tSatz.")
-        self.data.chapter("de", "02_people.tsv", "people_0001\tMutter\t\tElternteil\tSatz.")
-        self.assertError(self.data.validate(), "'Mutter' already exists as family_0001")
+        self.data.chapter("de", "02_people.tsv", "people_0001\tMutter\t\tweiblicher Elternteil\tSatz.")
+        self.assertError(self.data.validate(), "a meaning pair needs a context")
 
     def test_same_alternative_twice_in_one_entry(self) -> None:
         self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mama | die Mama\t\tElternteil\tSatz.")
         self.assertError(self.data.validate(), "appears twice in family_0001")
 
-    def test_meaning_split_with_different_hints_is_a_note(self) -> None:
+    def test_meaning_pair_with_contexts_is_a_note(self) -> None:
         self.data.chapter("de", "03_basic_verbs.tsv",
-                          "basic_verbs_0001\tsein\t\tdauerhaft: Eigenschaft, Herkunft\tIch bin Lehrer.",
-                          "basic_verbs_0002\tsein\t\tvorübergehend: Zustand, Ort\tIch bin müde.")
+                          "basic_verbs_0001\tsein\tdauerhaft\tEigenschaft, Herkunft\tIch bin Lehrer.",
+                          "basic_verbs_0002\tsein\tvorübergehend\tZustand, Ort\tIch bin müde.")
         report = self.data.validate()
         self.assertClean(report)
-        self.assertTrue(any("meaning split 'sein'" in n for n in report.notes))
+        self.assertTrue(any("meaning pair 'sein': basic_verbs_0001 (dauerhaft) / basic_verbs_0002 (vorübergehend)" in n
+                            for n in report.notes))
+
+    def test_meaning_pair_needs_different_contexts(self) -> None:
+        self.data.chapter("de", "03_basic_verbs.tsv",
+                          "basic_verbs_0001\tsein\tZustand\tEigenschaft\tIch bin Lehrer.",
+                          "basic_verbs_0002\tsein\tZustand\tOrt\tIch bin müde.")
+        self.assertError(self.data.validate(), "needs different contexts")
+
+    def test_context_only_for_meaning_pairs(self) -> None:
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\tweiblich\tElternteil\tSatz.")
+        self.assertError(self.data.validate(), "only allowed for meaning pairs")
+
+    def test_context_format(self) -> None:
+        self.data.chapter("de", "03_basic_verbs.tsv",
+                          "basic_verbs_0001\tsein\t(dauerhaft)\tEigenschaft\tIch bin Lehrer.",
+                          "basic_verbs_0002\tsein\tvorübergehend, also nur für eine Weile\tOrt\tIch bin müde.")
+        report = self.data.validate()
+        self.assertError(report, "must not contain brackets")
+        self.assertError(report, "longer than 30 characters")
 
     def test_spelling_variants_count_as_duplicates(self) -> None:
         self.data.chapter("de", "01_people.tsv", "people_0001\tdas Mädchen\t\tjunges weibliches Kind\tSatz.",
                           "people_0002\tdas Maedchen\t\tjunges weibliches Kind\tSatz.")
-        self.assertError(self.data.validate(), "'das Maedchen' already exists")
+        self.assertError(self.data.validate(), "'das Mädchen' also exists as people_0001")
+
+    def test_target_collision_is_a_note(self) -> None:
+        self.data.chapter("de", "01_weather.tsv", "weather_0001\tdas Wetter\t\tSonne oder Regen\tSatz.",
+                          "weather_0002\tdie Zeit\t\tläuft immer weiter\tSatz.")
+        self.data.chapter("es", "01_weather.tsv", "weather_0001\tel tiempo\t\tmaskulin\tFrase.",
+                          "weather_0002\tel tiempo\t\tmaskulin\tFrase.")
+        report = self.data.validate()
+        self.assertClean(report)
+        self.assertTrue(any("collision 'el tiempo': weather_0001, weather_0002" in n for n in report.notes))
+
+    def test_target_language_has_no_context(self) -> None:
+        self.data.chapter("de", "01_weather.tsv", "weather_0001\tdas Wetter\t\tSonne oder Regen\tSatz.")
+        self.data.chapter("es", "01_weather.tsv", "weather_0001\tel tiempo\tclima\tmaskulin\tFrase.")
+        self.assertError(self.data.validate(), "context is only used in the native language")
+
+    def test_context_must_not_reveal_target_answer(self) -> None:
+        self.data.chapter("de", "03_basic_verbs.tsv",
+                          "basic_verbs_0001\tsein\twie ser\tEigenschaft\tIch bin Lehrer.",
+                          "basic_verbs_0002\tsein\tvorübergehend\tOrt\tIch bin müde.")
+        self.data.chapter("es", "03_basic_verbs.tsv",
+                          "basic_verbs_0001\tser\t\tunregelmäßig\tSoy profesor.",
+                          "basic_verbs_0002\testar\t\tunregelmäßig\tEstoy cansado.")
+        self.assertError(self.data.validate(), "context 'wie ser' reveals the es answer 'ser'")
 
 
 class HintTests(ValidatorTestCase):

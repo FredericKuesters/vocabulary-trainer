@@ -12,8 +12,11 @@ Checks
   ids          <topic>_<NNNN> matching the file's topic, unique per language
   master       every ID of a target language exists in the native language, in the same
                level and chapter file; native IDs without translation are warnings
-  duplicates   the same word twice in one language is an error, unless the hints differ
-               (intended meaning split, listed as a note)
+  duplicates   native language: the same word twice is a meaning pair and needs a different,
+               non-empty context per entry (listed as a note); target languages: the same word
+               twice is a collision, every answer counts (listed as a note, no context allowed)
+  context      only for meaning pairs, at most 30 characters, no brackets, and it must not
+               reveal the target answer of the same ID
   hints        a hint must not contain its own answer word (article removed, case ignored)
 
 Exit code 0 if there are no errors, 1 otherwise. Warnings and notes do not fail the run.
@@ -34,6 +37,7 @@ CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
 CHAPTER_NAME = re.compile(r"^(\d\d)_([a-z0-9]+(?:_[a-z0-9]+)*)\.tsv$")
 ID_PATTERN = re.compile(r"^([a-z0-9]+(?:_[a-z0-9]+)*)_(\d{4})$")
 SHORT_WORD = 4  # answer words shorter than this only match whole hint words (or their start)
+MAX_CONTEXT = 30
 
 
 # ---------------------------------------------------------------- data model
@@ -259,22 +263,59 @@ def check_unique_ids(entries: list[Entry], code: str, report: Report) -> dict[st
     return by_id
 
 
-def check_duplicates(entries: list[Entry], profile: Profile, report: Report) -> None:
-    seen: dict[str, Entry] = {}
+def duplicate_groups(entries: list[Entry], profile: Profile, report: Report) -> dict[str, list[Entry]]:
+    """Groups entries by their normalized word (each alternative counts), keyed by the word as first
+    written in the files. Reports an alternative that appears twice in the same entry."""
+    groups: dict[str, list[Entry]] = {}
+    display: dict[str, str] = {}
     for entry in entries:
         for alternative in alternatives(entry.word):
             key = answer_core(alternative, profile)
-            first = seen.get(key)
-            if first is None:
-                seen[key] = entry
-            elif first.id == entry.id:
+            group = groups.setdefault(display.setdefault(key, alternative), [])
+            if entry in group:
                 report.error(f"{profile.code}/{entry.where}: '{alternative}' appears twice in {entry.id}")
-            elif first.hint == entry.hint:
-                report.error(f"{profile.code}/{entry.where}: '{alternative}' already exists as {first.id} "
-                             f"({first.where}) with the same hint")
             else:
-                report.note(f"{profile.code}: meaning split '{alternative}': {first.id} ({first.hint}) / "
-                            f"{entry.id} ({entry.hint})")
+                group.append(entry)
+    return groups
+
+
+def check_meaning_pair(word: str, group: list[Entry], code: str, report: Report) -> None:
+    """Native language: the same word twice is a meaning pair and needs distinct contexts."""
+    for entry in group:
+        if not entry.context:
+            report.error(f"{code}/{entry.where}: '{word}' also exists as "
+                         f"{', '.join(e.id for e in group if e is not entry)}; a meaning pair needs a context")
+    contexts = [entry.context for entry in group if entry.context]
+    if len(contexts) != len(set(contexts)):
+        report.error(f"{code}: meaning pair '{word}' ({', '.join(e.id for e in group)}) needs different contexts")
+    if all(entry.context for entry in group):
+        report.note(f"{code}: meaning pair '{word}': " + " / ".join(f"{e.id} ({e.context})" for e in group))
+
+
+def check_duplicates(entries: list[Entry], profile: Profile, is_native: bool, report: Report) -> None:
+    paired: set[str] = set()
+    for word, group in duplicate_groups(entries, profile, report).items():
+        if len(group) < 2:
+            continue
+        paired.update(entry.id for entry in group)
+        if is_native:
+            check_meaning_pair(word, group, profile.code, report)
+        else:
+            report.note(f"{profile.code}: collision '{word}': {', '.join(e.id for e in group)} "
+                        "- every answer of these cards counts as correct")
+    for entry in entries:
+        if entry.context and not is_native:
+            report.error(f"{profile.code}/{entry.where}: context is only used in the native language")
+        elif entry.context and entry.id not in paired:
+            report.error(f"{profile.code}/{entry.where}: context '{entry.context}' is only allowed for meaning pairs")
+
+
+def check_context_format(entries: list[Entry], code: str, report: Report) -> None:
+    for entry in entries:
+        if len(entry.context) > MAX_CONTEXT:
+            report.error(f"{code}/{entry.where}: context is longer than {MAX_CONTEXT} characters")
+        if any(bracket in entry.context for bracket in "()[]"):
+            report.error(f"{code}/{entry.where}: context must not contain brackets (the program adds them)")
 
 
 def check_hints(entries: list[Entry], profile: Profile, report: Report) -> None:
@@ -284,14 +325,21 @@ def check_hints(entries: list[Entry], profile: Profile, report: Report) -> None:
                 report.error(f"{profile.code}/{entry.where}: hint '{entry.hint}' reveals the answer '{alternative}'")
 
 
-def check_against_master(target: dict[str, Entry], master: dict[str, Entry], code: str, native: str,
+def check_against_master(target: dict[str, Entry], master: dict[str, Entry], profile: Profile, native: str,
                          report: Report) -> None:
+    code = profile.code
     for entry_id, entry in target.items():
         original = master.get(entry_id)
         if original is None:
             report.error(f"{code}/{entry.where}: id {entry_id} does not exist in the master list ({native})")
-        elif (original.level, original.chapter) != (entry.level, entry.chapter):
+            continue
+        if (original.level, original.chapter) != (entry.level, entry.chapter):
             report.error(f"{code}/{entry.where}: id {entry_id} belongs to {native}/{original.level}/{original.chapter}")
+        # The native context is shown with the native question; it must not reveal the target answer.
+        for alternative in alternatives(entry.word):
+            if original.context and hint_reveals(original.context, answer_core(alternative, profile), profile):
+                report.error(f"{native}/{original.where}: context '{original.context}' reveals the "
+                             f"{code} answer '{alternative}'")
     missing = sorted(set(master) - set(target))
     if missing:
         report.warning(f"{code}: {len(missing)} master ids not translated yet (e.g. {', '.join(missing[:3])})")
@@ -321,13 +369,14 @@ def validate(data: Path, native: str = "de") -> tuple[Report, dict[str, dict[str
             continue
         entries = load_entries(data, code, report)
         by_id = check_unique_ids(entries, code, report)
-        check_duplicates(entries, profile, report)
+        check_duplicates(entries, profile, code == native, report)
+        check_context_format(entries, code, report)
         check_hints(entries, profile, report)
         summaries[code] = chapter_summary(entries)
         if code == native:
             master = by_id
         else:
-            check_against_master(by_id, master, code, native, report)
+            check_against_master(by_id, master, profile, native, report)
     return report, summaries
 
 
