@@ -194,6 +194,10 @@ class HintTests(ValidatorTestCase):
         self.assertError(self.check_hint("Guten Morgen", "Gruß am Morgen"), "reveals the answer")
         self.assertClean(self._fresh("Guten Morgen", "Gruß am frühen Tag").validate())
 
+    def test_single_letters_are_ignored(self) -> None:
+        self.assertClean(self.check_hint("die U-Bahn", "fährt unter der Erde"))
+        self.assertError(self._fresh("die U-Bahn", "Bahn unter der Erde").validate(), "reveals the answer")
+
     def test_spanish_hint_uses_spanish_articles(self) -> None:
         self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\tweibliches Elternteil\tSatz.")
         self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\tfeminin, Mehrzahl: las madres\tFrase.")

@@ -234,8 +234,8 @@ def tokens(text: str) -> list[str]:
 def hint_reveals(hint: str, core: str, profile: Profile) -> bool:
     hint_tokens = tokens(normalize(hint, profile))
     for part in tokens(core):
-        if part in {article.lower() for article in profile.articles}:
-            continue
+        if len(part) < 2 or part in {article.lower() for article in profile.articles}:
+            continue  # single letters (U-Bahn, T-Shirt) and articles reveal nothing
         if len(part) >= SHORT_WORD:
             if any(part in token for token in hint_tokens):
                 return True
