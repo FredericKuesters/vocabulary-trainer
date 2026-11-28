@@ -1,10 +1,25 @@
-# Projektregeln: Smart Flashcard Vocabulary Trainer
+# Project Rules: Smart Flashcard Vocabulary Trainer
 
-## Architektur (strikt einhalten)
-> **Zielstruktur, noch umzusetzen:** Aktuell liegt der Code noch in `VokabelTrainer.cpp/.h` im Hauptordner. Neue Engine- und UI-Teile entstehen in den unten genannten Ordnern.
+## Language
+- Everything in English: code, identifiers, comments, UI texts, README, commit messages.
+- Existing German code is renamed in its own milestone (M2), never mixed with logic changes.
 
-- **Engine (`src/Engine/`):** Nur reine Geschäftslogik (Leitner-System, Vokabelverwaltung, Dateiverwaltung, Kapitel-Logik). Keine UI- oder Konsolenausgaben.
-- **Präsentation (`src/Presentation/`):** Nur die Benutzeroberfläche. Greift ausschließlich über definierte Schnittstellen auf die Engine zu.
+## Architecture (strict)
+- **`src/Engine/`:** Pure business logic (Leitner boxes, Level Mode, unlocking, progress math). No console output, no file access.
+- **`src/Storage/`:** All file access (`data/`, `progress/`).
+- **`src/Presentation/`:** User interface only. Uses Engine and Storage through defined interfaces.
+- Current state: the legacy code still lives in `VokabelTrainer.cpp/.h`. It is split up in M1.
 
-## Daten
-- Das 6-Felder-Format `Wort#Übersetzung#Tipp#Box#Satz#Kapitel` nicht ohne Absprache ändern.
+## Content (word lists)
+- Only our own word lists. Never use, copy or derive content from official lists (Instituto Cervantes, Goethe, Cambridge, DELE, DELF, …).
+- Feature name: **Level Mode (CEFR A1–C2)**. Never name it after an official exam.
+- German master list first, then translations. All languages share the same term IDs (e.g. `food_0012`).
+- Layout: `data/<lang>/<level>/<NN_topic>.tsv`. Level and chapter come from the path.
+- Columns (tab-separated): `id`, `word`, `hint`, `example_sentence`. Multiple valid answers in `word` are separated by ` | `. Hints are written in German (the learner's language).
+- `data/` is licensed CC BY 4.0, code is MIT. `progress/` is gitignored.
+- Once `tools/validate_data.py` exists, it must pass before every content commit.
+
+## Workflow
+- After every completed milestone (build and tests green): push `valkyrie/level-mode` and `valkyrie-refactor` to origin (github.com). No `--force`, never push or change `main`.
+- Tags, pull requests and merges only after an explicit go.
+- After v0.1: code changes only for bugs found while testing, each as its own `fix:` commit.
