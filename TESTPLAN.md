@@ -72,3 +72,8 @@ Start with `./build/vocabulary_trainer` (or pass a test folder as argument to ke
 - [ ] Spanish behaves as before: `Hund` for `der Hund` correct, `perro` without article wrong, `el cafe` almost.
 - [ ] Break `data/es/language.tsv` (e.g. remove the `name` line) in a test folder: the program prints a warning/error and does not offer Spanish.
 - [ ] Remove `data/de/language.tsv` in a test folder: the program stops with "Native language profile cannot be loaded".
+
+## M4 – German master list A1 and data validator
+- [ ] `python3 tools/validate_data.py` prints `de: 600 words in 24 chapters`, `0 errors`, and lists the 5 intended meaning splits (sie/Sie, sein, morgen, spielen, der Fisch).
+- [ ] Spot check 2–3 chapters in `data/de/A1/`: words fit A1, hints do not reveal the answer, example sentences are simple and correct German.
+- [ ] Break a file on purpose in a copy (e.g. put the answer word into a hint, duplicate an ID): the validator reports it with file and line and exits with code 1.

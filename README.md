@@ -54,6 +54,10 @@ cmake --build build
 ```bash
 ctest --test-dir build --output-on-failure
 ```
+CTest also runs the data validator (needs Python 3). It can be run on its own:
+```bash
+python3 tools/validate_data.py          # checks data/, exit code 1 on errors
+```
 
 ## 🗂️ Data files
 
@@ -65,6 +69,8 @@ ctest --test-dir build --output-on-failure
 | `progress/<from>_<to>.tsv` | Box per word ID and direction (`id`, `box`), e.g. `es_de.tsv`, `de_es.tsv` | no |
 
 **Adding a language:** create `data/<code>/language.tsv` (and later its word lists) – no code changes needed.
+
+**Word lists so far:** German master list A1 – 24 topic chapters with 25 entries each (600 entries). Topics, selection, hints and example sentences are the project's own work; no official exam lists were used. Spanish translations follow.
 
 Files that cannot be read are reported and never overwritten.
 
