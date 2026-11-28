@@ -1,0 +1,26 @@
+id	word	hint	example_sentence
+people_0001	ich	die eigene Person (1. Person Singular)	Ich komme aus Spanien.
+people_0002	du	vertraute Anrede für eine Person	Kommst du heute mit?
+people_0003	er	Pronomen für eine männliche Person	Er wohnt in Köln.
+people_0004	sie	Pronomen für eine weibliche Person	Sie ist meine Schwester.
+people_0005	wir	eine Gruppe, zu der man selbst gehört	Wir lernen zusammen Deutsch.
+people_0006	Sie	höfliche Anrede für fremde Erwachsene	Woher kommen Sie?
+people_0007	der Mensch	Lebewesen wie du und ich	Jeder Mensch braucht Freunde.
+people_0008	der Mann	erwachsene männliche Person	Der Mann dort ist mein Lehrer.
+people_0009	die Frau	erwachsene weibliche Person	Die Frau am Fenster liest ein Buch.
+people_0010	das Kind	junger Mensch, noch nicht erwachsen	Das Kind spielt im Garten.
+people_0011	der Junge	männliches Kind	Der Junge ist zehn Jahre alt.
+people_0012	das Mädchen	weibliches Kind	Das Mädchen hat lange Haare.
+people_0013	der Freund	Person, die man mag und oft trifft (nicht Familie)	Mein Freund heißt Jonas.
+people_0014	die Freundin	weibliche Person, die man mag und oft trifft (nicht Familie)	Meine Freundin wohnt in Wien.
+people_0015	der Nachbar	Person, die nebenan wohnt	Unser Nachbar hat einen Hund.
+people_0016	der Name	so wird eine Person gerufen	Wie ist Ihr Name?
+people_0017	der Vorname	persönlicher Teil, z. B. Anna oder Paul	Mein Vorname ist Lukas.
+people_0018	der Nachname	gemeinsam in der Familie, z. B. Müller	Wie schreibt man Ihren Nachnamen?
+people_0019	das Alter	Zahl der Lebensjahre	Mein Alter? Ich bin 25.
+people_0020	das Land	Staat mit Grenzen, z. B. Spanien	Aus welchem Land kommst du?
+people_0021	die Sprache	Deutsch, Spanisch oder Englisch	Ich spreche zwei Sprachen.
+people_0022	die Adresse	Straße, Hausnummer und Ort	Meine Adresse ist Gartenweg 3.
+people_0023	die Telefonnummer	Ziffern, mit denen man jemanden anruft	Gibst du mir deine Telefonnummer?
+people_0024	die Person	ein einzelner Mensch	Der Tisch ist für vier Personen.
+people_0025	der Gast	Besucher bei jemandem zu Hause	Heute Abend haben wir einen Gast.

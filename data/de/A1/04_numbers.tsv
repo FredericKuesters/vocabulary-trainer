@@ -1,0 +1,26 @@
+id	word	hint	example_sentence
+numbers_0001	null	gar nichts; Zahl vor eins	Es ist null Grad.
+numbers_0002	eins	Zahl vor zwei	Eins plus eins ist zwei.
+numbers_0003	zwei	Zahl nach eins	Ich habe zwei Brüder.
+numbers_0004	drei	Zahl nach zwei	Wir sind drei Personen.
+numbers_0005	vier	Zahl nach drei	Das Auto hat vier Türen.
+numbers_0006	fünf	Zahl nach vier	Die Hand hat fünf Finger.
+numbers_0007	sechs	Zahl nach fünf	Der Kurs beginnt um sechs.
+numbers_0008	sieben	Zahl nach sechs	Die Woche hat sieben Tage.
+numbers_0009	acht	Zahl nach sieben	Ich stehe um acht auf.
+numbers_0010	neun	Zahl nach acht	Mein Sohn ist neun Jahre alt.
+numbers_0011	zehn	Zahl nach neun	Das kostet zehn Euro.
+numbers_0012	elf	Zahl nach zehn	Eine Fußballmannschaft hat elf Spieler.
+numbers_0013	zwölf	Zahl nach elf	Das Jahr hat zwölf Monate.
+numbers_0014	zwanzig	zwei mal zehn	Ich bin zwanzig Jahre alt.
+numbers_0015	dreißig	drei mal zehn	Der Monat hat dreißig Tage.
+numbers_0016	fünfzig	fünf mal zehn	Mein Vater ist fünfzig.
+numbers_0017	hundert	zehn mal zehn	Das Fahrrad kostet hundert Euro.
+numbers_0018	tausend	zehn mal hundert	Die Stadt hat tausend Einwohner.
+numbers_0019	die Zahl	Ziffer oder Wert zum Rechnen	Sieben ist meine Lieblingszahl.
+numbers_0020	die Nummer	Ziffern für Telefon, Haus oder Zimmer	Welche Nummer hat dein Zimmer?
+numbers_0021	zählen	eins, zwei, drei … der Reihe nach sagen	Das Kind kann bis zwanzig zählen.
+numbers_0022	viel	eine große Menge	Ich habe heute viel Arbeit.
+numbers_0023	wenig	eine kleine Menge	Wir haben nur wenig Zeit.
+numbers_0024	genug	so viel, wie man braucht	Hast du genug Geld dabei?
+numbers_0025	die Hälfte	einer von zwei gleichen Teilen	Ich esse die Hälfte vom Kuchen.
