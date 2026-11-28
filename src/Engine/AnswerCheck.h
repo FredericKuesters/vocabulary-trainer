@@ -1,18 +1,18 @@
 #ifndef VOCABULARY_TRAINER_ENGINE_ANSWERCHECK_H
 #define VOCABULARY_TRAINER_ENGINE_ANSWERCHECK_H
 
+#include "Engine/LanguageProfile.h"
+
 #include <string>
 #include <vector>
 
-// Answer checking for both learning directions. Pure logic, no I/O.
+// Answer checking driven by the profile of the answer language. Pure logic, no I/O.
 //
-// Both languages: case and surrounding/extra spaces are ignored; the expected field may hold
-// several valid answers separated by " | ".
-// German answers (ES -> DE): a leading German article is ignored and ae/oe/ue/ss count as ä/ö/ü/ß.
-// Spanish answers (DE -> ES): articles and accents count. If only accents (incl. ñ and ü) are
-// missing or wrong, the result is AlmostCorrect, which counts as wrong.
-
-enum class AnswerLanguage { German, Spanish };
+// Always: case and surrounding/extra spaces are ignored; the expected field may hold several
+// valid answers separated by " | ".
+// From the profile: a leading article is ignored if answer_article is "optional"; spellings
+// (ä=ae) count as equal; if only accent characters (á=a) differ, the result is AlmostCorrect,
+// which counts as wrong.
 
 enum class AnswerResult { Correct, AlmostCorrect, Wrong };
 
@@ -20,7 +20,7 @@ enum class AnswerResult { Correct, AlmostCorrect, Wrong };
 std::vector<std::string> splitAlternatives(const std::string& field);
 
 // Compares the input with every alternative in `expected` and returns the best result.
-AnswerResult checkAnswer(const std::string& input, const std::string& expected, AnswerLanguage language);
+AnswerResult checkAnswer(const std::string& input, const std::string& expected, const LanguageProfile& language);
 
 // Only Correct counts as a correct answer for the Leitner boxes.
 inline bool countsAsCorrect(AnswerResult result) {

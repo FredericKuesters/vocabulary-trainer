@@ -21,23 +21,25 @@ MyWord wordFromRow(const std::vector<std::string>& row) {
 std::string problemOf(const MyWord& word, const std::set<std::string>& seenIds) {
     if (!customIdNumber(word.id)) return "id must look like custom_0001, found '" + word.id + "'";
     if (seenIds.count(word.id) > 0) return "duplicate id " + word.id;
-    if (word.targetWord.empty()) return "foreign word is empty";
-    if (word.nativeWord.empty()) return "German word is empty";
+    if (word.targetWord.empty()) return "target language word is empty";
+    if (word.nativeWord.empty()) return "native language word is empty";
     return "";
 }
 
 } // namespace
 
-std::vector<std::string> myWordsHeader(const std::string& language) {
-    return {"id", language + "_word", "de_word", "hint", language + "_example", "de_example"};
+std::vector<std::string> myWordsHeader(const std::string& target, const std::string& native) {
+    return {"id", target + "_word", native + "_word", "hint", target + "_example", native + "_example"};
 }
 
-std::filesystem::path myWordsFilePath(const std::filesystem::path& root, const std::string& language) {
-    return root / "user" / ("my_words_" + language + ".tsv");
+std::filesystem::path myWordsFilePath(const std::filesystem::path& root, const std::string& target,
+                                      const std::string& native) {
+    return root / "user" / ("my_words_" + target + "_" + native + ".tsv");
 }
 
-MyWordsLoadResult loadMyWordsFile(const std::filesystem::path& path, const std::string& language) {
-    const TsvReadResult read = readTsvFile(path, myWordsHeader(language));
+MyWordsLoadResult loadMyWordsFile(const std::filesystem::path& path, const std::string& target,
+                                  const std::string& native) {
+    const TsvReadResult read = readTsvFile(path, myWordsHeader(target, native));
     if (read.status == TsvStatus::Missing) {
         return MyWordsLoadResult{};
     }
@@ -58,8 +60,9 @@ MyWordsLoadResult loadMyWordsFile(const std::filesystem::path& path, const std::
     return result;
 }
 
-bool saveMyWordsFile(const std::filesystem::path& path, const std::string& language, const std::vector<MyWord>& words) {
-    TsvTable table{myWordsHeader(language), {}};
+bool saveMyWordsFile(const std::filesystem::path& path, const std::string& target, const std::string& native,
+                     const std::vector<MyWord>& words) {
+    TsvTable table{myWordsHeader(target, native), {}};
     for (const MyWord& w : words) {
         table.rows.push_back({w.id, w.targetWord, w.nativeWord, w.hint, w.targetExample, w.nativeExample});
     }

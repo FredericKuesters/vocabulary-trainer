@@ -70,24 +70,25 @@ void testShufflePositionsKeepsAll() {
 }
 
 void testDirectionKey() {
-    CHECK_EQ(directionKey("es", Direction::TargetToNative), std::string("es_de"));
-    CHECK_EQ(directionKey("es", Direction::NativeToTarget), std::string("de_es"));
+    CHECK_EQ(directionKey("es", "de", Direction::TargetToNative), std::string("es_de"));
+    CHECK_EQ(directionKey("es", "de", Direction::NativeToTarget), std::string("de_es"));
+    CHECK_EQ(directionKey("xx", "de", Direction::NativeToTarget), std::string("de_xx"));
 }
 
 void testStudyItemFromMyWordBothDirections() {
     const MyWord word = myWord("custom_0001");
-    const StudyItem esDe = studyItemFromMyWord(word, Direction::TargetToNative, AnswerLanguage::Spanish);
+    const StudyItem esDe = studyItemFromMyWord(word, Direction::TargetToNative, "es", "de");
     CHECK_EQ(esDe.question, std::string("el perro"));
     CHECK_EQ(esDe.answer, std::string("der Hund"));
     CHECK_EQ(esDe.questionExample, std::string("El perro duerme."));
     CHECK_EQ(esDe.answerExample, std::string("Der Hund schläft."));
-    CHECK(esDe.answerLanguage == AnswerLanguage::German);
+    CHECK_EQ(esDe.answerLanguage, std::string("de"));
 
-    const StudyItem deEs = studyItemFromMyWord(word, Direction::NativeToTarget, AnswerLanguage::Spanish);
+    const StudyItem deEs = studyItemFromMyWord(word, Direction::NativeToTarget, "es", "de");
     CHECK_EQ(deEs.question, std::string("der Hund"));
     CHECK_EQ(deEs.answer, std::string("el perro"));
     CHECK_EQ(deEs.questionExample, std::string("Der Hund schläft."));
-    CHECK(deEs.answerLanguage == AnswerLanguage::Spanish);
+    CHECK_EQ(deEs.answerLanguage, std::string("es"));
     CHECK_EQ(deEs.id, std::string("custom_0001"));
 }
 
@@ -95,17 +96,17 @@ void testStudyItemFromTermsUsesHintOfAnswerLanguage() {
     const Term es{"family_0001", "la madre", "feminin, regelmäßige Mehrzahl", "Mi madre cocina."};
     const Term de{"family_0001", "die Mutter", "weibliches Elternteil", "Meine Mutter kocht."};
 
-    const StudyItem esDe = studyItemFromTerms(es, de, Direction::TargetToNative, AnswerLanguage::Spanish);
+    const StudyItem esDe = studyItemFromTerms(es, de, Direction::TargetToNative, "es", "de");
     CHECK_EQ(esDe.question, std::string("la madre"));
     CHECK_EQ(esDe.answer, std::string("die Mutter"));
     CHECK_EQ(esDe.hint, std::string("weibliches Elternteil"));
     CHECK_EQ(esDe.questionExample, std::string("Mi madre cocina."));
 
-    const StudyItem deEs = studyItemFromTerms(es, de, Direction::NativeToTarget, AnswerLanguage::Spanish);
+    const StudyItem deEs = studyItemFromTerms(es, de, Direction::NativeToTarget, "es", "de");
     CHECK_EQ(deEs.answer, std::string("la madre"));
     CHECK_EQ(deEs.hint, std::string("feminin, regelmäßige Mehrzahl"));
     CHECK_EQ(deEs.answerExample, std::string("Mi madre cocina."));
-    CHECK(deEs.answerLanguage == AnswerLanguage::Spanish);
+    CHECK_EQ(deEs.answerLanguage, std::string("es"));
 }
 
 } // namespace

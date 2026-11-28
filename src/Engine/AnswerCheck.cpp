@@ -2,8 +2,6 @@
 
 #include "Engine/Utf8Text.h"
 
-#include <array>
-
 namespace {
 
 // Case- and space-insensitive base form of a text.
@@ -11,77 +9,55 @@ std::u32string baseForm(const std::string& text) {
     return toLowerLatin(collapseSpaces(decodeUtf8(text)));
 }
 
-// ---------- German ----------
+// Replaces every character listed in `pairs` (lowercased first character -> replacement).
+std::u32string replaceCharacters(const std::u32string& text,
+                                 const std::vector<std::pair<std::string, std::string>>& pairs) {
+    std::u32string result;
+    for (char32_t c : text) {
+        bool replaced = false;
+        for (const auto& [from, to] : pairs) {
+            if (baseForm(from) == std::u32string(1, c)) {
+                result += baseForm(to);
+                replaced = true;
+                break;
+            }
+        }
+        if (!replaced) result.push_back(c);
+    }
+    return result;
+}
 
-const std::array<std::u32string, 12> kGermanArticles = {
-    U"der", U"die", U"das", U"den", U"dem", U"des",
-    U"ein", U"eine", U"einen", U"einem", U"einer", U"eines",
-};
-
-// Removes one leading article ("das Haus" -> "Haus"). A lone article stays.
-std::u32string withoutGermanArticle(const std::u32string& text) {
+// Removes one leading article ("das Haus" -> "haus"). A lone article stays.
+std::u32string withoutArticle(const std::u32string& text, const LanguageProfile& language) {
     const std::size_t space = text.find(U' ');
     if (space == std::u32string::npos) {
         return text;
     }
     const std::u32string first = text.substr(0, space);
-    for (const auto& article : kGermanArticles) {
-        if (first == article) {
+    for (const std::string& article : language.articles) {
+        if (first == baseForm(article)) {
             return text.substr(space + 1);
         }
     }
     return text;
 }
 
-// ä -> ae, ö -> oe, ü -> ue, ß -> ss (expects lowercase input).
-std::u32string transliterateGerman(const std::u32string& text) {
-    std::u32string result;
-    for (char32_t c : text) {
-        switch (c) {
-            case U'ä': result += U"ae"; break;
-            case U'ö': result += U"oe"; break;
-            case U'ü': result += U"ue"; break;
-            case U'ß': result += U"ss"; break;
-            default: result.push_back(c);
-        }
+// Form used for "correct": base form, article rule and spellings applied.
+std::u32string comparisonKey(const std::string& text, const LanguageProfile& language) {
+    std::u32string key = baseForm(text);
+    if (language.answerArticle == ArticleRule::Optional) {
+        key = withoutArticle(key, language);
     }
-    return result;
+    return replaceCharacters(key, language.spellings);
 }
 
-std::u32string germanKey(const std::string& text) {
-    return transliterateGerman(withoutGermanArticle(baseForm(text)));
-}
-
-// ---------- Spanish ----------
-
-// á/à/â -> a, é -> e, í -> i, ó -> o, ú/ü -> u, ñ -> n (expects lowercase input).
-std::u32string withoutSpanishAccents(const std::u32string& text) {
-    std::u32string result = text;
-    for (char32_t& c : result) {
-        switch (c) {
-            case U'á': case U'à': case U'â': c = U'a'; break;
-            case U'é': case U'è': case U'ê': c = U'e'; break;
-            case U'í': case U'ì': case U'î': c = U'i'; break;
-            case U'ó': case U'ò': case U'ô': c = U'o'; break;
-            case U'ú': case U'ù': case U'û': case U'ü': c = U'u'; break;
-            case U'ñ': c = U'n'; break;
-            default: break;
-        }
-    }
-    return result;
-}
-
-AnswerResult checkGerman(const std::string& input, const std::string& alternative) {
-    return germanKey(input) == germanKey(alternative) ? AnswerResult::Correct : AnswerResult::Wrong;
-}
-
-AnswerResult checkSpanish(const std::string& input, const std::string& alternative) {
-    const std::u32string given = baseForm(input);
-    const std::u32string wanted = baseForm(alternative);
+AnswerResult compare(const std::string& input, const std::string& alternative, const LanguageProfile& language) {
+    const std::u32string given = comparisonKey(input, language);
+    const std::u32string wanted = comparisonKey(alternative, language);
     if (given == wanted) {
         return AnswerResult::Correct;
     }
-    if (withoutSpanishAccents(given) == withoutSpanishAccents(wanted)) {
+    if (replaceCharacters(given, language.accents) == replaceCharacters(wanted, language.accents)) {
         return AnswerResult::AlmostCorrect;
     }
     return AnswerResult::Wrong;
@@ -113,14 +89,13 @@ std::vector<std::string> splitAlternatives(const std::string& field) {
     return alternatives;
 }
 
-AnswerResult checkAnswer(const std::string& input, const std::string& expected, AnswerLanguage language) {
+AnswerResult checkAnswer(const std::string& input, const std::string& expected, const LanguageProfile& language) {
     if (baseForm(input).empty()) {
         return AnswerResult::Wrong;
     }
     AnswerResult best = AnswerResult::Wrong;
     for (const std::string& alternative : splitAlternatives(expected)) {
-        const AnswerResult result = language == AnswerLanguage::German ? checkGerman(input, alternative)
-                                                                        : checkSpanish(input, alternative);
+        const AnswerResult result = compare(input, alternative, language);
         if (rank(result) > rank(best)) {
             best = result;
         }

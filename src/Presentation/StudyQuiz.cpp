@@ -1,5 +1,6 @@
 #include "Presentation/StudyQuiz.h"
 
+#include "Engine/AnswerCheck.h"
 #include "Presentation/ConsoleInput.h"
 
 #include <optional>
@@ -18,9 +19,10 @@ void showHint(const StudyItem& item, std::ostream& out) {
 }
 
 // Asks until the input is not "?". Returns nothing if the input ends.
-std::optional<std::string> askAnswer(const StudyItem& item, std::istream& in, std::ostream& out) {
+std::optional<std::string> askAnswer(const StudyItem& item, const LanguageProfile& language,
+                                     std::istream& in, std::ostream& out) {
     while (true) {
-        out << "Your answer (" << answerLanguageName(item.answerLanguage) << ") [? for a hint]: ";
+        out << "Your answer (" << language.name << ") [? for a hint]: ";
         const std::optional<std::string> input = readInputLine(in);
         if (!input || *input != "?") {
             return input;
@@ -50,21 +52,18 @@ void count(StudySummary& summary, AnswerResult result) {
 
 } // namespace
 
-std::string answerLanguageName(AnswerLanguage language) {
-    return language == AnswerLanguage::German ? "German" : "Spanish";
-}
-
 StudySummary runStudyQuiz(const std::vector<StudyItem>& items, ProgressMap& progress,
-                          std::istream& in, std::ostream& out) {
+                          const LanguageProfiles& profiles, std::istream& in, std::ostream& out) {
     StudySummary summary;
     for (const StudyItem& item : items) {
+        const LanguageProfile& language = profiles.at(item.answerLanguage);
         showQuestion(item, out);
-        const std::optional<std::string> answer = askAnswer(item, in, out);
+        const std::optional<std::string> answer = askAnswer(item, language, in, out);
         if (!answer) {
             summary.cancelled = true;
             break;
         }
-        const AnswerResult result = checkAnswer(*answer, item.answer, item.answerLanguage);
+        const AnswerResult result = checkAnswer(*answer, item.answer, language);
         showResult(item, result, out);
         recordAnswer(progress, item.id, countsAsCorrect(result));
         count(summary, result);

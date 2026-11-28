@@ -1,17 +1,16 @@
 #ifndef VOCABULARY_TRAINER_ENGINE_STUDYITEM_H
 #define VOCABULARY_TRAINER_ENGINE_STUDYITEM_H
 
-#include "Engine/AnswerCheck.h"
 #include "Engine/MyWords.h"
 
 #include <string>
 
 // What one quiz question needs, independent of where the word comes from
-// (master word lists in data/ or My Words). Pure logic, no I/O.
+// (master word lists in data/ or My Words). Pure logic, no I/O. Languages are language codes.
 
 enum class Direction {
-    TargetToNative,  // e.g. ES -> DE: show the Spanish word, answer in German
-    NativeToTarget,  // e.g. DE -> ES
+    TargetToNative,  // e.g. es -> de: show the target word, answer in the native language
+    NativeToTarget,  // e.g. de -> es
 };
 
 // One entry of a word list file data/<lang>/<level>/<NN_topic>.tsv.
@@ -29,18 +28,22 @@ struct StudyItem {
     std::string hint;
     std::string questionExample;  // shown before answering (may be empty)
     std::string answerExample;    // shown after answering (may be empty)
-    AnswerLanguage answerLanguage = AnswerLanguage::German;
+    std::string answerLanguage;   // language code whose profile checks the answer
 };
 
-// Progress file key, e.g. ("es", TargetToNative) -> "es_de", ("es", NativeToTarget) -> "de_es".
-std::string directionKey(const std::string& targetLanguage, Direction direction);
+// Code of the language the learner answers in.
+std::string answerLanguageOf(Direction direction, const std::string& target, const std::string& native);
 
-// Question/answer for a My Words entry. `targetLanguage` is used to check foreign answers.
-StudyItem studyItemFromMyWord(const MyWord& word, Direction direction, AnswerLanguage targetLanguage);
+// Progress file key "<from>_<to>": ("es", "de", TargetToNative) -> "es_de", NativeToTarget -> "de_es".
+std::string directionKey(const std::string& target, const std::string& native, Direction direction);
+
+// Question/answer for a My Words entry.
+StudyItem studyItemFromMyWord(const MyWord& word, Direction direction, const std::string& target,
+                              const std::string& native);
 
 // Question/answer for a master list entry (same ID in both languages).
 // The hint comes from the entry of the answer language, because it helps to find that answer.
-StudyItem studyItemFromTerms(const Term& target, const Term& native, Direction direction,
-                             AnswerLanguage targetLanguage);
+StudyItem studyItemFromTerms(const Term& targetTerm, const Term& nativeTerm, Direction direction,
+                             const std::string& target, const std::string& native);
 
 #endif // VOCABULARY_TRAINER_ENGINE_STUDYITEM_H

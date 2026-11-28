@@ -1,6 +1,7 @@
 #ifndef VOCABULARY_TRAINER_PRESENTATION_STUDYQUIZ_H
 #define VOCABULARY_TRAINER_PRESENTATION_STUDYQUIZ_H
 
+#include "Engine/LanguageProfile.h"
 #include "Engine/Progress.h"
 #include "Engine/StudyItem.h"
 
@@ -19,13 +20,11 @@ struct StudySummary {
     bool cancelled = false;    // input ended; the current item was not graded
 };
 
-// "German" / "Spanish"
-std::string answerLanguageName(AnswerLanguage language);
-
 // Asks every item in order. Before answering only the example in the question language is shown,
 // the example in the answer language afterwards. "?" shows the hint. Answers are recorded in
-// `progress` with the Leitner rule (AlmostCorrect counts as wrong).
+// `progress` with the Leitner rule (AlmostCorrect counts as wrong). Each answer is checked with
+// the profile of the item's answer language from `profiles`.
 StudySummary runStudyQuiz(const std::vector<StudyItem>& items, ProgressMap& progress,
-                          std::istream& in, std::ostream& out);
+                          const LanguageProfiles& profiles, std::istream& in, std::ostream& out);
 
 #endif // VOCABULARY_TRAINER_PRESENTATION_STUDYQUIZ_H

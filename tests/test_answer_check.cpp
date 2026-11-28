@@ -1,12 +1,14 @@
 // Tests for src/Engine/Utf8Text.* and src/Engine/AnswerCheck.*
 #include "Engine/AnswerCheck.h"
 #include "Engine/Utf8Text.h"
+#include "test_profiles.h"
 #include "test_support.h"
 
 namespace {
 
-constexpr auto German = AnswerLanguage::German;
-constexpr auto Spanish = AnswerLanguage::Spanish;
+// The shipped profiles must reproduce the rules that were hard-coded before.
+const LanguageProfile German = test_profiles::shipped("de");
+const LanguageProfile Spanish = test_profiles::shipped("es");
 constexpr auto Correct = AnswerResult::Correct;
 constexpr auto Almost = AnswerResult::AlmostCorrect;
 constexpr auto Wrong = AnswerResult::Wrong;

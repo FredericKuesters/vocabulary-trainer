@@ -1,6 +1,7 @@
 // End-to-end tests: whole console sessions through runApp with a temporary project folder.
 #include "Presentation/App.h"
 #include "Storage/MyWordsStore.h"
+#include "test_profiles.h"
 #include "test_support.h"
 
 #include <fstream>
@@ -8,13 +9,19 @@
 
 namespace {
 
+// Runs one program session. The folder gets the German and Spanish fixture profiles first.
 std::string runSession(const std::filesystem::path& root, const std::string& input) {
-    AppSession session;
-    session.root = root;
+    test_profiles::installFixtureProfiles(root, {"de", "es"});
+    SessionStart start = startSession(root);
+    if (!start.ok) return "SESSION START FAILED";
     std::istringstream in(input);
     std::ostringstream out;
-    runApp(session, in, out);
+    runApp(start.session, in, out);
     return out.str();
+}
+
+MyWordsLoad loadSpanish(const std::filesystem::path& root) {
+    return loadMyWordsData(root, "es", "de");
 }
 
 std::string readFile(const std::filesystem::path& path) {
@@ -40,11 +47,11 @@ void testAddWordCreatesUserFile() {
     test_support::TempDir root;
     const std::string out = runSession(root.path(), kAddPerro + "3\n");
     CHECK(contains(out, "[Success] Word added (custom_0001)."));
-    const MyWordsLoad load = loadMyWordsData(root.path(), "es");
+    const MyWordsLoad load = loadSpanish(root.path());
     CHECK(load.ok);
     CHECK_EQ(load.data.words.size(), 1u);
     CHECK_EQ(load.data.words.at(0).nativeExample, std::string("Der Hund schläft."));
-    CHECK(!std::filesystem::exists(root.path() / "data"));  // nothing is written to data/
+    CHECK(!std::filesystem::exists(root.path() / "data" / "es" / "A1"));  // nothing is written to data/
 }
 
 void testLearnBothDirectionsHasSeparateProgress() {
@@ -58,7 +65,7 @@ void testLearnBothDirectionsHasSeparateProgress() {
     CHECK(contains(out, "ES -> DE 17 % | DE -> ES 0 %"));  // 1 / (1 * 6)
     CHECK(contains(out, "Example: El perro duerme."));
 
-    const MyWordsLoad load = loadMyWordsData(root.path(), "es");
+    const MyWordsLoad load = loadSpanish(root.path());
     CHECK_EQ(boxOf(load.data.targetToNative, "custom_0001"), 1);
     CHECK_EQ(boxOf(load.data.nativeToTarget, "custom_0001"), 0);
 }
@@ -83,7 +90,7 @@ void testEditWordSavesField() {
     // My Words: 3 edit, search "perro", pick 1, field 3 (hint), new value, 6 back
     const std::string input = kAddPerro + "1\n3\nperro\n1\n3\nTier, bellt\n6\n5\n3\n";
     runSession(root.path(), input);
-    const MyWordsLoad load = loadMyWordsData(root.path(), "es");
+    const MyWordsLoad load = loadSpanish(root.path());
     CHECK_EQ(load.data.words.at(0).hint, std::string("Tier, bellt"));
 }
 
@@ -95,13 +102,13 @@ void testDeleteNeedsConfirmationAndRemovesProgress() {
 
     const std::string answerNo = "1\n4\n\n1\nn\n5\n3\n";
     CHECK(contains(runSession(root.path(), answerNo), "[Info] Nothing deleted."));
-    CHECK_EQ(loadMyWordsData(root.path(), "es").data.words.size(), 1u);
+    CHECK_EQ(loadSpanish(root.path()).data.words.size(), 1u);
 
     const std::string answerYes = "1\n4\n\n1\ny\n5\n3\n";
     const std::string out = runSession(root.path(), answerYes);
     CHECK(contains(out, "Delete 'el perro - der Hund'? (y/n)"));
     CHECK(contains(out, "[Success] Word deleted."));
-    const MyWordsLoad load = loadMyWordsData(root.path(), "es");
+    const MyWordsLoad load = loadSpanish(root.path());
     CHECK(load.data.words.empty());
     CHECK(load.data.targetToNative.empty());
     CHECK(load.data.nativeToTarget.empty());
@@ -109,7 +116,7 @@ void testDeleteNeedsConfirmationAndRemovesProgress() {
 
 void testInvalidFileIsNeverOverwritten() {
     test_support::TempDir root;
-    const auto path = root.path() / "user" / "my_words_es.tsv";
+    const auto path = root.path() / "user" / "my_words_es_de.tsv";
     std::filesystem::create_directories(path.parent_path());
     std::ofstream(path) << "broken header\n";
 
@@ -127,9 +134,32 @@ void testIdsContinueAfterRestart() {
     CHECK(contains(out, "1 word |"));
 }
 
+void testStartFailsWithoutProfiles() {
+    test_support::TempDir root;
+    const SessionStart noNative = startSession(root.path());
+    CHECK(!noNative.ok);
+    CHECK(noNative.errors.at(0).find("Native language profile") != std::string::npos);
+
+    test_profiles::installFixtureProfiles(root.path(), {"de"});
+    const SessionStart noTarget = startSession(root.path());
+    CHECK(!noTarget.ok);
+    CHECK(noTarget.errors.at(0).find("No target language found") != std::string::npos);
+}
+
+void testMenuTextsComeFromProfiles() {
+    test_support::TempDir root;
+    const std::string out = runSession(root.path(), "1\n2\nel perro\nder Hund\n\n\n\n5\n3\n");
+    CHECK(contains(out, "Language: Spanish (ES)   Direction: ES -> DE"));
+    CHECK(contains(out, "--- My Words (Spanish - German) ---"));
+    CHECK(contains(out, "Spanish word: "));
+    CHECK(contains(out, "Hint (German, must not reveal the answer)"));
+}
+
 } // namespace
 
 int main() {
+    testStartFailsWithoutProfiles();
+    testMenuTextsComeFromProfiles();
     testEndOfInputQuits();
     testAddWordCreatesUserFile();
     testLearnBothDirectionsHasSeparateProgress();

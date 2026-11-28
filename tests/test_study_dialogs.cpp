@@ -2,14 +2,18 @@
 #include "Presentation/ConsoleInput.h"
 #include "Presentation/MyWordsDialogs.h"
 #include "Presentation/StudyQuiz.h"
+#include "test_profiles.h"
 #include "test_support.h"
 
 #include <sstream>
 
 namespace {
 
+const LanguageProfiles kProfiles = test_profiles::shippedProfiles();
+const LanguageNames kNames{"Spanish", "German"};
+
 StudyItem item(const std::string& id, const std::string& question, const std::string& answer,
-               AnswerLanguage language) {
+               const std::string& language) {
     StudyItem i;
     i.id = id;
     i.question = question;
@@ -25,14 +29,14 @@ StudyItem item(const std::string& id, const std::string& question, const std::st
 
 void testQuizGradesAndRecordsProgress() {
     const std::vector<StudyItem> items = {
-        item("custom_0001", "der Hund", "el perro", AnswerLanguage::Spanish),
-        item("custom_0002", "der Kaffee", "el café", AnswerLanguage::Spanish),
-        item("custom_0003", "die Katze", "el gato", AnswerLanguage::Spanish),
+        item("custom_0001", "der Hund", "el perro", "es"),
+        item("custom_0002", "der Kaffee", "el café", "es"),
+        item("custom_0003", "die Katze", "el gato", "es"),
     };
     ProgressMap progress = {{"custom_0001", 2}, {"custom_0002", 4}, {"custom_0003", 0}};
     std::istringstream in("EL PERRO\nel cafe\nel perro\n");
     std::ostringstream out;
-    const StudySummary summary = runStudyQuiz(items, progress, in, out);
+    const StudySummary summary = runStudyQuiz(items, progress, kProfiles, in, out);
 
     CHECK_EQ(summary.answered, 3u);
     CHECK_EQ(summary.correct, 1u);
@@ -47,11 +51,11 @@ void testQuizGradesAndRecordsProgress() {
 }
 
 void testQuestionExampleBeforeAnswerExampleAfter() {
-    const std::vector<StudyItem> items = {item("custom_0001", "el perro", "der Hund", AnswerLanguage::German)};
+    const std::vector<StudyItem> items = {item("custom_0001", "el perro", "der Hund", "de")};
     ProgressMap progress;
     std::istringstream in("Hund\n");
     std::ostringstream out;
-    runStudyQuiz(items, progress, in, out);
+    runStudyQuiz(items, progress, kProfiles, in, out);
     const std::string text = out.str();
     const std::size_t questionExample = text.find("QUESTION-EXAMPLE");
     const std::size_t prompt = text.find("Your answer (German)");
@@ -63,14 +67,14 @@ void testQuestionExampleBeforeAnswerExampleAfter() {
 }
 
 void testHintRequestIsNotAnAnswer() {
-    std::vector<StudyItem> items = {item("custom_0001", "el perro", "der Hund", AnswerLanguage::German)};
+    std::vector<StudyItem> items = {item("custom_0001", "el perro", "der Hund", "de")};
     items.push_back(items[0]);
     items[1].id = "custom_0002";
     items[1].hint = "";
     ProgressMap progress;
     std::istringstream in("?\nder Hund\n?\nfalsch\n");
     std::ostringstream out;
-    const StudySummary summary = runStudyQuiz(items, progress, in, out);
+    const StudySummary summary = runStudyQuiz(items, progress, kProfiles, in, out);
     CHECK_EQ(summary.answered, 2u);
     CHECK(out.str().find("[Hint] Haustier") != std::string::npos);
     CHECK(out.str().find("[Hint] No hint available.") != std::string::npos);
@@ -79,13 +83,13 @@ void testHintRequestIsNotAnAnswer() {
 // KI-3 (ported): end of input cancels the quiz; the current item keeps its box.
 void testQuizEndOfInputKeepsBox() {
     const std::vector<StudyItem> items = {
-        item("custom_0001", "el perro", "der Hund", AnswerLanguage::German),
-        item("custom_0002", "el gato", "die Katze", AnswerLanguage::German),
+        item("custom_0001", "el perro", "der Hund", "de"),
+        item("custom_0002", "el gato", "die Katze", "de"),
     };
     ProgressMap progress = {{"custom_0001", 3}, {"custom_0002", 3}};
     std::istringstream in("Hund\n?\n");
     std::ostringstream out;
-    const StudySummary summary = runStudyQuiz(items, progress, in, out);
+    const StudySummary summary = runStudyQuiz(items, progress, kProfiles, in, out);
     CHECK(summary.cancelled);
     CHECK_EQ(summary.answered, 1u);
     CHECK_EQ(boxOf(progress, "custom_0001"), 4);
@@ -97,7 +101,7 @@ void testQuizEndOfInputKeepsBox() {
 void testReadNewMyWord() {
     std::istringstream in("  el perro \nder Hund\nHaustier\nEl perro duerme.\n\n");
     std::ostringstream out;
-    const std::optional<MyWord> word = readNewMyWord("custom_0007", "Spanish", in, out);
+    const std::optional<MyWord> word = readNewMyWord("custom_0007", kNames, in, out);
     CHECK(word.has_value());
     const MyWord w = word.value_or(MyWord{});
     CHECK_EQ(w.id, std::string("custom_0007"));
@@ -112,7 +116,7 @@ void testReadNewMyWord() {
 void testNewWordRequiresBothWordsAndRejectsTabs() {
     std::istringstream in("\n   \nel\tperro\nel perro\n\nder Hund\n\n\n\n");
     std::ostringstream out;
-    const std::optional<MyWord> word = readNewMyWord("custom_0001", "Spanish", in, out);
+    const std::optional<MyWord> word = readNewMyWord("custom_0001", kNames, in, out);
     CHECK(word.has_value());
     CHECK_EQ(word.value_or(MyWord{}).targetWord, std::string("el perro"));
     CHECK_EQ(word.value_or(MyWord{}).nativeWord, std::string("der Hund"));
@@ -125,14 +129,14 @@ void testNewWordAfterMenuChoiceKeepsFirstField() {
     std::istringstream in("2\nel gato\ndie Katze\n\n\n\n");
     std::ostringstream out;
     CHECK_EQ(readMenuNumber(in, out), 2);
-    CHECK_EQ(readNewMyWord("custom_0001", "Spanish", in, out).value_or(MyWord{}).targetWord, std::string("el gato"));
+    CHECK_EQ(readNewMyWord("custom_0001", kNames, in, out).value_or(MyWord{}).targetWord, std::string("el gato"));
 }
 
 // KI-3 (ported): end of input while adding a word adds nothing.
 void testNewWordEndOfInput() {
     std::istringstream in("el gato\ndie Katze\n");
     std::ostringstream out;
-    CHECK(!readNewMyWord("custom_0001", "Spanish", in, out).has_value());
+    CHECK(!readNewMyWord("custom_0001", kNames, in, out).has_value());
 }
 
 // ---------- edit ----------
@@ -141,20 +145,20 @@ void testEditMyWordField() {
     MyWord word{"custom_0001", "el perro", "der Hund", "", "", ""};
     std::istringstream in("Tier, bellt\n");
     std::ostringstream out;
-    CHECK(editMyWordField(word, 3, "Spanish", in, out) == FieldEdit::Changed);
+    CHECK(editMyWordField(word, 3, kNames, in, out) == FieldEdit::Changed);
     CHECK_EQ(word.hint, std::string("Tier, bellt"));
     CHECK(out.str().find("Current: (empty)") != std::string::npos);
 
     std::istringstream invalid("x\n");
-    CHECK(editMyWordField(word, 6, "Spanish", invalid, out) == FieldEdit::InvalidChoice);
-    CHECK(editMyWordField(word, 0, "Spanish", invalid, out) == FieldEdit::InvalidChoice);
+    CHECK(editMyWordField(word, 6, kNames, invalid, out) == FieldEdit::InvalidChoice);
+    CHECK(editMyWordField(word, 0, kNames, invalid, out) == FieldEdit::InvalidChoice);
 }
 
 void testEditRequiredFieldCannotBeEmptied() {
     MyWord word{"custom_0001", "el perro", "der Hund", "", "", ""};
     std::istringstream in("\nla perra\n");
     std::ostringstream out;
-    CHECK(editMyWordField(word, 1, "Spanish", in, out) == FieldEdit::Changed);
+    CHECK(editMyWordField(word, 1, kNames, in, out) == FieldEdit::Changed);
     CHECK_EQ(word.targetWord, std::string("la perra"));
 }
 
@@ -163,7 +167,7 @@ void testEditEndOfInputKeepsWord() {
     MyWord word{"custom_0001", "el perro", "der Hund", "Haustier", "", ""};
     std::istringstream in("");
     std::ostringstream out;
-    CHECK(editMyWordField(word, 2, "Spanish", in, out) == FieldEdit::Cancelled);
+    CHECK(editMyWordField(word, 2, kNames, in, out) == FieldEdit::Cancelled);
     CHECK_EQ(word.nativeWord, std::string("der Hund"));
 }
 

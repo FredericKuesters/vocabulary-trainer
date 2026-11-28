@@ -11,13 +11,13 @@ struct FieldSpec {
     bool required;
 };
 
-FieldSpec fieldSpec(int choice, const std::string& languageName) {
+FieldSpec fieldSpec(int choice, const LanguageNames& names) {
     switch (choice) {
-        case 1: return {languageName + " word", true};
-        case 2: return {"German word", true};
-        case 3: return {"Hint (German, must not reveal the answer)", false};
-        case 4: return {languageName + " example sentence", false};
-        default: return {"German example sentence", false};
+        case 1: return {names.target + " word", true};
+        case 2: return {names.native + " word", true};
+        case 3: return {"Hint (" + names.native + ", must not reveal the answer)", false};
+        case 4: return {names.target + " example sentence", false};
+        default: return {names.native + " example sentence", false};
     }
 }
 
@@ -58,19 +58,19 @@ std::string lowercaseAscii(std::string text) {
 
 } // namespace
 
-std::optional<MyWord> readNewMyWord(const std::string& id, const std::string& languageName,
+std::optional<MyWord> readNewMyWord(const std::string& id, const LanguageNames& names,
                                     std::istream& in, std::ostream& out) {
     MyWord word;
     word.id = id;
     for (int choice = 1; choice <= 5; ++choice) {
-        const std::optional<std::string> value = readField(fieldSpec(choice, languageName), in, out);
+        const std::optional<std::string> value = readField(fieldSpec(choice, names), in, out);
         if (!value) return std::nullopt;
         *fieldOf(word, choice) = *value;
     }
     return word;
 }
 
-FieldEdit editMyWordField(MyWord& word, int choice, const std::string& languageName,
+FieldEdit editMyWordField(MyWord& word, int choice, const LanguageNames& names,
                           std::istream& in, std::ostream& out) {
     std::string* field = fieldOf(word, choice);
     if (field == nullptr) {
@@ -78,7 +78,7 @@ FieldEdit editMyWordField(MyWord& word, int choice, const std::string& languageN
         return FieldEdit::InvalidChoice;
     }
     out << "Current: " << (field->empty() ? "(empty)" : *field) << "\n";
-    const std::optional<std::string> value = readField(fieldSpec(choice, languageName), in, out);
+    const std::optional<std::string> value = readField(fieldSpec(choice, names), in, out);
     if (!value) return FieldEdit::Cancelled;
     *field = *value;
     out << "[Info] Updated.\n";

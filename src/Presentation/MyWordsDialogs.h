@@ -12,8 +12,14 @@
 // Every field is trimmed; tabs are rejected; both words are required.
 // At end of input the dialog is cancelled and nothing is changed.
 
-// Asks for all fields of a new word with the given ID. `languageName` is e.g. "Spanish".
-std::optional<MyWord> readNewMyWord(const std::string& id, const std::string& languageName,
+// Display names of the two languages, e.g. {"Spanish", "German"}.
+struct LanguageNames {
+    std::string target;
+    std::string native;
+};
+
+// Asks for all fields of a new word with the given ID.
+std::optional<MyWord> readNewMyWord(const std::string& id, const LanguageNames& names,
                                     std::istream& in, std::ostream& out);
 
 enum class FieldEdit {
@@ -22,8 +28,8 @@ enum class FieldEdit {
     Cancelled,      // input ended, nothing changed
 };
 
-// Edits field `choice`: 1 foreign word, 2 German word, 3 hint, 4 foreign example, 5 German example.
-FieldEdit editMyWordField(MyWord& word, int choice, const std::string& languageName,
+// Edits field `choice`: 1 target word, 2 native word, 3 hint, 4 target example, 5 native example.
+FieldEdit editMyWordField(MyWord& word, int choice, const LanguageNames& names,
                           std::istream& in, std::ostream& out);
 
 // Asks until the answer is y/yes or n/no (any case). Returns nothing at end of input.

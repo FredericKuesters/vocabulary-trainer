@@ -13,10 +13,11 @@
 // The progress files are shared with Level Mode; entries of other IDs are kept when saving.
 
 struct MyWordsData {
-    std::string language;          // foreign language code, e.g. "es"
+    std::string targetLanguage;    // e.g. "es"
+    std::string nativeLanguage;    // e.g. "de"
     std::vector<MyWord> words;
-    ProgressMap targetToNative;   // progress/es_de.tsv
-    ProgressMap nativeToTarget;   // progress/de_es.tsv
+    ProgressMap targetToNative;    // progress/<target>_<native>.tsv
+    ProgressMap nativeToTarget;    // progress/<native>_<target>.tsv
 
     ProgressMap& progressFor(Direction direction);
     const ProgressMap& progressFor(Direction direction) const;
@@ -28,7 +29,7 @@ struct MyWordsLoad {
     std::vector<std::string> errors;
 };
 
-MyWordsLoad loadMyWordsData(const std::filesystem::path& root, const std::string& language);
+MyWordsLoad loadMyWordsData(const std::filesystem::path& root, const std::string& target, const std::string& native);
 
 bool saveMyWordsList(const std::filesystem::path& root, const MyWordsData& data);
 bool saveMyWordsProgress(const std::filesystem::path& root, const MyWordsData& data, Direction direction);

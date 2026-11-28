@@ -2,6 +2,7 @@
 
 #include "Presentation/ConsoleInput.h"
 #include "Presentation/MyWordsMenu.h"
+#include "Storage/LanguageProfileFile.h"
 
 #include <algorithm>
 #include <cctype>
@@ -15,8 +16,8 @@ std::string upper(std::string text) {
 
 void showMainMenu(const AppSession& session, std::ostream& out) {
     out << "\n--- Main menu ---\n";
-    out << "Language: " << languageDisplayName(session.language)
-        << "   Direction: " << directionLabel(session.language, session.direction) << "\n\n";
+    out << "Language: " << session.target().name << " (" << upper(session.targetLanguage) << ")"
+        << "   Direction: " << directionLabel(session, session.direction) << "\n\n";
     out << "1. My Words\n";
     out << "2. Switch direction\n";
     out << "3. Quit\n";
@@ -25,26 +26,44 @@ void showMainMenu(const AppSession& session, std::ostream& out) {
 
 void switchDirection(AppSession& session, std::ostream& out) {
     session.direction = session.direction == Direction::TargetToNative ? Direction::NativeToTarget
-                                                                         : Direction::TargetToNative;
-    out << "[Info] Direction is now " << directionLabel(session.language, session.direction) << ".\n";
+                                                                       : Direction::TargetToNative;
+    out << "[Info] Direction is now " << directionLabel(session, session.direction) << ".\n";
 }
 
 } // namespace
 
-std::string languageDisplayName(const std::string& code) {
-    if (code == "es") return "Spanish";
-    if (code == "de") return "German";
-    return code;
+SessionStart startSession(const std::filesystem::path& root, const std::string& nativeLanguage) {
+    SessionStart start;
+    const std::filesystem::path dataRoot = root / "data";
+    const ProfileLoadResult native = loadLanguageProfile(dataRoot, nativeLanguage);
+    if (!native.ok) {
+        start.errors.push_back("Native language profile cannot be loaded: " + native.error);
+        return start;
+    }
+    TargetLanguagesLoad targets = loadTargetLanguages(dataRoot, nativeLanguage);
+    start.warnings = targets.errors;
+    if (targets.profiles.empty()) {
+        start.errors.push_back("No target language found. Expected " + (dataRoot / "<code>" / "language.tsv").string());
+        return start;
+    }
+
+    AppSession& session = start.session;
+    session.root = root;
+    session.nativeLanguage = nativeLanguage;
+    session.profiles.emplace(nativeLanguage, native.profile);
+    for (LanguageProfile& profile : targets.profiles) {
+        session.targets.push_back(profile.code);
+        session.profiles.emplace(profile.code, std::move(profile));
+    }
+    session.targetLanguage = session.targets.front();
+    start.ok = true;
+    return start;
 }
 
-AnswerLanguage foreignAnswerLanguage(const std::string& code) {
-    (void)code;  // only "es" exists so far
-    return AnswerLanguage::Spanish;
-}
-
-std::string directionLabel(const std::string& language, Direction direction) {
-    const std::string foreign = upper(language);
-    return direction == Direction::TargetToNative ? foreign + " -> DE" : "DE -> " + foreign;
+std::string directionLabel(const AppSession& session, Direction direction) {
+    const std::string target = upper(session.targetLanguage);
+    const std::string native = upper(session.nativeLanguage);
+    return direction == Direction::TargetToNative ? target + " -> " + native : native + " -> " + target;
 }
 
 void runApp(AppSession& session, std::istream& in, std::ostream& out) {

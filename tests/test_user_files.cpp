@@ -59,23 +59,25 @@ void testInvalidProgressIsReported() {
 const std::string kHeader = "id\tes_word\tde_word\thint\tes_example\tde_example\n";
 
 void testMyWordsHeaderAndPath() {
-    CHECK(myWordsHeader("es") ==
+    CHECK(myWordsHeader("es", "de") ==
           std::vector<std::string>({"id", "es_word", "de_word", "hint", "es_example", "de_example"}));
-    CHECK(myWordsFilePath("/root", "es") == std::filesystem::path("/root/user/my_words_es.tsv"));
+    CHECK(myWordsHeader("xx", "de") ==
+          std::vector<std::string>({"id", "xx_word", "de_word", "hint", "xx_example", "de_example"}));
+    CHECK(myWordsFilePath("/root", "es", "de") == std::filesystem::path("/root/user/my_words_es_de.tsv"));
 }
 
 void testMyWordsRoundTrip() {
     test_support::TempDir root;
-    const auto path = myWordsFilePath(root.path(), "es");
-    CHECK(loadMyWordsFile(path, "es").ok);
-    CHECK(loadMyWordsFile(path, "es").words.empty());
+    const auto path = myWordsFilePath(root.path(), "es", "de");
+    CHECK(loadMyWordsFile(path, "es", "de").ok);
+    CHECK(loadMyWordsFile(path, "es", "de").words.empty());
 
     const std::vector<MyWord> words = {
         {"custom_0001", "el perro", "der Hund", "Haustier", "El perro duerme.", "Der Hund schläft."},
         {"custom_0003", "el coche | el carro", "das Auto | der Wagen", "", "", ""},
     };
-    CHECK(saveMyWordsFile(path, "es", words));
-    const MyWordsLoadResult loaded = loadMyWordsFile(path, "es");
+    CHECK(saveMyWordsFile(path, "es", "de", words));
+    const MyWordsLoadResult loaded = loadMyWordsFile(path, "es", "de");
     CHECK(loaded.ok);
     CHECK_EQ(loaded.words.size(), 2u);
     CHECK_EQ(loaded.words.at(1).nativeWord, std::string("das Auto | der Wagen"));
@@ -84,14 +86,14 @@ void testMyWordsRoundTrip() {
 
 void testSaveRejectsTabsInWords() {
     test_support::TempDir root;
-    const auto path = myWordsFilePath(root.path(), "es");
-    CHECK(!saveMyWordsFile(path, "es", {{"custom_0001", "el\tperro", "der Hund", "", "", ""}}));
+    const auto path = myWordsFilePath(root.path(), "es", "de");
+    CHECK(!saveMyWordsFile(path, "es", "de", {{"custom_0001", "el\tperro", "der Hund", "", "", ""}}));
     CHECK(!std::filesystem::exists(path));
 }
 
 void testInvalidMyWordsAreReported() {
     test_support::TempDir root;
-    const auto path = myWordsFilePath(root.path(), "es");
+    const auto path = myWordsFilePath(root.path(), "es", "de");
     const std::vector<std::string> bodies = {
         "food_0001\tel pan\tdas Brot\t\t\t\n",                                   // not a custom id
         "custom_0001\tel pan\tdas Brot\t\t\t\ncustom_0001\tel vino\tder Wein\t\t\t\n",  // duplicate
@@ -101,12 +103,12 @@ void testInvalidMyWordsAreReported() {
     };
     for (const std::string& body : bodies) {
         writeRaw(path, kHeader + body);
-        const MyWordsLoadResult result = loadMyWordsFile(path, "es");
+        const MyWordsLoadResult result = loadMyWordsFile(path, "es", "de");
         CHECK(!result.ok);
         CHECK(result.words.empty());
     }
     writeRaw(path, "id\tfr_word\tde_word\thint\tfr_example\tde_example\n");
-    CHECK(!loadMyWordsFile(path, "es").ok);  // header of another language
+    CHECK(!loadMyWordsFile(path, "es", "de").ok);  // header of another language
 }
 
 } // namespace
