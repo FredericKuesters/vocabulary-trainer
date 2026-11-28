@@ -15,6 +15,7 @@
 - German master list first, then translations. All languages share the same term IDs (e.g. `food_0012`).
 - Layout: `data/<lang>/<level>/<NN_topic>.tsv`. Level and chapter come from the path.
 - Columns (tab-separated, first line is the header): `id`, `word`, `hint`, `example_sentence`. Multiple valid answers in `word` are separated by ` | `. Hints are written in German (the learner's language). Empty files are not chapters.
+- **Hint rule:** A hint must never reveal the answer. It contains neither the answer word nor any form of it (plural, article + word, word stem). Grammar notes such as "feminin" or "unregelmäßige Mehrzahl" are allowed. `tools/validate_data.py` checks at least that the hint does not contain the answer word (without article, ignoring case).
 - `data/` is licensed CC BY 4.0, code is MIT. `progress/` and `user/` are gitignored.
 - Progress per direction: `progress/es_de.tsv`, `progress/de_es.tsv` (`id`, `box`). Boxes 0-6: new = 0; correct +1 (max 6); wrong → 1, but 0 stays 0. Percent = sum of boxes / (words × 6).
 - My Words: `user/my_words_<lang>.tsv` with `id`, `<lang>_word`, `de_word`, `hint`, `<lang>_example`, `de_example`; IDs `custom_0001…`. Only this list is editable in the program; `data/` is read-only.
