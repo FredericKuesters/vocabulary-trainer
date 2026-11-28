@@ -10,7 +10,7 @@ transport_0008	das Flugzeug		fliegt mit Passagieren durch die Luft	Das Flugzeug 
 transport_0009	der Flughafen		Ort zum Starten und Landen in der Luft	Wir fahren zum Flughafen.
 transport_0010	die Haltestelle		hier steigt man in den Bus ein	Die Haltestelle ist vor dem Haus.
 transport_0011	das Ticket | die Fahrkarte		Papier für Bus oder Zug, das man kauft	Ich kaufe ein Ticket am Automaten.
-transport_0012	fahren		sich mit Auto, Bus oder Zug bewegen	Ich fahre nach Hamburg.
+transport_0012	fahren	mit Verkehrsmittel	sich mit Bus, Zug oder als Mitfahrer bewegen	Ich fahre nach Hamburg.
 transport_0013	fliegen		durch die Luft reisen	Im Sommer fliegen wir nach Spanien.
 transport_0014	einsteigen		in den Bus oder Zug hineingehen	Bitte schnell einsteigen!
 transport_0015	aussteigen		den Bus oder Zug verlassen	Wir steigen am Bahnhof aus.
@@ -24,3 +24,4 @@ transport_0022	der Urlaub		freie Tage ohne Arbeit	Im August habe ich Urlaub.
 transport_0023	das Gleis		hier hält der Zug am Bahnhof	Der Zug fährt von Gleis drei.
 transport_0024	der Verkehr		alle Autos, Busse und Räder auf der Straße	Am Morgen ist viel Verkehr.
 transport_0025	die Verspätung		der Zug kommt später als geplant	Der Bus hat zehn Minuten Verspätung.
+transport_0026	fahren	selbst am Steuer	ein Auto lenken	Mein Bruder fährt sehr gut Auto.
