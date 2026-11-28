@@ -129,6 +129,23 @@ class IdTests(ValidatorTestCase):
                           "family_0001\tder Vater\t\tmännliches Elternteil\tSatz.")
         self.assertError(self.data.validate(), "duplicate id family_0001")
 
+    def test_numbers_continue_per_topic_across_levels(self) -> None:
+        self.data.chapter("de", "05_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
+        self.data.chapter("de", "05_family.tsv", "family_0002\tdie Nichte\t\tTochter von Bruder oder Schwester\tSatz.",
+                          level="A2")
+        self.assertClean(self.data.validate())
+
+    def test_ids_are_unique_across_levels(self) -> None:
+        self.data.chapter("de", "05_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
+        self.data.chapter("de", "05_family.tsv", "family_0001\tdie Nichte\t\tTochter von Bruder oder Schwester\tSatz.",
+                          level="A2")
+        self.assertError(self.data.validate(), "duplicate id family_0001")
+
+    def test_topic_only_once_per_level(self) -> None:
+        self.data.chapter("de", "03_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
+        self.data.chapter("de", "07_family.tsv", "family_0002\tder Vater\t\tmännliches Elternteil\tSatz.")
+        self.assertError(self.data.validate(), "topic 'family' already used by 03_family.tsv in A1")
+
     def test_translation_ids_must_match_master(self) -> None:
         self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
         self.data.chapter("de", "02_food.tsv", "food_0001\tdas Brot\t\tGebäck aus Mehl\tSatz.")

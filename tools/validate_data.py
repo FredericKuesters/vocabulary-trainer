@@ -9,7 +9,8 @@ Checks
   files        data/<lang>/<level>/<NN_topic>.tsv: CEFR level folder, file name pattern,
                exact header (id, word, context, hint, example_sentence), field count,
                no empty field except the optional context, no empty file
-  ids          <topic>_<NNNN> matching the file's topic, unique per language
+  ids          <topic>_<NNNN> matching the file's topic, unique per language across all levels;
+               each topic at most once per level
   master       every ID of a target language exists in the native language, in the same
                level and chapter file; native IDs without translation are warnings
   duplicates   native language: the same word twice is a meaning pair and needs a different,
@@ -195,11 +196,17 @@ def load_entries(data: Path, code: str, report: Report) -> list[Entry]:
         if level_folder.name not in CEFR_LEVELS:
             report.error(f"{level_folder}: unknown level folder (expected one of {', '.join(CEFR_LEVELS)})")
             continue
+        topics: dict[str, str] = {}
         for path in sorted(level_folder.iterdir()):
             if path.suffix != ".tsv":
                 report.warning(f"{path}: ignored (not a .tsv file)")
                 continue
             topic = check_chapter_file(path, report)
+            if topic is not None and topic in topics:
+                report.error(f"{path}: topic '{topic}' already used by {topics[topic]} in {level_folder.name}"
+                             " (one file per topic and level)")
+            elif topic is not None:
+                topics[topic] = path.name
             rows = read_tsv(path, WORD_LIST_HEADER, report)
             if topic is None or rows is None:
                 continue
