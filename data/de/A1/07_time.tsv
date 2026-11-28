@@ -4,14 +4,14 @@ time_0002	die Uhr		Gerät, das die Zeit zeigt	Die Uhr an der Wand ist kaputt.
 time_0003	die Stunde		sechzig Minuten	Der Film dauert zwei Stunden.
 time_0004	die Minute		sechzig Sekunden	Ich bin in fünf Minuten da.
 time_0005	die Sekunde		sehr kurzer Zeitabschnitt	Warte eine Sekunde!
-time_0006	der Morgen		Tageszeit nach dem Aufstehen	Am Morgen trinke ich Kaffee.
+time_0006	der Morgen	Tageszeit	Tageszeit nach dem Aufstehen	Am Morgen trinke ich Kaffee.
 time_0007	der Vormittag		Zeit zwischen Frühstück und zwölf Uhr	Am Vormittag habe ich einen Kurs.
 time_0008	der Mittag		zwölf Uhr am Tag	Zu Mittag essen wir zusammen.
 time_0009	der Nachmittag		Zeit zwischen zwölf Uhr und dem Abend	Am Nachmittag gehe ich spazieren.
 time_0010	der Abend		Tageszeit vor der Nacht	Am Abend sehe ich fern.
 time_0011	die Nacht		dunkle Zeit, in der man schläft	In der Nacht ist es ruhig.
 time_0012	heute		an diesem Tag	Heute ist Montag.
-time_0013	morgen		am Tag nach heute	Morgen fahre ich nach Berlin.
+time_0013	morgen	am nächsten Tag	am Tag nach heute	Morgen fahre ich nach Berlin.
 time_0014	gestern		am Tag vor heute	Gestern war ich im Kino.
 time_0015	jetzt		in diesem Moment	Ich habe jetzt Pause.
 time_0016	früh		am Anfang des Tages; nicht spät	Ich stehe früh auf.

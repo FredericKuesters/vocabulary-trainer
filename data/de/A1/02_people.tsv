@@ -2,9 +2,9 @@ id	word	context	hint	example_sentence
 people_0001	ich		die eigene Person (1. Person Singular)	Ich komme aus Spanien.
 people_0002	du		vertraute Anrede für eine Person	Kommst du heute mit?
 people_0003	er		Pronomen für eine männliche Person	Er wohnt in Köln.
-people_0004	sie		Pronomen für eine weibliche Person	Sie ist meine Schwester.
+people_0004	sie	weiblich	Pronomen für eine weibliche Person	Sie ist meine Schwester.
 people_0005	wir		eine Gruppe, zu der man selbst gehört	Wir lernen zusammen Deutsch.
-people_0006	Sie		höfliche Anrede für fremde Erwachsene	Woher kommen Sie?
+people_0006	Sie	höflich	höfliche Anrede für fremde Erwachsene	Woher kommen Sie?
 people_0007	der Mensch		Lebewesen wie du und ich	Jeder Mensch braucht Freunde.
 people_0008	der Mann		erwachsene männliche Person	Der Mann dort ist mein Lehrer.
 people_0009	die Frau		erwachsene weibliche Person	Die Frau am Fenster liest ein Buch.

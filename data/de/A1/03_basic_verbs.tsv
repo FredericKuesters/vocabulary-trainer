@@ -1,6 +1,6 @@
 id	word	context	hint	example_sentence
-basic_verbs_0001	sein		dauerhaft: Eigenschaft, Herkunft, Beruf	Ich bin Lehrerin.
-basic_verbs_0002	sein		vorübergehend: Zustand oder Ort	Ich bin heute müde.
+basic_verbs_0001	sein	dauerhaft	Eigenschaft, Herkunft, Beruf	Ich bin Lehrerin.
+basic_verbs_0002	sein	vorübergehend	Zustand oder Ort	Ich bin heute müde.
 basic_verbs_0003	haben		etwas besitzen	Ich habe ein Fahrrad.
 basic_verbs_0004	heißen		einen bestimmten Namen tragen	Ich heiße Lena.
 basic_verbs_0005	kommen		sich hierher bewegen; auch: Herkunft angeben	Ich komme aus Italien.
