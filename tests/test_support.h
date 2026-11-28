@@ -4,9 +4,34 @@
 #ifndef VOCABULARY_TRAINER_TEST_SUPPORT_H
 #define VOCABULARY_TRAINER_TEST_SUPPORT_H
 
+#include <filesystem>
 #include <iostream>
+#include <random>
+#include <string>
 
 namespace test_support {
+
+// Creates a unique temporary directory and deletes it (with all contents) on destruction.
+class TempDir {
+public:
+    TempDir() {
+        std::random_device rd;
+        path_ = std::filesystem::temp_directory_path() /
+                ("vokabel_trainer_test_" + std::to_string(rd()) + std::to_string(rd()));
+        std::filesystem::create_directories(path_);
+    }
+    ~TempDir() {
+        std::error_code ignored;
+        std::filesystem::remove_all(path_, ignored);
+    }
+    TempDir(const TempDir&) = delete;
+    TempDir& operator=(const TempDir&) = delete;
+
+    const std::filesystem::path& path() const { return path_; }
+
+private:
+    std::filesystem::path path_;
+};
 
 inline int& failures() {
     static int count = 0;
