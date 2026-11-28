@@ -13,7 +13,8 @@ add_library(trainer_core STATIC
         src/Engine/Progress.cpp
         src/Engine/StudyItem.cpp
         src/Engine/Utf8Text.cpp
-        src/Storage/LegacyCardFile.cpp)
+        src/Storage/LegacyCardFile.cpp
+        src/Storage/TsvFile.cpp)
 target_include_directories(trainer_core PUBLIC src)
 
 # Stream-based console input and dialogs (testable without a terminal).
