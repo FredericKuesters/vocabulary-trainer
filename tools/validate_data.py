@@ -231,7 +231,15 @@ def without_article(text: str, profile: Profile) -> str:
 
 
 def answer_core(word: str, profile: Profile) -> str:
+    """The word without its article, for the hint check."""
     return without_article(normalize(word, profile), profile)
+
+
+def comparison_key(word: str, profile: Profile) -> str:
+    """When two words count as the same question or answer: like the program, the article is only
+    ignored if the profile says answer_article optional."""
+    text = normalize(word, profile)
+    return without_article(text, profile) if profile.article_optional else text
 
 
 def tokens(text: str) -> list[str]:
@@ -270,7 +278,7 @@ def duplicate_groups(entries: list[Entry], profile: Profile, report: Report) -> 
     display: dict[str, str] = {}
     for entry in entries:
         for alternative in alternatives(entry.word):
-            key = answer_core(alternative, profile)
+            key = comparison_key(alternative, profile)
             group = groups.setdefault(display.setdefault(key, alternative), [])
             if entry in group:
                 report.error(f"{profile.code}/{entry.where}: '{alternative}' appears twice in {entry.id}")

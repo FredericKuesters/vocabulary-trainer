@@ -190,6 +190,16 @@ class DuplicateWordTests(ValidatorTestCase):
         self.assertClean(report)
         self.assertTrue(any("collision 'el tiempo': weather_0001, weather_0002" in n for n in report.notes))
 
+    def test_required_article_keeps_words_apart(self) -> None:
+        # Spanish requires the article: "la tarde" and "tarde" are different questions, no collision.
+        self.data.chapter("de", "01_time.tsv", "time_0001\tder Nachmittag\t\tZeit nach dem Mittag\tSatz.",
+                          "time_0002\tspät\t\tnach der richtigen Zeit\tSatz.")
+        self.data.chapter("es", "01_time.tsv", "time_0001\tla tarde\t\tfeminin\tFrase.",
+                          "time_0002\ttarde\t\tAdverb\tFrase.")
+        report = self.data.validate()
+        self.assertClean(report)
+        self.assertFalse(any("collision" in n for n in report.notes), report.notes)
+
     def test_target_language_has_no_context(self) -> None:
         self.data.chapter("de", "01_weather.tsv", "weather_0001\tdas Wetter\t\tSonne oder Regen\tSatz.")
         self.data.chapter("es", "01_weather.tsv", "weather_0001\tel tiempo\tclima\tmaskulin\tFrase.")
