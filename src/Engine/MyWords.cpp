@@ -41,6 +41,41 @@ std::optional<std::size_t> findMyWord(const std::vector<MyWord>& words, const st
     return std::nullopt;
 }
 
+std::vector<std::string> myWordIds(const std::vector<MyWord>& words) {
+    std::vector<std::string> ids;
+    ids.reserve(words.size());
+    for (const MyWord& word : words) {
+        ids.push_back(word.id);
+    }
+    return ids;
+}
+
+std::vector<std::size_t> myWordsInBox(const std::vector<MyWord>& words, const ProgressMap& progress, int box) {
+    std::vector<std::size_t> positions;
+    for (std::size_t i = 0; i < words.size(); ++i) {
+        if (boxOf(progress, words[i].id) == box) {
+            positions.push_back(i);
+        }
+    }
+    return positions;
+}
+
+std::vector<std::size_t> searchMyWords(const std::vector<MyWord>& words, const std::string& term) {
+    std::vector<std::size_t> positions;
+    for (std::size_t i = 0; i < words.size(); ++i) {
+        const bool inForeign = words[i].foreignWord.find(term) != std::string::npos;
+        const bool inGerman = words[i].germanWord.find(term) != std::string::npos;
+        if (inForeign || inGerman) {
+            positions.push_back(i);
+        }
+    }
+    return positions;
+}
+
+void shufflePositions(std::vector<std::size_t>& positions, std::mt19937& random) {
+    std::shuffle(positions.begin(), positions.end(), random);
+}
+
 bool removeMyWord(std::vector<MyWord>& words, const std::string& id) {
     const std::optional<std::size_t> position = findMyWord(words, id);
     if (!position) {

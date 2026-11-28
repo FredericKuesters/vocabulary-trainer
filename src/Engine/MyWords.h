@@ -3,8 +3,11 @@
 
 #include <cstddef>
 #include <optional>
+#include <random>
 #include <string>
 #include <vector>
+
+#include "Engine/Progress.h"
 
 // "My Words": the user's own word pairs. Pure logic, no I/O.
 
@@ -30,5 +33,18 @@ std::optional<std::size_t> findMyWord(const std::vector<MyWord>& words, const st
 
 // Removes the word with `id`. Returns false if there is none.
 bool removeMyWord(std::vector<MyWord>& words, const std::string& id);
+
+// IDs of all words, in list order.
+std::vector<std::string> myWordIds(const std::vector<MyWord>& words);
+
+// Positions of the words whose box (in `progress`) equals `box`.
+std::vector<std::size_t> myWordsInBox(const std::vector<MyWord>& words, const ProgressMap& progress, int box);
+
+// Positions of the words whose foreign or German word contains `term` (case-sensitive substring).
+// An empty term matches every word.
+std::vector<std::size_t> searchMyWords(const std::vector<MyWord>& words, const std::string& term);
+
+// Shuffles positions into random order (for quizzes).
+void shufflePositions(std::vector<std::size_t>& positions, std::mt19937& random);
 
 #endif // VOCABULARY_TRAINER_ENGINE_MYWORDS_H

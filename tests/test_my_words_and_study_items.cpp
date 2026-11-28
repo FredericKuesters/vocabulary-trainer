@@ -3,6 +3,8 @@
 #include "Engine/StudyItem.h"
 #include "test_support.h"
 
+#include <algorithm>
+
 namespace {
 
 MyWord myWord(const std::string& id) {
@@ -33,6 +35,38 @@ void testFindAndRemoveMyWord() {
     CHECK(!removeMyWord(words, "custom_0001"));
     CHECK_EQ(words.size(), 1u);
     CHECK_EQ(words[0].id, std::string("custom_0002"));
+}
+
+void testMyWordIdsAndBoxes() {
+    const std::vector<MyWord> words = {myWord("custom_0001"), myWord("custom_0002"), myWord("custom_0003")};
+    CHECK(myWordIds(words) == std::vector<std::string>({"custom_0001", "custom_0002", "custom_0003"}));
+    CHECK(myWordIds({}).empty());
+
+    const ProgressMap progress = {{"custom_0002", 3}, {"custom_0003", 9}};
+    CHECK(myWordsInBox(words, progress, 0) == std::vector<std::size_t>({0}));  // no entry = box 0
+    CHECK(myWordsInBox(words, progress, 3) == std::vector<std::size_t>({1}));
+    CHECK(myWordsInBox(words, progress, 6) == std::vector<std::size_t>({2}));  // 9 is clamped to 6
+    CHECK(myWordsInBox(words, progress, 1).empty());
+}
+
+void testSearchMyWords() {
+    std::vector<MyWord> words = {myWord("custom_0001"), myWord("custom_0002")};
+    words[1].foreignWord = "el gato";
+    words[1].germanWord = "die Katze";
+    CHECK(searchMyWords(words, "perro") == std::vector<std::size_t>({0}));
+    CHECK(searchMyWords(words, "Katze") == std::vector<std::size_t>({1}));
+    CHECK(searchMyWords(words, "el ") == std::vector<std::size_t>({0, 1}));
+    CHECK(searchMyWords(words, "").size() == 2u);
+    CHECK(searchMyWords(words, "Maus").empty());
+}
+
+void testShufflePositionsKeepsAll() {
+    std::vector<std::size_t> positions = {0, 1, 2, 3, 4, 5, 6, 7};
+    std::mt19937 random(7);
+    shufflePositions(positions, random);
+    std::vector<std::size_t> sorted = positions;
+    std::sort(sorted.begin(), sorted.end());
+    CHECK(sorted == std::vector<std::size_t>({0, 1, 2, 3, 4, 5, 6, 7}));
 }
 
 void testDirectionKey() {
@@ -80,6 +114,9 @@ int main() {
     testCustomIdNumber();
     testNextCustomId();
     testFindAndRemoveMyWord();
+    testMyWordIdsAndBoxes();
+    testSearchMyWords();
+    testShufflePositionsKeepsAll();
     testDirectionKey();
     testStudyItemFromMyWordBothDirections();
     testStudyItemFromTermsUsesHintOfAnswerLanguage();
