@@ -20,7 +20,8 @@ void showMainMenu(const AppSession& session, std::ostream& out) {
         << "   Direction: " << directionLabel(session, session.direction) << "\n\n";
     out << "1. My Words\n";
     out << "2. Switch direction\n";
-    out << "3. Quit\n";
+    out << "3. Switch language\n";
+    out << "4. Quit\n";
     out << "Your choice: ";
 }
 
@@ -28,6 +29,32 @@ void switchDirection(AppSession& session, std::ostream& out) {
     session.direction = session.direction == Direction::TargetToNative ? Direction::NativeToTarget
                                                                        : Direction::TargetToNative;
     out << "[Info] Direction is now " << directionLabel(session, session.direction) << ".\n";
+}
+
+void showTargetLanguages(const AppSession& session, std::ostream& out) {
+    out << "\n--- Languages ---\n";
+    for (std::size_t i = 0; i < session.targets.size(); ++i) {
+        const std::string& code = session.targets[i];
+        out << i + 1 << ". " << session.profiles.at(code).name << " (" << code << ")"
+            << (code == session.targetLanguage ? "  <- current" : "") << "\n";
+    }
+    out << "Choose a language (0 to cancel): ";
+}
+
+void switchLanguage(AppSession& session, std::istream& in, std::ostream& out) {
+    if (session.targets.size() == 1) {
+        out << "[Info] Only one target language is available (" << session.target().name << ").\n";
+        return;
+    }
+    showTargetLanguages(session, out);
+    const int choice = readMenuNumber(in, out);
+    if (choice == kInputClosed || choice == 0) return;
+    if (static_cast<std::size_t>(choice) > session.targets.size()) {
+        out << "[Error] Invalid choice!\n";
+        return;
+    }
+    session.targetLanguage = session.targets[choice - 1];
+    out << "[Info] Language is now " << session.target().name << ".\n";
 }
 
 } // namespace
@@ -72,7 +99,8 @@ void runApp(AppSession& session, std::istream& in, std::ostream& out) {
         switch (readMenuNumber(in, out)) {
             case 1: runMyWordsMenu(session, in, out); break;
             case 2: switchDirection(session, out); break;
-            case 3:
+            case 3: switchLanguage(session, in, out); break;
+            case 4:
             case kInputClosed: out << "[Info] Goodbye!\n"; return;
             default: out << "[Error] Invalid choice! Please try again.\n"; break;
         }

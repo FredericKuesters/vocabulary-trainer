@@ -45,7 +45,7 @@ void testEndOfInputQuits() {
 
 void testAddWordCreatesUserFile() {
     test_support::TempDir root;
-    const std::string out = runSession(root.path(), kAddPerro + "3\n");
+    const std::string out = runSession(root.path(), kAddPerro + "4\n");
     CHECK(contains(out, "[Success] Word added (custom_0001)."));
     const MyWordsLoad load = loadSpanish(root.path());
     CHECK(load.ok);
@@ -58,7 +58,7 @@ void testLearnBothDirectionsHasSeparateProgress() {
     test_support::TempDir root;
     // ES -> DE: box 0, answer without article -> box 1
     // switch direction (2), DE -> ES: box 0, answer without article -> wrong, stays 0
-    const std::string input = kAddPerro + "1\n1\n0\nHund\n5\n2\n1\n1\n0\nperro\n5\n3\n";
+    const std::string input = kAddPerro + "1\n1\n0\nHund\n5\n2\n1\n1\n0\nperro\n5\n4\n";
     const std::string out = runSession(root.path(), input);
     CHECK(contains(out, "You knew 1 of 1 words."));
     CHECK(contains(out, "You knew 0 of 1 words."));
@@ -72,7 +72,7 @@ void testLearnBothDirectionsHasSeparateProgress() {
 
 void testAccentMistakeIsReported() {
     test_support::TempDir root;
-    const std::string input = "1\n2\nel café\nder Kaffee\n\n\n\n5\n2\n1\n1\n0\nel cafe\n5\n3\n";
+    const std::string input = "1\n2\nel café\nder Kaffee\n\n\n\n5\n2\n1\n1\n0\nel cafe\n5\n4\n";
     const std::string out = runSession(root.path(), input);
     CHECK(contains(out, "Almost - check the accents. Correct answer: el café"));
     CHECK(contains(out, "(1 almost - check the accents)"));
@@ -80,7 +80,7 @@ void testAccentMistakeIsReported() {
 
 void testInvalidBoxAndEmptyBox() {
     test_support::TempDir root;
-    const std::string out = runSession(root.path(), kAddPerro + "1\n1\n9\n1\n4\n5\n3\n");
+    const std::string out = runSession(root.path(), kAddPerro + "1\n1\n9\n1\n4\n5\n4\n");
     CHECK(contains(out, "[Error] Please choose a box from 0 to 6."));
     CHECK(contains(out, "[Info] Box 4 is empty."));
 }
@@ -88,7 +88,7 @@ void testInvalidBoxAndEmptyBox() {
 void testEditWordSavesField() {
     test_support::TempDir root;
     // My Words: 3 edit, search "perro", pick 1, field 3 (hint), new value, 6 back
-    const std::string input = kAddPerro + "1\n3\nperro\n1\n3\nTier, bellt\n6\n5\n3\n";
+    const std::string input = kAddPerro + "1\n3\nperro\n1\n3\nTier, bellt\n6\n5\n4\n";
     runSession(root.path(), input);
     const MyWordsLoad load = loadSpanish(root.path());
     CHECK_EQ(load.data.words.at(0).hint, std::string("Tier, bellt"));
@@ -98,13 +98,13 @@ void testDeleteNeedsConfirmationAndRemovesProgress() {
     test_support::TempDir root;
     // learn once so both progress files exist
     const std::string learnBoth = "1\n1\n0\nHund\n5\n2\n1\n1\n0\nel perro\n5\n";
-    runSession(root.path(), kAddPerro + learnBoth + "3\n");
+    runSession(root.path(), kAddPerro + learnBoth + "4\n");
 
-    const std::string answerNo = "1\n4\n\n1\nn\n5\n3\n";
+    const std::string answerNo = "1\n4\n\n1\nn\n5\n4\n";
     CHECK(contains(runSession(root.path(), answerNo), "[Info] Nothing deleted."));
     CHECK_EQ(loadSpanish(root.path()).data.words.size(), 1u);
 
-    const std::string answerYes = "1\n4\n\n1\ny\n5\n3\n";
+    const std::string answerYes = "1\n4\n\n1\ny\n5\n4\n";
     const std::string out = runSession(root.path(), answerYes);
     CHECK(contains(out, "Delete 'el perro - der Hund'? (y/n)"));
     CHECK(contains(out, "[Success] Word deleted."));
@@ -120,15 +120,15 @@ void testInvalidFileIsNeverOverwritten() {
     std::filesystem::create_directories(path.parent_path());
     std::ofstream(path) << "broken header\n";
 
-    const std::string out = runSession(root.path(), kAddPerro + "3\n");
+    const std::string out = runSession(root.path(), kAddPerro + "4\n");
     CHECK(contains(out, "My Words cannot be opened because a file is invalid"));
     CHECK_EQ(readFile(path), std::string("broken header\n"));
 }
 
 void testIdsContinueAfterRestart() {
     test_support::TempDir root;
-    runSession(root.path(), kAddPerro + "3\n");
-    const std::string out = runSession(root.path(), "1\n2\nel gato\ndie Katze\n\n\n\n5\n3\n");
+    runSession(root.path(), kAddPerro + "4\n");
+    const std::string out = runSession(root.path(), "1\n2\nel gato\ndie Katze\n\n\n\n5\n4\n");
     CHECK(contains(out, "Word added (custom_0002)"));
     CHECK(contains(out, "2 words"));
     CHECK(contains(out, "1 word |"));
@@ -148,16 +148,35 @@ void testStartFailsWithoutProfiles() {
 
 void testMenuTextsComeFromProfiles() {
     test_support::TempDir root;
-    const std::string out = runSession(root.path(), "1\n2\nel perro\nder Hund\n\n\n\n5\n3\n");
+    const std::string out = runSession(root.path(), "1\n2\nel perro\nder Hund\n\n\n\n5\n4\n");
     CHECK(contains(out, "Language: Spanish (ES)   Direction: ES -> DE"));
     CHECK(contains(out, "--- My Words (Spanish - German) ---"));
     CHECK(contains(out, "Spanish word: "));
     CHECK(contains(out, "Hint (German, must not reveal the answer)"));
 }
 
+void testSwitchLanguageWithOneTarget() {
+    test_support::TempDir root;
+    const std::string out = runSession(root.path(), "3\n4\n");
+    CHECK(contains(out, "[Info] Only one target language is available (Spanish)."));
+}
+
+void testSwitchLanguageChoosesOtherTarget() {
+    test_support::TempDir root;
+    test_profiles::installFixtureProfiles(root.path(), {"xx"});
+    const std::string out = runSession(root.path(), "3\n9\n3\n0\n3\n2\n4\n");
+    CHECK(contains(out, "1. Spanish (es)  <- current"));
+    CHECK(contains(out, "2. Testish (xx)"));
+    CHECK(contains(out, "[Error] Invalid choice!"));
+    CHECK(contains(out, "[Info] Language is now Testish."));
+    CHECK(contains(out, "Language: Testish (XX)   Direction: XX -> DE"));
+}
+
 } // namespace
 
 int main() {
+    testSwitchLanguageWithOneTarget();
+    testSwitchLanguageChoosesOtherTarget();
     testStartFailsWithoutProfiles();
     testMenuTextsComeFromProfiles();
     testEndOfInputQuits();
