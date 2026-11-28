@@ -77,3 +77,8 @@ Start with `./build/vocabulary_trainer` (or pass a test folder as argument to ke
 - [ ] `python3 tools/validate_data.py` prints `de: 600 words in 24 chapters`, `0 errors`, and lists the 5 intended meaning splits (sie/Sie, sein, morgen, spielen, der Fisch).
 - [ ] Spot check 2–3 chapters in `data/de/A1/`: words fit A1, hints do not reveal the answer, example sentences are simple and correct German.
 - [ ] Break a file on purpose in a copy (e.g. put the answer word into a hint, duplicate an ID): the validator reports it with file and line and exits with code 1.
+
+## Context column and collisions (before M5)
+- [ ] `python3 tools/validate_data.py` lists 5 "meaning pair" notes with their contexts and 0 errors.
+- [ ] My Words: add `el tiempo – das Wetter` and `el tiempo – die Zeit`, learn ES -> DE box 0, answer `Zeit` for both: both correct, the output says "This card: das Wetter (also accepted: die Zeit)".
+- [ ] In a test copy, give `sein` (basic_verbs_0002) the same context as basic_verbs_0001: the validator reports "needs different contexts".

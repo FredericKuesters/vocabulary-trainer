@@ -23,6 +23,7 @@ This repository acts as an educational project to understand complex state behav
   * German (`answer_article optional`, spellings `ä=ae …`): the article may be left out, `ae/oe/ue/ss` count as `ä/ö/ü/ß`.
   * Spanish (`answer_article required`, accents `á=a …`): article and accents count; a missing accent is reported as "almost" and counts as wrong.
 * **My Words:** The user's own word list per language pair – learn, add, edit and delete words. Always available, stored privately in `user/` (never committed).
+* **Meaning Pairs and Collisions:** A word with two meanings is asked with a short note, e.g. "sein (dauerhaft)" / "sein (vorübergehend)". If two cards share the same question (el tiempo = das Wetter / die Zeit), every fitting answer counts.
 * **Hints and Examples:** `?` shows a hint that never reveals the answer. Before answering only the example sentence in the question language is shown, the one in the answer language afterwards.
 * **Progress in Percent:** sum of boxes / (number of words × 6), shown per direction.
 * **Planned:** *Level Mode* (CEFR A1–C2 chapters from the project's own word lists, unlocked step by step) and *Blitz Mode* (rapid randomized review).
@@ -64,7 +65,7 @@ python3 tools/validate_data.py          # checks data/, exit code 1 on errors
 | Path | Content | In Git |
 |---|---|---|
 | `data/<lang>/language.tsv` | Language profile (`key`, `value`): `name`, `article`, `answer_article` (required/optional), `spelling` (`ä=ae`), `accent` (`á=a`) | yes (CC BY 4.0) |
-| `data/<lang>/<level>/<NN_topic>.tsv` | Master word lists (`id`, `word`, `hint`, `example_sentence`); level and chapter come from the path | yes (CC BY 4.0) |
+| `data/<lang>/<level>/<NN_topic>.tsv` | Master word lists (`id`, `word`, `context`, `hint`, `example_sentence`; `context` only for meaning pairs); level and chapter come from the path | yes (CC BY 4.0) |
 | `user/my_words_<target>_<native>.tsv` | My Words (`id`, `<target>_word`, `<native>_word`, `hint`, `<target>_example`, `<native>_example`), IDs `custom_0001…` | no |
 | `progress/<from>_<to>.tsv` | Box per word ID and direction (`id`, `box`), e.g. `es_de.tsv`, `de_es.tsv` | no |
 
