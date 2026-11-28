@@ -53,6 +53,7 @@ No visible change in the program yet (the new modules are used by the UI in M3b)
 - [ ] All tests pass in CLion, including `test_answer_check`, `test_progress`, `test_my_words_and_study_items`, `test_tsv_file`, `test_word_list_files`, `test_user_files`.
 
 ## M3b – My Words and new main menu
+*(Menu numbers changed in M3c: "Quit" is now 4; the My Words file is now `user/my_words_es_de.tsv`.)*
 Start with `./build/vocabulary_trainer` (or pass a test folder as argument to keep your real data untouched).
 - [ ] Main menu shows language, direction and the items My Words / Switch direction / Quit; option 2 toggles ES -> DE and DE -> ES.
 - [ ] My Words → Add word: enter Spanish word, German word, hint and two optional examples. An empty word or a tab is rejected; `user/my_words_es.tsv` appears.
@@ -63,3 +64,11 @@ Start with `./build/vocabulary_trainer` (or pass a test folder as argument to ke
 - [ ] Delete word: answer `n` → nothing deleted; answer `y` → word and its progress in both files are gone.
 - [ ] Break the header of `user/my_words_es.tsv` by hand: My Words shows an error and the file stays unchanged.
 - [ ] Restart the program: words and percentages are still there; new IDs continue (custom_0002, ...).
+
+## M3c – Language profiles
+- [ ] Main menu shows `Language: Spanish (ES)` and items My Words / Switch direction / Switch language / Quit.
+- [ ] "Switch language" with only Spanish says "Only one target language is available (Spanish)".
+- [ ] Copy `tests/fixtures/data/xx/language.tsv` to `<test folder>/data/xx/` (plus `data/de` and `data/es` profiles), start the program with that folder: "Switch language" now offers Testish; My Words uses `user/my_words_xx_de.tsv`.
+- [ ] Spanish behaves as before: `Hund` for `der Hund` correct, `perro` without article wrong, `el cafe` almost.
+- [ ] Break `data/es/language.tsv` (e.g. remove the `name` line) in a test folder: the program prints a warning/error and does not offer Spanish.
+- [ ] Remove `data/de/language.tsv` in a test folder: the program stops with "Native language profile cannot be loaded".

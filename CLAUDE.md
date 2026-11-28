@@ -9,6 +9,11 @@
 - **`src/Presentation/`:** User interface only. Uses Engine and Storage through defined interfaces.
 - Engine and Storage build the `trainer_core` library (linked by the app and all tests). Presentation is only part of the app.
 
+## Languages
+- Never wire a language into the code. Code speaks of **native** (language of the master lists, default `de`) and **target**; directions are `TargetToNative` / `NativeToTarget`.
+- Everything language specific comes from `data/<code>/language.tsv` (`name`, `article`, `answer_article`, `spelling`, `accent`). Target languages = folders in `data/` with a profile, except the native one.
+- File names use codes: `progress/<from>_<to>.tsv`, `user/my_words_<target>_<native>.tsv`.
+
 ## Content (word lists)
 - Only our own word lists. Never use, copy or derive content from official lists (Instituto Cervantes, Goethe, Cambridge, DELE, DELF, …).
 - Feature name: **Level Mode (CEFR A1–C2)**. Never name it after an official exam.
@@ -17,8 +22,8 @@
 - Columns (tab-separated, first line is the header): `id`, `word`, `hint`, `example_sentence`. Multiple valid answers in `word` are separated by ` | `. Hints are written in German (the learner's language). Empty files are not chapters.
 - **Hint rule:** A hint must never reveal the answer. It contains neither the answer word nor any form of it (plural, article + word, word stem). Grammar notes such as "feminin" or "unregelmäßige Mehrzahl" are allowed. `tools/validate_data.py` checks at least that the hint does not contain the answer word (without article, ignoring case).
 - `data/` is licensed CC BY 4.0, code is MIT. `progress/` and `user/` are gitignored.
-- Progress per direction: `progress/es_de.tsv`, `progress/de_es.tsv` (`id`, `box`). Boxes 0-6: new = 0; correct +1 (max 6); wrong → 1, but 0 stays 0. Percent = sum of boxes / (words × 6).
-- My Words: `user/my_words_<lang>.tsv` with `id`, `<lang>_word`, `de_word`, `hint`, `<lang>_example`, `de_example`; IDs `custom_0001…`. Only this list is editable in the program; `data/` is read-only.
+- Progress per direction: `progress/<from>_<to>.tsv`, e.g. `es_de.tsv`, `de_es.tsv` (`id`, `box`). Boxes 0-6: new = 0; correct +1 (max 6); wrong → 1, but 0 stays 0. Percent = sum of boxes / (words × 6).
+- My Words: `user/my_words_<target>_<native>.tsv` with `id`, `<target>_word`, `<native>_word`, `hint`, `<target>_example`, `<native>_example`; IDs `custom_0001…`. Only this list is editable in the program; `data/` is read-only.
 - Never overwrite a file that failed to load; report the error instead.
 - The program reads `data/`, `user/` and `progress/` from the project folder (default: the source folder, or the first command line argument). Tests always use a temporary folder.
 - Once `tools/validate_data.py` exists, it must pass before every content commit.

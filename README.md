@@ -16,12 +16,13 @@ This repository acts as an educational project to understand complex state behav
 ## 🚀 Key Features (Current Implementation)
 
 * **Leitner Boxes 0–6:** New words start in box 0. A correct answer moves a word up one box (max. 6), a wrong answer sends it back to box 1 – a word in box 0 stays in box 0.
-* **Two Directions:** Spanish → German and German → Spanish, chosen in the main menu, each with its own progress.
-* **Fair Answer Checking:**
+* **Language Profiles:** No language is wired into the code. Each language has a profile `data/<code>/language.tsv` (name, articles, article rule, accepted spellings, accents). Target languages are detected from the `data/<code>/` folders; the native language of the master lists is German. Spanish ships today.
+* **Two Directions:** target → native (e.g. ES → DE) and native → target, chosen in the main menu, each with its own progress. The target language can be switched in the main menu.
+* **Fair Answer Checking** (rules come from the profile of the answer language):
   * Case and extra spaces never matter; a word may have several valid answers (`das Auto | der Wagen`).
-  * ES → DE: the German article is optional and `ae/oe/ue/ss` count as `ä/ö/ü/ß`.
-  * DE → ES: the Spanish article and accents count; a missing accent is reported as "almost" and counts as wrong.
-* **My Words:** The user's own word list – learn, add, edit and delete words. Always available, stored privately in `user/` (never committed).
+  * German (`answer_article optional`, spellings `ä=ae …`): the article may be left out, `ae/oe/ue/ss` count as `ä/ö/ü/ß`.
+  * Spanish (`answer_article required`, accents `á=a …`): article and accents count; a missing accent is reported as "almost" and counts as wrong.
+* **My Words:** The user's own word list per language pair – learn, add, edit and delete words. Always available, stored privately in `user/` (never committed).
 * **Hints and Examples:** `?` shows a hint that never reveals the answer. Before answering only the example sentence in the question language is shown, the one in the answer language afterwards.
 * **Progress in Percent:** sum of boxes / (number of words × 6), shown per direction.
 * **Planned:** *Level Mode* (CEFR A1–C2 chapters from the project's own word lists, unlocked step by step) and *Blitz Mode* (rapid randomized review).
@@ -58,9 +59,12 @@ ctest --test-dir build --output-on-failure
 
 | Path | Content | In Git |
 |---|---|---|
+| `data/<lang>/language.tsv` | Language profile (`key`, `value`): `name`, `article`, `answer_article` (required/optional), `spelling` (`ä=ae`), `accent` (`á=a`) | yes (CC BY 4.0) |
 | `data/<lang>/<level>/<NN_topic>.tsv` | Master word lists (`id`, `word`, `hint`, `example_sentence`); level and chapter come from the path | yes (CC BY 4.0) |
-| `user/my_words_<lang>.tsv` | My Words (`id`, `<lang>_word`, `de_word`, `hint`, `<lang>_example`, `de_example`), IDs `custom_0001…` | no |
-| `progress/es_de.tsv`, `progress/de_es.tsv` | Box per word ID and direction (`id`, `box`) | no |
+| `user/my_words_<target>_<native>.tsv` | My Words (`id`, `<target>_word`, `<native>_word`, `hint`, `<target>_example`, `<native>_example`), IDs `custom_0001…` | no |
+| `progress/<from>_<to>.tsv` | Box per word ID and direction (`id`, `box`), e.g. `es_de.tsv`, `de_es.tsv` | no |
+
+**Adding a language:** create `data/<code>/language.tsv` (and later its word lists) – no code changes needed.
 
 Files that cannot be read are reported and never overwritten.
 
