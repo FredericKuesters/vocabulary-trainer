@@ -10,11 +10,13 @@ KI-1, KI-2 and KI-3 were fixed after M2, each in its own `fix:` commit with a re
 - ✅ **Fixed** – **KI-3 – End of input during a quiz or an edit changes data:** If the input ends (Ctrl+D) while a word is being asked, the empty answer counts as wrong and the word falls back to box 1. If it ends while a field is being edited, the field is emptied and saved. Existed before; not part of KI-1/KI-2.
 
 ## M0 – Project skeleton
+*(Historical – these steps refer to the old menus, replaced in M3b.)*
 - [ ] Open the project in CLion and reload CMake: no errors, CMake 3.20+ accepted.
 - [ ] Start `vocabulary_trainer`: main menu appears, all menu items behave as before.
 - [ ] In CLion, `test_harness` shows up as a CTest target and passes.
 
 ## M1 – Engine / Storage / Presentation split
+*(Historical – these steps refer to the old menus, replaced in M3b.)*
 Behaviour must be identical to before (except the removed AI generator menu item; "Quit" is now 5).
 - [ ] Start with an existing `Spanish.txt` next to the binary: number of loaded words is shown.
 - [ ] Learn a box (option 2): hint with `?`, correct answer moves the word up, wrong answer back to box 1, file is saved.
@@ -22,21 +24,25 @@ Behaviour must be identical to before (except the removed AI generator menu item
 - [ ] Switch language (option 4) and create a new language: a new empty `.txt` file appears.
 
 ## M2 – English renaming
+*(Historical – these steps refer to the old menus, replaced in M3b.)*
 - [ ] All menus, prompts and messages are English; no German UI text left.
 - [ ] Default file is `Spanish.txt` (rename an old `Spanisch.txt` if you still have one).
 - [ ] Browsing uses `n` (next), `p` (previous), `q` (quit).
 - [ ] In CLion the targets are `vocabulary_trainer`, `test_harness`, `test_leitner`, `test_legacy_card_file`, `test_console_input`.
 
 ## Fix KI-1 – adding a word
+*(Historical – these steps refer to the old menus, replaced in M3b.)*
 - [ ] Main menu `1`, then enter `perro`, `der Hund`, `masculine`, `El perro duerme.`: the word list (option 3 → 2) shows `perro # der Hund`, all fields in the right place.
 
 ## Fix KI-2 – invalid menu input
+*(Historical – these steps refer to the old menus, replaced in M3b.)*
 - [ ] In every menu (main, learn box, edit entry, find mode, language, match number) type `abc`: an error appears and the program asks again; a valid number then works.
 - [ ] `3abc`, an empty line and `-1` are rejected the same way.
 - [ ] Press Ctrl+D in the main menu: the program says goodbye and exits (no endless loop).
 - [ ] Browse (option 3 → 2): `n`, `p`, `q` and numbers still work; Ctrl+D returns to the main menu and quits.
 
 ## Fix KI-3 – end of input during quiz, edit or add
+*(Historical – these steps refer to the old menus, replaced in M3b.)*
 - [ ] Learn a box with at least two words, answer the first, then press Ctrl+D: "Quiz cancelled" appears; the first word moved, the second keeps its box.
 - [ ] Edit a word (option 3), choose a field, press Ctrl+D instead of typing: "Editing cancelled", the word is unchanged in the file.
 - [ ] Add a word (option 1), enter two fields, press Ctrl+D: "word not added", the file is unchanged.
@@ -45,3 +51,15 @@ Behaviour must be identical to before (except the removed AI generator menu item
 No visible change in the program yet (the new modules are used by the UI in M3b).
 - [ ] The program starts and behaves exactly as after the KI-3 fix.
 - [ ] All tests pass in CLion, including `test_answer_check`, `test_progress`, `test_my_words_and_study_items`, `test_tsv_file`, `test_word_list_files`, `test_user_files`.
+
+## M3b – My Words and new main menu
+Start with `./build/vocabulary_trainer` (or pass a test folder as argument to keep your real data untouched).
+- [ ] Main menu shows language, direction and the items My Words / Switch direction / Quit; option 2 toggles ES -> DE and DE -> ES.
+- [ ] My Words → Add word: enter Spanish word, German word, hint and two optional examples. An empty word or a tab is rejected; `user/my_words_es.tsv` appears.
+- [ ] Learn box 0 in ES -> DE: the Spanish example is shown before, the German example after answering; `?` shows the hint; `Hund` is accepted for `der Hund`, `Maedchen` for `Mädchen`.
+- [ ] Switch to DE -> ES: `perro` (without article) is wrong, `el cafe` for `el café` gives "Almost - check the accents" and counts as wrong.
+- [ ] The percentages per direction change only for the direction you learned; `progress/es_de.tsv` and `progress/de_es.tsv` are separate.
+- [ ] Edit word: search, pick a number, change a field; the change is in the file. Ctrl+D while typing a field cancels without saving.
+- [ ] Delete word: answer `n` → nothing deleted; answer `y` → word and its progress in both files are gone.
+- [ ] Break the header of `user/my_words_es.tsv` by hand: My Words shows an error and the file stays unchanged.
+- [ ] Restart the program: words and percentages are still there; new IDs continue (custom_0002, ...).

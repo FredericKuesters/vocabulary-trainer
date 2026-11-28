@@ -20,6 +20,7 @@
 - Progress per direction: `progress/es_de.tsv`, `progress/de_es.tsv` (`id`, `box`). Boxes 0-6: new = 0; correct +1 (max 6); wrong → 1, but 0 stays 0. Percent = sum of boxes / (words × 6).
 - My Words: `user/my_words_<lang>.tsv` with `id`, `<lang>_word`, `de_word`, `hint`, `<lang>_example`, `de_example`; IDs `custom_0001…`. Only this list is editable in the program; `data/` is read-only.
 - Never overwrite a file that failed to load; report the error instead.
+- The program reads `data/`, `user/` and `progress/` from the project folder (default: the source folder, or the first command line argument). Tests always use a temporary folder.
 - Once `tools/validate_data.py` exists, it must pass before every content commit.
 
 ## Workflow
