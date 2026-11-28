@@ -11,6 +11,7 @@ endfunction()
 
 add_unit_test(test_harness test_harness.cpp)
 add_unit_test(test_leitner test_leitner.cpp)
+add_unit_test(test_answer_check test_answer_check.cpp)
 add_unit_test(test_legacy_card_file test_legacy_card_file.cpp)
 add_unit_test(test_console_input test_console_input.cpp console_io)
 add_unit_test(test_card_dialogs test_card_dialogs.cpp console_io)

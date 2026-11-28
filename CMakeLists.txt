@@ -7,7 +7,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Engine + Storage: logic and file access without console output (used by app and tests).
 add_library(trainer_core STATIC
+        src/Engine/AnswerCheck.cpp
         src/Engine/Leitner.cpp
+        src/Engine/Utf8Text.cpp
         src/Storage/LegacyCardFile.cpp)
 target_include_directories(trainer_core PUBLIC src)
 
