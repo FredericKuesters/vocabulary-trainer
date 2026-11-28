@@ -73,3 +73,7 @@ progress/
 
 # Private "My Words" lists (never committed to the public repo)
 user/
+
+# Python bytecode (tools/)
+__pycache__/
+*.pyc

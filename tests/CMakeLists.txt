@@ -25,3 +25,15 @@ add_unit_test(test_console_input test_console_input.cpp console_io)
 add_unit_test(test_study_dialogs test_study_dialogs.cpp console_io)
 add_unit_test(test_app_session test_app_session.cpp console_io)
 add_unit_test(test_invented_language test_invented_language.cpp console_io)
+
+# Python data validator: its own unit tests and a run over the real data/ folder.
+find_package(Python3 COMPONENTS Interpreter)
+if (Python3_Interpreter_FOUND)
+    add_test(NAME validate_data_unittests
+             COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_SOURCE_DIR}/tools/tests)
+    add_test(NAME validate_data
+             COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_SOURCE_DIR}/tools/validate_data.py ${CMAKE_SOURCE_DIR}/data)
+    set_tests_properties(validate_data_unittests validate_data PROPERTIES TIMEOUT 60)
+else ()
+    message(WARNING "Python 3 not found: data validator tests are skipped")
+endif ()
