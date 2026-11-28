@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+questions_0001	quién		Fragewort für Personen, mit Akzent	¿Quién es?
+questions_0002	qué		Fragewort für Sachen, mit Akzent	¿Qué es esto?
+questions_0003	dónde		Fragewort für den Ort, mit Akzent	¿Dónde vives?
+questions_0004	adónde		Fragewort für das Ziel, mit Akzent	¿Adónde vas de vacaciones?
+questions_0005	de dónde		Fragewort für die Herkunft, zwei Wörter	¿De dónde eres?
+questions_0006	cuándo		Fragewort für die Zeit, mit Akzent	¿Cuándo empieza el curso?
+questions_0007	cómo		Fragewort für Art und Weise, mit Akzent	¿Cómo te llamas?
+questions_0008	por qué		Fragewort für den Grund, zwei Wörter	¿Por qué aprendes español?
+questions_0009	cuánto		Fragewort für Menge oder Preis, mit Akzent	¿Cuánto cuesta?
+questions_0010	cuál		Fragewort für eine Auswahl, mit Akzent	¿Cuál es el autobús a la estación?
+questions_0011	y		verbindet zwei Wörter, nur ein Buchstabe	Bebo café y té.
+questions_0012	o		Auswahl, nur ein Buchstabe	¿Quieres agua o zumo?
+questions_0013	pero		Gegensatz, vier Buchstaben	El coche es viejo, pero bueno.
+questions_0014	no		Verneinung vor dem Verb	No lo entiendo.
+questions_0015	ningún		vor maskulinen Nomen, mit Akzent	No tengo ningún coche.
+questions_0016	sí		Zustimmung, mit Akzent	Sí, es verdad.
+questions_0017	no		Ablehnung, zwei Buchstaben	No, gracias.
+questions_0018	también		ebenso, mit Akzent auf dem e	Yo también voy.
+questions_0019	muy		verstärkt Adjektive, drei Buchstaben	La comida está muy rica.
+questions_0020	solo		nicht mehr als das, vier Buchstaben	Solo tengo cinco euros.
+questions_0021	con		Präposition für zusammen	Voy al cine con mi hermana.
+questions_0022	sin		Präposition, Gegenteil von zusammen	Tomo el café sin azúcar.
+questions_0023	para		Präposition für Zweck oder Empfänger	El regalo es para ti.
+questions_0024	tal vez | quizás		möglicherweise	Tal vez llueva mañana.
+questions_0025	porque		Grund, ein Wort ohne Akzent	Me quedo en casa porque estoy enfermo.

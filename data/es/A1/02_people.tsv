@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+people_0001	yo		Pronomen, 1. Person Singular	Yo soy de España.
+people_0002	tú		vertrauliche Anrede, mit Akzent	¿Vienes tú también hoy?
+people_0003	él		Pronomen, männlich, mit Akzent	Él vive en Colonia.
+people_0004	ella		Pronomen, weiblich	Ella es mi hermana.
+people_0005	nosotros		Pronomen, Mehrzahl, wir als Gruppe	Nosotros aprendemos alemán juntos.
+people_0006	usted		höfliche Anrede, Verb in der 3. Person	¿De dónde es usted?
+people_0007	el ser humano		maskulin, drei Wörter	Cada ser humano necesita amigos.
+people_0008	el hombre		maskulin, das h wird nicht gesprochen	El hombre de allí es mi profesor.
+people_0009	la mujer		feminin, endet auf -er	La mujer de la ventana lee un libro.
+people_0010	el niño | la niña		mit ñ, männlich oder weiblich	El niño juega en el jardín.
+people_0011	el chico		maskulin, umgangssprachlich	El chico tiene diez años.
+people_0012	la chica		feminin, umgangssprachlich	La chica tiene el pelo largo.
+people_0013	el amigo		maskulin, endet auf -o	Mi amigo se llama Jonas.
+people_0014	la amiga		feminin, endet auf -a	Mi amiga vive en Viena.
+people_0015	el vecino		maskulin, verwandt mit Nachbarschaft	Nuestro vecino tiene un perro.
+people_0016	el nombre		maskulin, endet auf -e	¿Cuál es su nombre?
+people_0017	el nombre de pila		maskulin, drei Wörter	Mi nombre de pila es Lukas.
+people_0018	el apellido		maskulin, in Spanien hat man zwei davon	¿Cómo se escribe su apellido?
+people_0019	la edad		feminin, endet auf -dad	¿Mi edad? Tengo 25 años.
+people_0020	el país		maskulin, mit Akzent auf dem i	¿De qué país eres?
+people_0021	el idioma | la lengua		Deutsch, Spanisch oder Englisch	Hablo dos idiomas.
+people_0022	la dirección		feminin, endet auf -ción	Mi dirección es calle Mayor 3.
+people_0023	el número de teléfono		maskulin, mehrere Wörter	¿Me das tu número de teléfono?
+people_0024	la persona		immer feminin, auch für Männer	La mesa es para cuatro personas.
+people_0025	el invitado		maskulin, Partizip von einladen	Esta noche tenemos un invitado.

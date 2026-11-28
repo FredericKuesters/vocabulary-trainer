@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+family_0001	la familia		feminin, fast wie im Deutschen	Mi familia vive en Bremen.
+family_0002	los padres		Mehrzahl der männlichen Form	Mis padres son muy simpáticos.
+family_0003	la madre		feminin, endet auf -e	Mi madre cocina bien.
+family_0004	el padre		maskulin, endet auf -e	Mi padre trabaja en un banco.
+family_0005	el hijo		maskulin, das h wird nicht gesprochen	Su hijo ya va al colegio.
+family_0006	la hija		feminin, das h wird nicht gesprochen	Nuestra hija tiene tres años.
+family_0007	el hermano		maskulin, das h wird nicht gesprochen	Mi hermano es mayor que yo.
+family_0008	la hermana		feminin, das h wird nicht gesprochen	Mi hermana estudia en Leipzig.
+family_0009	los hermanos		maskuline Mehrzahl für Jungen und Mädchen	¿Tienes hermanos?
+family_0010	los abuelos		maskuline Mehrzahl für beide	El domingo visitamos a los abuelos.
+family_0011	la abuela		feminin, endet auf -ela	Mi abuela hace el mejor pastel.
+family_0012	el abuelo		maskulin, endet auf -elo	A mi abuelo le gusta contar historias.
+family_0013	el tío		maskulin, mit Akzent auf dem i	Mi tío vive en Canadá.
+family_0014	la tía		feminin, mit Akzent auf dem i	Mi tía tiene dos gatos.
+family_0015	el primo		maskulin, Kind von Onkel oder Tante	Mi primo juega al fútbol.
+family_0016	la prima		feminin, endet auf -a	Mi prima se casa en mayo.
+family_0017	el nieto		maskulin, endet auf -eto	La abuela juega con su nieto.
+family_0018	la nieta		feminin, endet auf -eta	Su nieta acaba de nacer.
+family_0019	el marido | el esposo		maskulin, Partner nach der Hochzeit	Su marido es cocinero.
+family_0020	la esposa		feminin, Partnerin nach der Hochzeit	Su esposa es de Polonia.
+family_0021	casado		Partizip, männliche Form	¿Estás casado?
+family_0022	soltero		männliche Form, endet auf -ero	Mi hermano todavía está soltero.
+family_0023	divorciado		Partizip, männliche Form	Mis padres están divorciados.
+family_0024	el bebé		maskulin, mit Akzent am Ende	El bebé duerme.
+family_0025	la boda		feminin, vier Buchstaben	La boda es en verano.
