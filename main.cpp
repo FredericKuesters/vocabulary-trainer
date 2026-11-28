@@ -1,12 +1,12 @@
-#include "Presentation/ConsoleUI.h"
+#include "Presentation/App.h"
 
-#include <string>
-#include <vector>
+#include <iostream>
 
-int main() {
-    std::string languageFile = "Spanish.txt";
-    std::vector<Card> cards;
-    loadCards(cards, languageFile);
-    showMainMenu(cards, languageFile);
+// Usage: vocabulary_trainer [project folder]
+// The project folder holds data/, user/ and progress/. Default: the source folder of this build.
+int main(int argc, char* argv[]) {
+    AppSession session;
+    session.root = argc > 1 ? std::filesystem::path(argv[1]) : std::filesystem::path(VT_DEFAULT_ROOT);
+    runApp(session, std::cin, std::cout);
     return 0;
 }

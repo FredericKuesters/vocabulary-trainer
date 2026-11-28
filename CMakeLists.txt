@@ -26,6 +26,8 @@ add_library(console_io STATIC
         src/Presentation/ConsoleInput.cpp
         src/Presentation/CardDialogs.cpp
         src/Presentation/MyWordsDialogs.cpp
+        src/Presentation/MyWordsMenu.cpp
+        src/Presentation/App.cpp
         src/Presentation/StudyQuiz.cpp)
 target_link_libraries(console_io PUBLIC trainer_core)
 
@@ -33,6 +35,8 @@ add_executable(vocabulary_trainer
         main.cpp
         src/Presentation/ConsoleUI.cpp)
 target_link_libraries(vocabulary_trainer PRIVATE trainer_core console_io)
+# Default project folder (holds data/, user/ and progress/); can be overridden by the first argument.
+target_compile_definitions(vocabulary_trainer PRIVATE VT_DEFAULT_ROOT="${CMAKE_SOURCE_DIR}")
 
 enable_testing()
 add_subdirectory(tests)
