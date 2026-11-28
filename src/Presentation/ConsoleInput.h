@@ -13,6 +13,9 @@
 // Returned by readMenuNumber when the input has ended (e.g. Ctrl+D). Menus treat it as "back/quit".
 inline constexpr int kInputClosed = -1;
 
+// Removes leading and trailing whitespace.
+std::string trimmed(const std::string& text);
+
 // Parses a whole (trimmed) text as a non-negative number. Anything else returns nothing.
 std::optional<int> parseNumber(const std::string& text);
 

@@ -27,6 +27,10 @@ bool isDigitsOnly(const std::string& text) {
 
 } // namespace
 
+std::string trimmed(const std::string& text) {
+    return trim(text);
+}
+
 std::optional<int> parseNumber(const std::string& text) {
     const std::string trimmed = trim(text);
     if (!isDigitsOnly(trimmed)) {
