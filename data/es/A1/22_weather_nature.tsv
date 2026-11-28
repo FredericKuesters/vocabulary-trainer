@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+weather_nature_0001	el tiempo		maskulin, bedeutet auch Zeit	¿Qué tiempo hace hoy?
+weather_nature_0002	el sol		maskulin, drei Buchstaben	Hace sol.
+weather_nature_0003	la lluvia		feminin, mit doppeltem l	Con lluvia me quedo en casa.
+weather_nature_0004	la nieve		feminin, endet auf -eve	Los niños juegan en la nieve.
+weather_nature_0005	el viento		maskulin, endet auf -ento	Hoy hace mucho viento.
+weather_nature_0006	la nube		feminin, vier Buchstaben	No hay ninguna nube en el cielo.
+weather_nature_0007	templado | cálido		angenehm, nicht kalt	Hoy hace un día templado.
+weather_nature_0008	frío		Adjektiv, mit Akzent auf dem i	En invierno hace frío.
+weather_nature_0009	caliente		Adjektiv, endet auf -ente	El té está caliente.
+weather_nature_0010	la primavera		feminin, endet auf -era	En primavera florecen los árboles.
+weather_nature_0011	el verano		maskulin, endet auf -ano	En verano vamos al mar.
+weather_nature_0012	el otoño		maskulin, mit ñ	En otoño hay mucha niebla.
+weather_nature_0013	el invierno		maskulin, endet auf -erno	En invierno esquiamos.
+weather_nature_0014	la naturaleza		feminin, endet auf -eza	Me gusta estar en la naturaleza.
+weather_nature_0015	el árbol		maskulin, mit Akzent auf dem a	El árbol es muy viejo.
+weather_nature_0016	la flor		feminin, vier Buchstaben	Te regalo una flor.
+weather_nature_0017	el mar		maskulin, drei Buchstaben	Hoy el mar está tranquilo.
+weather_nature_0018	la playa		feminin, endet auf -aya	Estamos tumbados en la playa.
+weather_nature_0019	el lago		maskulin, vier Buchstaben	En el lago se puede nadar.
+weather_nature_0020	el río		maskulin, mit Akzent auf dem i	El Rin es un río largo.
+weather_nature_0021	la montaña		feminin, mit ñ	La montaña tiene tres mil metros.
+weather_nature_0022	el bosque		maskulin, endet auf -que	Paseamos por el bosque.
+weather_nature_0023	el cielo		maskulin, bedeutet auch Himmel im religiösen Sinn	El cielo está azul.
+weather_nature_0024	la tormenta		feminin, endet auf -enta	Esta noche hay tormenta.
+weather_nature_0025	la temperatura		feminin, fast wie im Deutschen	La temperatura sube a treinta grados.

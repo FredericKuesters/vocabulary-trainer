@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+school_0001	la escuela | el colegio		hier lernen Kinder	A mi hija le gusta ir al colegio.
+school_0002	el curso		maskulin, endet auf -rso	El curso empieza en mayo.
+school_0003	la clase		feminin, bedeutet auch Unterricht	En mi clase hay veinte alumnos.
+school_0004	el profesor		maskulin, endet auf -sor	Nuestro profesor explica bien.
+school_0005	el alumno		maskulin, endet auf -mno	El alumno hace los deberes.
+school_0006	el estudiante		maskulin, endet auf -ante	Mi hermano es estudiante.
+school_0007	la universidad		feminin, endet auf -dad	La universidad está en el centro de la ciudad.
+school_0008	el libro		maskulin, endet auf -bro	El libro es muy interesante.
+school_0009	el cuaderno		maskulin, endet auf -erno	Escríbelo en tu cuaderno, por favor.
+school_0010	el bolígrafo | el lápiz		damit schreibt man	¿Tienes un bolígrafo para mí?
+school_0011	el papel		maskulin, endet auf -el	Necesito una hoja de papel.
+school_0012	los deberes		maskulin, immer in der Mehrzahl	Los deberes son difíciles.
+school_0013	el examen		maskulin, endet auf -en	Mañana tengo un examen.
+school_0014	aprender		Verb auf -er	Aprendo español todos los días.
+school_0015	escribir		Verb auf -ir	Escribo una carta.
+school_0016	leer		Verb auf -er, zwei e	Me gusta leer novelas policíacas.
+school_0017	calcular		Verb auf -ar	El niño ya sabe calcular bien.
+school_0018	practicar		Verb auf -ar	Practicamos la pronunciación.
+school_0019	repetir		Verb auf -ir, 1. Person: repito	¿Puede repetirlo, por favor?
+school_0020	la pregunta		feminin, verwandt mit fragen	Tengo una pregunta.
+school_0021	la respuesta		feminin, verwandt mit antworten	La respuesta es correcta.
+school_0022	la palabra		feminin, endet auf -bra	Esta palabra es nueva para mí.
+school_0023	la frase		feminin, endet auf -se	Haz una frase, por favor.
+school_0024	la pizarra		feminin, mit doppeltem r	La profesora escribe en la pizarra.
+school_0025	explicar		Verb auf -ar	¿Me puedes explicar el ejercicio?

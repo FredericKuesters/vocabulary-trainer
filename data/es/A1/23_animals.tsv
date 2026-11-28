@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+animals_0001	el animal		maskulin, wie im Englischen	¿Qué animal te gusta más?
+animals_0002	el perro		maskulin, mit doppeltem r	Nuestro perro se llama Bello.
+animals_0003	el gato		maskulin, vier Buchstaben	El gato duerme en el sofá.
+animals_0004	el pájaro		maskulin, mit Akzent auf dem ersten a	El pájaro canta en el árbol.
+animals_0005	el caballo		maskulin, mit doppeltem l	El caballo corre rápido.
+animals_0006	la vaca		feminin, vier Buchstaben	La vaca está en el prado.
+animals_0007	el cerdo		maskulin, endet auf -rdo	El cerdo está en la pocilga.
+animals_0008	la oveja		feminin, j wird wie ch gesprochen	La oveja come hierba.
+animals_0009	la cabra		feminin, endet auf -bra	La cabra sube a las rocas.
+animals_0010	la gallina		feminin, mit doppeltem l	La gallina pone un huevo cada día.
+animals_0011	el pez		maskulin, lebendes Tier, drei Buchstaben	En el estanque nada un pez.
+animals_0012	el ratón		maskulin, mit Akzent auf dem o	El ratón es muy pequeño.
+animals_0013	la liebre		feminin, endet auf -ebre	La liebre corre por el campo.
+animals_0014	el oso		maskulin, drei Buchstaben	El oso vive en el bosque.
+animals_0015	el león		maskulin, mit Akzent auf dem o	El león duerme al sol.
+animals_0016	el elefante		maskulin, fast wie im Deutschen	El elefante bebe agua.
+animals_0017	el mono		maskulin, vier Buchstaben	El mono es gracioso.
+animals_0018	la abeja		feminin, j wird wie ch gesprochen	La abeja vuela de flor en flor.
+animals_0019	el pato		maskulin, vier Buchstaben	El pato nada en el lago.
+animals_0020	la serpiente		feminin, endet auf -ente	La serpiente es peligrosa.
+animals_0021	la rana		feminin, vier Buchstaben	La rana está junto al estanque.
+animals_0022	la araña		feminin, mit ñ	En la esquina hay una araña.
+animals_0023	el tigre		maskulin, fast wie im Deutschen	El tigre vive en Asia.
+animals_0024	el lobo		maskulin, vier Buchstaben	El lobo aúlla por la noche.
+animals_0025	el delfín		maskulin, mit Akzent auf dem i	El delfín salta fuera del agua.
