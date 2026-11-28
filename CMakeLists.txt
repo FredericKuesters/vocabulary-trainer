@@ -15,6 +15,7 @@ add_library(trainer_core STATIC
         src/Engine/Utf8Text.cpp
         src/Storage/LegacyCardFile.cpp
         src/Storage/MyWordsFile.cpp
+        src/Storage/MyWordsStore.cpp
         src/Storage/ProgressFile.cpp
         src/Storage/TsvFile.cpp
         src/Storage/WordListFiles.cpp)
