@@ -43,7 +43,8 @@ void testInvalidProgressIsReported() {
     test_support::TempDir root;
     const auto path = root.path() / "p.tsv";
     const std::string header = "id\tbox\n";
-    for (const std::string& body : {"a\t7\n", "a\t-1\n", "a\tx\n", "a\t\n", "\t3\n", "a\t1\na\t2\n", "a\t1 \n"}) {
+    const std::vector<std::string> bodies = {"a\t7\n", "a\t-1\n", "a\tx\n", "a\t\n", "\t3\n", "a\t1\na\t2\n", "a\t1 \n"};
+    for (const std::string& body : bodies) {
         writeRaw(path, header + body);
         const ProgressLoadResult result = loadProgressFile(path);
         CHECK(!result.ok);
