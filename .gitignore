@@ -70,3 +70,6 @@ Testing/
 
 # Local learning progress (per user, never committed)
 progress/
+
+# Private "My Words" lists (never committed to the public repo)
+user/
