@@ -6,91 +6,91 @@
 
 namespace {
 
-Vokabel vokabel(const std::string& wort, const std::string& uebersetzung, int fach = 1) {
-    Vokabel v;
-    v.Fremdwort = wort;
-    v.Übersetzung = uebersetzung;
-    v.fach = fach;
+Card card(const std::string& word, const std::string& translation, int box = 1) {
+    Card v;
+    v.foreignWord = word;
+    v.translation = translation;
+    v.box = box;
     return v;
 }
 
-void testRichtigeAntwortSteigtEinFach() {
-    Vokabel v = vokabel("casa", "Haus", 1);
-    wendeAntwortAn(v, true);
-    CHECK_EQ(v.fach, 2);
-    v.fach = 5;
-    wendeAntwortAn(v, true);
-    CHECK_EQ(v.fach, 6);
+void testCorrectAnswerMovesUpOneBox() {
+    Card v = card("casa", "Haus", 1);
+    applyAnswer(v, true);
+    CHECK_EQ(v.box, 2);
+    v.box = 5;
+    applyAnswer(v, true);
+    CHECK_EQ(v.box, 6);
 }
 
-void testFach6BleibtBeiRichtigerAntwort() {
-    Vokabel v = vokabel("casa", "Haus", kHoechstesFach);
-    wendeAntwortAn(v, true);
-    CHECK_EQ(v.fach, kHoechstesFach);
+void testBox6StaysOnCorrectAnswer() {
+    Card v = card("casa", "Haus", kMaxBox);
+    applyAnswer(v, true);
+    CHECK_EQ(v.box, kMaxBox);
 }
 
-void testFalscheAntwortSetztAufFach1() {
-    Vokabel v = vokabel("casa", "Haus", 4);
-    wendeAntwortAn(v, false);
-    CHECK_EQ(v.fach, kStartFach);
-    wendeAntwortAn(v, false);
-    CHECK_EQ(v.fach, kStartFach);
+void testWrongAnswerResetsToBox1() {
+    Card v = card("casa", "Haus", 4);
+    applyAnswer(v, false);
+    CHECK_EQ(v.box, kStartBox);
+    applyAnswer(v, false);
+    CHECK_EQ(v.box, kStartBox);
 }
 
-void testAntwortVergleichIstExakt() {
-    const Vokabel v = vokabel("casa", "Haus");
-    CHECK(istRichtigeAntwort(v, "Haus"));
-    CHECK(!istRichtigeAntwort(v, "haus"));   // current behaviour: case-sensitive
-    CHECK(!istRichtigeAntwort(v, "Haus "));  // current behaviour: no trimming
-    CHECK(!istRichtigeAntwort(v, ""));
+void testAnswerComparisonIsExact() {
+    const Card v = card("casa", "Haus");
+    CHECK(isCorrectAnswer(v, "Haus"));
+    CHECK(!isCorrectAnswer(v, "haus"));   // current behaviour: case-sensitive
+    CHECK(!isCorrectAnswer(v, "Haus "));  // current behaviour: no trimming
+    CHECK(!isCorrectAnswer(v, ""));
 }
 
-void testIndizesImFach() {
-    const std::vector<Vokabel> leer;
-    CHECK(indizesImFach(leer, 1).empty());
+void testIndicesInBox() {
+    const std::vector<Card> empty;
+    CHECK(indicesInBox(empty, 1).empty());
 
-    const std::vector<Vokabel> liste = {vokabel("a", "A", 1), vokabel("b", "B", 2), vokabel("c", "C", 1)};
-    CHECK(indizesImFach(liste, 1) == std::vector<std::size_t>({0, 2}));
-    CHECK(indizesImFach(liste, 2) == std::vector<std::size_t>({1}));
-    CHECK(indizesImFach(liste, 6).empty());
-    CHECK(indizesImFach(liste, 0).empty());
+    const std::vector<Card> cards = {card("a", "A", 1), card("b", "B", 2), card("c", "C", 1)};
+    CHECK(indicesInBox(cards, 1) == std::vector<std::size_t>({0, 2}));
+    CHECK(indicesInBox(cards, 2) == std::vector<std::size_t>({1}));
+    CHECK(indicesInBox(cards, 6).empty());
+    CHECK(indicesInBox(cards, 0).empty());
 }
 
-void testSucheInFremdwortUndUebersetzung() {
-    const std::vector<Vokabel> liste = {vokabel("casa", "Haus"), vokabel("perro", "Hund"), vokabel("casita", "Häuschen")};
-    CHECK(sucheVokabeln(liste, "cas") == std::vector<std::size_t>({0, 2}));
-    CHECK(sucheVokabeln(liste, "Hund") == std::vector<std::size_t>({1}));
-    CHECK(sucheVokabeln(liste, "gato").empty());
-    CHECK_EQ(sucheVokabeln(liste, "").size(), 3u);  // empty term matches everything
-    CHECK(sucheVokabeln({}, "casa").empty());
+void testSearchInForeignWordAndTranslation() {
+    const std::vector<Card> cards = {card("casa", "Haus"), card("perro", "Hund"), card("casita", "Häuschen")};
+    CHECK(searchCards(cards, "cas") == std::vector<std::size_t>({0, 2}));
+    CHECK(searchCards(cards, "Hund") == std::vector<std::size_t>({1}));
+    CHECK(searchCards(cards, "gato").empty());
+    CHECK_EQ(searchCards(cards, "").size(), 3u);  // empty term matches everything
+    CHECK(searchCards({}, "casa").empty());
 }
 
-void testMischenBehaeltAlleVokabeln() {
-    std::vector<Vokabel> liste;
-    for (int i = 0; i < 20; ++i) liste.push_back(vokabel("w" + std::to_string(i), "t"));
-    std::mt19937 zufall(42);
-    mischeVokabeln(liste, zufall);
+void testShuffleKeepsAllCards() {
+    std::vector<Card> cards;
+    for (int i = 0; i < 20; ++i) cards.push_back(card("w" + std::to_string(i), "t"));
+    std::mt19937 random(42);
+    shuffleCards(cards, random);
 
-    CHECK_EQ(liste.size(), 20u);
-    std::vector<std::string> woerter;
-    for (const auto& v : liste) woerter.push_back(v.Fremdwort);
-    std::sort(woerter.begin(), woerter.end());
-    CHECK(std::adjacent_find(woerter.begin(), woerter.end()) == woerter.end());  // no duplicates, none lost
+    CHECK_EQ(cards.size(), 20u);
+    std::vector<std::string> words;
+    for (const auto& v : cards) words.push_back(v.foreignWord);
+    std::sort(words.begin(), words.end());
+    CHECK(std::adjacent_find(words.begin(), words.end()) == words.end());  // no duplicates, none lost
 
-    std::vector<Vokabel> leer;
-    mischeVokabeln(leer, zufall);
-    CHECK(leer.empty());
+    std::vector<Card> empty;
+    shuffleCards(empty, random);
+    CHECK(empty.empty());
 }
 
 } // namespace
 
 int main() {
-    testRichtigeAntwortSteigtEinFach();
-    testFach6BleibtBeiRichtigerAntwort();
-    testFalscheAntwortSetztAufFach1();
-    testAntwortVergleichIstExakt();
-    testIndizesImFach();
-    testSucheInFremdwortUndUebersetzung();
-    testMischenBehaeltAlleVokabeln();
+    testCorrectAnswerMovesUpOneBox();
+    testBox6StaysOnCorrectAnswer();
+    testWrongAnswerResetsToBox1();
+    testAnswerComparisonIsExact();
+    testIndicesInBox();
+    testSearchInForeignWordAndTranslation();
+    testShuffleKeepsAllCards();
     return test_support::summary();
 }

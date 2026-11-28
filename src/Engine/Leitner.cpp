@@ -2,42 +2,42 @@
 
 #include <algorithm>
 
-bool istRichtigeAntwort(const Vokabel& vokabel, const std::string& eingabe) {
-    return eingabe == vokabel.Übersetzung;
+bool isCorrectAnswer(const Card& card, const std::string& input) {
+    return input == card.translation;
 }
 
-void wendeAntwortAn(Vokabel& vokabel, bool richtig) {
-    if (!richtig) {
-        vokabel.fach = kStartFach;
+void applyAnswer(Card& card, bool correct) {
+    if (!correct) {
+        card.box = kStartBox;
         return;
     }
-    if (vokabel.fach < kHoechstesFach) {
-        ++vokabel.fach;
+    if (card.box < kMaxBox) {
+        ++card.box;
     }
 }
 
-std::vector<std::size_t> indizesImFach(const std::vector<Vokabel>& liste, int fach) {
-    std::vector<std::size_t> indizes;
-    for (std::size_t i = 0; i < liste.size(); ++i) {
-        if (liste[i].fach == fach) {
-            indizes.push_back(i);
+std::vector<std::size_t> indicesInBox(const std::vector<Card>& cards, int box) {
+    std::vector<std::size_t> indices;
+    for (std::size_t i = 0; i < cards.size(); ++i) {
+        if (cards[i].box == box) {
+            indices.push_back(i);
         }
     }
-    return indizes;
+    return indices;
 }
 
-std::vector<std::size_t> sucheVokabeln(const std::vector<Vokabel>& liste, const std::string& begriff) {
-    std::vector<std::size_t> treffer;
-    for (std::size_t i = 0; i < liste.size(); ++i) {
-        const bool imFremdwort = liste[i].Fremdwort.find(begriff) != std::string::npos;
-        const bool inUebersetzung = liste[i].Übersetzung.find(begriff) != std::string::npos;
-        if (imFremdwort || inUebersetzung) {
-            treffer.push_back(i);
+std::vector<std::size_t> searchCards(const std::vector<Card>& cards, const std::string& term) {
+    std::vector<std::size_t> hits;
+    for (std::size_t i = 0; i < cards.size(); ++i) {
+        const bool inForeignWord = cards[i].foreignWord.find(term) != std::string::npos;
+        const bool inTranslation = cards[i].translation.find(term) != std::string::npos;
+        if (inForeignWord || inTranslation) {
+            hits.push_back(i);
         }
     }
-    return treffer;
+    return hits;
 }
 
-void mischeVokabeln(std::vector<Vokabel>& liste, std::mt19937& zufall) {
-    std::shuffle(liste.begin(), liste.end(), zufall);
+void shuffleCards(std::vector<Card>& cards, std::mt19937& random) {
+    std::shuffle(cards.begin(), cards.end(), random);
 }

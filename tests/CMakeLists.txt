@@ -9,4 +9,4 @@ endfunction()
 
 add_unit_test(test_harness test_harness.cpp)
 add_unit_test(test_leitner test_leitner.cpp)
-add_unit_test(test_vokabel_datei test_vokabel_datei.cpp)
+add_unit_test(test_legacy_card_file test_legacy_card_file.cpp)

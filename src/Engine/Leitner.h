@@ -1,31 +1,31 @@
-#ifndef VOKABEL_TRAINER_ENGINE_LEITNER_H
-#define VOKABEL_TRAINER_ENGINE_LEITNER_H
+#ifndef VOCABULARY_TRAINER_ENGINE_LEITNER_H
+#define VOCABULARY_TRAINER_ENGINE_LEITNER_H
 
-#include "Engine/Vokabel.h"
+#include "Engine/Card.h"
 
 #include <cstddef>
 #include <random>
 #include <string>
 #include <vector>
 
-// Reine Lernlogik: keine Konsolenausgabe, kein Dateizugriff.
+// Pure learning logic: no console output, no file access.
 
-constexpr int kStartFach = 1;
-constexpr int kHoechstesFach = 6;
+constexpr int kStartBox = 1;
+constexpr int kMaxBox = 6;
 
-// Exakter Vergleich der Eingabe mit der Übersetzung.
-bool istRichtigeAntwort(const Vokabel& vokabel, const std::string& eingabe);
+// Exact comparison of the input with the translation.
+bool isCorrectAnswer(const Card& card, const std::string& input);
 
-// Richtig: ein Fach höher (maximal kHoechstesFach). Falsch: zurück auf kStartFach.
-void wendeAntwortAn(Vokabel& vokabel, bool richtig);
+// Correct: one box up (at most kMaxBox). Wrong: back to kStartBox.
+void applyAnswer(Card& card, bool correct);
 
-// Positionen aller Vokabeln, die im angegebenen Fach liegen.
-std::vector<std::size_t> indizesImFach(const std::vector<Vokabel>& liste, int fach);
+// Positions of all cards that are in the given box.
+std::vector<std::size_t> indicesInBox(const std::vector<Card>& cards, int box);
 
-// Positionen aller Vokabeln, deren Fremdwort oder Übersetzung den Begriff enthält.
-std::vector<std::size_t> sucheVokabeln(const std::vector<Vokabel>& liste, const std::string& begriff);
+// Positions of all cards whose foreign word or translation contains the term.
+std::vector<std::size_t> searchCards(const std::vector<Card>& cards, const std::string& term);
 
-// Mischt die Liste in zufälliger Reihenfolge.
-void mischeVokabeln(std::vector<Vokabel>& liste, std::mt19937& zufall);
+// Shuffles the cards into random order.
+void shuffleCards(std::vector<Card>& cards, std::mt19937& random);
 
-#endif // VOKABEL_TRAINER_ENGINE_LEITNER_H
+#endif // VOCABULARY_TRAINER_ENGINE_LEITNER_H

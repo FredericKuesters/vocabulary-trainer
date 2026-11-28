@@ -1,12 +1,12 @@
-#include "Presentation/KonsolenUI.h"
+#include "Presentation/ConsoleUI.h"
 
 #include <string>
 #include <vector>
 
 int main() {
-    std::string aktuelleSprachDatei = "Spanisch.txt";
-    std::vector<Vokabel> meineVokabeln;
-    VokabelnLaden(meineVokabeln, aktuelleSprachDatei);
-    zeigeMenü(meineVokabeln, aktuelleSprachDatei);
+    std::string languageFile = "Spanisch.txt";
+    std::vector<Card> cards;
+    loadCards(cards, languageFile);
+    showMainMenu(cards, languageFile);
     return 0;
 }

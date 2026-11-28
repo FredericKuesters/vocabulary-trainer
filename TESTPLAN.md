@@ -10,7 +10,7 @@ Fixed right after M2, each as its own `fix:` commit with a regression test.
 
 ## M0 – Project skeleton
 - [ ] Open the project in CLion and reload CMake: no errors, CMake 3.20+ accepted.
-- [ ] Start `Vokabel_Trainer`: main menu appears, all menu items behave as before.
+- [ ] Start `vocabulary_trainer`: main menu appears, all menu items behave as before.
 - [ ] In CLion, `test_harness` shows up as a CTest target and passes.
 
 ## M1 – Engine / Storage / Presentation split

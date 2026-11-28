@@ -39,7 +39,7 @@ This repository acts as an educational project to understand complex state behav
 ```bash
 cmake -S . -B build
 cmake --build build
-cd build && ./Vokabel_Trainer
+cd build && ./vocabulary_trainer
 ```
 
 ### Run the tests
