@@ -14,20 +14,21 @@ void testReadMenuNumberReadsValidNumber() {
 
 void testReadLineKeepsSpacesAndStopsAtLineBreak() {
     std::istringstream in("La casa es grande.\nnext\n");
-    CHECK_EQ(readLine(in), std::string("La casa es grande."));
-    CHECK_EQ(readLine(in), std::string("next"));
-    CHECK_EQ(readLine(in), std::string(""));  // end of input
+    CHECK(readInputLine(in) == std::optional<std::string>("La casa es grande."));
+    CHECK(readInputLine(in) == std::optional<std::string>("next"));
+    CHECK(!readInputLine(in));  // end of input
 }
 
 void testReadNewCardReadsAllFields() {
     std::istringstream in("perro\nder Hund\nmasculine\nEl perro duerme.\n");
     std::ostringstream out;
-    const Card card = readNewCard(in, out);
-    CHECK_EQ(card.foreignWord, std::string("perro"));
-    CHECK_EQ(card.translation, std::string("der Hund"));
-    CHECK_EQ(card.hint, std::string("masculine"));
-    CHECK_EQ(card.exampleSentence, std::string("El perro duerme."));
-    CHECK_EQ(card.box, 1);
+    const std::optional<Card> card = readNewCard(in, out);
+    CHECK(card.has_value());
+    CHECK_EQ(card.value_or(Card{}).foreignWord, std::string("perro"));
+    CHECK_EQ(card.value_or(Card{}).translation, std::string("der Hund"));
+    CHECK_EQ(card.value_or(Card{}).hint, std::string("masculine"));
+    CHECK_EQ(card.value_or(Card{}).exampleSentence, std::string("El perro duerme."));
+    CHECK_EQ(card.value_or(Card{}).box, 1);
     CHECK(out.str().find("Foreign word: ") != std::string::npos);
 }
 
@@ -36,7 +37,7 @@ void testAddWordAfterMenuChoiceKeepsFirstField() {
     std::istringstream in("1\nnew\nNew\nhint\nsentence\n");
     std::ostringstream out;
     CHECK_EQ(readMenuNumber(in), 1);
-    const Card card = readNewCard(in, out);
+    const Card card = readNewCard(in, out).value_or(Card{});
     CHECK_EQ(card.foreignWord, std::string("new"));
     CHECK_EQ(card.translation, std::string("New"));
     CHECK_EQ(card.hint, std::string("hint"));
@@ -46,7 +47,7 @@ void testAddWordAfterMenuChoiceKeepsFirstField() {
 void testReadMenuNumberConsumesWholeLine() {
     std::istringstream in("3\nnext\n");
     CHECK_EQ(readMenuNumber(in), 3);
-    CHECK_EQ(readLine(in), std::string("next"));
+    CHECK(readInputLine(in) == std::optional<std::string>("next"));
 }
 
 // KI-2: invalid input must not block the menu; the next valid number is used.

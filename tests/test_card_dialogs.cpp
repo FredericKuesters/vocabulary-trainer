@@ -73,6 +73,41 @@ void testAddNewCardAppendsCard() {
     CHECK_EQ(cards[0].exampleSentence, std::string("El gato duerme."));
 }
 
+// KI-3: end of input during a quiz cancels it; the unanswered word keeps its box.
+void testQuizEndOfInputKeepsUnansweredBoxes() {
+    std::vector<Card> cards = {card("casa", "Haus", 3), card("perro", "Hund", 3)};
+    std::istringstream in("Haus\n");  // input ends before the second answer
+    std::ostringstream out;
+    const QuizSummary summary = runQuiz(cards, {0, 1}, in, out);
+    CHECK_EQ(cards[0].box, 4);  // answered correctly before the end
+    CHECK_EQ(cards[1].box, 3);  // not graded
+    CHECK_EQ(summary.answered, 1u);
+    CHECK_EQ(summary.correct, 1u);
+
+    std::istringstream afterHint("?\n");  // ends right after asking for a hint
+    const QuizSummary second = runQuiz(cards, {1}, afterHint, out);
+    CHECK_EQ(cards[1].box, 3);
+    CHECK_EQ(second.answered, 0u);
+}
+
+// KI-3: end of input while editing a field cancels the edit; the card stays unchanged.
+void testEditEndOfInputKeepsCard() {
+    Card c = card("perro", "Hund", 3);
+    std::istringstream in("");
+    std::ostringstream out;
+    CHECK(editCardField(c, 2, in, out) != EditOutcome::Changed);
+    CHECK_EQ(c.translation, std::string("Hund"));
+}
+
+// KI-3: end of input while adding a word adds nothing.
+void testAddEndOfInputAddsNothing() {
+    std::vector<Card> cards;
+    std::istringstream in("gato\ndie Katze\n");  // hint and sentence missing
+    std::ostringstream out;
+    CHECK(!addNewCard(cards, in, out));
+    CHECK(cards.empty());
+}
+
 } // namespace
 
 int main() {
@@ -82,5 +117,8 @@ int main() {
     testEditChangesChosenField();
     testEditInvalidChoiceChangesNothing();
     testAddNewCardAppendsCard();
+    testQuizEndOfInputKeepsUnansweredBoxes();
+    testEditEndOfInputKeepsCard();
+    testAddEndOfInputAddsNothing();
     return test_support::summary();
 }

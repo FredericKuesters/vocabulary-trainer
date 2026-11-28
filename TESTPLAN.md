@@ -4,10 +4,10 @@ Automated tests run with `ctest --test-dir build --output-on-failure`.
 This file collects the checks that need a human.
 
 ## Known issues
-KI-1 and KI-2 were fixed right after M2, each in its own `fix:` commit with a regression test.
+KI-1, KI-2 and KI-3 were fixed after M2, each in its own `fix:` commit with a regression test.
 - ✅ **Fixed** – **KI-1 – Adding a word loses the first input:** Main menu option 1 reads the rest of the menu input line as the foreign word. The word stays empty and all fields shift (input `new / New / hint / sentence` is saved as `#new#New#1#hint`).
 - ✅ **Fixed** – **KI-2 – Endless loop on non-numeric menu input:** Typing letters where a number is expected leaves `std::cin` in a failed state; the menu repeats forever and the program must be killed.
-- **KI-3 – End of input during a quiz or an edit changes data (open):** If the input ends (Ctrl+D) while a word is being asked, the empty answer counts as wrong and the word falls back to box 1. If it ends while a field is being edited, the field is emptied and saved. Existed before; not part of KI-1/KI-2.
+- ✅ **Fixed** – **KI-3 – End of input during a quiz or an edit changes data:** If the input ends (Ctrl+D) while a word is being asked, the empty answer counts as wrong and the word falls back to box 1. If it ends while a field is being edited, the field is emptied and saved. Existed before; not part of KI-1/KI-2.
 
 ## M0 – Project skeleton
 - [ ] Open the project in CLion and reload CMake: no errors, CMake 3.20+ accepted.
@@ -35,3 +35,8 @@ Behaviour must be identical to before (except the removed AI generator menu item
 - [ ] `3abc`, an empty line and `-1` are rejected the same way.
 - [ ] Press Ctrl+D in the main menu: the program says goodbye and exits (no endless loop).
 - [ ] Browse (option 3 → 2): `n`, `p`, `q` and numbers still work; Ctrl+D returns to the main menu and quits.
+
+## Fix KI-3 – end of input during quiz, edit or add
+- [ ] Learn a box with at least two words, answer the first, then press Ctrl+D: "Quiz cancelled" appears; the first word moved, the second keeps its box.
+- [ ] Edit a word (option 3), choose a field, press Ctrl+D instead of typing: "Editing cancelled", the word is unchanged in the file.
+- [ ] Add a word (option 1), enter two fields, press Ctrl+D: "word not added", the file is unchanged.

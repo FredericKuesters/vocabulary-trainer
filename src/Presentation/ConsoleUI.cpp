@@ -44,10 +44,13 @@ void showEntry(std::size_t number, const Card& card) {
 // Mode 1: targeted search, then pick one of the hits.
 void searchAndEdit(std::vector<Card>& cards, const std::string& languageFile) {
     std::cout << "Enter the word you are looking for (or part of it): ";
-    const std::string term = readLine(std::cin);
+    const std::optional<std::string> term = readInputLine(std::cin);
+    if (!term) {
+        return;
+    }
 
     std::cout << "\nMatches found: \n";
-    const std::vector<std::size_t> hits = searchCards(cards, term);
+    const std::vector<std::size_t> hits = searchCards(cards, *term);
     for (std::size_t i = 0; i < hits.size(); ++i) {
         showEntry(i + 1, cards[hits[i]]);
     }
@@ -202,13 +205,18 @@ void learnMenu(std::vector<Card>& cards, const std::string& languageFile) {
     const std::vector<std::size_t> questions = indicesInBox(cards, box);
     const QuizSummary summary = runQuiz(cards, questions, std::cin, std::cout);
 
+    if (summary.cancelled) {
+        std::cout << "\n[Info] Quiz cancelled (input ended). The current word was not graded.\n";
+    }
     std::cout << "\n--- Quiz finished ---\n";
     if (questions.empty()) {
         std::cout << "[Info] Box " << box << " is currently empty!\n";
         return;
     }
     std::cout << "You knew " << summary.correct << " of " << summary.answered << " words!\n";
-    saveCards(cards, languageFile);
+    if (summary.answered > 0) {
+        saveCards(cards, languageFile);
+    }
 }
 
 int editCardMenu(std::vector<Card>& cards, std::size_t selectedIndex, const std::string& languageFile) {
@@ -228,7 +236,12 @@ int editCardMenu(std::vector<Card>& cards, std::size_t selectedIndex, const std:
             if (changed) saveCards(cards, languageFile);
             return choice == 5 ? kBackToMainMenu : kBackToList;
         }
-        if (editCardField(cards[selectedIndex], choice, std::cin, std::cout) == EditOutcome::Changed) {
+        const EditOutcome outcome = editCardField(cards[selectedIndex], choice, std::cin, std::cout);
+        if (outcome == EditOutcome::Cancelled) {
+            std::cout << "\n[Info] Editing cancelled (input ended). Nothing was saved.\n";
+            return kBackToMainMenu;
+        }
+        if (outcome == EditOutcome::Changed) {
             changed = true;
         }
         if (changed) saveCards(cards, languageFile);

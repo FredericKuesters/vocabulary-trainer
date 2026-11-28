@@ -4,6 +4,7 @@
 
 #include <cctype>
 #include <charconv>
+#include <utility>
 
 namespace {
 
@@ -61,22 +62,30 @@ int readMenuNumber(std::istream& in, std::ostream& out) {
     }
 }
 
-std::string readLine(std::istream& in) {
+std::optional<std::string> readInputLine(std::istream& in) {
     std::string line;
-    std::getline(in, line);
+    if (!std::getline(in, line)) {
+        return std::nullopt;
+    }
     return line;
 }
 
-Card readNewCard(std::istream& in, std::ostream& out) {
+std::optional<Card> readNewCard(std::istream& in, std::ostream& out) {
     Card card;
-    out << "Foreign word: ";
-    card.foreignWord = readLine(in);
-    out << "German translation: ";
-    card.translation = readLine(in);
-    out << "Grammar hint: ";
-    card.hint = readLine(in);
-    out << "Example sentence: ";
-    card.exampleSentence = readLine(in);
+    const std::pair<const char*, std::string*> fields[] = {
+        {"Foreign word: ", &card.foreignWord},
+        {"German translation: ", &card.translation},
+        {"Grammar hint: ", &card.hint},
+        {"Example sentence: ", &card.exampleSentence},
+    };
+    for (const auto& [prompt, field] : fields) {
+        out << prompt;
+        const std::optional<std::string> line = readInputLine(in);
+        if (!line) {
+            return std::nullopt;
+        }
+        *field = *line;
+    }
     card.box = kStartBox;
     return card;
 }
