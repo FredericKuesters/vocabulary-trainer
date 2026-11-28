@@ -14,8 +14,11 @@
 - Feature name: **Level Mode (CEFR A1–C2)**. Never name it after an official exam.
 - German master list first, then translations. All languages share the same term IDs (e.g. `food_0012`).
 - Layout: `data/<lang>/<level>/<NN_topic>.tsv`. Level and chapter come from the path.
-- Columns (tab-separated): `id`, `word`, `hint`, `example_sentence`. Multiple valid answers in `word` are separated by ` | `. Hints are written in German (the learner's language).
-- `data/` is licensed CC BY 4.0, code is MIT. `progress/` is gitignored.
+- Columns (tab-separated, first line is the header): `id`, `word`, `hint`, `example_sentence`. Multiple valid answers in `word` are separated by ` | `. Hints are written in German (the learner's language). Empty files are not chapters.
+- `data/` is licensed CC BY 4.0, code is MIT. `progress/` and `user/` are gitignored.
+- Progress per direction: `progress/es_de.tsv`, `progress/de_es.tsv` (`id`, `box`). Boxes 0-6: new = 0; correct +1 (max 6); wrong → 1, but 0 stays 0. Percent = sum of boxes / (words × 6).
+- My Words: `user/my_words_<lang>.tsv` with `id`, `<lang>_word`, `de_word`, `hint`, `<lang>_example`, `de_example`; IDs `custom_0001…`. Only this list is editable in the program; `data/` is read-only.
+- Never overwrite a file that failed to load; report the error instead.
 - Once `tools/validate_data.py` exists, it must pass before every content commit.
 
 ## Workflow

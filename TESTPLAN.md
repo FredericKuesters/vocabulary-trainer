@@ -40,3 +40,8 @@ Behaviour must be identical to before (except the removed AI generator menu item
 - [ ] Learn a box with at least two words, answer the first, then press Ctrl+D: "Quiz cancelled" appears; the first word moved, the second keeps its box.
 - [ ] Edit a word (option 3), choose a field, press Ctrl+D instead of typing: "Editing cancelled", the word is unchanged in the file.
 - [ ] Add a word (option 1), enter two fields, press Ctrl+D: "word not added", the file is unchanged.
+
+## M3a – Engine and storage for the new format
+No visible change in the program yet (the new modules are used by the UI in M3b).
+- [ ] The program starts and behaves exactly as after the KI-3 fix.
+- [ ] All tests pass in CLion, including `test_answer_check`, `test_progress`, `test_my_words_and_study_items`, `test_tsv_file`, `test_word_list_files`, `test_user_files`.

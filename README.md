@@ -26,6 +26,8 @@ This repository acts as an educational project to understand complex state behav
 
 * **Core Application:** C++20 (Developed and tested using CLion)
 * **Architecture:** `src/Engine/` (pure logic), `src/Storage/` (file access), `src/Presentation/` (console UI). Engine and Storage form the `trainer_core` library used by the app and the tests.
+  * *Engine:* Leitner boxes 0–6, answer checking (ES→DE / DE→ES), progress percentage, My Words model, study items.
+  * *Storage:* TSV reader/writer, master word lists (`data/`), progress files (`progress/`), My Words (`user/`).
 * **Data Layer:** File-based data storage parsing structured text strings containing definitions, hints, and example sentences.
 * **Build & Tests:** CMake (3.20+) with CTest.
 
