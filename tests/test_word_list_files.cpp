@@ -60,9 +60,28 @@ void testInvalidFileIsReportedAndSkipped() {
     CHECK(result.errors.at(0).find("02_broken.tsv:1:") != std::string::npos);
 }
 
+// The shipped master list must load in the program exactly as the validator sees it.
+void testShippedMasterListLoads() {
+    const std::filesystem::path data = VT_DATA_DIR;
+    for (const std::string& level : availableLevels(data, "de")) {
+        const LevelLoadResult result = loadLevel(data, "de", level);
+        CHECK(result.errors.empty());
+        std::size_t files = 0;
+        for (const auto& entry : std::filesystem::directory_iterator(data / "de" / level)) {
+            if (entry.path().extension() == ".tsv") ++files;
+        }
+        CHECK_EQ(result.chapters.size(), files);  // no file was skipped as empty or invalid
+        for (const Chapter& chapter : result.chapters) {
+            CHECK(!chapter.terms.empty());
+        }
+    }
+    CHECK(!availableLevels(data, "de").empty());
+}
+
 } // namespace
 
 int main() {
+    testShippedMasterListLoads();
     testTopicFromFileName();
     testAvailableLevelsInCefrOrder();
     testLoadLevelSkipsEmptyFilesAndKeepsOrder();
