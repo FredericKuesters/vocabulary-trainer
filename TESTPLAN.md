@@ -92,3 +92,13 @@ Start with `./build/vocabulary_trainer` (or pass a test folder as argument to ke
 No visible change in the program yet (the Level Mode menu comes in M7).
 - [ ] All tests pass, including `test_level_progress` and `test_level_storage`.
 - [ ] `python3 tools/validate_data.py tests/fixtures/chain/data`: 0 errors (warnings for the two intentionally untranslated test entries).
+
+## M7 – Level Mode menu
+- [ ] Main menu: `Level Mode: 0 % (A1 0 %) | My Words: …`, items 1 Level Mode … 5 Quit.
+- [ ] Level Mode → A1: chapter 1 "Greetings" open, chapters 2–24 `[locked]`; choosing a locked chapter shows a hint.
+- [ ] Chapter menu has exactly two options: *Learn a round (17 words, lowest boxes first)* and *Learn one box (0-6)*.
+- [ ] After learning every word of chapter 1 correctly once: "*** Chapter 02 People (A1) unlocked! ***".
+- [ ] DE -> ES: questions show the context, e.g. "sein (vorübergehend)"; Latin American variants are accepted (`el carro`, `la papa`).
+- [ ] Collision: ES -> DE "el tiempo" accepts "Zeit" and "Wetter".
+- [ ] Switch direction: the other direction starts again at chapter 1, with its own percentages.
+- [ ] Restart: unlocked chapters and percentages are still there; `data/` is unchanged (`git status`).

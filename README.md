@@ -26,7 +26,7 @@ This repository acts as an educational project to understand complex state behav
 * **Meaning Pairs and Collisions:** A word with two meanings is asked with a short note, e.g. "sein (dauerhaft)" / "sein (vorübergehend)". If two cards share the same question (el tiempo = das Wetter / die Zeit), every fitting answer counts.
 * **Hints and Examples:** `?` shows a hint that never reveals the answer. Before answering only the example sentence in the question language is shown, the one in the answer language afterwards.
 * **Progress in Percent:** sum of boxes / (number of words × 6), shown per direction.
-* **Level Mode (engine ready, menu follows):** All chapters of all levels form one chain. Chapter 1 is free; a chapter k unlocks up to k + (lowest box in k), so chapter 1 completely in box 6 unlocks chapters 1–7. Unlocked chapters stay unlocked. Progress in percent per chapter, level and language, separately per direction.
+* **Level Mode:** Choose level → chapter → *Learn a round* (17 words, lowest boxes first) or *Learn one box*. All chapters of all levels form one chain. Chapter 1 is free; a chapter k unlocks up to k + (lowest box in k), so chapter 1 completely in box 6 unlocks chapters 1–7. Newly unlocked chapters and levels are announced after a round and stay unlocked. Progress in percent per chapter, level and language, separately per direction. The word lists are read-only; only `progress/` is written.
 * **Planned:** *Blitz Mode* (rapid randomized review).
 
 ## 🛠️ Tech Stack & Current Architecture
@@ -90,4 +90,9 @@ The project is currently in a critical refactoring phase to transition from a mo
 - [x] **Online Generator Removed:** The experimental Python/API generator was dropped. Vocabulary now comes only from the project's own word database.
 - [x] **New Data Format:** Tab-separated files with shared term IDs; progress stored separately per direction; the old `#` format was removed.
 - [x] **My Words:** Own word list with two learning directions.
-- [ ] **Level Mode / Linguistic Categorization:** Training by CEFR level and topic chapters instead of grinding through whole Leitner boxes.
+- [x] **Level Mode / Linguistic Categorization:** Training by CEFR level and topic chapters instead of grinding through whole Leitner boxes.
+
+### Ideas after v0.1
+- Chapter names in the target language (e.g. "Saludos" instead of "Greetings").
+- A2 and higher levels (German master first, then Spanish); split *der Freund* into amigo / novio.
+- Blitz Mode.
