@@ -11,4 +11,7 @@
 // shows the errors and changes nothing.
 void runMyWordsMenu(const AppSession& session, std::istream& in, std::ostream& out);
 
+// One line for the main menu, e.g. "My Words: 3 words, 17 %" (percent of the current direction).
+std::string myWordsSummary(const AppSession& session);
+
 #endif // VOCABULARY_TRAINER_PRESENTATION_MYWORDSMENU_H

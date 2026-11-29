@@ -1,6 +1,7 @@
 #include "Presentation/App.h"
 
 #include "Presentation/ConsoleInput.h"
+#include "Presentation/LevelMenu.h"
 #include "Presentation/MyWordsMenu.h"
 #include "Storage/LanguageProfileFile.h"
 
@@ -17,11 +18,13 @@ std::string upper(std::string text) {
 void showMainMenu(const AppSession& session, std::ostream& out) {
     out << "\n--- Main menu ---\n";
     out << "Language: " << session.target().name << " (" << upper(session.targetLanguage) << ")"
-        << "   Direction: " << directionLabel(session, session.direction) << "\n\n";
-    out << "1. My Words\n";
-    out << "2. Switch direction\n";
-    out << "3. Switch language\n";
-    out << "4. Quit\n";
+        << "   Direction: " << directionLabel(session, session.direction) << "\n";
+    out << levelModeSummary(session) << "   |   " << myWordsSummary(session) << "\n\n";
+    out << "1. Level Mode\n";
+    out << "2. My Words\n";
+    out << "3. Switch direction\n";
+    out << "4. Switch language\n";
+    out << "5. Quit\n";
     out << "Your choice: ";
 }
 
@@ -97,10 +100,11 @@ void runApp(AppSession& session, std::istream& in, std::ostream& out) {
     while (true) {
         showMainMenu(session, out);
         switch (readMenuNumber(in, out)) {
-            case 1: runMyWordsMenu(session, in, out); break;
-            case 2: switchDirection(session, out); break;
-            case 3: switchLanguage(session, in, out); break;
-            case 4:
+            case 1: runLevelMode(session, in, out); break;
+            case 2: runMyWordsMenu(session, in, out); break;
+            case 3: switchDirection(session, out); break;
+            case 4: switchLanguage(session, in, out); break;
+            case 5:
             case kInputClosed: out << "[Info] Goodbye!\n"; return;
             default: out << "[Error] Invalid choice! Please try again.\n"; break;
         }

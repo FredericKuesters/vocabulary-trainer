@@ -33,6 +33,7 @@ add_library(console_io STATIC
         src/Presentation/ConsoleInput.cpp
         src/Presentation/MyWordsDialogs.cpp
         src/Presentation/MyWordsMenu.cpp
+        src/Presentation/LevelMenu.cpp
         src/Presentation/App.cpp
         src/Presentation/StudyQuiz.cpp)
 target_link_libraries(console_io PUBLIC trainer_core)

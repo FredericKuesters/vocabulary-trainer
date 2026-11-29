@@ -29,6 +29,7 @@ add_unit_test(test_console_input test_console_input.cpp console_io)
 add_unit_test(test_study_dialogs test_study_dialogs.cpp console_io)
 add_unit_test(test_app_session test_app_session.cpp console_io)
 add_unit_test(test_invented_language test_invented_language.cpp console_io)
+add_unit_test(test_level_session test_level_session.cpp console_io)
 
 # Python data validator: its own unit tests and a run over the real data/ folder.
 find_package(Python3 COMPONENTS Interpreter)

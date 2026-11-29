@@ -240,6 +240,14 @@ void reportLoadErrors(const std::vector<std::string>& errors, std::ostream& out)
 
 } // namespace
 
+std::string myWordsSummary(const AppSession& session) {
+    const MyWordsLoad load = loadMyWordsData(session.root, session.targetLanguage, session.nativeLanguage);
+    if (!load.ok) return "My Words: file error";
+    const std::size_t count = load.data.words.size();
+    const long percent = std::lround(progressPercent(myWordIds(load.data.words), load.data.progressFor(session.direction)));
+    return "My Words: " + std::to_string(count) + (count == 1 ? " word, " : " words, ") + std::to_string(percent) + " %";
+}
+
 void runMyWordsMenu(const AppSession& session, std::istream& in, std::ostream& out) {
     MyWordsLoad load = loadMyWordsData(session.root, session.targetLanguage, session.nativeLanguage);
     if (!load.ok) {
