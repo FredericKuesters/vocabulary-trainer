@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+food_0001	el pan		maskulin, drei Buchstaben	Compro un pan fresco.
+food_0002	el panecillo		maskulin, Verkleinerungsform	En el desayuno como dos panecillos.
+food_0003	la mantequilla		feminin, mit doppeltem l	Como pan con mantequilla.
+food_0004	el queso		maskulin, qu wird wie k gesprochen	El queso es de Holanda.
+food_0005	el embutido | la salchicha		Fleischprodukt, z. B. Chorizo	¿Quieres embutido en el pan?
+food_0006	la carne		feminin, endet auf -e	No como carne.
+food_0007	el pescado		maskulin, Partizip-Form, als Essen	Hoy hay pescado con arroz.
+food_0008	el huevo		maskulin, das h wird nicht gesprochen	Cada mañana como un huevo.
+food_0009	el arroz		maskulin, endet auf -z	El arroz está casi listo.
+food_0010	la pasta		feminin, wie im Italienischen	A los niños les gusta la pasta.
+food_0011	la patata | la papa		Knolle aus der Erde	Cocinamos patatas.
+food_0012	la verdura | las verduras		feminin, oft in der Mehrzahl	La verdura es sana.
+food_0013	la fruta		feminin, endet auf -a	Compro fruta en el mercado.
+food_0014	la manzana		feminin, mit doppeltem a in der Mitte	La manzana es dulce.
+food_0015	el plátano | la banana		lange gelbe Frucht	Me como un plátano.
+food_0016	la naranja		feminin, auch der Name einer Farbe	La naranja es de España.
+food_0017	el tomate		maskulin, fast wie im Deutschen	Los tomates están maduros.
+food_0018	la ensalada		feminin, endet auf -ada	Hago una ensalada.
+food_0019	la cebolla		feminin, mit doppeltem l	¿Cortas la cebolla, por favor?
+food_0020	el azúcar		maskulin, mit Akzent auf dem u	¿Tomas azúcar en el té?
+food_0021	la sal		feminin, drei Buchstaben	A la sopa le falta sal.
+food_0022	el pastel | la tarta		süß, z. B. zum Geburtstag	El pastel está muy bueno.
+food_0023	el chocolate		maskulin, fast wie im Deutschen	A los niños les encanta el chocolate.
+food_0024	la sopa		feminin, vier Buchstaben	La sopa está caliente.
+food_0025	el pollo		maskulin, mit doppeltem l	Hoy comemos pollo con patatas fritas.

@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+body_health_0001	el cuerpo		maskulin, endet auf -erpo	El deporte es bueno para el cuerpo.
+body_health_0002	la cabeza		feminin, endet auf -eza	Me duele la cabeza.
+body_health_0003	la cara		feminin, vier Buchstaben	Ella tiene una cara simpática.
+body_health_0004	el ojo		maskulin, j wird wie ch gesprochen	Él tiene los ojos azules.
+body_health_0005	la oreja		feminin, das äußere Organ	Me duele la oreja.
+body_health_0006	la nariz		feminin, endet auf -iz	Me moquea la nariz.
+body_health_0007	la boca		feminin, vier Buchstaben	Abre la boca, por favor.
+body_health_0008	el diente		maskulin, endet auf -ente	Me duele el diente.
+body_health_0009	el pelo		maskulin, vier Buchstaben	Ella tiene el pelo largo.
+body_health_0010	el cuello		maskulin, mit doppeltem l	La bufanda calienta el cuello.
+body_health_0011	el brazo		maskulin, endet auf -azo	Tengo el brazo roto.
+body_health_0012	la mano		feminin, obwohl es auf -o endet	Dame la mano.
+body_health_0013	el dedo		maskulin, vier Buchstaben	Me he cortado el dedo.
+body_health_0014	la barriga | el vientre		vorne in der Mitte des Körpers	Tengo la barriga llena.
+body_health_0015	la espalda		feminin, endet auf -alda	Me duele la espalda.
+body_health_0016	la pierna		feminin, endet auf -erna	Él tiene las piernas largas.
+body_health_0017	el pie		maskulin, drei Buchstaben	Me duele el pie.
+body_health_0018	enfermo		Adjektiv, männliche Form	Hoy estoy enfermo.
+body_health_0019	sano		Adjektiv, vier Buchstaben	La fruta es sana.
+body_health_0020	el médico		maskulin, mit Akzent auf dem e	Hoy voy al médico.
+body_health_0021	el dolor		maskulin, Mehrzahl mit -es	¿Tiene dolor?
+body_health_0022	la fiebre		feminin, endet auf -ebre	El niño tiene fiebre.
+body_health_0023	el medicamento		maskulin, endet auf -mento	Tome el medicamento tres veces al día.
+body_health_0024	el resfriado		maskulin, Partizip-Form	Tengo un resfriado.
+body_health_0025	doler		Verb auf -er, gebraucht wie gefallen: me duele	Me duele la rodilla.

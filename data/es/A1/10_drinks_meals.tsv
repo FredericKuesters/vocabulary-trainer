@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+drinks_meals_0001	el agua		feminin, aber im Singular mit el	Un vaso de agua, por favor.
+drinks_meals_0002	el café		maskulin, mit Akzent am Ende	Tomo café con leche.
+drinks_meals_0003	el té		maskulin, mit Akzent, zwei Buchstaben	¿Quieres un té?
+drinks_meals_0004	la leche		feminin, endet auf -che	La leche está en la nevera.
+drinks_meals_0005	el zumo | el jugo		maskulin, aus Obst gepresst	Me gusta el zumo de naranja.
+drinks_meals_0006	la cerveza		feminin, endet auf -eza	Una cerveza, por favor.
+drinks_meals_0007	el vino		maskulin, vier Buchstaben	El vino es de Italia.
+drinks_meals_0008	la bebida		feminin, verwandt mit trinken	¿Qué bebidas tienen?
+drinks_meals_0009	comer		Verb auf -er	Comemos a las doce.
+drinks_meals_0010	beber		Verb auf -er	Bebo mucha agua.
+drinks_meals_0011	el desayuno		maskulin, endet auf -uno	El desayuno está listo.
+drinks_meals_0012	la comida | el almuerzo		Mahlzeit am Mittag	¿Qué hay de comida?
+drinks_meals_0013	la cena		feminin, vier Buchstaben	Para la cena hay sopa.
+drinks_meals_0014	el hambre		feminin, aber im Singular mit el	Tengo mucha hambre.
+drinks_meals_0015	la sed		feminin, drei Buchstaben	¿Tienes sed?
+drinks_meals_0016	la carta | el menú		Liste der Gerichte im Lokal	La carta, por favor.
+drinks_meals_0017	el plato		maskulin, bedeutet auch Gericht	El plato está vacío.
+drinks_meals_0018	el vaso		maskulin, für Wasser oder Saft	El vaso está lleno.
+drinks_meals_0019	la taza		feminin, für Kaffee oder Tee	Una taza de té, por favor.
+drinks_meals_0020	el tenedor		maskulin, endet auf -dor	Necesito un tenedor.
+drinks_meals_0021	el cuchillo		maskulin, mit doppeltem l	El cuchillo está afilado.
+drinks_meals_0022	la cuchara		feminin, endet auf -ara	¿Me das una cuchara?
+drinks_meals_0023	el restaurante		maskulin, fast wie im Deutschen	Hoy vamos al restaurante.
+drinks_meals_0024	la cuenta		feminin, bedeutet auch Konto	¡La cuenta, por favor!
+drinks_meals_0025	rico | delicioso		Adjektiv für gutes Essen	La pizza está rica.

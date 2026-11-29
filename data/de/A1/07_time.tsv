@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+time_0001	die Zeit		läuft immer weiter; man misst sie mit Uhren	Ich habe heute keine Zeit.
+time_0002	die Uhr		Gerät, das die Zeit zeigt	Die Uhr an der Wand ist kaputt.
+time_0003	die Stunde		sechzig Minuten	Der Film dauert zwei Stunden.
+time_0004	die Minute		sechzig Sekunden	Ich bin in fünf Minuten da.
+time_0005	die Sekunde		sehr kurzer Zeitabschnitt	Warte eine Sekunde!
+time_0006	der Morgen	Tageszeit	Tageszeit nach dem Aufstehen	Am Morgen trinke ich Kaffee.
+time_0007	der Vormittag		Zeit zwischen Frühstück und zwölf Uhr	Am Vormittag habe ich einen Kurs.
+time_0008	der Mittag		zwölf Uhr am Tag	Zu Mittag essen wir zusammen.
+time_0009	der Nachmittag		Zeit zwischen zwölf Uhr und dem Abend	Am Nachmittag gehe ich spazieren.
+time_0010	der Abend		Tageszeit vor der Nacht	Am Abend sehe ich fern.
+time_0011	die Nacht		dunkle Zeit, in der man schläft	In der Nacht ist es ruhig.
+time_0012	heute		an diesem Tag	Heute ist Montag.
+time_0013	morgen	am nächsten Tag	am Tag nach heute	Morgen fahre ich nach Berlin.
+time_0014	gestern		am Tag vor heute	Gestern war ich im Kino.
+time_0015	jetzt		in diesem Moment	Ich habe jetzt Pause.
+time_0016	früh		am Anfang des Tages; nicht spät	Ich stehe früh auf.
+time_0017	spät		nach der richtigen Zeit	Es ist schon spät.
+time_0018	bald		in kurzer Zeit	Der Bus kommt bald.
+time_0019	immer		jedes Mal, ohne Ausnahme	Er ist immer freundlich.
+time_0020	nie		kein einziges Mal	Ich trinke nie Alkohol.
+time_0021	oft		viele Male	Wir gehen oft schwimmen.
+time_0022	manchmal		nicht immer, aber ab und zu	Manchmal koche ich selbst.
+time_0023	schon		früher als gedacht	Bist du schon fertig?
+time_0024	noch		weiterhin, bis jetzt	Ich schlafe noch.
+time_0025	pünktlich		genau zur richtigen Zeit	Der Zug ist pünktlich.

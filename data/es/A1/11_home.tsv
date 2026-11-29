@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+home_0001	el piso | la vivienda | el apartamento		Räume zum Wohnen in einem Haus	Mi piso es pequeño.
+home_0002	la casa		feminin, vier Buchstaben	La casa tiene jardín.
+home_0003	la habitación		feminin, das h wird nicht gesprochen	Mi habitación es luminosa.
+home_0004	la cocina		feminin, bedeutet auch Herd	Comemos en la cocina.
+home_0005	el baño		maskulin, mit ñ	El baño está al lado de la cocina.
+home_0006	el dormitorio		maskulin, verwandt mit schlafen	El dormitorio es tranquilo.
+home_0007	el salón		maskulin, mit Akzent auf dem o	Estamos sentados en el salón.
+home_0008	el pasillo		maskulin, mit doppeltem l	Los zapatos están en el pasillo.
+home_0009	el balcón		maskulin, mit Akzent auf dem o	En verano desayunamos en el balcón.
+home_0010	el jardín		maskulin, mit Akzent auf dem i	Los niños juegan en el jardín.
+home_0011	la puerta		feminin, endet auf -erta	Cierra la puerta, por favor.
+home_0012	la ventana		feminin, endet auf -ana	Abro la ventana.
+home_0013	la pared		feminin, endet auf -ed	En la pared hay un cuadro.
+home_0014	el suelo		maskulin, endet auf -elo	El libro está en el suelo.
+home_0015	la escalera		feminin, endet auf -era	La escalera es empinada.
+home_0016	la mesa		feminin, vier Buchstaben	La comida está en la mesa.
+home_0017	la silla		feminin, mit doppeltem l	La silla es cómoda.
+home_0018	el sofá		maskulin, mit Akzent am Ende	El gato duerme en el sofá.
+home_0019	la cama		feminin, vier Buchstaben	Me voy a la cama a las diez.
+home_0020	el armario		maskulin, endet auf -ario	La chaqueta está en el armario.
+home_0021	la estantería		feminin, mit Akzent auf dem i	La estantería está llena.
+home_0022	la lámpara		feminin, mit Akzent auf dem ersten a	Enciende la lámpara, por favor.
+home_0023	la nevera | el frigorífico | el refrigerador		hält das Essen kalt	La mantequilla está en la nevera.
+home_0024	la llave		feminin, mit doppeltem l am Anfang	No encuentro mi llave.
+home_0025	el alquiler		maskulin, endet auf -er	El alquiler es muy alto.

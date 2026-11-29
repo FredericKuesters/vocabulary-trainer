@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+numbers_0001	cero		Zahl 0	Estamos a cero grados.
+numbers_0002	uno		Zahl 1	Uno más uno son dos.
+numbers_0003	dos		Zahl 2	Tengo dos hermanos.
+numbers_0004	tres		Zahl 3	Somos tres personas.
+numbers_0005	cuatro		Zahl 4	El coche tiene cuatro puertas.
+numbers_0006	cinco		Zahl 5	La mano tiene cinco dedos.
+numbers_0007	seis		Zahl 6	El curso empieza a las seis.
+numbers_0008	siete		Zahl 7	La semana tiene siete días.
+numbers_0009	ocho		Zahl 8	Me levanto a las ocho.
+numbers_0010	nueve		Zahl 9	Mi hijo tiene nueve años.
+numbers_0011	diez		Zahl 10	Cuesta diez euros.
+numbers_0012	once		Zahl 11	Un equipo de fútbol tiene once jugadores.
+numbers_0013	doce		Zahl 12	El año tiene doce meses.
+numbers_0014	veinte		Zahl 20	Tengo veinte años.
+numbers_0015	treinta		Zahl 30	El mes tiene treinta días.
+numbers_0016	cincuenta		Zahl 50	Mi padre tiene cincuenta años.
+numbers_0017	cien		Zahl 100	La bicicleta cuesta cien euros.
+numbers_0018	mil		Zahl 1000	El pueblo tiene mil habitantes.
+numbers_0019	el número		maskulin, mit Akzent auf dem u	El siete es mi número favorito.
+numbers_0020	el número		maskulin, für Telefon, Haus oder Zimmer	¿Qué número tiene tu habitación?
+numbers_0021	contar		Verb auf -ar, 1. Person: cuento	El niño sabe contar hasta veinte.
+numbers_0022	mucho		große Menge, passt sich dem Nomen an	Hoy tengo mucho trabajo.
+numbers_0023	poco		kleine Menge, passt sich dem Nomen an	Tenemos poco tiempo.
+numbers_0024	suficiente | bastante		so viel, wie nötig	¿Tienes suficiente dinero?
+numbers_0025	la mitad		feminin, endet auf -tad	Me como la mitad del pastel.

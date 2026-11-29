@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+questions_0001	wer		Frage nach einer Person	Wer ist das?
+questions_0002	was		Frage nach einer Sache	Was ist das?
+questions_0003	wo		Frage nach dem Ort	Wo wohnst du?
+questions_0004	wohin		Frage nach dem Ziel	Wohin fährst du im Urlaub?
+questions_0005	woher		Frage nach der Herkunft	Woher kommst du?
+questions_0006	wann		Frage nach der Zeit	Wann beginnt der Kurs?
+questions_0007	wie		Frage nach Art und Weise	Wie heißt du?
+questions_0008	warum		Frage nach dem Grund	Warum lernst du Spanisch?
+questions_0009	wie viel		Frage nach Menge oder Preis	Wie viel kostet das?
+questions_0010	welcher		Frage nach einer Auswahl	Welcher Bus fährt zum Bahnhof?
+questions_0011	und		verbindet zwei Wörter oder Sätze	Ich trinke Kaffee und Tee.
+questions_0012	oder		Auswahl zwischen zwei Möglichkeiten	Möchtest du Wasser oder Saft?
+questions_0013	aber		Wort für einen Gegensatz	Das Auto ist alt, aber gut.
+questions_0014	nicht		Wort für eine Verneinung	Ich verstehe das nicht.
+questions_0015	kein		nicht ein einziges	Ich habe kein Auto.
+questions_0016	ja		Zustimmung	Ja, das stimmt.
+questions_0017	nein		Ablehnung	Nein, danke.
+questions_0018	auch		ebenso, zusätzlich	Ich komme auch mit.
+questions_0019	sehr		in hohem Maß, stark	Das Essen ist sehr lecker.
+questions_0020	nur		nicht mehr als das	Ich habe nur fünf Euro.
+questions_0021	mit		zusammen, gemeinsam	Ich gehe mit meiner Schwester ins Kino.
+questions_0022	ohne		Gegenteil von: mit	Ich trinke Kaffee ohne Zucker.
+questions_0023	für		zugunsten von jemandem	Das Geschenk ist für dich.
+questions_0024	vielleicht		möglicherweise	Vielleicht regnet es morgen.
+questions_0025	weil		leitet einen Grund ein	Ich bleibe zu Hause, weil ich krank bin.

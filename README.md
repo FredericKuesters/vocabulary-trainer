@@ -1,9 +1,9 @@
-# Smart Flashcard Vocabulary Trainer (C++20 & Python)
+# Smart Flashcard Vocabulary Trainer (C++20)
 
-An advanced, logistically planned vocabulary training application based on the scientific **Leitner 6-box flashcard system**, designed to be paired with an automated Python data-ingestion pipeline.
+An advanced, logistically planned vocabulary training application based on the **Leitner flashcard system** (boxes 0–6), fed exclusively by the project's own word lists.
 
-> **Status: Active Development / Major Refactoring Phase (WIP)**  
-> *Note: The core application logic and UI are currently implemented in German. The project is undergoing a structural overhaul to fix broken features and optimize the architecture.*
+> **Status: v0.1 – a complete, playable Spanish ⇄ German trainer for level A1.** More levels follow.  
+> *Code, comments and UI are in English.*
 
 ## 🧠 Development Methodology & Learning Focus
 
@@ -15,23 +15,111 @@ This repository acts as an educational project to understand complex state behav
 
 ## 🚀 Key Features (Current Implementation)
 
-* **Leitner 6-Box System:** Implements a spaced-repetition framework with 6 sequential boxes to optimize vocabulary retention.
-* **Rich Data Processing:** Parses structured vocabulary entries consisting of: *Target Word | Translation | Hint/Clue | Current Box (1-6) | Contextual Example Sentence*.
-* **Interactive Learning Modes:**
-  * *Standard Box Review:* Learning by selecting specific Leitner boxes (1 to 6).
-  * *Blitz Mode:* A rapid-fire review session for quick, randomized vocabulary checks.
-* **Smart Assist Features:** Provides dynamic hints during a session and displays contextual example sentences upon correct answers to reinforce learning.
+* **Leitner Boxes 0–6:** New words start in box 0. A correct answer moves a word up one box (max. 6), a wrong answer sends it back to box 1 – a word in box 0 stays in box 0.
+* **Language Profiles:** No language is wired into the code. Each language has a profile `data/<code>/language.tsv` (name, articles, article rule, accepted spellings, accents). Target languages are detected from the `data/<code>/` folders; the native language of the master lists is German. Spanish ships today.
+* **Two Directions:** target → native (e.g. ES → DE) and native → target, chosen in the main menu, each with its own progress. The target language can be switched in the main menu.
+* **Fair Answer Checking** (rules come from the profile of the answer language):
+  * Case and extra spaces never matter; a word may have several valid answers (`das Auto | der Wagen`).
+  * German (`answer_article optional`, spellings `ä=ae …`): the article may be left out, `ae/oe/ue/ss` count as `ä/ö/ü/ß`.
+  * Spanish (`answer_article required`, accents `á=a …`): article and accents count; a missing accent is reported as "almost" and counts as wrong.
+* **My Words:** The user's own word list per language pair – learn, add, edit and delete words. Always available, stored privately in `user/` (never committed).
+* **Meaning Pairs and Collisions:** A word with two meanings is asked with a short note, e.g. "sein (dauerhaft)" / "sein (vorübergehend)". If two cards share the same question (el tiempo = das Wetter / die Zeit), every fitting answer counts.
+* **Hints and Examples:** `?` shows a hint that never reveals the answer. Before answering only the example sentence in the question language is shown, the one in the answer language afterwards.
+* **Progress in Percent:** sum of boxes / (number of words × 6), shown per direction.
+* **Level Mode:** Choose level → chapter → *Learn a round* (17 words, lowest boxes first) or *Learn one box*. All chapters of all levels form one chain. Chapter 1 is free; a chapter k unlocks up to k + (lowest box in k), so chapter 1 completely in box 6 unlocks chapters 1–7. Newly unlocked chapters and levels are announced after a round and stay unlocked. Progress in percent per chapter, level and language, separately per direction. The word lists are read-only; only `progress/` is written.
+* **Planned:** *Blitz Mode* (rapid randomized review).
 
 ## 🛠️ Tech Stack & Current Architecture
 
 * **Core Application:** C++20 (Developed and tested using CLion)
-* **Data Layer:** File-based data storage parsing structured text strings containing definitions, hints, and example sentences.
-* **External Tooling:** Experimental Python script designed for AI prompting and data formatting.
+* **Architecture:** `src/Engine/` (pure logic), `src/Storage/` (file access), `src/Presentation/` (console UI). Engine and Storage form the `trainer_core` library used by the app and the tests.
+  * *Engine:* Leitner boxes 0–6, answer checking from language profiles, collisions, progress percentages, My Words model, study items, Level Mode chain, unlocking and rounds.
+  * *Storage:* TSV reader/writer, language profiles and master word lists (`data/`), progress and unlock files (`progress/`), My Words (`user/`).
+  * *Presentation:* main menu, Level Mode, My Words and the quiz – all stream based, so whole sessions are tested automatically.
+* **Data Layer:** Tab-separated files with a header line (see *Data files* below).
+* **Build & Tests:** CMake (3.20+) with CTest.
 
-## 🚧 Current Major Challenges & Roadmap (Refactoring Goals)
+## 📥 Build & Run
 
-The project is currently in a critical refactoring phase to transition from a monolithic script into a scalable application. The main objectives are:
+### Requirements
+* C++20 compiler (GCC 11+ or Clang 13+)
+* CMake 3.20 or newer
 
-- [ ] **Architectural Separation (UI vs. Logic):** Redesigning the core structure by applying the multi-layer architecture used in my *Household Planner* project (separating into strict UI Presentation and Core Engine layers).
-- [ ] **API Pipeline Repair:** Debugging and fixing the integration of the Python script to successfully download, translate, and pipe dynamic AI-generated vocabulary data from the web into the C++ engine.
-- [ ] **Linguistic Categorization:** Overhauling the learning system to allow filtering and training by **specific topics/themes** instead of blindly grinding through entire Leitner boxes.
+### Build and start
+```bash
+cmake -S . -B build
+cmake --build build
+./build/vocabulary_trainer            # uses the project folder of this checkout
+./build/vocabulary_trainer /my/folder # or another folder with data/, user/ and progress/
+```
+
+### Run the tests
+```bash
+ctest --test-dir build --output-on-failure
+```
+CTest also runs the data validator (needs Python 3). It can be run on its own:
+```bash
+python3 tools/validate_data.py          # checks data/, exit code 1 on errors
+```
+
+## 🎮 Using the trainer
+
+**Main menu**
+```
+Language: Spanish (ES)   Direction: ES -> DE
+Level Mode: 12 % (A1 18 %)   |   My Words: 3 words, 17 %
+
+1. Level Mode   2. My Words   3. Switch direction   4. Switch language   5. Quit
+```
+* *Switch direction* toggles ES → DE and DE → ES; each direction has its own progress and its own unlocked chapters.
+* Type the number of a menu item; letters or `Ctrl+D` never break the program.
+
+**Level Mode**
+1. Choose a level (locked levels show `[locked]`), then an unlocked chapter.
+2. *Learn a round* asks 17 words of the chapter, lowest boxes first. *Learn one box* asks every word of one box.
+3. Answer the word; type `?` for a hint. Words with two meanings show a note, e.g. `sein (vorübergehend)`.
+4. After the round you see your result, the chapter's new percentage and newly unlocked chapters, e.g. `*** Chapter 02 People (A1) unlocked! ***`.
+
+**My Words**
+* Add your own word pairs (both words required, hint and two example sentences optional), edit or delete them (with `y/n` confirmation), and learn them box by box in both directions.
+
+**Answer tips**
+* German answers: the article may be left out; `ae/oe/ue/ss` are fine for `ä/ö/ü/ß`.
+* Spanish answers: write the article (`el perro`); accents count – a missing accent is reported as "almost".
+* Several answers can be right: `el coche | el carro`, or both cards of a collision such as `el tiempo` → *das Wetter* / *die Zeit*.
+
+## 🗂️ Data files
+
+| Path | Content | In Git |
+|---|---|---|
+| `data/<lang>/language.tsv` | Language profile (`key`, `value`): `name`, `article`, `answer_article` (required/optional), `spelling` (`ä=ae`), `accent` (`á=a`) | yes (CC BY 4.0) |
+| `data/<lang>/<level>/<NN_topic>.tsv` | Master word lists (`id`, `word`, `context`, `hint`, `example_sentence`; `context` only for meaning pairs); level and chapter come from the path | yes (CC BY 4.0) |
+| `user/my_words_<target>_<native>.tsv` | My Words (`id`, `<target>_word`, `<native>_word`, `hint`, `<target>_example`, `<native>_example`), IDs `custom_0001…` | no |
+| `progress/<from>_<to>.tsv` | Box per word ID and direction (`id`, `box`), e.g. `es_de.tsv`, `de_es.tsv` | no |
+| `progress/<from>_<to>_unlock.tsv` | Highest unlocked Level Mode chapter per direction (`key`/`value`: `level`, `topic`) | no |
+
+**Adding a language:** create `data/<code>/language.tsv` (and later its word lists) – no code changes needed.
+
+**Word lists so far:** A1 in German (master) and Spanish – 24 topic chapters, 602 entries (25 per chapter, 26 in two chapters with meaning pairs). Topics, selection, hints and example sentences are the project's own work; no official exam lists were used. Spanish uses European Spanish first, common Latin American variants are accepted as alternatives (`el coche | el carro`).
+
+Files that cannot be read are reported and never overwritten.
+
+## 📄 License
+
+* **Source code:** MIT License (see [`LICENSE`](LICENSE)).
+* **Word lists (`data/`):** CC BY 4.0 (see [`data/LICENSE`](data/LICENSE)).
+
+## 🚧 Roadmap
+
+Done for v0.1 (the transition from a monolithic script to a layered, tested application):
+
+- [x] **Architectural Separation (UI vs. Logic):** Redesigning the core structure by applying the multi-layer architecture used in my *Household Planner* project (separating into strict UI Presentation and Core Engine layers).
+- [x] **Online Generator Removed:** The experimental Python/API generator was dropped. Vocabulary now comes only from the project's own word database.
+- [x] **New Data Format:** Tab-separated files with shared term IDs; progress stored separately per direction; the old `#` format was removed.
+- [x] **My Words:** Own word list with two learning directions.
+- [x] **Level Mode / Linguistic Categorization:** Training by CEFR level and topic chapters instead of grinding through whole Leitner boxes.
+
+### Ideas after v0.1
+- Chapter names in the target language (e.g. "Saludos" instead of "Greetings").
+- A2 and higher levels (German master first, then Spanish); split *der Freund* into amigo / novio.
+- Blitz Mode.

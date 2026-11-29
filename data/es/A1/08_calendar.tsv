@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+calendar_0001	el lunes		maskulin, Tag des Mondes	El lunes trabajo.
+calendar_0002	el martes		maskulin, Tag des Mars	El martes tengo clase de alemán.
+calendar_0003	el miércoles		maskulin, Tag des Merkur, mit Akzent	El miércoles voy a hacer deporte.
+calendar_0004	el jueves		maskulin, Tag des Jupiter	El jueves viene mi madre.
+calendar_0005	el viernes		maskulin, Tag der Venus	El viernes vamos a bailar.
+calendar_0006	el sábado		maskulin, mit Akzent auf dem ersten a	El sábado hago la compra.
+calendar_0007	el domingo		maskulin, Tag des Herrn	El domingo duermo mucho.
+calendar_0008	el día		maskulin, obwohl es auf -a endet	El día fue muy bonito.
+calendar_0009	la semana		feminin, sieben Tage	La semana que viene tengo vacaciones.
+calendar_0010	el mes		maskulin, drei Buchstaben	El curso dura un mes.
+calendar_0011	el año		maskulin, mit ñ	Aprendo alemán desde hace un año.
+calendar_0012	el fin de semana		maskulin, vier Wörter mit Artikel	¿Qué haces el fin de semana?
+calendar_0013	el calendario		maskulin, endet auf -ario	Apunto la cita en el calendario.
+calendar_0014	enero		Monat 1, ohne Artikel, klein geschrieben	En enero hace frío.
+calendar_0015	febrero		Monat 2, klein geschrieben	Mi cumpleaños es en febrero.
+calendar_0016	marzo		Monat 3, klein geschrieben	En marzo empieza la primavera.
+calendar_0017	abril		Monat 4, klein geschrieben	En abril llueve a menudo.
+calendar_0018	mayo		Monat 5, klein geschrieben	En mayo florecen las flores.
+calendar_0019	junio		Monat 6, klein geschrieben	En junio los días son largos.
+calendar_0020	julio		Monat 7, klein geschrieben	En julio vamos al mar.
+calendar_0021	agosto		Monat 8, klein geschrieben	En agosto hace calor.
+calendar_0022	septiembre		Monat 9, klein geschrieben	En septiembre empieza el colegio.
+calendar_0023	octubre		Monat 10, klein geschrieben	En octubre caen las hojas.
+calendar_0024	noviembre		Monat 11, klein geschrieben	En noviembre a menudo está gris.
+calendar_0025	diciembre		Monat 12, klein geschrieben	En diciembre celebramos la Navidad.

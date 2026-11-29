@@ -1,0 +1,27 @@
+id	word	context	hint	example_sentence
+transport_0001	el autobús		maskulin, mit Akzent auf dem u	El autobús viene a las ocho.
+transport_0002	el tren		maskulin, vier Buchstaben	El tren a Múnich llega con retraso.
+transport_0003	el coche | el carro		maskulin, Fahrzeug mit Motor	Mi coche es rojo.
+transport_0004	la bicicleta		feminin, oft kurz bici	Voy al trabajo en bicicleta.
+transport_0005	el metro		maskulin, bedeutet auch Meter	El metro es muy rápido.
+transport_0006	el tranvía		maskulin, mit Akzent auf dem i	Tomo el tranvía.
+transport_0007	el taxi		maskulin, wie im Deutschen	Tomamos un taxi al hotel.
+transport_0008	el avión		maskulin, mit Akzent auf dem o	El avión aterriza puntual.
+transport_0009	el aeropuerto		maskulin, zusammengesetztes Wort	Vamos al aeropuerto.
+transport_0010	la parada		feminin, endet auf -ada	La parada está delante de la casa.
+transport_0011	el billete | el boleto		Papier für die Fahrt	Compro un billete en la máquina.
+transport_0012	ir		sehr unregelmäßig, 1. Person: voy	Voy a Hamburgo.
+transport_0013	volar		Verb auf -ar, 1. Person: vuelo	En verano volamos a España.
+transport_0014	subir		Verb auf -ir, bedeutet auch hinaufgehen	¡Suban rápido, por favor!
+transport_0015	bajar		Verb auf -ar, bedeutet auch hinuntergehen	Bajamos en la estación.
+transport_0016	hacer transbordo		Ausdruck aus zwei Wörtern	En Colonia tenemos que hacer transbordo.
+transport_0017	llegar		Verb auf -ar, mit doppeltem l	¿Cuándo llega el tren?
+transport_0018	salir		Verb auf -ir, bedeutet auch hinausgehen	El autobús sale en cinco minutos.
+transport_0019	el viaje		maskulin, endet auf -aje	El viaje fue largo.
+transport_0020	la maleta		feminin, endet auf -eta	Mi maleta pesa demasiado.
+transport_0021	el pasaporte		maskulin, zusammengesetztes Wort	¡No olvides el pasaporte!
+transport_0022	las vacaciones		feminin, immer in der Mehrzahl	En agosto tengo vacaciones.
+transport_0023	la vía		feminin, mit Akzent auf dem i	El tren sale de la vía tres.
+transport_0024	el tráfico		maskulin, mit Akzent auf dem a	Por la mañana hay mucho tráfico.
+transport_0025	el retraso		maskulin, endet auf -aso	El autobús tiene diez minutos de retraso.
+transport_0026	conducir | manejar		Verb, 1. Person: conduzco	Mi hermano conduce muy bien.

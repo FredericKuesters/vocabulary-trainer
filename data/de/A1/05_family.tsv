@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+family_0001	die Familie		Eltern und Kinder zusammen	Meine Familie wohnt in Bremen.
+family_0002	die Eltern		Mutter und Vater zusammen	Meine Eltern sind sehr nett.
+family_0003	die Mutter		weibliches Elternteil	Meine Mutter kocht gern.
+family_0004	der Vater		männliches Elternteil	Mein Vater arbeitet in einer Bank.
+family_0005	der Sohn		männliches Kind von Eltern	Ihr Sohn geht schon zur Schule.
+family_0006	die Tochter		weibliches Kind von Eltern	Unsere Tochter ist drei Jahre alt.
+family_0007	der Bruder		Sohn derselben Eltern	Mein Bruder ist älter als ich.
+family_0008	die Schwester		Tochter derselben Eltern	Meine Schwester studiert in Leipzig.
+family_0009	die Geschwister		Brüder und Schwestern zusammen	Hast du Geschwister?
+family_0010	die Großeltern		Oma und Opa zusammen	Am Sonntag besuchen wir die Großeltern.
+family_0011	die Großmutter | die Oma		Mama von Mama oder Papa	Meine Oma backt den besten Kuchen.
+family_0012	der Großvater | der Opa		Papa von Mama oder Papa	Mein Opa erzählt gern Geschichten.
+family_0013	der Onkel		Bruder von Mutter oder Vater	Mein Onkel lebt in Kanada.
+family_0014	die Tante		Schwester von Mutter oder Vater	Meine Tante hat zwei Katzen.
+family_0015	der Cousin		Sohn von Onkel oder Tante	Mein Cousin spielt Fußball.
+family_0016	die Cousine		Tochter von Onkel oder Tante	Meine Cousine heiratet im Mai.
+family_0017	der Enkel		Sohn des eigenen Kindes	Die Oma spielt mit ihrem Enkel.
+family_0018	die Enkelin		Tochter des eigenen Kindes	Ihre Enkelin ist gerade geboren.
+family_0019	der Ehemann		Partner nach der Hochzeit	Ihr Ehemann ist Koch.
+family_0020	die Ehefrau		Partnerin nach der Hochzeit	Seine Ehefrau kommt aus Polen.
+family_0021	verheiratet		hat einen Ehepartner	Bist du verheiratet?
+family_0022	ledig		ohne Ehepartner	Mein Bruder ist noch ledig.
+family_0023	geschieden		Ehe offiziell beendet	Meine Eltern sind geschieden.
+family_0024	das Baby		sehr kleines Kind, gerade geboren	Das Baby schläft.
+family_0025	die Hochzeit		Fest, bei dem zwei Menschen heiraten	Die Hochzeit ist im Sommer.

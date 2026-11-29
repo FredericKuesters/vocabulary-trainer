@@ -1,0 +1,262 @@
+#include "Presentation/LevelMenu.h"
+
+#include "Engine/Collisions.h"
+#include "Engine/Leitner.h"
+#include "Engine/LevelRound.h"
+#include "Presentation/ConsoleInput.h"
+#include "Presentation/StudyQuiz.h"
+#include "Storage/LevelStore.h"
+
+#include <cctype>
+#include <cmath>
+#include <iomanip>
+#include <random>
+#include <sstream>
+
+namespace {
+
+struct Context {
+    const AppSession& session;
+    LevelData& data;
+    std::istream& in;
+    std::ostream& out;
+};
+
+long percent(double value) {
+    return std::lround(value);
+}
+
+std::string twoDigits(std::size_t number) {
+    std::ostringstream text;
+    text << std::setw(2) << std::setfill('0') << number;
+    return text.str();
+}
+
+// Number of a chapter inside its level ("03") and its display name.
+std::string chapterTitle(const LevelChain& chain, std::size_t position) {
+    const LevelChapter& chapter = chain[position - 1];
+    const std::vector<std::size_t> inLevel = levelPositions(chain, chapter.level);
+    std::size_t number = 1;
+    while (inLevel[number - 1] != position) ++number;
+    return twoDigits(number) + " " + topicDisplayName(chapter.topic);
+}
+
+bool levelUnlocked(const LevelData& data, const std::string& level) {
+    const std::vector<std::size_t> positions = levelPositions(data.chain, level);
+    return !positions.empty() && positions.front() <= data.unlocked;
+}
+
+std::size_t unlockedInLevel(const LevelData& data, const std::string& level) {
+    std::size_t count = 0;
+    for (std::size_t position : levelPositions(data.chain, level)) {
+        if (position <= data.unlocked) ++count;
+    }
+    return count;
+}
+
+std::string languageTitle(const Context& c) {
+    return c.session.target().name + ", " + directionLabel(c.session, c.session.direction);
+}
+
+// ---------- round ----------
+
+std::vector<StudyItem> roundItems(const Context& c, std::size_t position, const std::vector<std::size_t>& words) {
+    const LevelChapter& chapter = c.data.chain[position - 1];
+    const std::vector<StudyItem> all = chapterItems(chapter, c.session.direction, c.session.targetLanguage,
+                                                    c.session.nativeLanguage);
+    std::vector<StudyItem> items;
+    for (std::size_t word : words) items.push_back(all[word]);
+
+    std::vector<StudyItem> pool;  // collisions are searched in the whole chain of the language
+    for (const LevelChapter& other : c.data.chain) {
+        const std::vector<StudyItem> otherItems = chapterItems(other, c.session.direction, c.session.targetLanguage,
+                                                               c.session.nativeLanguage);
+        pool.insert(pool.end(), otherItems.begin(), otherItems.end());
+    }
+    const std::string questionLanguage = questionLanguageOf(c.session.direction, c.session.targetLanguage,
+                                                            c.session.nativeLanguage);
+    attachCollidingAnswers(items, pool, c.session.profiles.at(questionLanguage));
+    return items;
+}
+
+void reportUnlocks(const Context& c, const UnlockNews& news) {
+    if (!news.chapters.empty()) c.out << "\n";
+    for (std::size_t position : news.chapters) {
+        c.out << "*** Chapter " << chapterTitle(c.data.chain, position) << " ("
+              << c.data.chain[position - 1].level << ") unlocked! ***\n";
+    }
+    for (const std::string& level : news.levels) {
+        if (level != c.data.chain.front().level) c.out << "*** Level " << level << " unlocked! ***\n";
+    }
+}
+
+void playRound(Context& c, std::size_t position, const std::vector<std::size_t>& words) {
+    if (words.empty()) {
+        c.out << "[Info] There are no words to learn here.\n";
+        return;
+    }
+    const LevelChapter& chapter = c.data.chain[position - 1];
+    const long before = percent(chapterPercent(chapter, c.data.progress));
+    const StudySummary summary = runStudyQuiz(roundItems(c, position, words), c.data.progress, c.session.profiles,
+                                              c.in, c.out);
+    if (summary.cancelled) c.out << "\n[Info] Round cancelled (input ended). The current word was not graded.\n";
+
+    c.out << "\n--- Round finished ---\n";
+    c.out << "You knew " << summary.correct << " of " << summary.answered << " words";
+    if (summary.almost > 0) c.out << " (" << summary.almost << " almost - check the accents)";
+    c.out << ".\n";
+    c.out << "Chapter " << chapterTitle(c.data.chain, position) << ": " << before << " % -> "
+          << percent(chapterPercent(chapter, c.data.progress)) << " %\n";
+    if (summary.answered == 0) return;
+
+    if (!saveLevelProgress(c.session.root, c.data)) c.out << "[Error] Could not save the progress.\n";
+    const std::size_t unlockedBefore = c.data.unlocked;
+    c.data.unlocked = unlockedChapterCount(c.data.chain, c.data.progress, unlockedBefore);
+    if (c.data.unlocked > unlockedBefore) {
+        if (!saveLevelUnlock(c.session.root, c.data)) c.out << "[Error] Could not save the unlocked chapters.\n";
+        reportUnlocks(c, unlockNews(c.data.chain, unlockedBefore, c.data.unlocked));
+    }
+}
+
+// ---------- chapter ----------
+
+void showChapterMenu(const Context& c, std::size_t position) {
+    const LevelChapter& chapter = c.data.chain[position - 1];
+    c.out << "\n--- " << chapter.level << " - " << chapterTitle(c.data.chain, position) << " ("
+          << directionLabel(c.session, c.session.direction) << ") ---\n";
+    c.out << chapter.nativeTerms.size() << " words - " << percent(chapterPercent(chapter, c.data.progress))
+          << " % - lowest box: " << lowestBox(chapter, c.data.progress) << "\n";
+    c.out << "Words per box:";
+    const std::vector<std::size_t> counts = boxCounts(chapter, c.data.progress);
+    for (std::size_t box = 0; box < counts.size(); ++box) c.out << "  " << box << ": " << counts[box];
+    c.out << "\n\n1. Learn a round (" << kRoundSize << " words, lowest boxes first)\n";
+    c.out << "2. Learn one box (0-6)\n0. Back\nYour choice: ";
+}
+
+void runChapter(Context& c, std::size_t position) {
+    std::random_device seed;
+    std::mt19937 random(seed());
+    while (true) {
+        showChapterMenu(c, position);
+        const int choice = readMenuNumber(c.in, c.out);
+        if (choice == 0 || choice == kInputClosed) return;
+        const LevelChapter& chapter = c.data.chain[position - 1];
+        if (choice == 1) {
+            playRound(c, position, roundPositions(chapter, c.data.progress, kRoundSize, random));
+        } else if (choice == 2) {
+            c.out << "Which box do you want to learn? (0-6): ";
+            const int box = readMenuNumber(c.in, c.out);
+            if (box == kInputClosed) return;
+            if (box > kMaxBox) c.out << "[Error] Please choose a box from 0 to 6.\n";
+            else playRound(c, position, boxPositions(chapter, c.data.progress, box, random));
+        } else {
+            c.out << "[Error] Invalid choice! Please try again.\n";
+        }
+    }
+}
+
+// ---------- level ----------
+
+void showChapters(const Context& c, const std::string& level, const std::vector<std::size_t>& positions) {
+    c.out << "\n--- " << level << " (" << languageTitle(c) << ") --- "
+          << percent(levelPercent(c.data.chain, level, c.data.progress)) << " %\n";
+    for (std::size_t i = 0; i < positions.size(); ++i) {
+        const LevelChapter& chapter = c.data.chain[positions[i] - 1];
+        c.out << std::setw(2) << i + 1 << ". " << std::left << std::setw(20) << topicDisplayName(chapter.topic)
+              << std::right;
+        if (positions[i] <= c.data.unlocked) {
+            c.out << std::setw(3) << chapter.nativeTerms.size() << " words  " << std::setw(3)
+                  << percent(chapterPercent(chapter, c.data.progress)) << " %\n";
+        } else {
+            c.out << "[locked]\n";
+        }
+    }
+    c.out << "\nChoose a chapter (0 = back): ";
+}
+
+void runLevel(Context& c, const std::string& level) {
+    const std::vector<std::size_t> positions = levelPositions(c.data.chain, level);
+    while (true) {
+        showChapters(c, level, positions);
+        const int choice = readMenuNumber(c.in, c.out);
+        if (choice == 0 || choice == kInputClosed) return;
+        if (static_cast<std::size_t>(choice) > positions.size()) {
+            c.out << "[Error] Invalid choice! Please try again.\n";
+        } else if (positions[choice - 1] > c.data.unlocked) {
+            c.out << "[Info] Chapter " << twoDigits(static_cast<std::size_t>(choice))
+                  << " is locked. Move every word of the unlocked chapters up a box to unlock more.\n";
+        } else {
+            runChapter(c, positions[choice - 1]);
+        }
+    }
+}
+
+void showLevels(const Context& c, const std::vector<std::string>& levels) {
+    c.out << "\n--- Level Mode (" << languageTitle(c) << ") ---\n";
+    c.out << "Overall: " << percent(languagePercent(c.data.chain, c.data.progress)) << " %\n";
+    c.out << "Word lists are read-only. Your own words: My Words.\n\n";
+    for (std::size_t i = 0; i < levels.size(); ++i) {
+        const std::size_t chapters = levelPositions(c.data.chain, levels[i]).size();
+        c.out << i + 1 << ". " << levels[i] << "   ";
+        if (levelUnlocked(c.data, levels[i])) {
+            c.out << chapters << " chapters   " << percent(levelPercent(c.data.chain, levels[i], c.data.progress))
+                  << " %   (unlocked: " << unlockedInLevel(c.data, levels[i]) << " of " << chapters << ")\n";
+        } else {
+            c.out << "[locked]\n";
+        }
+    }
+    c.out << "\n0. Back\nYour choice: ";
+}
+
+void reportLoadProblems(const LevelLoad& load, std::ostream& out) {
+    for (const std::string& warning : load.warnings) out << "[Warning] " << warning << "\n";
+    if (load.ok) return;
+    out << "\n[Error] Level Mode cannot be opened because a file is invalid:\n";
+    for (const std::string& error : load.errors) out << "  " << error << "\n";
+    out << "Please fix or remove the file. Nothing was changed.\n";
+}
+
+} // namespace
+
+std::string topicDisplayName(const std::string& topic) {
+    std::string name = topic;
+    for (char& ch : name) {
+        if (ch == '_') ch = ' ';
+    }
+    if (!name.empty()) name[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(name[0])));
+    return name;
+}
+
+std::string levelModeSummary(const AppSession& session) {
+    const LevelLoad load = loadLevelData(session.root, session.targetLanguage, session.nativeLanguage, session.direction);
+    if (!load.ok) return "Level Mode: file error";
+    const LevelData& data = load.data;
+    if (data.chain.empty()) return "Level Mode: no word lists yet";
+    const std::string& level = data.chain[data.unlocked - 1].level;
+    return "Level Mode: " + std::to_string(percent(languagePercent(data.chain, data.progress))) + " % (" + level +
+           " " + std::to_string(percent(levelPercent(data.chain, level, data.progress))) + " %)";
+}
+
+void runLevelMode(const AppSession& session, std::istream& in, std::ostream& out) {
+    LevelLoad load = loadLevelData(session.root, session.targetLanguage, session.nativeLanguage, session.direction);
+    reportLoadProblems(load, out);
+    if (!load.ok) return;
+    if (load.data.chain.empty()) {
+        out << "[Info] There are no word lists for " << session.target().name << " yet.\n";
+        return;
+    }
+    Context c{session, load.data, in, out};
+    const std::vector<std::string> levels = chainLevels(load.data.chain);
+    while (true) {
+        showLevels(c, levels);
+        const int choice = readMenuNumber(in, out);
+        if (choice == 0 || choice == kInputClosed) return;
+        if (static_cast<std::size_t>(choice) > levels.size()) {
+            out << "[Error] Invalid choice! Please try again.\n";
+        } else if (!levelUnlocked(load.data, levels[choice - 1])) {
+            out << "[Info] Level " << levels[choice - 1] << " is locked.\n";
+        } else {
+            runLevel(c, levels[choice - 1]);
+        }
+    }
+}

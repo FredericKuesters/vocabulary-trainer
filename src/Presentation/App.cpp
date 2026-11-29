@@ -1,0 +1,112 @@
+#include "Presentation/App.h"
+
+#include "Presentation/ConsoleInput.h"
+#include "Presentation/LevelMenu.h"
+#include "Presentation/MyWordsMenu.h"
+#include "Storage/LanguageProfileFile.h"
+
+#include <algorithm>
+#include <cctype>
+
+namespace {
+
+std::string upper(std::string text) {
+    std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) { return std::toupper(c); });
+    return text;
+}
+
+void showMainMenu(const AppSession& session, std::ostream& out) {
+    out << "\n--- Main menu ---\n";
+    out << "Language: " << session.target().name << " (" << upper(session.targetLanguage) << ")"
+        << "   Direction: " << directionLabel(session, session.direction) << "\n";
+    out << levelModeSummary(session) << "   |   " << myWordsSummary(session) << "\n\n";
+    out << "1. Level Mode\n";
+    out << "2. My Words\n";
+    out << "3. Switch direction\n";
+    out << "4. Switch language\n";
+    out << "5. Quit\n";
+    out << "Your choice: ";
+}
+
+void switchDirection(AppSession& session, std::ostream& out) {
+    session.direction = session.direction == Direction::TargetToNative ? Direction::NativeToTarget
+                                                                       : Direction::TargetToNative;
+    out << "[Info] Direction is now " << directionLabel(session, session.direction) << ".\n";
+}
+
+void showTargetLanguages(const AppSession& session, std::ostream& out) {
+    out << "\n--- Languages ---\n";
+    for (std::size_t i = 0; i < session.targets.size(); ++i) {
+        const std::string& code = session.targets[i];
+        out << i + 1 << ". " << session.profiles.at(code).name << " (" << code << ")"
+            << (code == session.targetLanguage ? "  <- current" : "") << "\n";
+    }
+    out << "Choose a language (0 to cancel): ";
+}
+
+void switchLanguage(AppSession& session, std::istream& in, std::ostream& out) {
+    if (session.targets.size() == 1) {
+        out << "[Info] Only one target language is available (" << session.target().name << ").\n";
+        return;
+    }
+    showTargetLanguages(session, out);
+    const int choice = readMenuNumber(in, out);
+    if (choice == kInputClosed || choice == 0) return;
+    if (static_cast<std::size_t>(choice) > session.targets.size()) {
+        out << "[Error] Invalid choice!\n";
+        return;
+    }
+    session.targetLanguage = session.targets[choice - 1];
+    out << "[Info] Language is now " << session.target().name << ".\n";
+}
+
+} // namespace
+
+SessionStart startSession(const std::filesystem::path& root, const std::string& nativeLanguage) {
+    SessionStart start;
+    const std::filesystem::path dataRoot = root / "data";
+    const ProfileLoadResult native = loadLanguageProfile(dataRoot, nativeLanguage);
+    if (!native.ok) {
+        start.errors.push_back("Native language profile cannot be loaded: " + native.error);
+        return start;
+    }
+    TargetLanguagesLoad targets = loadTargetLanguages(dataRoot, nativeLanguage);
+    start.warnings = targets.errors;
+    if (targets.profiles.empty()) {
+        start.errors.push_back("No target language found. Expected " + (dataRoot / "<code>" / "language.tsv").string());
+        return start;
+    }
+
+    AppSession& session = start.session;
+    session.root = root;
+    session.nativeLanguage = nativeLanguage;
+    session.profiles.emplace(nativeLanguage, native.profile);
+    for (LanguageProfile& profile : targets.profiles) {
+        session.targets.push_back(profile.code);
+        session.profiles.emplace(profile.code, std::move(profile));
+    }
+    session.targetLanguage = session.targets.front();
+    start.ok = true;
+    return start;
+}
+
+std::string directionLabel(const AppSession& session, Direction direction) {
+    const std::string target = upper(session.targetLanguage);
+    const std::string native = upper(session.nativeLanguage);
+    return direction == Direction::TargetToNative ? target + " -> " + native : native + " -> " + target;
+}
+
+void runApp(AppSession& session, std::istream& in, std::ostream& out) {
+    while (true) {
+        showMainMenu(session, out);
+        switch (readMenuNumber(in, out)) {
+            case 1: runLevelMode(session, in, out); break;
+            case 2: runMyWordsMenu(session, in, out); break;
+            case 3: switchDirection(session, out); break;
+            case 4: switchLanguage(session, in, out); break;
+            case 5:
+            case kInputClosed: out << "[Info] Goodbye!\n"; return;
+            default: out << "[Error] Invalid choice! Please try again.\n"; break;
+        }
+    }
+}

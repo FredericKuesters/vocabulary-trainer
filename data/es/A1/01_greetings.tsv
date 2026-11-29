@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+greetings_0001	hola		informeller Gruß, das h wird nicht gesprochen	¡Hola, Tim!
+greetings_0002	buenos días		Gruß bis zum Mittag, im Spanischen Mehrzahl	¡Buenos días, señora Weber!
+greetings_0003	buenas tardes		Gruß am Nachmittag, feminine Mehrzahl	Buenas tardes, me llamo Paul.
+greetings_0004	buenas noches		Gruß am Abend, auch zur Nacht	Buenas noches, qué bien que esté aquí.
+greetings_0005	buenas noches		Wunsch vor dem Schlafen, auch Gruß am Abend	¡Buenas noches, que duermas bien!
+greetings_0006	chao		sehr informeller Abschied, aus dem Italienischen	¡Chao, nos vemos!
+greetings_0007	adiós		Abschied, mit Akzent auf dem o	¡Adiós, señor Klein!
+greetings_0008	hasta pronto		Abschied: zwei Wörter, wörtlich »bis schnell«	Tengo que irme. ¡Hasta pronto!
+greetings_0009	hasta mañana		Abschied für den nächsten Tag, zwei Wörter	¡Buenas noches y hasta mañana!
+greetings_0010	gracias		Dank, endet auf -s	¡Gracias por la ayuda!
+greetings_0011	por favor		höfliche Bitte, zwei Wörter	Un café, por favor.
+greetings_0012	perdón | disculpe		Entschuldigung für einen Fehler oder zum Ansprechen	Perdón, ¿dónde está la salida?
+greetings_0013	cómo dice		höfliche Rückfrage, Fragewort mit Akzent	¿Cómo dice? ¿Puede repetirlo?
+greetings_0014	bienvenido		Gruß für Neuankommende, männliche Form	¡Bienvenido a Berlín!
+greetings_0015	el saludo		maskulin, verwandt mit dem Verb für grüßen	El saludo fue muy amable.
+greetings_0016	la despedida		feminin, endet auf -ida	La despedida en la estación fue triste.
+greetings_0017	saludar		Verb auf -ar	Saludo a mi vecina cada mañana.
+greetings_0018	presentarse		reflexives Verb auf -arse	¿Puedo presentarme?
+greetings_0019	encantado | mucho gusto		Antwort beim Kennenlernen	Soy Ana. – ¡Encantado!
+greetings_0020	con gusto		zwei Wörter: mit + Freude	Te ayudo con gusto.
+greetings_0021	buena suerte		Wunsch: feminines Adjektiv + Nomen	¿Mañana es tu examen? ¡Buena suerte!
+greetings_0022	felicidades | enhorabuena		Gratulation, z. B. zum Geburtstag	¡Felicidades por tu cumpleaños!
+greetings_0023	todo lo mejor		Wunsch aus drei Wörtern	¡Todo lo mejor para el futuro!
+greetings_0024	buen viaje		Wunsch vor einer Fahrt, maskulin	¡Buen viaje y vuelve sano!
+greetings_0025	buen provecho | que aproveche		Wunsch vor dem Essen	La comida está lista. ¡Buen provecho!

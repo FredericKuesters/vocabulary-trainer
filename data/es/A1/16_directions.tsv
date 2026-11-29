@@ -1,0 +1,26 @@
+id	word	context	hint	example_sentence
+directions_0001	a la izquierda		Ausdruck mit Präposition und Artikel	Gire aquí a la izquierda.
+directions_0002	a la derecha		Ausdruck mit Präposition und Artikel	El banco está a la derecha.
+directions_0003	todo recto		Ausdruck aus zwei Wörtern	Siga todo recto.
+directions_0004	arriba		Adverb, mit doppeltem r	El libro está arriba en la estantería.
+directions_0005	abajo		Adverb, endet auf -ajo	El sótano está abajo.
+directions_0006	delante		Adverb, endet auf -ante	En el autobús nos sentamos delante.
+directions_0007	detrás		Adverb, mit Akzent auf dem a	El jardín está detrás.
+directions_0008	al lado		Ausdruck aus zwei Wörtern	Correos está al lado del banco.
+directions_0009	entre		Präposition, fünf Buchstaben	La cafetería está entre el cine y el hotel.
+directions_0010	enfrente		Adverb, endet auf -ente	La farmacia está enfrente.
+directions_0011	cerca		Adverb, fünf Buchstaben	El parque está muy cerca.
+directions_0012	lejos		Adverb, endet auf -os	El aeropuerto está lejos.
+directions_0013	aquí		Adverb, mit Akzent auf dem i	Aquí vivo yo.
+directions_0014	allí		Adverb, mit doppeltem l	Allí está la estación.
+directions_0015	la dirección		feminin, bedeutet auch Adresse	¿En qué dirección tengo que ir?
+directions_0016	el camino		maskulin, endet auf -ino	¿Conoces el camino?
+directions_0017	la esquina		feminin, endet auf -ina	La cafetería está en la esquina.
+directions_0018	el cruce		maskulin, endet auf -ce	En el cruce, gire a la izquierda.
+directions_0019	el plano		maskulin, bedeutet auch flach	¿Tienes un plano de la ciudad?
+directions_0020	el norte		maskulin, Himmelsrichtung	Hamburgo está en el norte.
+directions_0021	el sur		maskulin, drei Buchstaben	En el sur hace más calor.
+directions_0022	el este		maskulin, bedeutet auch »dieser«	Polonia está en el este.
+directions_0023	el oeste		maskulin, endet auf -este	El sol se pone por el oeste.
+directions_0024	girar		Verb auf -ar	En el semáforo, gire a la derecha.
+directions_0025	buscar		Verb auf -ar	Busco la estación.

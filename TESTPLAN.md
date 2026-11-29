@@ -1,0 +1,125 @@
+# Test Plan (manual tests)
+
+Automated tests run with `ctest --test-dir build --output-on-failure`.
+This file collects the checks that need a human.
+
+## v0.1 – complete test run
+Use a test folder so your real progress stays untouched: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`.
+
+1. **Start**
+   - [ ] `cmake -S . -B build && cmake --build build && ctest --test-dir build` – all tests pass.
+   - [ ] `./build/vocabulary_trainer /tmp/vt` – main menu shows `Language: Spanish (ES)   Direction: ES -> DE` and `Level Mode: 0 % (A1 0 %)`.
+2. **Learn a chapter**
+   - [ ] Level Mode → A1 → chapter 1 *Greetings* → *Learn a round*: 17 words are asked, the Spanish example appears before, the German one after the answer.
+   - [ ] `?` shows a hint that does not contain the answer.
+3. **Unlocking**
+   - [ ] Answer every word of chapter 1 correctly once (two rounds; use *Learn one box* → 0 for the rest): "*** Chapter 02 People (A1) unlocked! ***" appears and chapter 2 can be opened.
+   - [ ] Choose a still locked chapter: a hint, nothing opens.
+4. **Percentages**
+   - [ ] The chapter line, the A1 line and the main menu show increasing percentages (sum of boxes / (words × 6)).
+   - [ ] *Switch direction* → DE -> ES: everything starts again at 0 % and only chapter 1 is unlocked.
+5. **Progress after restart**
+   - [ ] Quit (5) and start again with `/tmp/vt`: percentages and unlocked chapters are unchanged in both directions.
+   - [ ] `/tmp/vt/progress/` contains `es_de.tsv`, `es_de_unlock.tsv` (and the DE -> ES files if used); `/tmp/vt/data/` is unchanged.
+6. **My Words (short check)**
+   - [ ] Add a word, learn it, restart: it is still there with its box.
+
+## Known issues
+KI-1, KI-2 and KI-3 were fixed after M2, each in its own `fix:` commit with a regression test.
+- ✅ **Fixed** – **KI-1 – Adding a word loses the first input:** Main menu option 1 reads the rest of the menu input line as the foreign word. The word stays empty and all fields shift (input `new / New / hint / sentence` is saved as `#new#New#1#hint`).
+- ✅ **Fixed** – **KI-2 – Endless loop on non-numeric menu input:** Typing letters where a number is expected leaves `std::cin` in a failed state; the menu repeats forever and the program must be killed.
+- ✅ **Fixed** – **KI-3 – End of input during a quiz or an edit changes data:** If the input ends (Ctrl+D) while a word is being asked, the empty answer counts as wrong and the word falls back to box 1. If it ends while a field is being edited, the field is emptied and saved. Existed before; not part of KI-1/KI-2.
+
+## M0 – Project skeleton
+*(Historical – these steps refer to the old menus, replaced in M3b.)*
+- [ ] Open the project in CLion and reload CMake: no errors, CMake 3.20+ accepted.
+- [ ] Start `vocabulary_trainer`: main menu appears, all menu items behave as before.
+- [ ] In CLion, `test_harness` shows up as a CTest target and passes.
+
+## M1 – Engine / Storage / Presentation split
+*(Historical – these steps refer to the old menus, replaced in M3b.)*
+Behaviour must be identical to before (except the removed AI generator menu item; "Quit" is now 5).
+- [ ] Start with an existing `Spanish.txt` next to the binary: number of loaded words is shown.
+- [ ] Learn a box (option 2): hint with `?`, correct answer moves the word up, wrong answer back to box 1, file is saved.
+- [ ] Search (option 3 → 1) and browse (option 3 → 2, `n`/`p`/`q`), edit a field, return to the list and to the main menu.
+- [ ] Switch language (option 4) and create a new language: a new empty `.txt` file appears.
+
+## M2 – English renaming
+*(Historical – these steps refer to the old menus, replaced in M3b.)*
+- [ ] All menus, prompts and messages are English; no German UI text left.
+- [ ] Default file is `Spanish.txt` (rename an old `Spanisch.txt` if you still have one).
+- [ ] Browsing uses `n` (next), `p` (previous), `q` (quit).
+- [ ] In CLion the targets are `vocabulary_trainer`, `test_harness`, `test_leitner`, `test_legacy_card_file`, `test_console_input`.
+
+## Fix KI-1 – adding a word
+*(Historical – these steps refer to the old menus, replaced in M3b.)*
+- [ ] Main menu `1`, then enter `perro`, `der Hund`, `masculine`, `El perro duerme.`: the word list (option 3 → 2) shows `perro # der Hund`, all fields in the right place.
+
+## Fix KI-2 – invalid menu input
+*(Historical – these steps refer to the old menus, replaced in M3b.)*
+- [ ] In every menu (main, learn box, edit entry, find mode, language, match number) type `abc`: an error appears and the program asks again; a valid number then works.
+- [ ] `3abc`, an empty line and `-1` are rejected the same way.
+- [ ] Press Ctrl+D in the main menu: the program says goodbye and exits (no endless loop).
+- [ ] Browse (option 3 → 2): `n`, `p`, `q` and numbers still work; Ctrl+D returns to the main menu and quits.
+
+## Fix KI-3 – end of input during quiz, edit or add
+*(Historical – these steps refer to the old menus, replaced in M3b.)*
+- [ ] Learn a box with at least two words, answer the first, then press Ctrl+D: "Quiz cancelled" appears; the first word moved, the second keeps its box.
+- [ ] Edit a word (option 3), choose a field, press Ctrl+D instead of typing: "Editing cancelled", the word is unchanged in the file.
+- [ ] Add a word (option 1), enter two fields, press Ctrl+D: "word not added", the file is unchanged.
+
+## M3a – Engine and storage for the new format
+No visible change in the program yet (the new modules are used by the UI in M3b).
+- [ ] The program starts and behaves exactly as after the KI-3 fix.
+- [ ] All tests pass in CLion, including `test_answer_check`, `test_progress`, `test_my_words_and_study_items`, `test_tsv_file`, `test_word_list_files`, `test_user_files`.
+
+## M3b – My Words and new main menu
+*(Menu numbers changed in M3c: "Quit" is now 4; the My Words file is now `user/my_words_es_de.tsv`.)*
+Start with `./build/vocabulary_trainer` (or pass a test folder as argument to keep your real data untouched).
+- [ ] Main menu shows language, direction and the items My Words / Switch direction / Quit; option 2 toggles ES -> DE and DE -> ES.
+- [ ] My Words → Add word: enter Spanish word, German word, hint and two optional examples. An empty word or a tab is rejected; `user/my_words_es.tsv` appears.
+- [ ] Learn box 0 in ES -> DE: the Spanish example is shown before, the German example after answering; `?` shows the hint; `Hund` is accepted for `der Hund`, `Maedchen` for `Mädchen`.
+- [ ] Switch to DE -> ES: `perro` (without article) is wrong, `el cafe` for `el café` gives "Almost - check the accents" and counts as wrong.
+- [ ] The percentages per direction change only for the direction you learned; `progress/es_de.tsv` and `progress/de_es.tsv` are separate.
+- [ ] Edit word: search, pick a number, change a field; the change is in the file. Ctrl+D while typing a field cancels without saving.
+- [ ] Delete word: answer `n` → nothing deleted; answer `y` → word and its progress in both files are gone.
+- [ ] Break the header of `user/my_words_es.tsv` by hand: My Words shows an error and the file stays unchanged.
+- [ ] Restart the program: words and percentages are still there; new IDs continue (custom_0002, ...).
+
+## M3c – Language profiles
+- [ ] Main menu shows `Language: Spanish (ES)` and items My Words / Switch direction / Switch language / Quit.
+- [ ] "Switch language" with only Spanish says "Only one target language is available (Spanish)".
+- [ ] Copy `tests/fixtures/data/xx/language.tsv` to `<test folder>/data/xx/` (plus `data/de` and `data/es` profiles), start the program with that folder: "Switch language" now offers Testish; My Words uses `user/my_words_xx_de.tsv`.
+- [ ] Spanish behaves as before: `Hund` for `der Hund` correct, `perro` without article wrong, `el cafe` almost.
+- [ ] Break `data/es/language.tsv` (e.g. remove the `name` line) in a test folder: the program prints a warning/error and does not offer Spanish.
+- [ ] Remove `data/de/language.tsv` in a test folder: the program stops with "Native language profile cannot be loaded".
+
+## M4 – German master list A1 and data validator
+- [ ] `python3 tools/validate_data.py` prints `de: 600 words in 24 chapters`, `0 errors`, and lists the 5 intended meaning splits (sie/Sie, sein, morgen, spielen, der Fisch).
+- [ ] Spot check 2–3 chapters in `data/de/A1/`: words fit A1, hints do not reveal the answer, example sentences are simple and correct German.
+- [ ] Break a file on purpose in a copy (e.g. put the answer word into a hint, duplicate an ID): the validator reports it with file and line and exits with code 1.
+
+## Context column and collisions (before M5)
+- [ ] `python3 tools/validate_data.py` lists 5 "meaning pair" notes with their contexts and 0 errors.
+- [ ] My Words: add `el tiempo – das Wetter` and `el tiempo – die Zeit`, learn ES -> DE box 0, answer `Zeit` for both: both correct, the output says "This card: das Wetter (also accepted: die Zeit)".
+- [ ] In a test copy, give `sein` (basic_verbs_0002) the same context as basic_verbs_0001: the validator reports "needs different contexts".
+
+## M5 – Spanish translation A1
+- [ ] `python3 tools/validate_data.py`: `de: 602` and `es: 602` words, 0 errors, 0 warnings, 7 meaning pairs and 9 collisions (el tiempo, querer, ir, no, el número, la dirección, la mañana, la noche, buenas noches).
+- [ ] Spot check 2–3 Spanish chapters in `data/es/A1/`: translations, accents, articles, example sentences; hints do not reveal the Spanish word.
+- [ ] Latin American variants are accepted as alternatives (e.g. `el carro`, `la papa`, `el celular`) – visible once Level Mode exists (M7).
+
+## M6 – Level Mode engine
+No visible change in the program yet (the Level Mode menu comes in M7).
+- [ ] All tests pass, including `test_level_progress` and `test_level_storage`.
+- [ ] `python3 tools/validate_data.py tests/fixtures/chain/data`: 0 errors (warnings for the two intentionally untranslated test entries).
+
+## M7 – Level Mode menu
+- [ ] Main menu: `Level Mode: 0 % (A1 0 %) | My Words: …`, items 1 Level Mode … 5 Quit.
+- [ ] Level Mode → A1: chapter 1 "Greetings" open, chapters 2–24 `[locked]`; choosing a locked chapter shows a hint.
+- [ ] Chapter menu has exactly two options: *Learn a round (17 words, lowest boxes first)* and *Learn one box (0-6)*.
+- [ ] After learning every word of chapter 1 correctly once: "*** Chapter 02 People (A1) unlocked! ***".
+- [ ] DE -> ES: questions show the context, e.g. "sein (vorübergehend)"; Latin American variants are accepted (`el carro`, `la papa`).
+- [ ] Collision: ES -> DE "el tiempo" accepts "Zeit" and "Wetter".
+- [ ] Switch direction: the other direction starts again at chapter 1, with its own percentages.
+- [ ] Restart: unlocked chapters and percentages are still there; `data/` is unchanged (`git status`).

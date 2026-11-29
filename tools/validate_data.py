@@ -1,0 +1,421 @@
+#!/usr/bin/env python3
+"""Validate the word lists in data/ (Python standard library only).
+
+Usage:  python3 tools/validate_data.py [data folder] [--native de]
+
+Checks
+  profiles     data/<lang>/language.tsv: header, allowed keys, name and answer_article once,
+               valid x=y pairs (same rules as the C++ program)
+  files        data/<lang>/<level>/<NN_topic>.tsv: CEFR level folder, file name pattern,
+               exact header (id, word, context, hint, example_sentence), field count,
+               no empty field except the optional context, no empty file
+  ids          <topic>_<NNNN> matching the file's topic, unique per language across all levels;
+               each topic at most once per level
+  master       every ID of a target language exists in the native language, in the same
+               level and chapter file; native IDs without translation are warnings
+  duplicates   native language: the same word twice is a meaning pair and needs a different,
+               non-empty context per entry (listed as a note); target languages: the same word
+               twice is a collision, every answer counts (listed as a note, no context allowed)
+  context      only for meaning pairs, at most 30 characters, no brackets, and it must not
+               reveal the target answer of the same ID
+  hints        a hint must not contain its own answer word (article removed, case ignored)
+
+Exit code 0 if there are no errors, 1 otherwise. Warnings and notes do not fail the run.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+WORD_LIST_HEADER = ["id", "word", "context", "hint", "example_sentence"]
+OPTIONAL_COLUMNS = {"context"}
+PROFILE_HEADER = ["key", "value"]
+CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
+CHAPTER_NAME = re.compile(r"^(\d\d)_([a-z0-9]+(?:_[a-z0-9]+)*)\.tsv$")
+ID_PATTERN = re.compile(r"^([a-z0-9]+(?:_[a-z0-9]+)*)_(\d{4})$")
+SHORT_WORD = 4  # answer words shorter than this only match whole hint words (or their start)
+MAX_CONTEXT = 30
+
+
+# ---------------------------------------------------------------- data model
+
+@dataclass
+class Profile:
+    code: str
+    name: str = ""
+    articles: list[str] = field(default_factory=list)
+    article_optional: bool = False
+    spellings: list[tuple[str, str]] = field(default_factory=list)
+
+
+@dataclass
+class Entry:
+    id: str
+    word: str
+    context: str
+    hint: str
+    example: str
+    level: str
+    chapter: str  # file name, e.g. 01_family.tsv
+    line: int
+
+    @property
+    def where(self) -> str:
+        return f"{self.level}/{self.chapter}:{self.line}"
+
+
+@dataclass
+class Report:
+    errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+
+    def error(self, text: str) -> None:
+        self.errors.append(text)
+
+    def warning(self, text: str) -> None:
+        self.warnings.append(text)
+
+    def note(self, text: str) -> None:
+        self.notes.append(text)
+
+
+# ---------------------------------------------------------------- reading files
+
+def read_tsv(path: Path, header: list[str], report: Report) -> list[tuple[int, list[str]]] | None:
+    """Returns (line number, fields) for every non-empty data line, or None if the file is invalid."""
+    try:
+        text = path.read_bytes().decode("utf-8")
+    except UnicodeDecodeError:
+        report.error(f"{path}: not valid UTF-8")
+        return None
+    text = text.removeprefix("﻿")
+    lines = text.splitlines()
+    if not lines:
+        report.error(f"{path}: file is empty")
+        return None
+    if lines[0].split("\t") != header:
+        report.error(f"{path}:1: header must be: {'<TAB>'.join(header)}")
+        return None
+    rows = []
+    for number, line in enumerate(lines[1:], start=2):
+        if not line.strip():
+            continue
+        fields = line.split("\t")
+        if len(fields) != len(header):
+            report.error(f"{path}:{number}: expected {len(header)} fields, found {len(fields)}")
+            continue
+        rows.append((number, fields))
+    return rows
+
+
+def parse_pair(value: str, single_target: bool) -> bool:
+    source, sep, target = value.partition("=")
+    return bool(sep) and len(source) == 1 and len(target) >= 1 and (not single_target or len(target) == 1)
+
+
+def load_profile(data: Path, code: str, report: Report) -> Profile | None:
+    path = data / code / "language.tsv"
+    if not path.exists():
+        report.error(f"{path}: language profile is missing")
+        return None
+    rows = read_tsv(path, PROFILE_HEADER, report)
+    if rows is None:
+        return None
+    profile = Profile(code)
+    names = rules = 0
+    ok = True
+    for number, (key, value) in rows:
+        problem = ""
+        if key == "name":
+            names += 1
+            profile.name = value
+            problem = "name is empty" if not value else ""
+        elif key == "article":
+            profile.articles.append(value)
+            problem = "article must be one word" if not value or " " in value else ""
+        elif key == "answer_article":
+            rules += 1
+            profile.article_optional = value == "optional"
+            problem = "" if value in ("required", "optional") else "answer_article must be required or optional"
+        elif key in ("spelling", "accent"):
+            if not parse_pair(value, key == "accent"):
+                problem = f"{key} must look like x=y, found '{value}'"
+            elif key == "spelling":
+                profile.spellings.append(tuple(value.split("=", 1)))
+        else:
+            problem = f"unknown key '{key}'"
+        if problem:
+            report.error(f"{path}:{number}: {problem}")
+            ok = False
+    if names != 1:
+        report.error(f"{path}: 'name' must appear exactly once")
+        ok = False
+    if rules != 1:
+        report.error(f"{path}: 'answer_article' must appear exactly once")
+        ok = False
+    return profile if ok else None
+
+
+def check_chapter_file(path: Path, report: Report) -> str | None:
+    """Returns the topic of a valid chapter file name."""
+    match = CHAPTER_NAME.match(path.name)
+    if not match:
+        report.error(f"{path}: file name must look like 01_topic.tsv (lower case, digits, underscores)")
+        return None
+    return match.group(2)
+
+
+def check_row(path: Path, number: int, fields: list[str], topic: str, report: Report) -> bool:
+    ok = True
+    for column, value in zip(WORD_LIST_HEADER, fields):
+        if not value.strip() and column not in OPTIONAL_COLUMNS:
+            report.error(f"{path}:{number}: '{column}' is empty")
+            ok = False
+        elif value and value != value.strip():
+            report.error(f"{path}:{number}: '{column}' has spaces at the start or end")
+            ok = False
+    match = ID_PATTERN.match(fields[0])
+    if not match:
+        report.error(f"{path}:{number}: id '{fields[0]}' must look like {topic}_0001")
+        ok = False
+    elif match.group(1) != topic:
+        report.error(f"{path}:{number}: id '{fields[0]}' must start with the file topic '{topic}_'")
+        ok = False
+    return ok
+
+
+def load_entries(data: Path, code: str, report: Report) -> list[Entry]:
+    entries: list[Entry] = []
+    language_folder = data / code
+    for level_folder in sorted(p for p in language_folder.iterdir() if p.is_dir()):
+        if level_folder.name not in CEFR_LEVELS:
+            report.error(f"{level_folder}: unknown level folder (expected one of {', '.join(CEFR_LEVELS)})")
+            continue
+        topics: dict[str, str] = {}
+        for path in sorted(level_folder.iterdir()):
+            if path.suffix != ".tsv":
+                report.warning(f"{path}: ignored (not a .tsv file)")
+                continue
+            topic = check_chapter_file(path, report)
+            if topic is not None and topic in topics:
+                report.error(f"{path}: topic '{topic}' already used by {topics[topic]} in {level_folder.name}"
+                             " (one file per topic and level)")
+            elif topic is not None:
+                topics[topic] = path.name
+            rows = read_tsv(path, WORD_LIST_HEADER, report)
+            if topic is None or rows is None:
+                continue
+            if not rows:
+                report.error(f"{path}: chapter has no words (empty files are not allowed)")
+            for number, fields in rows:
+                if check_row(path, number, fields, topic, report):
+                    entries.append(Entry(*fields, level_folder.name, path.name, number))
+    return entries
+
+
+# ---------------------------------------------------------------- text helpers
+
+def alternatives(word: str) -> list[str]:
+    return [part.strip() for part in word.split(" | ") if part.strip()]
+
+
+def normalize(text: str, profile: Profile) -> str:
+    text = " ".join(text.lower().split())
+    for source, target in profile.spellings:
+        text = text.replace(source.lower(), target.lower())
+    return text
+
+
+def without_article(text: str, profile: Profile) -> str:
+    first, _, rest = text.partition(" ")
+    articles = {article.lower() for article in profile.articles}
+    return rest if rest and first in articles else text
+
+
+def answer_core(word: str, profile: Profile) -> str:
+    """The word without its article, for the hint check."""
+    return without_article(normalize(word, profile), profile)
+
+
+def comparison_key(word: str, profile: Profile) -> str:
+    """When two words count as the same question or answer: like the program, the article is only
+    ignored if the profile says answer_article optional."""
+    text = normalize(word, profile)
+    return without_article(text, profile) if profile.article_optional else text
+
+
+def tokens(text: str) -> list[str]:
+    return re.findall(r"[^\W\d_]+", text)
+
+
+def hint_reveals(hint: str, core: str, profile: Profile) -> bool:
+    hint_tokens = tokens(normalize(hint, profile))
+    for part in tokens(core):
+        if len(part) < 2 or part in {article.lower() for article in profile.articles}:
+            continue  # single letters (U-Bahn, T-Shirt) and articles reveal nothing
+        if len(part) >= SHORT_WORD:
+            if any(part in token for token in hint_tokens):
+                return True
+        elif any(token.startswith(part) for token in hint_tokens):
+            return True
+    return False
+
+
+# ---------------------------------------------------------------- checks
+
+def check_unique_ids(entries: list[Entry], code: str, report: Report) -> dict[str, Entry]:
+    by_id: dict[str, Entry] = {}
+    for entry in entries:
+        if entry.id in by_id:
+            report.error(f"{code}/{entry.where}: duplicate id {entry.id} (first in {by_id[entry.id].where})")
+        else:
+            by_id[entry.id] = entry
+    return by_id
+
+
+def duplicate_groups(entries: list[Entry], profile: Profile, report: Report) -> dict[str, list[Entry]]:
+    """Groups entries by their normalized word (each alternative counts), keyed by the word as first
+    written in the files. Reports an alternative that appears twice in the same entry."""
+    groups: dict[str, list[Entry]] = {}
+    display: dict[str, str] = {}
+    for entry in entries:
+        for alternative in alternatives(entry.word):
+            key = comparison_key(alternative, profile)
+            group = groups.setdefault(display.setdefault(key, alternative), [])
+            if entry in group:
+                report.error(f"{profile.code}/{entry.where}: '{alternative}' appears twice in {entry.id}")
+            else:
+                group.append(entry)
+    return groups
+
+
+def check_meaning_pair(word: str, group: list[Entry], code: str, report: Report) -> None:
+    """Native language: the same word twice is a meaning pair and needs distinct contexts."""
+    for entry in group:
+        if not entry.context:
+            report.error(f"{code}/{entry.where}: '{word}' also exists as "
+                         f"{', '.join(e.id for e in group if e is not entry)}; a meaning pair needs a context")
+    contexts = [entry.context for entry in group if entry.context]
+    if len(contexts) != len(set(contexts)):
+        report.error(f"{code}: meaning pair '{word}' ({', '.join(e.id for e in group)}) needs different contexts")
+    if all(entry.context for entry in group):
+        report.note(f"{code}: meaning pair '{word}': " + " / ".join(f"{e.id} ({e.context})" for e in group))
+
+
+def check_duplicates(entries: list[Entry], profile: Profile, is_native: bool, report: Report) -> None:
+    paired: set[str] = set()
+    for word, group in duplicate_groups(entries, profile, report).items():
+        if len(group) < 2:
+            continue
+        paired.update(entry.id for entry in group)
+        if is_native:
+            check_meaning_pair(word, group, profile.code, report)
+        else:
+            report.note(f"{profile.code}: collision '{word}': {', '.join(e.id for e in group)} "
+                        "- every answer of these cards counts as correct")
+    for entry in entries:
+        if entry.context and not is_native:
+            report.error(f"{profile.code}/{entry.where}: context is only used in the native language")
+        elif entry.context and entry.id not in paired:
+            report.error(f"{profile.code}/{entry.where}: context '{entry.context}' is only allowed for meaning pairs")
+
+
+def check_context_format(entries: list[Entry], code: str, report: Report) -> None:
+    for entry in entries:
+        if len(entry.context) > MAX_CONTEXT:
+            report.error(f"{code}/{entry.where}: context is longer than {MAX_CONTEXT} characters")
+        if any(bracket in entry.context for bracket in "()[]"):
+            report.error(f"{code}/{entry.where}: context must not contain brackets (the program adds them)")
+
+
+def check_hints(entries: list[Entry], profile: Profile, report: Report) -> None:
+    for entry in entries:
+        for alternative in alternatives(entry.word):
+            if hint_reveals(entry.hint, answer_core(alternative, profile), profile):
+                report.error(f"{profile.code}/{entry.where}: hint '{entry.hint}' reveals the answer '{alternative}'")
+
+
+def check_against_master(target: dict[str, Entry], master: dict[str, Entry], profile: Profile, native: str,
+                         report: Report) -> None:
+    code = profile.code
+    for entry_id, entry in target.items():
+        original = master.get(entry_id)
+        if original is None:
+            report.error(f"{code}/{entry.where}: id {entry_id} does not exist in the master list ({native})")
+            continue
+        if (original.level, original.chapter) != (entry.level, entry.chapter):
+            report.error(f"{code}/{entry.where}: id {entry_id} belongs to {native}/{original.level}/{original.chapter}")
+        # The native context is shown with the native question; it must not reveal the target answer.
+        for alternative in alternatives(entry.word):
+            if original.context and hint_reveals(original.context, answer_core(alternative, profile), profile):
+                report.error(f"{native}/{original.where}: context '{original.context}' reveals the "
+                             f"{code} answer '{alternative}'")
+    missing = sorted(set(master) - set(target))
+    if missing:
+        report.warning(f"{code}: {len(missing)} master ids not translated yet (e.g. {', '.join(missing[:3])})")
+
+
+def chapter_summary(entries: list[Entry]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for entry in entries:
+        key = f"{entry.level}/{entry.chapter}"
+        counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
+def validate(data: Path, native: str = "de") -> tuple[Report, dict[str, dict[str, int]]]:
+    """Validates the whole data folder. Returns the report and the word count per chapter."""
+    report = Report()
+    summaries: dict[str, dict[str, int]] = {}
+    codes = sorted(p.name for p in data.iterdir() if p.is_dir()) if data.is_dir() else []
+    if native not in codes:
+        report.error(f"{data}: native language folder '{native}' is missing")
+        return report, summaries
+
+    master: dict[str, Entry] = {}
+    for code in [native] + [c for c in codes if c != native]:
+        profile = load_profile(data, code, report)
+        if profile is None:
+            continue
+        entries = load_entries(data, code, report)
+        by_id = check_unique_ids(entries, code, report)
+        check_duplicates(entries, profile, code == native, report)
+        check_context_format(entries, code, report)
+        check_hints(entries, profile, report)
+        summaries[code] = chapter_summary(entries)
+        if code == native:
+            master = by_id
+        else:
+            check_against_master(by_id, master, profile, native, report)
+    return report, summaries
+
+
+# ---------------------------------------------------------------- command line
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description="Validate the word lists in data/.")
+    parser.add_argument("data", nargs="?", default=str(Path(__file__).resolve().parent.parent / "data"))
+    parser.add_argument("--native", default="de")
+    args = parser.parse_args(argv)
+
+    report, summaries = validate(Path(args.data), args.native)
+    for code, counts in summaries.items():
+        total = sum(counts.values())
+        print(f"{code}: {total} words in {len(counts)} chapters")
+    for note in report.notes:
+        print(f"NOTE    {note}")
+    for warning in report.warnings:
+        print(f"WARNING {warning}")
+    for error in report.errors:
+        print(f"ERROR   {error}")
+    print(f"{len(report.errors)} errors, {len(report.warnings)} warnings, {len(report.notes)} notes")
+    return 1 if report.errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
