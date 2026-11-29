@@ -3,6 +3,27 @@
 Automated tests run with `ctest --test-dir build --output-on-failure`.
 This file collects the checks that need a human.
 
+## v0.1 – complete test run
+Use a test folder so your real progress stays untouched: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`.
+
+1. **Start**
+   - [ ] `cmake -S . -B build && cmake --build build && ctest --test-dir build` – all tests pass.
+   - [ ] `./build/vocabulary_trainer /tmp/vt` – main menu shows `Language: Spanish (ES)   Direction: ES -> DE` and `Level Mode: 0 % (A1 0 %)`.
+2. **Learn a chapter**
+   - [ ] Level Mode → A1 → chapter 1 *Greetings* → *Learn a round*: 17 words are asked, the Spanish example appears before, the German one after the answer.
+   - [ ] `?` shows a hint that does not contain the answer.
+3. **Unlocking**
+   - [ ] Answer every word of chapter 1 correctly once (two rounds; use *Learn one box* → 0 for the rest): "*** Chapter 02 People (A1) unlocked! ***" appears and chapter 2 can be opened.
+   - [ ] Choose a still locked chapter: a hint, nothing opens.
+4. **Percentages**
+   - [ ] The chapter line, the A1 line and the main menu show increasing percentages (sum of boxes / (words × 6)).
+   - [ ] *Switch direction* → DE -> ES: everything starts again at 0 % and only chapter 1 is unlocked.
+5. **Progress after restart**
+   - [ ] Quit (5) and start again with `/tmp/vt`: percentages and unlocked chapters are unchanged in both directions.
+   - [ ] `/tmp/vt/progress/` contains `es_de.tsv`, `es_de_unlock.tsv` (and the DE -> ES files if used); `/tmp/vt/data/` is unchanged.
+6. **My Words (short check)**
+   - [ ] Add a word, learn it, restart: it is still there with its box.
+
 ## Known issues
 KI-1, KI-2 and KI-3 were fixed after M2, each in its own `fix:` commit with a regression test.
 - ✅ **Fixed** – **KI-1 – Adding a word loses the first input:** Main menu option 1 reads the rest of the menu input line as the foreign word. The word stays empty and all fields shift (input `new / New / hint / sentence` is saved as `#new#New#1#hint`).

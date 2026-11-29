@@ -2,8 +2,8 @@
 
 An advanced, logistically planned vocabulary training application based on the **Leitner flashcard system** (boxes 0–6), fed exclusively by the project's own word lists.
 
-> **Status: Active Development / Major Refactoring Phase (WIP)**  
-> *Note: Code, comments and UI are in English. The project is undergoing a structural overhaul to fix broken features and optimize the architecture.*
+> **Status: v0.1 – a complete, playable Spanish ⇄ German trainer for level A1.** More levels follow.  
+> *Code, comments and UI are in English.*
 
 ## 🧠 Development Methodology & Learning Focus
 
@@ -33,8 +33,9 @@ This repository acts as an educational project to understand complex state behav
 
 * **Core Application:** C++20 (Developed and tested using CLion)
 * **Architecture:** `src/Engine/` (pure logic), `src/Storage/` (file access), `src/Presentation/` (console UI). Engine and Storage form the `trainer_core` library used by the app and the tests.
-  * *Engine:* Leitner boxes 0–6, answer checking (ES→DE / DE→ES), progress percentage, My Words model, study items.
-  * *Storage:* TSV reader/writer, master word lists (`data/`), progress files (`progress/`), My Words (`user/`).
+  * *Engine:* Leitner boxes 0–6, answer checking from language profiles, collisions, progress percentages, My Words model, study items, Level Mode chain, unlocking and rounds.
+  * *Storage:* TSV reader/writer, language profiles and master word lists (`data/`), progress and unlock files (`progress/`), My Words (`user/`).
+  * *Presentation:* main menu, Level Mode, My Words and the quiz – all stream based, so whole sessions are tested automatically.
 * **Data Layer:** Tab-separated files with a header line (see *Data files* below).
 * **Build & Tests:** CMake (3.20+) with CTest.
 
@@ -61,6 +62,32 @@ CTest also runs the data validator (needs Python 3). It can be run on its own:
 python3 tools/validate_data.py          # checks data/, exit code 1 on errors
 ```
 
+## 🎮 Using the trainer
+
+**Main menu**
+```
+Language: Spanish (ES)   Direction: ES -> DE
+Level Mode: 12 % (A1 18 %)   |   My Words: 3 words, 17 %
+
+1. Level Mode   2. My Words   3. Switch direction   4. Switch language   5. Quit
+```
+* *Switch direction* toggles ES → DE and DE → ES; each direction has its own progress and its own unlocked chapters.
+* Type the number of a menu item; letters or `Ctrl+D` never break the program.
+
+**Level Mode**
+1. Choose a level (locked levels show `[locked]`), then an unlocked chapter.
+2. *Learn a round* asks 17 words of the chapter, lowest boxes first. *Learn one box* asks every word of one box.
+3. Answer the word; type `?` for a hint. Words with two meanings show a note, e.g. `sein (vorübergehend)`.
+4. After the round you see your result, the chapter's new percentage and newly unlocked chapters, e.g. `*** Chapter 02 People (A1) unlocked! ***`.
+
+**My Words**
+* Add your own word pairs (both words required, hint and two example sentences optional), edit or delete them (with `y/n` confirmation), and learn them box by box in both directions.
+
+**Answer tips**
+* German answers: the article may be left out; `ae/oe/ue/ss` are fine for `ä/ö/ü/ß`.
+* Spanish answers: write the article (`el perro`); accents count – a missing accent is reported as "almost".
+* Several answers can be right: `el coche | el carro`, or both cards of a collision such as `el tiempo` → *das Wetter* / *die Zeit*.
+
 ## 🗂️ Data files
 
 | Path | Content | In Git |
@@ -82,9 +109,9 @@ Files that cannot be read are reported and never overwritten.
 * **Source code:** MIT License (see [`LICENSE`](LICENSE)).
 * **Word lists (`data/`):** CC BY 4.0 (see [`data/LICENSE`](data/LICENSE)).
 
-## 🚧 Current Major Challenges & Roadmap (Refactoring Goals)
+## 🚧 Roadmap
 
-The project is currently in a critical refactoring phase to transition from a monolithic script into a scalable application. The main objectives are:
+Done for v0.1 (the transition from a monolithic script to a layered, tested application):
 
 - [x] **Architectural Separation (UI vs. Logic):** Redesigning the core structure by applying the multi-layer architecture used in my *Household Planner* project (separating into strict UI Presentation and Core Engine layers).
 - [x] **Online Generator Removed:** The experimental Python/API generator was dropped. Vocabulary now comes only from the project's own word database.
