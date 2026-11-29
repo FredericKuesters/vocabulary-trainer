@@ -1,5 +1,6 @@
 // End-to-end tests for Level Mode: whole sessions through runApp on the two-level chain fixture.
 #include "Presentation/App.h"
+#include "Presentation/LevelMenu.h"
 #include "Storage/ProgressFile.h"
 #include "Storage/UnlockFile.h"
 #include "test_support.h"
@@ -56,6 +57,12 @@ std::optional<ChapterRef> unlockOf(const std::filesystem::path& root, const std:
 // family_0001 is new (box 0), family_0002 in box 1: a round asks die Mutter first.
 void seedFamily(const std::filesystem::path& root) {
     saveProgressFile(progressFilePath(root, "es_de"), {{"family_0002", 1}});
+}
+
+void testTopicDisplayName() {
+    CHECK_EQ(topicDisplayName("basic_verbs"), std::string("Basic verbs"));
+    CHECK_EQ(topicDisplayName("food"), std::string("Food"));
+    CHECK_EQ(topicDisplayName(""), std::string(""));
 }
 
 void testOverviewLockedLevelAndChapter() {
@@ -180,6 +187,7 @@ void testNoWordListsForLanguage() {
 } // namespace
 
 int main() {
+    testTopicDisplayName();
     testOverviewLockedLevelAndChapter();
     testRoundUnlocksNextChapter();
     testLastA1ChapterUnlocksA2();
