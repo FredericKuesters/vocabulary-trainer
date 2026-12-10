@@ -123,3 +123,7 @@ No visible change in the program yet (the Level Mode menu comes in M7).
 - [ ] Collision: ES -> DE "el tiempo" accepts "Zeit" and "Wetter".
 - [ ] Switch direction: the other direction starts again at chapter 1, with its own percentages.
 - [ ] Restart: unlocked chapters and percentages are still there; `data/` is unchanged (`git status`).
+
+## Menu navigation M1 – shortcut module
+No visible change in the program yet (menus use the shortcuts from M2 on).
+- [ ] All tests pass, including `test_navigation`.
