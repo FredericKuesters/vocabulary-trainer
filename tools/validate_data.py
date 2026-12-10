@@ -10,7 +10,8 @@ Checks
                exact header (id, word, context, hint, example_sentence), field count,
                no empty field except the optional context, no empty file
   ids          <topic>_<NNNN> matching the file's topic, unique per language across all levels;
-               each topic at most once per level
+               each topic at most once per level; native language: the numbers of a topic continue
+               across levels (every A2 number is higher than all A1 numbers of the topic, ...)
   master       every ID of a target language exists in the native language, in the same
                level and chapter file; native IDs without translation are warnings
   duplicates   native language: the same word twice is a meaning pair and needs a different,
@@ -278,6 +279,35 @@ def check_unique_ids(entries: list[Entry], code: str, report: Report) -> dict[st
     return by_id
 
 
+def highest_numbers(entries: list[Entry]) -> dict[tuple[str, str], int]:
+    """Highest ID number per (topic, level). Entries with an invalid ID or level are skipped."""
+    highest: dict[tuple[str, str], int] = {}
+    for entry in entries:
+        match = ID_PATTERN.match(entry.id)
+        if match is None or entry.level not in CEFR_LEVELS:
+            continue
+        key = (match.group(1), entry.level)
+        highest[key] = max(highest.get(key, 0), int(match.group(2)))
+    return highest
+
+
+def check_numbering_across_levels(entries: list[Entry], code: str, report: Report) -> None:
+    """Numbers continue per topic across levels: each ID must be higher than every ID of the same
+    topic in a lower level. O(n * number of levels)."""
+    highest = highest_numbers(entries)
+    for entry in entries:
+        match = ID_PATTERN.match(entry.id)
+        if match is None or entry.level not in CEFR_LEVELS:
+            continue
+        topic, number = match.group(1), int(match.group(2))
+        for lower in CEFR_LEVELS[:CEFR_LEVELS.index(entry.level)]:
+            top = highest.get((topic, lower), 0)
+            if number <= top:
+                report.error(f"{code}/{entry.where}: id {entry.id} must be higher than {topic}_{top:04d} "
+                             f"in {lower} (numbers continue per topic across levels)")
+                break
+
+
 def duplicate_groups(entries: list[Entry], profile: Profile, report: Report) -> dict[str, list[Entry]]:
     """Groups entries by their normalized word (each alternative counts), keyed by the word as first
     written in the files. Reports an alternative that appears twice in the same entry."""
@@ -389,6 +419,7 @@ def validate(data: Path, native: str = "de") -> tuple[Report, dict[str, dict[str
         check_hints(entries, profile, report)
         summaries[code] = chapter_summary(entries)
         if code == native:
+            check_numbering_across_levels(entries, code, report)
             master = by_id
         else:
             check_against_master(by_id, master, profile, native, report)

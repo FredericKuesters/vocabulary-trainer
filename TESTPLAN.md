@@ -157,3 +157,7 @@ Use a test folder: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`, start with `./buil
 - [ ] `/c` goes back to the chapter menu, `/l` to the chapter list, `/q` ends the program; upper case works (`/M`).
 - [ ] A plain `q` in the quiz is an answer (graded as wrong), not a jump.
 - [ ] My Words → Learn: `/q` ends the program; the answered words are saved.
+
+## A2 content M1 – validator: numbers continue across levels
+- [ ] `python3 tools/validate_data.py`: 0 errors on the real data.
+- [ ] Try it: copy `data/` to a test folder, add `data/de/A2/01_family.tsv` with the id `family_0010` (A1 goes up to `family_0025`); the validator reports "must be higher than family_0025 in A1".
