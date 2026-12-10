@@ -1,9 +1,9 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Menu navigation M1–M4 done (waiting for Frédéric's manual test; he pushes/opens the PR himself). Item 2 A2 content: Phase 1 (analysis and plan) done
-- **Nächster Schritt:** Frédéric decides on the A2 plan (topics, size, open questions); then A2 M1 on a new branch
-- **Wartet auf Go:** yes
-- **Stand:** 2026-12-10, branch `valkyrie/menue-navigation`
+- **Meilenstein:** A2 M1 – validator checks that ID numbers continue per topic across levels
+- **Nächster Schritt:** A2 M2 – 24 A2 topics (about 30 words each) based on the night run report, plus the exact wording of the Freund/Freundin split, for Frédéric's approval
+- **Wartet auf Go:** yes – go for A2 M2; menu navigation waits for Frédéric's manual test and merge
+- **Stand:** 2026-12-10, branch `valkyrie/a2-inhalte`
 <!-- STATUS:END -->
 
 # Roadmap
@@ -18,7 +18,11 @@ Each item gets its own milestones with Phase 1/2 and Frédéric's go.
 - [x] M4 – Jumps in the quiz with prefix (`/q` …); answered words are saved before the jump
 
 ## 2. A2 content
-- [x] Phase 1 – analysis and plan (waiting for go)
+- [x] Phase 1 – analysis and plan
+- [x] M1 – validator: numbers continue per topic across levels
+- [ ] M2 – 24 topics (about 30 words each) and Freund/Freundin wording, approval by Frédéric
+- [ ] M3/M4 – German master A2, chapters 01–12 / 13–24
+- [ ] M5/M6 – Spanish A2, chapters 01–12 / 13–24, README and test plan
 
 ## 3.–8. Later
 Gap texts, grammar packs, listening, dictation, phone/web version, speaking.
