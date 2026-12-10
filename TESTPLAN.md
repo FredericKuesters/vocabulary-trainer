@@ -168,3 +168,8 @@ The program shows A2 chapters only once they are translated (M5/M6); these check
 - [ ] DE -> ES in Level Mode, A1 chapter 02 People: the questions show "der Freund (Freundschaft)" and "die Freundin (Freundschaft)".
 - [ ] A1 chapter 16 Directions: the hint of "la esquina" talks about the street corner.
 - [ ] Spot checks in `data/de/A2/`: no hint gives away the answer or a part of it, the example sentences are correct German at A2 level.
+
+## A2 content M4 – German master A2, chapters 13–24
+- [ ] `python3 tools/validate_data.py`: 0 errors; notes list the meaning pairs bringen, finden, leihen, die Decke, das Schloss.
+- [ ] Spot checks in `data/de/A2/13_…` to `24_…`: hints give away neither the answer nor a part of it; example sentences are correct German at A2 level.
+- [ ] `24_connectors.tsv`: every example sentence uses the word as a connector (word order after deshalb, trotzdem, obwohl …).
