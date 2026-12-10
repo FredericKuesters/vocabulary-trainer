@@ -161,3 +161,10 @@ Use a test folder: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`, start with `./buil
 ## A2 content M1 – validator: numbers continue across levels
 - [ ] `python3 tools/validate_data.py`: 0 errors on the real data.
 - [ ] Try it: copy `data/` to a test folder, add `data/de/A2/01_family.tsv` with the id `family_0010` (A1 goes up to `family_0025`); the validator reports "must be higher than family_0025 in A1".
+
+## A2 content M3 – German master A2, chapters 01–12
+The program shows A2 chapters only once they are translated (M5/M6); these checks are on the files.
+- [ ] `python3 tools/validate_data.py`: 0 errors; the warning lists the untranslated A2 IDs.
+- [ ] DE -> ES in Level Mode, A1 chapter 02 People: the questions show "der Freund (Freundschaft)" and "die Freundin (Freundschaft)".
+- [ ] A1 chapter 16 Directions: the hint of "la esquina" talks about the street corner.
+- [ ] Spot checks in `data/de/A2/`: no hint gives away the answer or a part of it, the example sentences are correct German at A2 level.
