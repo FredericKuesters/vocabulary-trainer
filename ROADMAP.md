@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** A2 M1 – validator checks that ID numbers continue per topic across levels
-- **Nächster Schritt:** A2 M2 – 24 A2 topics (about 30 words each) based on the night run report, plus the exact wording of the Freund/Freundin split, for Frédéric's approval
-- **Wartet auf Go:** yes – go for A2 M2; menu navigation waits for Frédéric's manual test and merge
+- **Meilenstein:** A2 M2 – proposal of 24 A2 topics (about 30 words each), checked against all A1 words
+- **Nächster Schritt:** A2 M3 – A1 context notes for Freund/Freundin, then German master A2 chapters 01–12
+- **Wartet auf Go:** yes – Frédéric approves the topic list and decides on further meaning pairs
 - **Stand:** 2026-12-10, branch `valkyrie/a2-inhalte`
 <!-- STATUS:END -->
 
@@ -20,7 +20,7 @@ Each item gets its own milestones with Phase 1/2 and Frédéric's go.
 ## 2. A2 content
 - [x] Phase 1 – analysis and plan
 - [x] M1 – validator: numbers continue per topic across levels
-- [ ] M2 – 24 topics (about 30 words each) and Freund/Freundin wording, approval by Frédéric
+- [x] M2 – 24 topics proposed (waiting for approval); Freund/Freundin wording approved
 - [ ] M3/M4 – German master A2, chapters 01–12 / 13–24
 - [ ] M5/M6 – Spanish A2, chapters 01–12 / 13–24, README and test plan
 
