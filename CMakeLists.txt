@@ -13,6 +13,7 @@ add_library(trainer_core STATIC
         src/Engine/LevelChain.cpp
         src/Engine/LevelProgress.cpp
         src/Engine/LevelRound.cpp
+        src/Engine/LevelNavigation.cpp
         src/Engine/MyWords.cpp
         src/Engine/Progress.cpp
         src/Engine/StudyItem.cpp
