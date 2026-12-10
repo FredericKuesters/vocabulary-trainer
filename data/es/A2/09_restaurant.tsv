@@ -1,0 +1,31 @@
+id	word	context	hint	example_sentence
+restaurant_0001	reservar		Verb auf -ar	He reservado una mesa para las ocho.
+restaurant_0002	pedir		Verb auf -ir, e wird zu i	Queremos pedir ya.
+restaurant_0003	el primer plato | el entrante		maskulin	De primer plato tomo una sopa.
+restaurant_0004	el plato principal | el segundo plato		Nomen mit Adjektiv	De plato principal hay pescado con arroz.
+restaurant_0005	el postre		maskulin	De postre tomo un helado.
+restaurant_0006	la propina		feminin	Dejamos un diez por ciento de propina.
+restaurant_0007	ocupado		Adjektiv, Partizip	¿Está libre este sitio? – No, lo siento, está ocupado.
+restaurant_0008	recomendar		Verb auf -ar, e wird zu ie	¿Qué nos puede recomendar hoy?
+restaurant_0009	lleno		Adjektiv, mit estar	Gracias, estoy lleno.
+restaurant_0010	el menú del día		maskulin, Ausdruck aus drei Wörtern	A mediodía hay un menú del día por doce euros.
+restaurant_0011	la ración | la porción		feminin, endet auf -ción	Las raciones aquí son muy grandes.
+restaurant_0012	la servilleta		feminin	¿Nos podría traer más servilletas?
+restaurant_0013	el servicio		maskulin	El servicio fue muy amable.
+restaurant_0014	el local		maskulin, fast wie im Deutschen	El local de la esquina tiene buena comida.
+restaurant_0015	el bar | la taberna		maskulin, kurzes Wort	Después del trabajo vamos al bar.
+restaurant_0016	el puesto de comida		maskulin, Ausdruck aus drei Wörtern	En la estación hay un puesto de comida.
+restaurant_0017	llevarse		reflexives Verb auf -arse	Me llevo la pizza a casa.
+restaurant_0018	los cubiertos		maskulin, Mehrzahl	Los cubiertos ya están en la mesa.
+restaurant_0019	la especialidad		feminin, endet auf -dad	La paella es una especialidad de Valencia.
+restaurant_0020	las patatas fritas | las papas fritas		feminin, Mehrzahl mit Partizip	Los niños comen patatas fritas con kétchup.
+restaurant_0021	el helado		maskulin, Partizip als Nomen	En verano comemos un helado cada día.
+restaurant_0022	la limonada | el refresco		feminin	Para mí, una limonada, por favor.
+restaurant_0023	el cava | el espumoso		maskulin, endet auf -a	Para el cumpleaños tomamos una copa de cava.
+restaurant_0024	vegetariano		Adjektiv	¿Tienen también platos vegetarianos?
+restaurant_0025	saber		unregelmäßig, bedeutet auch wissen	¿Qué tal sabe la pizza?
+restaurant_0026	el bufé | el buffet		maskulin	El desayuno del hotel es un bufé.
+restaurant_0027	la comida		feminin, bedeutet auch Essen	El desayuno es mi comida más importante.
+restaurant_0028	la barra		feminin	Las copas están en la barra.
+restaurant_0029	salud		Ausruf beim Anstoßen	¡Salud! ¡Por tu nuevo trabajo!
+restaurant_0030	la salsa		feminin	La pasta con salsa de tomate está muy rica.

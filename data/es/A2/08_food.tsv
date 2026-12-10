@@ -1,0 +1,31 @@
+id	word	context	hint	example_sentence
+food_0026	el ingrediente		maskulin, endet auf -ente	Para el pastel me faltan dos ingredientes.
+food_0027	la receta		feminin, auch beim Arzt	La receta es de mi abuela.
+food_0028	la pimienta		feminin	Echa un poco más de pimienta a la salsa.
+food_0029	la especia		feminin	En la cocina hay muchas especias.
+food_0030	el aceite		maskulin	Para freír necesito un poco de aceite.
+food_0031	la harina		feminin, stummes h	Para el pan necesitas 500 gramos de harina.
+food_0032	la nata | la crema		feminin; Lateinamerika: ein anderes Wort	¿Quieres nata en el pastel?
+food_0033	la fresa | la frutilla		feminin	En junio cogemos fresas.
+food_0034	la pera		feminin	La pera está muy dulce.
+food_0035	el limón		maskulin, mit Akzent	Tomo té caliente con limón.
+food_0036	la uva		feminin	Las uvas de Italia son muy dulces.
+food_0037	la zanahoria		feminin	A los conejos les gustan las zanahorias.
+food_0038	el pepino		maskulin	Corto un pepino para la ensalada.
+food_0039	el ajo		maskulin	En la salsa hay mucho ajo.
+food_0040	la seta | el hongo | el champiñón		feminin oder maskulin	En otoño recogemos setas.
+food_0041	la judía | el frijol		feminin mit Akzent; Lateinamerika maskulin	Con la carne hay judías verdes.
+food_0042	el jamón		maskulin, mit Akzent	Me como un bocadillo de jamón.
+food_0043	cortar		Verb auf -ar	Corta el pan en rebanadas, por favor.
+food_0044	freír		unregelmäßiges Verb mit Akzent	Frío las patatas en la sartén.
+food_0045	hornear		Verb auf -ear	El fin de semana horneamos un pastel.
+food_0046	pelar		Verb auf -ar	¿Puedes pelar las patatas?
+food_0047	mezclar		Verb auf -ar	Mezcla la harina con el azúcar.
+food_0048	probar		Verb auf -ar, o wird zu ue	¿Quieres probar la sopa?
+food_0049	picante		Adjektiv, gleich für m. und f.	El curry es muy picante.
+food_0050	dulce		Adjektiv, gleich für m. und f.	El pastel es demasiado dulce para mí.
+food_0051	ácido | agrio		Adjektiv	La manzana todavía está ácida.
+food_0052	fresco		Adjektiv, bedeutet auch kühl	El pan está muy fresco.
+food_0053	crudo		Adjektiv	Las zanahorias también se pueden comer crudas.
+food_0054	la olla		feminin	El agua de la olla ya hierve.
+food_0055	el sabor		maskulin	El queso tiene un sabor fuerte.
