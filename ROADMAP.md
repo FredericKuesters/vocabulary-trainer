@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
 - **Meilenstein:** A2 M5 – Spanish A2, chapters 01–12 (367 entries); A2 chapters 01–12 are playable
-- **Nächster Schritt:** A2 M6 – Spanish A2, chapters 13–24, then README and test plan
-- **Wartet auf Go:** yes – go for A2 M6
+- **Nächster Schritt:** A2 M6 – Spanish A2, chapters 13–24, then README and test plan (planned for 2026-12-11)
+- **Wartet auf Go:** yes – M6 starts tomorrow after Frédéric's go; tonight the night run needs the quota
 - **Stand:** 2026-12-10, branch `valkyrie/a2-inhalte`
 <!-- STATUS:END -->
 
