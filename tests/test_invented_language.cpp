@@ -38,14 +38,14 @@ std::string runTestishSession(const std::filesystem::path& root, const std::stri
     return out.str();
 }
 
-// My Words: add one word, then quit.
+// My Words: add one word, then back (0).
 std::string addWord(const std::string& testishWord, const std::string& germanWord) {
-    return "2\n2\n" + testishWord + "\n" + germanWord + "\nFamilie\nKa mâtra koqa.\nDie Mutter kocht.\n5\n";
+    return "2\n2\n" + testishWord + "\n" + germanWord + "\nFamilie\nKa mâtra koqa.\nDie Mutter kocht.\n0\n";
 }
 
 // Learn box 0 in the current direction with one answer.
 std::string learnOnce(const std::string& answer) {
-    return "2\n1\n0\n" + answer + "\n5\n";
+    return "2\n1\n0\n" + answer + "\n0\n";
 }
 
 // ---------- answer rules straight from the profile ----------

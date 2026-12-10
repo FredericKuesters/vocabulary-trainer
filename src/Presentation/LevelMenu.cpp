@@ -156,11 +156,10 @@ Jump runChapter(Context& c, std::size_t position) {
         if (choice.number == 1) {
             playRound(c, position, roundPositions(chapter, c.data.progress, kRoundSize, random));
         } else if (choice.number == 2) {
-            c.out << "Which box do you want to learn? (0-6): ";
-            const int box = readMenuNumber(c.in, c.out);
-            if (box == kInputClosed) return Jump::Quit;
-            if (box > kMaxBox) c.out << "[Error] Please choose a box from 0 to 6.\n";
-            else playRound(c, position, boxPositions(chapter, c.data.progress, box, random));
+            const std::optional<MenuChoice> box = askBoxToLearn(c.in, c.out);
+            if (!box || box->jump == Jump::Chapter) continue;  // invalid box, or already here
+            if (box->jump != Jump::None) return box->jump;
+            playRound(c, position, boxPositions(chapter, c.data.progress, box->number, random));
         } else {
             c.out << "[Error] Invalid choice! Please try again.\n";
         }

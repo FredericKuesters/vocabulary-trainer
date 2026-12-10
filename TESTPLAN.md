@@ -139,3 +139,13 @@ Use a test folder: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`, start with `./buil
 - [ ] Learn a round, then `q` right away; restart: the percentages of the round are there.
 - [ ] Upper case (`Q`, `M`) works; `x` or `qq` shows an error and asks again.
 - [ ] My Words still works with its numbers (shortcuts there come in M3).
+
+## Menu navigation M3 – My Words, language switch, box prompt
+- [ ] My Words menu: `0. Back` (no longer 5) and the jump bar; `m` → main menu, `q` → program ends.
+- [ ] *Learn* in My Words and *Learn one box* in Level Mode: the box question shows the jump bar; `m` jumps, `9` shows an error.
+- [ ] Edit/Delete with more than 20 own words: `>` next page, `<` previous page, `0` back to My Words; `n` is an error now.
+- [ ] Edit menu: `0. Back` (no longer 6) and the jump bar; `q` ends the program, an edited field is already saved.
+- [ ] Forms: adding a word with the Spanish word `q` stores `q` (no jump); searching `m` searches for "m".
+- [ ] Delete question: only `y`/`n`; `q` asks again.
+- [ ] My Words → `c`: Level Mode opens at the remembered or highest unlocked chapter.
+- [ ] Switch language (needs a second language folder, otherwise only an info): jump bar shown, `0` cancels, `m` back to the main menu.

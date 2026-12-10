@@ -4,9 +4,11 @@
 #include "Engine/LanguageProfile.h"
 #include "Engine/Progress.h"
 #include "Engine/StudyItem.h"
+#include "Presentation/Navigation.h"
 
 #include <cstddef>
 #include <istream>
+#include <optional>
 #include <ostream>
 #include <string>
 #include <vector>
@@ -25,6 +27,10 @@ struct StudySummary {
 // `progress` with the Leitner rule (AlmostCorrect counts as wrong). Each answer is checked with
 // the profile of the item's answer language from `profiles`; the answers of colliding cards
 // (`otherAnswers`) count as well, but progress always goes to the asked card.
+// Asks which box (0-6) to learn, with the jump bar. Returns the box (in `number`) or a jump;
+// returns nothing after printing an error for a number above 6. End of input is Jump::Quit.
+std::optional<MenuChoice> askBoxToLearn(std::istream& in, std::ostream& out);
+
 StudySummary runStudyQuiz(const std::vector<StudyItem>& items, ProgressMap& progress,
                           const LanguageProfiles& profiles, std::istream& in, std::ostream& out);
 

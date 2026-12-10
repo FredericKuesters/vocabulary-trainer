@@ -309,6 +309,25 @@ void testJumpWithoutWordListsReturnsToMainMenu() {
     CHECK_EQ(countOf(out, "--- Main menu ---"), 3u);
 }
 
+void testBoxPromptJumpsInLevelMode() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    // box prompt: c stays in the chapter, l goes to the chapter list, 9 is rejected
+    const std::string out = runSession(root.path(), "1\n1\n1\n2\nc\n2\n9\n2\nl\nq\n");
+    CHECK_EQ(countOf(out, "--- A1 - 01 Family"), 3u);
+    CHECK(contains(out, "[Error] Please choose a box from 0 to 6."));
+    CHECK_EQ(countOf(out, "--- A1 (Spanish, ES -> DE)"), 2u);
+    CHECK(!contains(out, "Word: "));
+}
+
+void testChapterJumpFromMyWords() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    const std::string out = runSession(root.path(), "2\nc\nq\n");
+    CHECK(contains(out, "--- My Words ("));
+    CHECK(contains(out, "--- A1 - 01 Family"));
+}
+
 } // namespace
 
 int main() {
@@ -333,5 +352,7 @@ int main() {
     testProgressIsSavedBeforeAJump();
     testInvalidShortcutIsRejected();
     testJumpWithoutWordListsReturnsToMainMenu();
+    testBoxPromptJumpsInLevelMode();
+    testChapterJumpFromMyWords();
     return test_support::summary();
 }

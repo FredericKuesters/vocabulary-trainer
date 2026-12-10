@@ -74,7 +74,7 @@ Level Mode: 12 % (A1 18 %)   |   My Words: 3 words, 17 %
 ```
 * *Switch direction* toggles ES → DE and DE → ES; each direction has its own progress and its own unlocked chapters.
 * Type the number of a menu item; `0` always goes back one step. Letters or `Ctrl+D` never break the program.
-* **Shortcuts** (shown at the end of the main menu and the Level Mode menus): `q` quit, `m` main menu, `l` chapter list of the current level, `c` menu of the current chapter. Without a previous visit, `l`/`c` open the highest unlocked level/chapter. Progress is saved after every round, so a jump never loses answers.
+* **Shortcuts** (shown at the end of every menu): `q` quit, `m` main menu, `l` chapter list of the current level, `c` menu of the current chapter. Without a previous visit, `l`/`c` open the highest unlocked level/chapter. Progress is saved after every round and every change, so a jump never loses answers. Forms (adding or editing a word), the search line and yes/no questions take plain text, so letters there are never shortcuts.
 
 **Level Mode**
 1. Choose a level (locked levels show `[locked]`), then an unlocked chapter.
@@ -84,6 +84,7 @@ Level Mode: 12 % (A1 18 %)   |   My Words: 3 words, 17 %
 
 **My Words**
 * Add your own word pairs (both words required, hint and two example sentences optional), edit or delete them (with `y/n` confirmation), and learn them box by box in both directions.
+* To edit or delete, search a word (empty = all) and pick it by number; `>` / `<` turn the pages of long lists.
 
 **Answer tips**
 * German answers: the article may be left out; `ae/oe/ue/ss` are fine for `ä/ö/ü/ß`.
