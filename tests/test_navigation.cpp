@@ -60,6 +60,15 @@ void testReadMenuChoiceAsksAgainAfterInvalidInput() {
     CHECK_EQ(count, 4u);
 }
 
+// KI-2 (ported from readMenuNumber): invalid input must not block the menu.
+void testInvalidInputNeverBlocksTheMenu() {
+    std::ostringstream out;
+    std::istringstream mixed("3abc\n5\n");
+    CHECK_EQ(readMenuChoice(mixed, out).number, 5);
+    std::istringstream symbols("x\n?\n4\n");
+    CHECK_EQ(readMenuChoice(symbols, out).number, 4);
+}
+
 void testEndOfInputMeansQuit() {
     std::ostringstream out;
     std::istringstream empty("");
@@ -88,6 +97,7 @@ int main() {
     testJumpBarListsAllShortcuts();
     testReadMenuChoiceReturnsNumberOrJump();
     testReadMenuChoiceAsksAgainAfterInvalidInput();
+    testInvalidInputNeverBlocksTheMenu();
     testEndOfInputMeansQuit();
     testReadMenuChoiceConsumesWholeLine();
     return test_support::summary();

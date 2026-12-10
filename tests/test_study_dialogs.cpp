@@ -1,6 +1,7 @@
 // Tests for src/Presentation/StudyQuiz.* and src/Presentation/MyWordsDialogs.*
 #include "Presentation/ConsoleInput.h"
 #include "Presentation/MyWordsDialogs.h"
+#include "Presentation/Navigation.h"
 #include "Presentation/StudyQuiz.h"
 #include "test_profiles.h"
 #include "test_support.h"
@@ -165,7 +166,7 @@ void testNewWordRequiresBothWordsAndRejectsTabs() {
 void testNewWordAfterMenuChoiceKeepsFirstField() {
     std::istringstream in("2\nel gato\ndie Katze\n\n\n\n");
     std::ostringstream out;
-    CHECK_EQ(readMenuNumber(in, out), 2);
+    CHECK_EQ(readMenuChoice(in, out).number, 2);
     CHECK_EQ(readNewMyWord("custom_0001", kNames, in, out).value_or(MyWord{}).targetWord, std::string("el gato"));
 }
 
