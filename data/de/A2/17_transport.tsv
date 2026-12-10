@@ -1,0 +1,31 @@
+id	word	context	hint	example_sentence
+transport_0027	die Tankstelle		dort bekommt das Auto Benzin	Wir müssen noch an die Tankstelle.
+transport_0028	das Benzin		Treibstoff für das Auto	Das Benzin ist wieder teurer geworden.
+transport_0029	parken		das Auto irgendwo abstellen	Hier darf man nicht parken.
+transport_0030	der Parkplatz		Ort, an dem man das Auto abstellen kann	Vor dem Supermarkt gibt es viele Parkplätze.
+transport_0031	der Stau		viele Autos stehen auf der Straße und kommen nicht weiter	Auf der Autobahn war ein langer Stau.
+transport_0032	der Führerschein		Dokument, das zeigt, dass man Auto lenken darf	Mit 18 habe ich meinen Führerschein gemacht.
+transport_0033	verpassen		zu spät kommen, sodass Bus oder Zug schon weg ist	Ich habe den letzten Bus verpasst.
+transport_0034	der Anschluss		der nächste Zug oder Bus, in den man umsteigt	In Köln habe ich nur fünf Minuten für den Anschluss.
+transport_0035	die Abfahrt		der Moment, in dem ein Zug oder Bus losgeht	Die Abfahrt ist um 9.15 Uhr.
+transport_0036	die Ankunft		der Moment, in dem man am Ziel ist	Die Ankunft in Berlin ist um 12 Uhr.
+transport_0037	der Fahrplan		Liste mit den Zeiten von Bussen und Zügen	Hast du schon auf den Fahrplan geschaut?
+transport_0038	der Bahnsteig		erhöhter Weg neben dem Gleis, auf dem man wartet	Der Zug fährt heute von Bahnsteig 4.
+transport_0039	die Autobahn		breite, schnelle Straße zwischen Städten	Auf der Autobahn darf man in Deutschland oft sehr schnell fahren.
+transport_0040	der Unfall		zwei Autos stoßen zusammen oder jemand wird verletzt	Auf der Kreuzung gab es einen Unfall.
+transport_0041	der Kreisverkehr		runde Kreuzung, man fährt um eine Insel herum	Im Kreisverkehr die zweite Ausfahrt nehmen.
+transport_0042	die Geschwindigkeit		wie schnell man fährt, z. B. 50 km/h	In der Stadt ist die Geschwindigkeit begrenzt.
+transport_0043	bremsen		langsamer werden oder anhalten	Der Fahrer musste plötzlich bremsen.
+transport_0044	die Panne		das Auto ist unterwegs plötzlich kaputt	Wir hatten auf der Reise eine Panne.
+transport_0045	die Werkstatt		dort werden Autos repariert	Mein Auto ist seit Montag in der Werkstatt.
+transport_0046	reparieren		etwas Kaputtes wieder in Ordnung bringen	Kannst du mein Fahrrad reparieren?
+transport_0047	der Reifen		Rad aus Gummi mit Luft am Auto oder Fahrrad	Der Reifen hat zu wenig Luft.
+transport_0048	das Motorrad		Fahrzeug mit Benzin, auf dem man sitzt wie auf einem Pferd	Mein Onkel fährt Motorrad.
+transport_0049	der Fußgänger		Person, die ohne Fahrzeug unterwegs ist und läuft	Achtung, hier gehen viele Fußgänger über die Straße.
+transport_0050	die Fähre		Schiff, das Leute und Autos über das Wasser bringt	Mit der Fähre fahren wir auf die Insel.
+transport_0051	das Schiff		großes Boot	Das Schiff fährt um zehn Uhr ab.
+transport_0052	der Hafen		Ort an der Küste, wo Schiffe anlegen	Im Hafen liegen viele Boote.
+transport_0053	hin und zurück		Fahrt zum Ziel, danach wieder nach Hause	Einmal nach Hamburg, hin und zurück, bitte.
+transport_0054	sich anschnallen		im Auto den Gurt schließen	Bitte schnall dich an!
+transport_0055	überholen		an einem langsameren Auto vorbeifahren	Auf dieser Straße darf man nicht überholen.
+transport_0056	der Schaffner		Person, die im Zug die Tickets kontrolliert	Der Schaffner kommt gleich.

@@ -1,0 +1,31 @@
+id	word	context	hint	example_sentence
+services_0001	das Konto		dort liegt dein Geld bei der Bank	Ich möchte ein Konto eröffnen.
+services_0002	überweisen		Geld von einem Konto auf ein anderes schicken	Ich überweise dir das Geld morgen.
+services_0003	der Geldautomat		Maschine, an der man mit Karte Scheine bekommt	Gibt es hier in der Nähe einen Geldautomaten?
+services_0004	abheben		Geld vom Konto holen	Ich muss noch 50 Euro abheben.
+services_0005	einzahlen		Geld auf das Konto bringen	Sie zahlt jeden Monat 100 Euro auf ihr Sparkonto ein.
+services_0006	die Gebühr		Geld, das man für einen Service bezahlen muss	Für die Karte gibt es keine Gebühr.
+services_0007	das Formular		Papier mit Feldern, in die man seine Daten schreibt	Bitte füllen Sie dieses Formular aus.
+services_0008	ausfüllen		die leeren Felder auf einem Papier beschreiben	Ich habe den Antrag schon ausgefüllt.
+services_0009	unterschreiben		seinen Namen mit der Hand auf ein Dokument setzen	Bitte unterschreiben Sie hier unten.
+services_0010	das Paket		großer Karton, den man mit der Post schickt	Für dich ist ein Paket gekommen.
+services_0011	der Brief		Text auf Papier in einem Umschlag	Ich schreibe meiner Oma einen Brief.
+services_0012	die Briefmarke		kleines Bild, das man aufklebt, um Post zu bezahlen	Eine Briefmarke nach Spanien kostet einen Euro.
+services_0013	der Umschlag		Hülle aus Papier für einen Brief	Schreib die Adresse auf den Umschlag.
+services_0014	der Absender		Person, die einen Brief oder ein Paket schickt	Auf dem Paket steht kein Absender.
+services_0015	der Empfänger		Person, die einen Brief oder ein Paket bekommt	Der Empfänger war nicht zu Hause.
+services_0016	das Amt		Büro der Stadt oder des Staates	Für den neuen Pass muss ich aufs Amt.
+services_0017	der Ausweis		Karte mit Foto, die zeigt, wer man ist	Kann ich bitte Ihren Ausweis sehen?
+services_0018	beantragen		offiziell um etwas bitten, z. B. einen Pass	Ich habe ein Visum beantragt.
+services_0019	anmelden		sich offiziell eintragen, z. B. für einen Kurs oder eine Wohnung	Nach dem Umzug muss man sich in der Stadt anmelden.
+services_0020	die Versicherung		Firma, die bei einem Schaden bezahlt	Die Versicherung bezahlt das kaputte Fenster.
+services_0021	der Schalter		Platz in Bank oder Post, an dem man bedient wird	Bitte gehen Sie zu Schalter 3.
+services_0022	leihen	jemandem geben	etwas für kurze Zeit weggeben	Kannst du mir dein Fahrrad leihen?
+services_0023	leihen	von jemandem bekommen	etwas für kurze Zeit von jemandem nehmen	Ich leihe mir ein Buch von meiner Schwester.
+services_0024	die Unterlagen		alle Papiere und Dokumente, die man für etwas braucht	Bringen Sie bitte alle Unterlagen mit.
+services_0025	das Dokument		wichtiges Papier, z. B. ein Vertrag oder Zeugnis	Das Dokument muss unterschrieben werden.
+services_0026	die Kopie		zweites Blatt, das genau gleich aussieht wie das erste	Ich brauche eine Kopie von Ihrem Pass.
+services_0027	der Stempel		damit drückt man ein Zeichen mit Farbe auf Papier	Auf dem Formular fehlt noch ein Stempel.
+services_0028	die Steuer		Geld, das man an den Staat zahlt	Auf Zigaretten gibt es hohe Steuern.
+services_0029	die Postleitzahl		fünf Ziffern vor dem Ortsnamen in der Adresse	Wie ist die Postleitzahl von Bremen?
+services_0030	das Bargeld		Münzen und Scheine, nicht die Karte	Hast du Bargeld dabei?
