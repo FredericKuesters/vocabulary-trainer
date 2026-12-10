@@ -173,3 +173,11 @@ The program shows A2 chapters only once they are translated (M5/M6); these check
 - [ ] `python3 tools/validate_data.py`: 0 errors; notes list the meaning pairs bringen, finden, leihen, die Decke, das Schloss.
 - [ ] Spot checks in `data/de/A2/13_…` to `24_…`: hints give away neither the answer nor a part of it; example sentences are correct German at A2 level.
 - [ ] `24_connectors.tsv`: every example sentence uses the word as a connector (word order after deshalb, trotzdem, obwohl …).
+
+## A2 content M5 – Spanish A2, chapters 01–12
+Test folder with A2 unlocked: `mkdir -p /tmp/vt/progress && cp -r data /tmp/vt/` and `printf 'key\tvalue\nlevel\tA2\ntopic\tfamily\n' > /tmp/vt/progress/es_de_unlock.tsv`.
+- [ ] Level Mode shows A2 with 12 chapters; chapters 01 and 02 are open.
+- [ ] ES -> DE, chapter 01: "el novio" accepts "Freund"; DE -> ES: "der Freund (Partner)" accepts "el novio", "der Freund (Freundschaft)" (A1) accepts "el amigo".
+- [ ] Latin American variants are accepted, e.g. `extrañar`, `las papas fritas`, `la cobija`.
+- [ ] Collisions accept every fitting answer, e.g. ES -> DE "esperar": "hoffen" and "warten".
+- [ ] DE -> ES "finden (Meinung)" accepts "parecer", "creer" and "opinar".
