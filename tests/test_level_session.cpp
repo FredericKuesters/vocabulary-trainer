@@ -184,6 +184,131 @@ void testNoWordListsForLanguage() {
     CHECK(contains(out, "[Info] There are no word lists for Spanish yet."));
 }
 
+// ---------- menu jumps (q, m, l, c) ----------
+
+const std::string kBar = "[q] Quit  [m] Main menu  [l] Level  [c] Chapter";
+
+std::size_t countOf(const std::string& text, const std::string& part) {
+    std::size_t count = 0;
+    for (std::size_t pos = text.find(part); pos != std::string::npos; pos = text.find(part, pos + 1)) ++count;
+    return count;
+}
+
+// ES -> DE: chapters 1-3 (A1 family, A1 food, A2 family) are unlocked.
+void unlockUpToA2(const std::filesystem::path& root) {
+    saveUnlockFile(unlockFilePath(root, "es_de"), ChapterRef{"A2", "family"});
+}
+
+void testJumpBarIsShownInEveryMenu() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    const std::string out = runSession(root.path(), "1\n1\n1\n0\n0\n0\n5\n");
+    CHECK(contains(out, "5. Quit\n" + kBar + "\nYour choice: "));                    // main menu
+    CHECK(contains(out, "0. Back\n" + kBar + "\nYour choice: "));                    // level list
+    CHECK(contains(out, "\n" + kBar + "\nChoose a chapter (0 = back): "));           // chapter list
+    CHECK(contains(out, "2. Learn one box (0-6)\n0. Back\n" + kBar + "\nYour choice: "));  // chapter menu
+    CHECK_EQ(countOf(out, kBar), 7u);
+}
+
+void testQuitFromChapterMenu() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    const std::string out = runSession(root.path(), "1\n1\n1\nQ\n");
+    CHECK_EQ(countOf(out, "--- Main menu ---"), 1u);
+    CHECK(contains(out, "--- A1 - 01 Family"));
+    CHECK(contains(out, "[Info] Goodbye!"));
+}
+
+void testMainMenuFromChapterMenu() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    const std::string out = runSession(root.path(), "1\n1\n1\nm\nq\n");
+    CHECK_EQ(countOf(out, "--- Main menu ---"), 2u);
+    CHECK_EQ(countOf(out, "--- Level Mode ("), 1u);  // the level list was skipped
+    CHECK(contains(out, "[Info] Goodbye!"));
+}
+
+void testLevelFromChapterMenuShowsItsChapterList() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    const std::string out = runSession(root.path(), "1\n1\n1\nl\n0\n0\nq\n");
+    CHECK_EQ(countOf(out, "--- A1 (Spanish, ES -> DE)"), 2u);
+    CHECK_EQ(countOf(out, "--- Level Mode ("), 2u);  // 0 in the chapter list goes back to the level list
+}
+
+void testChapterJumpWithoutTargetOpensHighestUnlocked() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    unlockUpToA2(root.path());
+    const std::string out = runSession(root.path(), "c\n0\n0\n0\nq\n");
+    CHECK(contains(out, "--- A2 - 01 Family"));
+    CHECK(contains(out, "--- A2 (Spanish, ES -> DE)"));  // 0 goes back to the chapter list of A2
+    CHECK_EQ(countOf(out, "--- Main menu ---"), 2u);
+}
+
+void testLevelJumpWithoutTargetOpensHighestUnlockedLevel() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    const std::string fresh = runSession(root.path(), "l\nq\n");
+    CHECK(contains(fresh, "--- A1 (Spanish, ES -> DE)"));
+    unlockUpToA2(root.path());
+    const std::string out = runSession(root.path(), "l\nq\n");
+    CHECK(contains(out, "--- A2 (Spanish, ES -> DE)"));
+    CHECK(!contains(out, "--- A1 (Spanish, ES -> DE)"));
+}
+
+void testJumpsUseTheRememberedChapterAndLevel() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    unlockUpToA2(root.path());
+    // Open A1 Family, go to the main menu, jump back with c; then to the main menu and l.
+    const std::string out = runSession(root.path(), "1\n1\n1\nm\nc\nm\nl\nq\n");
+    CHECK_EQ(countOf(out, "--- A1 - 01 Family"), 2u);
+    CHECK(!contains(out, "--- A2 - 01 Family"));
+    CHECK(contains(out, "--- A1 (Spanish, ES -> DE)"));
+    CHECK(!contains(out, "--- A2 (Spanish, ES -> DE)"));
+}
+
+void testRememberedChapterLockedInOtherDirection() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    unlockUpToA2(root.path());
+    // A2 Family in ES -> DE, then DE -> ES (only chapter 1 unlocked): c opens A1 Family.
+    const std::string out = runSession(root.path(), "1\n2\n1\nm\n3\nc\nq\n");
+    CHECK(contains(out, "--- A2 - 01 Family (ES -> DE)"));
+    CHECK(contains(out, "--- A1 - 01 Family (DE -> ES)"));
+}
+
+void testProgressIsSavedBeforeAJump() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    seedFamily(root.path());
+    runSession(root.path(), "1\n1\n1\n1\nMutter\nVater\nq\n");
+    const ProgressMap progress = progressOf(root.path(), "es_de");
+    CHECK_EQ(boxOf(progress, "family_0001"), 1);
+    CHECK_EQ(boxOf(progress, "family_0002"), 2);
+    CHECK(unlockOf(root.path(), "es_de") == std::optional<ChapterRef>(ChapterRef{"A1", "food"}));
+}
+
+void testInvalidShortcutIsRejected() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    const std::string out = runSession(root.path(), "x\nqq\n/q\nq\n");
+    CHECK_EQ(countOf(out, "[Error] Invalid input! Please enter a number or q, m, l, c: "), 3u);
+    CHECK(contains(out, "[Info] Goodbye!"));
+}
+
+void testJumpWithoutWordListsReturnsToMainMenu() {
+    test_support::TempDir root;
+    std::filesystem::create_directories(root.path() / "data" / "de");
+    std::filesystem::create_directories(root.path() / "data" / "es");
+    std::filesystem::copy_file(kChainData / "de" / "language.tsv", root.path() / "data" / "de" / "language.tsv");
+    std::filesystem::copy_file(kChainData / "es" / "language.tsv", root.path() / "data" / "es" / "language.tsv");
+    const std::string out = runSession(root.path(), "c\nl\nq\n");
+    CHECK_EQ(countOf(out, "[Info] There are no word lists for Spanish yet."), 2u);
+    CHECK_EQ(countOf(out, "--- Main menu ---"), 3u);
+}
+
 } // namespace
 
 int main() {
@@ -197,5 +322,16 @@ int main() {
     testEndOfInputCancelsTheRound();
     testInvalidUnlockFileBlocksLevelMode();
     testNoWordListsForLanguage();
+    testJumpBarIsShownInEveryMenu();
+    testQuitFromChapterMenu();
+    testMainMenuFromChapterMenu();
+    testLevelFromChapterMenuShowsItsChapterList();
+    testChapterJumpWithoutTargetOpensHighestUnlocked();
+    testLevelJumpWithoutTargetOpensHighestUnlockedLevel();
+    testJumpsUseTheRememberedChapterAndLevel();
+    testRememberedChapterLockedInOtherDirection();
+    testProgressIsSavedBeforeAJump();
+    testInvalidShortcutIsRejected();
+    testJumpWithoutWordListsReturnsToMainMenu();
     return test_support::summary();
 }

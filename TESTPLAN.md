@@ -127,3 +127,15 @@ No visible change in the program yet (the Level Mode menu comes in M7).
 ## Menu navigation M1 – shortcut module
 No visible change in the program yet (menus use the shortcuts from M2 on).
 - [ ] All tests pass, including `test_navigation`.
+
+## Menu navigation M2 – main menu and Level Mode
+Use a test folder: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`, start with `./build/vocabulary_trainer /tmp/vt`.
+- [ ] Main menu, level list, chapter list and chapter menu end with `[q] Quit  [m] Main menu  [l] Level  [c] Chapter`.
+- [ ] Chapter menu → `q`: the program ends at once ("Goodbye!").
+- [ ] Chapter menu → `m`: main menu directly (no 0 0 0).
+- [ ] Chapter menu → `l`: chapter list of A1; `0` there goes back to the level list.
+- [ ] Fresh start → `c` in the main menu: chapter 01 Greetings opens; `l`: chapter list of A1.
+- [ ] Open a chapter, `m`, then `c`: the same chapter opens again.
+- [ ] Learn a round, then `q` right away; restart: the percentages of the round are there.
+- [ ] Upper case (`Q`, `M`) works; `x` or `qq` shows an error and asks again.
+- [ ] My Words still works with its numbers (shortcuts there come in M3).

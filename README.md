@@ -70,9 +70,11 @@ Language: Spanish (ES)   Direction: ES -> DE
 Level Mode: 12 % (A1 18 %)   |   My Words: 3 words, 17 %
 
 1. Level Mode   2. My Words   3. Switch direction   4. Switch language   5. Quit
+[q] Quit  [m] Main menu  [l] Level  [c] Chapter
 ```
 * *Switch direction* toggles ES → DE and DE → ES; each direction has its own progress and its own unlocked chapters.
-* Type the number of a menu item; letters or `Ctrl+D` never break the program.
+* Type the number of a menu item; `0` always goes back one step. Letters or `Ctrl+D` never break the program.
+* **Shortcuts** (shown at the end of the main menu and the Level Mode menus): `q` quit, `m` main menu, `l` chapter list of the current level, `c` menu of the current chapter. Without a previous visit, `l`/`c` open the highest unlocked level/chapter. Progress is saved after every round, so a jump never loses answers.
 
 **Level Mode**
 1. Choose a level (locked levels show `[locked]`), then an unlocked chapter.

@@ -2,9 +2,11 @@
 #define VOCABULARY_TRAINER_PRESENTATION_APP_H
 
 #include "Engine/LanguageProfile.h"
+#include "Engine/LevelProgress.h"
 #include "Engine/StudyItem.h"
 
 #include <filesystem>
+#include <optional>
 #include <istream>
 #include <ostream>
 #include <string>
@@ -22,6 +24,10 @@ struct AppSession {
     std::vector<std::string> targets;  // all available target language codes, sorted
     Direction direction = Direction::TargetToNative;
     LanguageProfiles profiles;         // native + all valid target profiles
+    // Last level and chapter opened in Level Mode; targets of the jumps l and c. Only kept in
+    // memory; if they are locked or missing, the highest unlocked level/chapter is used.
+    std::string lastLevel;
+    std::optional<ChapterRef> lastChapter;
 
     const LanguageProfile& native() const { return profiles.at(nativeLanguage); }
     const LanguageProfile& target() const { return profiles.at(targetLanguage); }

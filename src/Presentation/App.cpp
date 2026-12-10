@@ -3,6 +3,7 @@
 #include "Presentation/ConsoleInput.h"
 #include "Presentation/LevelMenu.h"
 #include "Presentation/MyWordsMenu.h"
+#include "Presentation/Navigation.h"
 #include "Storage/LanguageProfileFile.h"
 
 #include <algorithm>
@@ -25,6 +26,7 @@ void showMainMenu(const AppSession& session, std::ostream& out) {
     out << "3. Switch direction\n";
     out << "4. Switch language\n";
     out << "5. Quit\n";
+    out << jumpBar() << "\n";
     out << "Your choice: ";
 }
 
@@ -96,17 +98,35 @@ std::string directionLabel(const AppSession& session, Direction direction) {
     return direction == Direction::TargetToNative ? target + " -> " + native : native + " -> " + target;
 }
 
+namespace {
+
+// Runs one main menu choice and returns the jump that follows from it.
+Jump runMainChoice(AppSession& session, int choice, std::istream& in, std::ostream& out) {
+    switch (choice) {
+        case 1: return runLevelMode(session, Jump::None, in, out);
+        case 2: runMyWordsMenu(session, in, out); return Jump::None;
+        case 3: switchDirection(session, out); return Jump::None;
+        case 4: switchLanguage(session, in, out); return Jump::None;
+        case 5: return Jump::Quit;
+        default: out << "[Error] Invalid choice! Please try again.\n"; return Jump::None;
+    }
+}
+
+} // namespace
+
 void runApp(AppSession& session, std::istream& in, std::ostream& out) {
+    Jump pending = Jump::None;
     while (true) {
-        showMainMenu(session, out);
-        switch (readMenuNumber(in, out)) {
-            case 1: runLevelMode(session, in, out); break;
-            case 2: runMyWordsMenu(session, in, out); break;
-            case 3: switchDirection(session, out); break;
-            case 4: switchLanguage(session, in, out); break;
-            case 5:
-            case kInputClosed: out << "[Info] Goodbye!\n"; return;
-            default: out << "[Error] Invalid choice! Please try again.\n"; break;
+        if (pending == Jump::Quit) {
+            out << "[Info] Goodbye!\n";
+            return;
         }
+        if (pending == Jump::Level || pending == Jump::Chapter) {
+            pending = runLevelMode(session, pending, in, out);
+            continue;
+        }
+        showMainMenu(session, out);
+        const MenuChoice choice = readMenuChoice(in, out);
+        pending = choice.jump == Jump::None ? runMainChoice(session, choice.number, in, out) : choice.jump;
     }
 }

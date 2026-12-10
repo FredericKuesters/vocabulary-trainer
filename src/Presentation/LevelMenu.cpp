@@ -2,6 +2,7 @@
 
 #include "Engine/Collisions.h"
 #include "Engine/Leitner.h"
+#include "Engine/LevelNavigation.h"
 #include "Engine/LevelRound.h"
 #include "Presentation/ConsoleInput.h"
 #include "Presentation/StudyQuiz.h"
@@ -16,7 +17,7 @@
 namespace {
 
 struct Context {
-    const AppSession& session;
+    AppSession& session;
     LevelData& data;
     std::istream& in;
     std::ostream& out;
@@ -130,23 +131,34 @@ void showChapterMenu(const Context& c, std::size_t position) {
     const std::vector<std::size_t> counts = boxCounts(chapter, c.data.progress);
     for (std::size_t box = 0; box < counts.size(); ++box) c.out << "  " << box << ": " << counts[box];
     c.out << "\n\n1. Learn a round (" << kRoundSize << " words, lowest boxes first)\n";
-    c.out << "2. Learn one box (0-6)\n0. Back\nYour choice: ";
+    c.out << "2. Learn one box (0-6)\n0. Back\n" << jumpBar() << "\nYour choice: ";
 }
 
-void runChapter(Context& c, std::size_t position) {
+void rememberChapter(Context& c, std::size_t position) {
+    const LevelChapter& chapter = c.data.chain[position - 1];
+    c.session.lastLevel = chapter.level;
+    c.session.lastChapter = ChapterRef{chapter.level, chapter.topic};
+}
+
+// Returns Jump::None for "back" (0); every other jump except Jump::Chapter goes to the caller.
+// Progress is saved after every round, so nothing is lost by a jump.
+Jump runChapter(Context& c, std::size_t position) {
+    rememberChapter(c, position);
     std::random_device seed;
     std::mt19937 random(seed());
     while (true) {
         showChapterMenu(c, position);
-        const int choice = readMenuNumber(c.in, c.out);
-        if (choice == 0 || choice == kInputClosed) return;
+        const MenuChoice choice = readMenuChoice(c.in, c.out);
+        if (choice.jump == Jump::Chapter) continue;  // already here
+        if (choice.jump != Jump::None) return choice.jump;
+        if (choice.number == 0) return Jump::None;
         const LevelChapter& chapter = c.data.chain[position - 1];
-        if (choice == 1) {
+        if (choice.number == 1) {
             playRound(c, position, roundPositions(chapter, c.data.progress, kRoundSize, random));
-        } else if (choice == 2) {
+        } else if (choice.number == 2) {
             c.out << "Which box do you want to learn? (0-6): ";
             const int box = readMenuNumber(c.in, c.out);
-            if (box == kInputClosed) return;
+            if (box == kInputClosed) return Jump::Quit;
             if (box > kMaxBox) c.out << "[Error] Please choose a box from 0 to 6.\n";
             else playRound(c, position, boxPositions(chapter, c.data.progress, box, random));
         } else {
@@ -171,24 +183,49 @@ void showChapters(const Context& c, const std::string& level, const std::vector<
             c.out << "[locked]\n";
         }
     }
-    c.out << "\nChoose a chapter (0 = back): ";
+    c.out << "\n" << jumpBar() << "\nChoose a chapter (0 = back): ";
 }
 
-void runLevel(Context& c, const std::string& level) {
+// Opens a chapter from the chapter list. Returns Jump::None to stay in this list.
+Jump openChapter(Context& c, std::size_t position) {
+    const Jump jump = runChapter(c, position);
+    return jump == Jump::Level ? Jump::None : jump;  // "level" is this chapter list
+}
+
+// Chapter list of one level. `openFirst` (chain position, 0 = none) is opened right away.
+// Returns Jump::None for "back" (0); every other jump except Jump::Level goes to the caller.
+Jump runLevel(Context& c, const std::string& level, std::size_t openFirst) {
+    c.session.lastLevel = level;
+    if (openFirst != 0) {
+        const Jump jump = openChapter(c, openFirst);
+        if (jump != Jump::None) return jump;
+    }
     const std::vector<std::size_t> positions = levelPositions(c.data.chain, level);
     while (true) {
         showChapters(c, level, positions);
-        const int choice = readMenuNumber(c.in, c.out);
-        if (choice == 0 || choice == kInputClosed) return;
-        if (static_cast<std::size_t>(choice) > positions.size()) {
+        const MenuChoice choice = readMenuChoice(c.in, c.out);
+        if (choice.jump == Jump::Level) continue;  // already here
+        if (choice.jump != Jump::None) return choice.jump;
+        if (choice.number == 0) return Jump::None;
+        const std::size_t number = static_cast<std::size_t>(choice.number);
+        if (number > positions.size()) {
             c.out << "[Error] Invalid choice! Please try again.\n";
-        } else if (positions[choice - 1] > c.data.unlocked) {
-            c.out << "[Info] Chapter " << twoDigits(static_cast<std::size_t>(choice))
+        } else if (positions[number - 1] > c.data.unlocked) {
+            c.out << "[Info] Chapter " << twoDigits(number)
                   << " is locked. Move every word of the unlocked chapters up a box to unlock more.\n";
-        } else {
-            runChapter(c, positions[choice - 1]);
+        } else if (const Jump jump = openChapter(c, positions[number - 1]); jump != Jump::None) {
+            return jump;
         }
     }
+}
+
+// Opens the target of a level or chapter jump. Returns the next jump for the caller.
+Jump followJump(Context& c, Jump jump) {
+    if (jump == Jump::Level) {
+        return runLevel(c, jumpLevel(c.data.chain, c.data.unlocked, c.session.lastLevel), 0);
+    }
+    const std::size_t position = jumpChapter(c.data.chain, c.data.unlocked, c.session.lastChapter);
+    return runLevel(c, c.data.chain[position - 1].level, position);
 }
 
 void showLevels(const Context& c, const std::vector<std::string>& levels) {
@@ -205,7 +242,7 @@ void showLevels(const Context& c, const std::vector<std::string>& levels) {
             c.out << "[locked]\n";
         }
     }
-    c.out << "\n0. Back\nYour choice: ";
+    c.out << "\n0. Back\n" << jumpBar() << "\nYour choice: ";
 }
 
 void reportLoadProblems(const LevelLoad& load, std::ostream& out) {
@@ -237,26 +274,35 @@ std::string levelModeSummary(const AppSession& session) {
            " " + std::to_string(percent(levelPercent(data.chain, level, data.progress))) + " %)";
 }
 
-void runLevelMode(const AppSession& session, std::istream& in, std::ostream& out) {
+Jump runLevelMode(AppSession& session, Jump entry, std::istream& in, std::ostream& out) {
     LevelLoad load = loadLevelData(session.root, session.targetLanguage, session.nativeLanguage, session.direction);
     reportLoadProblems(load, out);
-    if (!load.ok) return;
+    if (!load.ok) return Jump::None;
     if (load.data.chain.empty()) {
         out << "[Info] There are no word lists for " << session.target().name << " yet.\n";
-        return;
+        return Jump::None;
     }
     Context c{session, load.data, in, out};
     const std::vector<std::string> levels = chainLevels(load.data.chain);
+    Jump pending = entry;
     while (true) {
+        if (pending == Jump::Level || pending == Jump::Chapter) {
+            pending = followJump(c, pending);
+            continue;
+        }
+        if (pending != Jump::None) return pending;  // main menu or quit
         showLevels(c, levels);
-        const int choice = readMenuNumber(in, out);
-        if (choice == 0 || choice == kInputClosed) return;
-        if (static_cast<std::size_t>(choice) > levels.size()) {
+        const MenuChoice choice = readMenuChoice(in, out);
+        pending = choice.jump;
+        if (pending != Jump::None) continue;
+        if (choice.number == 0) return Jump::None;
+        const std::size_t number = static_cast<std::size_t>(choice.number);
+        if (number > levels.size()) {
             out << "[Error] Invalid choice! Please try again.\n";
-        } else if (!levelUnlocked(load.data, levels[choice - 1])) {
-            out << "[Info] Level " << levels[choice - 1] << " is locked.\n";
+        } else if (!levelUnlocked(load.data, levels[number - 1])) {
+            out << "[Info] Level " << levels[number - 1] << " is locked.\n";
         } else {
-            runLevel(c, levels[choice - 1]);
+            pending = runLevel(c, levels[number - 1], 0);
         }
     }
 }
