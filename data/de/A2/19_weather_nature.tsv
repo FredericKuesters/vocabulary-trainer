@@ -1,0 +1,31 @@
+id	word	context	hint	example_sentence
+weather_nature_0026	der Nebel		feuchte, graue Luft, man sieht kaum etwas	Am Morgen lag dichter Nebel über dem Fluss.
+weather_nature_0027	der Blitz		helles Licht am Himmel bei einem Unwetter	Der Blitz hat in den Baum eingeschlagen.
+weather_nature_0028	der Donner		lautes Geräusch nach einem hellen Licht am Himmel	Nach dem Blitz kam ein lauter Donner.
+weather_nature_0029	der Sturm		sehr starker Wind	Der Sturm hat viele Bäume umgeworfen.
+weather_nature_0030	der Frost		Temperatur unter null, Wasser wird fest	In der Nacht gibt es Frost.
+weather_nature_0031	regnen		Wasser fällt aus den Wolken	Es regnet seit drei Tagen.
+weather_nature_0032	schneien		weiße Flocken fallen im Winter vom Himmel	Morgen soll es schneien.
+weather_nature_0033	die Hitze		sehr hohe Temperatur im Sommer	Bei dieser Hitze bleibe ich lieber drinnen.
+weather_nature_0034	bewölkt		der Himmel ist grau und bedeckt	Heute ist es bewölkt, aber trocken.
+weather_nature_0035	sonnig		hell und ohne Wolken am Himmel	Morgen wird es sonnig und warm.
+weather_nature_0036	nass		voll Wasser, nicht trocken	Meine Schuhe sind vom Regen ganz nass.
+weather_nature_0037	trocken		ohne Wasser, nicht feucht	Die Wäsche ist schon trocken.
+weather_nature_0038	die Wettervorhersage		Bericht, wie es morgen draußen wird	Laut Wettervorhersage regnet es am Wochenende.
+weather_nature_0039	das Klima		das typische Wetter einer Region über viele Jahre	Das Klima in Spanien ist wärmer als in Deutschland.
+weather_nature_0040	die Küste		Land direkt am Meer	Wir machen Urlaub an der Küste.
+weather_nature_0041	die Insel		Land mit Wasser rundherum	Mallorca ist eine Insel im Mittelmeer.
+weather_nature_0042	das Tal		tiefes Land zwischen Bergen	Im Tal fließt ein kleiner Fluss.
+weather_nature_0043	der Hügel		kleiner Berg	Hinter dem Dorf ist ein Hügel mit einem Turm.
+weather_nature_0044	die Wiese		Fläche mit Gras und Blumen	Die Kühe stehen auf der Wiese.
+weather_nature_0045	das Feld		Land, auf dem Getreide oder Gemüse angebaut wird	Auf dem Feld wächst Weizen.
+weather_nature_0046	der Bauernhof		dort leben Kühe, Schweine und Hühner, und es gibt Felder	Die Kinder machen Ferien auf dem Bauernhof.
+weather_nature_0047	die Landschaft		wie die Natur in einer Gegend aussieht	Die Landschaft in den Alpen ist wunderschön.
+weather_nature_0048	das Ufer		Rand von einem Fluss oder See	Wir sitzen am Ufer und schauen aufs Wasser.
+weather_nature_0049	die Wüste		sehr trockenes Gebiet mit Sand	In der Wüste regnet es fast nie.
+weather_nature_0050	der Stein		hartes Stück aus Fels	Das Kind wirft einen Stein ins Wasser.
+weather_nature_0051	das Gras		grüne Pflanzen auf der Wiese	Im August ist das Gras ganz trocken.
+weather_nature_0052	die Pflanze		lebt in der Erde, wächst und ist meist grün	Auf dem Balkon stehen viele Pflanzen.
+weather_nature_0053	der Mond		leuchtet nachts am Himmel	Heute ist der Mond ganz rund.
+weather_nature_0054	der Stern		kleiner, heller Punkt am Nachthimmel	Auf dem Land sieht man viele Sterne.
+weather_nature_0055	der Grad		Einheit für die Temperatur	Heute sind es 30 Grad.
