@@ -26,8 +26,16 @@ struct MenuChoice {
 // Anything else returns nothing.
 std::optional<Jump> parseJump(const std::string& text);
 
+// During a quiz a single letter could be an answer, so shortcuts need this prefix ("/q").
+inline constexpr char kQuizPrefix = '/';
+
+// Reads a quiz shortcut: "/q", "/m", "/l" or "/c" (any case, surrounding spaces ignored).
+// Anything else (also a plain "q") returns nothing.
+std::optional<Jump> parseQuizJump(const std::string& text);
+
 // The line shown at the end of every menu, e.g. "[q] Quit  [m] Main menu  [l] Level  [c] Chapter".
-std::string jumpBar();
+// With a prefix (quiz): "[/q] Quit  [/m] Main menu  ...".
+std::string jumpBar(const std::string& prefix = "");
 
 // Reads menu lines until one is a number or a shortcut. Every invalid line prints an error to
 // `out` and asks again. The end of input (e.g. Ctrl+D) counts as Jump::Quit.

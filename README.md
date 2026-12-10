@@ -79,7 +79,7 @@ Level Mode: 12 % (A1 18 %)   |   My Words: 3 words, 17 %
 **Level Mode**
 1. Choose a level (locked levels show `[locked]`), then an unlocked chapter.
 2. *Learn a round* asks 17 words of the chapter, lowest boxes first. *Learn one box* asks every word of one box.
-3. Answer the word; type `?` for a hint. Words with two meanings show a note, e.g. `sein (vorübergehend)`.
+3. Answer the word; type `?` for a hint. Words with two meanings show a note, e.g. `sein (vorübergehend)`. To leave a round early, type a shortcut with a slash: `/q`, `/m`, `/l`, `/c` (a plain letter is an answer here). Answered words are saved; the current word is not graded.
 4. After the round you see your result, the chapter's new percentage and newly unlocked chapters, e.g. `*** Chapter 02 People (A1) unlocked! ***`.
 
 **My Words**

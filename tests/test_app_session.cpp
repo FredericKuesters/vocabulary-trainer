@@ -283,6 +283,18 @@ void testLanguageSwitchShowsBarAndAcceptsJumps() {
     CHECK(contains(out, "[Info] Goodbye!"));
 }
 
+void testMyWordsQuizJumpSavesAnsweredWords() {
+    test_support::TempDir root;
+    writeManyWords(root.path(), 2);
+    // Learn box 0 (random order): answer the first word wrong, then /q. Exactly one word is
+    // graded and the progress file is written before the program ends.
+    const std::string out = runSession(root.path(), "2\n1\n0\nx\n/q\n");
+    CHECK(contains(out, "[Info] Quiz stopped. The current word was not graded."));
+    CHECK(contains(out, "You knew 0 of 1 words."));
+    CHECK(contains(out, "[Info] Goodbye!"));
+    CHECK(std::filesystem::exists(root.path() / "progress" / "es_de.tsv"));
+}
+
 } // namespace
 
 int main() {
@@ -307,5 +319,6 @@ int main() {
     testWordListAndEditMenuJumps();
     testFormsAndQuestionsHaveNoShortcuts();
     testLanguageSwitchShowsBarAndAcceptsJumps();
+    testMyWordsQuizJumpSavesAnsweredWords();
     return test_support::summary();
 }

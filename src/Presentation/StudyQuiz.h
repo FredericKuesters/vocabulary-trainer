@@ -20,9 +20,10 @@ struct StudySummary {
     std::size_t correct = 0;
     std::size_t almost = 0;    // accent mistakes (counted as wrong)
     bool cancelled = false;    // input ended; the current item was not graded
+    Jump jump = Jump::None;    // the user typed a quiz shortcut (/q ...); the current item was not graded
 };
 
-// Asks every item in order. Before answering only the example in the question language is shown,
+// Asks every item in order, until a quiz shortcut (/q, /m, /l, /c) or the end of input. Before answering only the example in the question language is shown,
 // the example in the answer language afterwards. "?" shows the hint. Answers are recorded in
 // `progress` with the Leitner rule (AlmostCorrect counts as wrong). Each answer is checked with
 // the profile of the item's answer language from `profiles`; the answers of colliding cards

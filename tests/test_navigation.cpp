@@ -35,6 +35,27 @@ void testJumpBarListsAllShortcuts() {
     CHECK_EQ(jumpBar(), std::string("[q] Quit  [m] Main menu  [l] Level  [c] Chapter"));
 }
 
+void testParseQuizJumpNeedsThePrefix() {
+    CHECK(parseQuizJump("/q") == Jump::Quit);
+    CHECK(parseQuizJump("/M") == Jump::MainMenu);
+    CHECK(parseQuizJump("  /l ") == Jump::Level);
+    CHECK(parseQuizJump("/c\r") == Jump::Chapter);
+    CHECK(!parseQuizJump("q"));      // a plain letter is an answer in the quiz
+    CHECK(!parseQuizJump("c"));
+    CHECK(!parseQuizJump(""));
+    CHECK(!parseQuizJump("/"));
+    CHECK(!parseQuizJump("//q"));
+    CHECK(!parseQuizJump("/ q"));
+    CHECK(!parseQuizJump("/qq"));
+    CHECK(!parseQuizJump("/x"));
+    CHECK(!parseQuizJump("q/"));
+    CHECK(!parseQuizJump("/?"));
+}
+
+void testJumpBarWithQuizPrefix() {
+    CHECK_EQ(jumpBar("/"), std::string("[/q] Quit  [/m] Main menu  [/l] Level  [/c] Chapter"));
+}
+
 void testReadMenuChoiceReturnsNumberOrJump() {
     std::istringstream in("3\n0\nM\n");
     std::ostringstream out;
@@ -95,6 +116,8 @@ int main() {
     testParseJumpIgnoresCaseAndSpaces();
     testParseJumpRejectsEverythingElse();
     testJumpBarListsAllShortcuts();
+    testParseQuizJumpNeedsThePrefix();
+    testJumpBarWithQuizPrefix();
     testReadMenuChoiceReturnsNumberOrJump();
     testReadMenuChoiceAsksAgainAfterInvalidInput();
     testInvalidInputNeverBlocksTheMenu();

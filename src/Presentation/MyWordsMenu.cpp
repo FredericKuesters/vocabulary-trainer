@@ -97,6 +97,9 @@ void reportQuiz(Context& c, const StudySummary& summary) {
     if (summary.cancelled) {
         c.out << "\n[Info] Quiz cancelled (input ended). The current word was not graded.\n";
     }
+    if (summary.jump != Jump::None) {
+        c.out << "\n[Info] Quiz stopped. The current word was not graded.\n";
+    }
     c.out << "\n--- Quiz finished ---\n";
     c.out << "You knew " << summary.correct << " of " << summary.answered << " words";
     if (summary.almost > 0) c.out << " (" << summary.almost << " almost - check the accents)";
@@ -119,8 +122,8 @@ Jump learn(Context& c) {
     }
     const StudySummary summary = runStudyQuiz(shuffledItems(c, positions), progress, c.session.profiles, c.in, c.out);
     reportQuiz(c, summary);
-    if (summary.answered > 0) saveProgress(c, c.session.direction);
-    return Jump::None;
+    if (summary.answered > 0) saveProgress(c, c.session.direction);  // before following the jump
+    return summary.jump;
 }
 
 // ---------- adding ----------

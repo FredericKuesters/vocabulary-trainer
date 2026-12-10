@@ -91,16 +91,18 @@ void reportUnlocks(const Context& c, const UnlockNews& news) {
     }
 }
 
-void playRound(Context& c, std::size_t position, const std::vector<std::size_t>& words) {
+// Plays one round and saves the answered words. Returns the quiz shortcut the user typed, if any.
+Jump playRound(Context& c, std::size_t position, const std::vector<std::size_t>& words) {
     if (words.empty()) {
         c.out << "[Info] There are no words to learn here.\n";
-        return;
+        return Jump::None;
     }
     const LevelChapter& chapter = c.data.chain[position - 1];
     const long before = percent(chapterPercent(chapter, c.data.progress));
     const StudySummary summary = runStudyQuiz(roundItems(c, position, words), c.data.progress, c.session.profiles,
                                               c.in, c.out);
     if (summary.cancelled) c.out << "\n[Info] Round cancelled (input ended). The current word was not graded.\n";
+    if (summary.jump != Jump::None) c.out << "\n[Info] Round stopped. The current word was not graded.\n";
 
     c.out << "\n--- Round finished ---\n";
     c.out << "You knew " << summary.correct << " of " << summary.answered << " words";
@@ -108,7 +110,7 @@ void playRound(Context& c, std::size_t position, const std::vector<std::size_t>&
     c.out << ".\n";
     c.out << "Chapter " << chapterTitle(c.data.chain, position) << ": " << before << " % -> "
           << percent(chapterPercent(chapter, c.data.progress)) << " %\n";
-    if (summary.answered == 0) return;
+    if (summary.answered == 0) return summary.jump;
 
     if (!saveLevelProgress(c.session.root, c.data)) c.out << "[Error] Could not save the progress.\n";
     const std::size_t unlockedBefore = c.data.unlocked;
@@ -117,6 +119,7 @@ void playRound(Context& c, std::size_t position, const std::vector<std::size_t>&
         if (!saveLevelUnlock(c.session.root, c.data)) c.out << "[Error] Could not save the unlocked chapters.\n";
         reportUnlocks(c, unlockNews(c.data.chain, unlockedBefore, c.data.unlocked));
     }
+    return summary.jump;
 }
 
 // ---------- chapter ----------
@@ -153,16 +156,18 @@ Jump runChapter(Context& c, std::size_t position) {
         if (choice.jump != Jump::None) return choice.jump;
         if (choice.number == 0) return Jump::None;
         const LevelChapter& chapter = c.data.chain[position - 1];
+        Jump jump = Jump::None;
         if (choice.number == 1) {
-            playRound(c, position, roundPositions(chapter, c.data.progress, kRoundSize, random));
+            jump = playRound(c, position, roundPositions(chapter, c.data.progress, kRoundSize, random));
         } else if (choice.number == 2) {
             const std::optional<MenuChoice> box = askBoxToLearn(c.in, c.out);
             if (!box || box->jump == Jump::Chapter) continue;  // invalid box, or already here
             if (box->jump != Jump::None) return box->jump;
-            playRound(c, position, boxPositions(chapter, c.data.progress, box->number, random));
+            jump = playRound(c, position, boxPositions(chapter, c.data.progress, box->number, random));
         } else {
             c.out << "[Error] Invalid choice! Please try again.\n";
         }
+        if (jump != Jump::None && jump != Jump::Chapter) return jump;  // the round is already saved
     }
 }
 

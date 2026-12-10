@@ -149,3 +149,11 @@ Use a test folder: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`, start with `./buil
 - [ ] Delete question: only `y`/`n`; `q` asks again.
 - [ ] My Words → `c`: Level Mode opens at the remembered or highest unlocked chapter.
 - [ ] Switch language (needs a second language folder, otherwise only an info): jump bar shown, `0` cancels, `m` back to the main menu.
+
+## Menu navigation M4 – jumps in the quiz
+- [ ] A round starts with the line `[/q] Quit  [/m] Main menu  [/l] Level  [/c] Chapter`.
+- [ ] Answer two words, then `/m`: "Round stopped. The current word was not graded.", the result shows 2 answers, then the main menu.
+- [ ] Restart: the two answered words kept their new boxes, the word asked at `/m` did not change.
+- [ ] `/c` goes back to the chapter menu, `/l` to the chapter list, `/q` ends the program; upper case works (`/M`).
+- [ ] A plain `q` in the quiz is an answer (graded as wrong), not a jump.
+- [ ] My Words → Learn: `/q` ends the program; the answered words are saved.

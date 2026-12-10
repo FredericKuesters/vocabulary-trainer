@@ -34,11 +34,19 @@ std::optional<Jump> parseJump(const std::string& text) {
     return std::nullopt;
 }
 
-std::string jumpBar() {
+std::optional<Jump> parseQuizJump(const std::string& text) {
+    const std::string key = trimmed(text);
+    if (key.size() != 2 || key[0] != kQuizPrefix) {
+        return std::nullopt;
+    }
+    return parseJump(key.substr(1));
+}
+
+std::string jumpBar(const std::string& prefix) {
     std::string bar;
     for (const Shortcut& shortcut : kShortcuts) {
         if (!bar.empty()) bar += "  ";
-        bar += std::string("[") + shortcut.key + "] " + shortcut.label;
+        bar += "[" + prefix + shortcut.key + "] " + shortcut.label;
     }
     return bar;
 }
