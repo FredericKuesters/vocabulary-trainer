@@ -25,7 +25,6 @@ void showMainMenu(const AppSession& session, std::ostream& out) {
     out << "2. My Words\n";
     out << "3. Switch direction\n";
     out << "4. Switch language\n";
-    out << "5. Quit\n";
     out << jumpBar() << "\n";
     out << "Your choice: ";
 }
@@ -110,7 +109,6 @@ Jump runMainChoice(AppSession& session, int choice, std::istream& in, std::ostre
         case 2: return runMyWordsMenu(session, in, out);
         case 3: switchDirection(session, out); return Jump::None;
         case 4: return switchLanguage(session, in, out);
-        case 5: return Jump::Quit;
         default: out << "[Error] Invalid choice! Please try again.\n"; return Jump::None;
     }
 }

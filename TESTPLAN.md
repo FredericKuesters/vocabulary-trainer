@@ -19,7 +19,7 @@ Use a test folder so your real progress stays untouched: `mkdir -p /tmp/vt && cp
    - [ ] The chapter line, the A1 line and the main menu show increasing percentages (sum of boxes / (words × 6)).
    - [ ] *Switch direction* → DE -> ES: everything starts again at 0 % and only chapter 1 is unlocked.
 5. **Progress after restart**
-   - [ ] Quit (5) and start again with `/tmp/vt`: percentages and unlocked chapters are unchanged in both directions.
+   - [ ] Quit (`q`) and start again with `/tmp/vt`: percentages and unlocked chapters are unchanged in both directions.
    - [ ] `/tmp/vt/progress/` contains `es_de.tsv`, `es_de_unlock.tsv` (and the DE -> ES files if used); `/tmp/vt/data/` is unchanged.
 6. **My Words (short check)**
    - [ ] Add a word, learn it, restart: it is still there with its box.
@@ -115,7 +115,7 @@ No visible change in the program yet (the Level Mode menu comes in M7).
 - [ ] `python3 tools/validate_data.py tests/fixtures/chain/data`: 0 errors (warnings for the two intentionally untranslated test entries).
 
 ## M7 – Level Mode menu
-- [ ] Main menu: `Level Mode: 0 % (A1 0 %) | My Words: …`, items 1 Level Mode … 5 Quit.
+- [ ] Main menu: `Level Mode: 0 % (A1 0 %) | My Words: …`, items 1 Level Mode … 4 Switch language (quit with `q`).
 - [ ] Level Mode → A1: chapter 1 "Greetings" open, chapters 2–24 `[locked]`; choosing a locked chapter shows a hint.
 - [ ] Chapter menu has exactly two options: *Learn a round (17 words, lowest boxes first)* and *Learn one box (0-6)*.
 - [ ] After learning every word of chapter 1 correctly once: "*** Chapter 02 People (A1) unlocked! ***".
@@ -157,6 +157,11 @@ Use a test folder: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`, start with `./buil
 - [ ] `/c` goes back to the chapter menu, `/l` to the chapter list, `/q` ends the program; upper case works (`/M`).
 - [ ] A plain `q` in the quiz is an answer (graded as wrong), not a jump.
 - [ ] My Words → Learn: `/q` ends the program; the answered words are saved.
+
+## Menu navigation fix – no quit number in the main menu
+- [ ] Main menu lists only 1 Level Mode … 4 Switch language, then the jump bar (no `5. Quit`).
+- [ ] `5` in the main menu: "[Error] Invalid choice! Please try again." and the main menu again.
+- [ ] `q` (and `Q`) in the main menu ends the program; `Ctrl+D` too.
 
 ## A2 content M1 – validator: numbers continue across levels
 - [ ] `python3 tools/validate_data.py`: 0 errors on the real data.

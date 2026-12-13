@@ -1,9 +1,9 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** A2 M5 – Spanish A2, chapters 01–12 (367 entries); A2 chapters 01–12 are playable
-- **Nächster Schritt:** A2 M6 – Spanish A2, chapters 13–24, then README and test plan (planned for 2026-12-11)
-- **Wartet auf Go:** yes – M6 starts tomorrow after Frédéric's go; tonight the night run needs the quota
-- **Stand:** 2026-12-10, branch `valkyrie/a2-inhalte`
+- **Meilenstein:** A2 M5 – Spanish A2, chapters 01–12 (367 entries); `main` with the merged menu navigation (PR #2) merged into this branch
+- **Nächster Schritt:** A2 M6 – Spanish A2, chapters 13–24, then README and test plan
+- **Wartet auf Go:** yes – Frédéric checks the merge result before it is committed
+- **Stand:** 2026-12-13, branch `valkyrie/a2-inhalte`
 <!-- STATUS:END -->
 
 # Roadmap
@@ -16,6 +16,7 @@ Each item gets its own milestones with Phase 1/2 and Frédéric's go.
 - [x] M2 – Jumps in the main menu and Level Mode; remembered level and chapter
 - [x] M3 – Jumps in My Words, language switch and box question; back is `0` everywhere
 - [x] M4 – Jumps in the quiz with prefix (`/q` …); answered words are saved before the jump
+- [x] Fix after manual test – main menu without "5. Quit"; `5` is an invalid choice
 
 ## 2. A2 content
 - [x] Phase 1 – analysis and plan
