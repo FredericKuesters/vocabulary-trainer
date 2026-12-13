@@ -13,9 +13,9 @@ namespace {
 
 const std::filesystem::path kChainData = std::filesystem::path(VT_FIXTURE_DIR) / "chain" / "data";
 
-// Main menu: 1 Level Mode, 3 Switch direction, 5 Quit.
+// Main menu: 1 Level Mode, 3 Switch direction, q quits.
 // Level Mode: 1 = A1, 2 = A2; chapter list: number; chapter menu: 1 round, 2 box, 0 back.
-const std::string kBackToMainAndQuit = "0\n0\n0\n5\n";
+const std::string kBackToMainAndQuit = "0\n0\n0\nq\n";
 
 void installChainData(const std::filesystem::path& root) {
     std::filesystem::copy(kChainData, root / "data", std::filesystem::copy_options::recursive);
@@ -68,9 +68,9 @@ void testTopicDisplayName() {
 void testOverviewLockedLevelAndChapter() {
     test_support::TempDir root;
     installChainData(root.path());
-    const std::string out = runSession(root.path(), "1\n2\n1\n2\n0\n0\n5\n");
+    const std::string out = runSession(root.path(), "1\n2\n1\n2\n0\n0\nq\n");
     CHECK(contains(out, "Level Mode: 0 % (A1 0 %)   |   My Words: 0 words, 0 %"));
-    CHECK(contains(out, "1. Level Mode\n2. My Words\n3. Switch direction\n4. Switch language\n5. Quit"));
+    CHECK(contains(out, "1. Level Mode\n2. My Words\n3. Switch direction\n4. Switch language\n[q] Quit"));
     CHECK(contains(out, "Word lists are read-only. Your own words: My Words."));
     CHECK(contains(out, "1. A1   2 chapters   0 %   (unlocked: 1 of 2)"));
     CHECK(contains(out, "2. A2   [locked]"));
@@ -105,7 +105,7 @@ void testLastA1ChapterUnlocksA2() {
     CHECK(contains(out, "*** Chapter 01 Family (A2) unlocked! ***"));
     CHECK(contains(out, "*** Level A2 unlocked! ***"));
     CHECK(unlockOf(root.path(), "es_de") == std::optional<ChapterRef>(ChapterRef{"A2", "family"}));
-    const std::string later = runSession(root.path(), "1\n0\n5\n");
+    const std::string later = runSession(root.path(), "1\n0\nq\n");
     CHECK(contains(later, "2. A2   2 chapters   0 %   (unlocked: 1 of 2)"));
 }
 
@@ -164,7 +164,7 @@ void testInvalidUnlockFileBlocksLevelMode() {
     const auto path = unlockFilePath(root.path(), "es_de");
     std::filesystem::create_directories(path.parent_path());
     std::ofstream(path) << "broken\n";
-    const std::string out = runSession(root.path(), "1\n5\n");
+    const std::string out = runSession(root.path(), "1\nq\n");
     CHECK(contains(out, "Level Mode: file error"));
     CHECK(contains(out, "Level Mode cannot be opened because a file is invalid"));
     std::ifstream file(path);
@@ -179,7 +179,7 @@ void testNoWordListsForLanguage() {
     std::filesystem::create_directories(root.path() / "data" / "es");
     std::filesystem::copy_file(kChainData / "de" / "language.tsv", root.path() / "data" / "de" / "language.tsv");
     std::filesystem::copy_file(kChainData / "es" / "language.tsv", root.path() / "data" / "es" / "language.tsv");
-    const std::string out = runSession(root.path(), "1\n5\n");
+    const std::string out = runSession(root.path(), "1\nq\n");
     CHECK(contains(out, "Level Mode: no word lists yet"));
     CHECK(contains(out, "[Info] There are no word lists for Spanish yet."));
 }
@@ -202,12 +202,22 @@ void unlockUpToA2(const std::filesystem::path& root) {
 void testJumpBarIsShownInEveryMenu() {
     test_support::TempDir root;
     installChainData(root.path());
-    const std::string out = runSession(root.path(), "1\n1\n1\n0\n0\n0\n5\n");
-    CHECK(contains(out, "5. Quit\n" + kBar + "\nYour choice: "));                    // main menu
+    const std::string out = runSession(root.path(), "1\n1\n1\n0\n0\n0\nq\n");
+    CHECK(contains(out, "4. Switch language\n" + kBar + "\nYour choice: "));                    // main menu
     CHECK(contains(out, "0. Back\n" + kBar + "\nYour choice: "));                    // level list
     CHECK(contains(out, "\n" + kBar + "\nChoose a chapter (0 = back): "));           // chapter list
     CHECK(contains(out, "2. Learn one box (0-6)\n0. Back\n" + kBar + "\nYour choice: "));  // chapter menu
     CHECK_EQ(countOf(out, kBar), 7u);
+}
+
+void testMainMenuHasNoQuitNumber() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    const std::string out = runSession(root.path(), "5\nq\n");
+    CHECK(!contains(out, "5. Quit"));
+    CHECK(contains(out, "[Error] Invalid choice! Please try again."));
+    CHECK_EQ(countOf(out, "--- Main menu ---"), 2u);  // 5 does not quit, the menu is shown again
+    CHECK(contains(out, "[Info] Goodbye!"));
 }
 
 void testQuitFromChapterMenu() {
@@ -371,6 +381,7 @@ int main() {
     testInvalidUnlockFileBlocksLevelMode();
     testNoWordListsForLanguage();
     testJumpBarIsShownInEveryMenu();
+    testMainMenuHasNoQuitNumber();
     testQuitFromChapterMenu();
     testMainMenuFromChapterMenu();
     testLevelFromChapterMenuShowsItsChapterList();

@@ -1,9 +1,9 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Menu navigation M1–M4 done (waiting for Frédéric's manual test; he pushes/opens the PR himself). Item 2 A2 content: Phase 1 (analysis and plan) done
-- **Nächster Schritt:** Frédéric decides on the A2 plan (topics, size, open questions); then A2 M1 on a new branch
-- **Wartet auf Go:** yes
-- **Stand:** 2026-12-10, branch `valkyrie/menue-navigation`
+- **Meilenstein:** Menu navigation fix – main menu without "5. Quit" (quit with `q` or Ctrl+D); M1–M4 tested by Frédéric
+- **Nächster Schritt:** Frédéric pushes `valkyrie/menue-navigation`, opens the PR to `main` and merges; afterwards `valkyrie/a2-inhalte` gets the change via `main` (only on his request), then A2 M6
+- **Wartet auf Go:** yes – push, PR and merge are done by Frédéric
+- **Stand:** 2026-12-13, branch `valkyrie/menue-navigation`
 <!-- STATUS:END -->
 
 # Roadmap
@@ -16,6 +16,7 @@ Each item gets its own milestones with Phase 1/2 and Frédéric's go.
 - [x] M2 – Jumps in the main menu and Level Mode; remembered level and chapter
 - [x] M3 – Jumps in My Words, language switch and box question; back is `0` everywhere
 - [x] M4 – Jumps in the quiz with prefix (`/q` …); answered words are saved before the jump
+- [x] Fix after manual test – main menu without "5. Quit"; `5` is an invalid choice
 
 ## 2. A2 content
 - [x] Phase 1 – analysis and plan (waiting for go)
