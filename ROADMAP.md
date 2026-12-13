@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** A2 M5 – Spanish A2, chapters 01–12 (367 entries); `main` with the merged menu navigation (PR #2) merged into this branch
-- **Nächster Schritt:** A2 M6 – Spanish A2, chapters 13–24, then README and test plan
-- **Wartet auf Go:** yes – Frédéric checks the merge result before it is committed
+- **Meilenstein:** A2 M6 – Spanish A2, chapters 13–24 (360 entries); A2 complete in German and Spanish (727 entries each), README and test plan updated
+- **Nächster Schritt:** Frédéric tests A2 (TESTPLAN.md, A2 M5 and M6); after that a PR text for `valkyrie/a2-inhalte` → `main`
+- **Wartet auf Go:** yes – Frédéric's manual test of A2
 - **Stand:** 2026-12-13, branch `valkyrie/a2-inhalte`
 <!-- STATUS:END -->
 
@@ -25,7 +25,7 @@ Each item gets its own milestones with Phase 1/2 and Frédéric's go.
 - [x] M3 – German master A2, chapters 01–12 (with Freund/Freundin meaning pairs)
 - [x] M4 – German master A2, chapters 13–24 (with the approved A2 meaning pairs)
 - [x] M5 – Spanish A2, chapters 01–12 (finden (Meinung) = `parecer | creer | opinar` done)
-- [ ] M6 – Spanish A2, chapters 13–24, README and test plan
+- [x] M6 – Spanish A2, chapters 13–24, README and test plan
 
 ### Meaning pairs collected for later
 - Need a change of A1 entries (context note): das Glas (vaso / vidrio), die Rechnung (cuenta / factura), die Ecke (esquina / rincón).

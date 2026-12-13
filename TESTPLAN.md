@@ -186,3 +186,13 @@ Test folder with A2 unlocked: `mkdir -p /tmp/vt/progress && cp -r data /tmp/vt/`
 - [ ] Latin American variants are accepted, e.g. `extrañar`, `las papas fritas`, `la cobija`.
 - [ ] Collisions accept every fitting answer, e.g. ES -> DE "esperar": "hoffen" and "warten".
 - [ ] DE -> ES "finden (Meinung)" accepts "parecer", "creer" and "opinar".
+
+## A2 content M6 – Spanish A2, chapters 13–24
+Test folder with A2 unlocked, as in M5 (`topic` = `connectors` unlocks all A2 chapters).
+- [ ] `python3 tools/validate_data.py`: 0 errors, 0 warnings (no untranslated IDs left).
+- [ ] Level Mode shows A2 with 24 chapters of about 30 words; the main menu shows the A2 percentage.
+- [ ] DE -> ES: "die Nachricht" → "el mensaje", "die Nachrichten" → "las noticias"; "leihen (jemandem geben)" → "prestar", "leihen (von jemandem bekommen)" → "pedir prestado"; "das Schloss (Gebäude)" → "el castillo".
+- [ ] Latin American variants are accepted, e.g. `la alberca`, `el carro eléctrico`, `la banqueta`.
+- [ ] Collisions accept every fitting answer, e.g. ES -> DE "perder": "verlieren" and "verpassen"; "el sello": "Briefmarke" and "Stempel".
+- [ ] Chapter 24 Connectors: hints give grammar notes only (e.g. "danach Subjuntivo"), never the Spanish word.
+- [ ] Spot checks in `data/es/A2/13_…` to `24_…`: no hint gives away the answer or a part of it.
