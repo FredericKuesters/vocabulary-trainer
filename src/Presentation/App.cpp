@@ -3,6 +3,7 @@
 #include "Presentation/ConsoleInput.h"
 #include "Presentation/LevelMenu.h"
 #include "Presentation/MyWordsMenu.h"
+#include "Presentation/Navigation.h"
 #include "Storage/LanguageProfileFile.h"
 
 #include <algorithm>
@@ -24,7 +25,7 @@ void showMainMenu(const AppSession& session, std::ostream& out) {
     out << "2. My Words\n";
     out << "3. Switch direction\n";
     out << "4. Switch language\n";
-    out << "5. Quit\n";
+    out << jumpBar() << "\n";
     out << "Your choice: ";
 }
 
@@ -41,23 +42,26 @@ void showTargetLanguages(const AppSession& session, std::ostream& out) {
         out << i + 1 << ". " << session.profiles.at(code).name << " (" << code << ")"
             << (code == session.targetLanguage ? "  <- current" : "") << "\n";
     }
-    out << "Choose a language (0 to cancel): ";
+    out << jumpBar() << "\nChoose a language (0 to cancel): ";
 }
 
-void switchLanguage(AppSession& session, std::istream& in, std::ostream& out) {
+// Returns Jump::None when done or cancelled, otherwise the jump the user typed.
+Jump switchLanguage(AppSession& session, std::istream& in, std::ostream& out) {
     if (session.targets.size() == 1) {
         out << "[Info] Only one target language is available (" << session.target().name << ").\n";
-        return;
+        return Jump::None;
     }
     showTargetLanguages(session, out);
-    const int choice = readMenuNumber(in, out);
-    if (choice == kInputClosed || choice == 0) return;
-    if (static_cast<std::size_t>(choice) > session.targets.size()) {
+    const MenuChoice choice = readMenuChoice(in, out);
+    if (choice.jump != Jump::None || choice.number == 0) return choice.jump;
+    const std::size_t number = static_cast<std::size_t>(choice.number);
+    if (number > session.targets.size()) {
         out << "[Error] Invalid choice!\n";
-        return;
+        return Jump::None;
     }
-    session.targetLanguage = session.targets[choice - 1];
+    session.targetLanguage = session.targets[number - 1];
     out << "[Info] Language is now " << session.target().name << ".\n";
+    return Jump::None;
 }
 
 } // namespace
@@ -96,17 +100,34 @@ std::string directionLabel(const AppSession& session, Direction direction) {
     return direction == Direction::TargetToNative ? target + " -> " + native : native + " -> " + target;
 }
 
+namespace {
+
+// Runs one main menu choice and returns the jump that follows from it.
+Jump runMainChoice(AppSession& session, int choice, std::istream& in, std::ostream& out) {
+    switch (choice) {
+        case 1: return runLevelMode(session, Jump::None, in, out);
+        case 2: return runMyWordsMenu(session, in, out);
+        case 3: switchDirection(session, out); return Jump::None;
+        case 4: return switchLanguage(session, in, out);
+        default: out << "[Error] Invalid choice! Please try again.\n"; return Jump::None;
+    }
+}
+
+} // namespace
+
 void runApp(AppSession& session, std::istream& in, std::ostream& out) {
+    Jump pending = Jump::None;
     while (true) {
-        showMainMenu(session, out);
-        switch (readMenuNumber(in, out)) {
-            case 1: runLevelMode(session, in, out); break;
-            case 2: runMyWordsMenu(session, in, out); break;
-            case 3: switchDirection(session, out); break;
-            case 4: switchLanguage(session, in, out); break;
-            case 5:
-            case kInputClosed: out << "[Info] Goodbye!\n"; return;
-            default: out << "[Error] Invalid choice! Please try again.\n"; break;
+        if (pending == Jump::Quit) {
+            out << "[Info] Goodbye!\n";
+            return;
         }
+        if (pending == Jump::Level || pending == Jump::Chapter) {
+            pending = runLevelMode(session, pending, in, out);
+            continue;
+        }
+        showMainMenu(session, out);
+        const MenuChoice choice = readMenuChoice(in, out);
+        pending = choice.jump == Jump::None ? runMainChoice(session, choice.number, in, out) : choice.jump;
     }
 }

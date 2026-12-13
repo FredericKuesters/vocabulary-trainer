@@ -38,14 +38,14 @@ std::string runTestishSession(const std::filesystem::path& root, const std::stri
     return out.str();
 }
 
-// My Words: add one word, then quit.
+// My Words: add one word, then back (0).
 std::string addWord(const std::string& testishWord, const std::string& germanWord) {
-    return "2\n2\n" + testishWord + "\n" + germanWord + "\nFamilie\nKa mâtra koqa.\nDie Mutter kocht.\n5\n";
+    return "2\n2\n" + testishWord + "\n" + germanWord + "\nFamilie\nKa mâtra koqa.\nDie Mutter kocht.\n0\n";
 }
 
 // Learn box 0 in the current direction with one answer.
 std::string learnOnce(const std::string& answer) {
-    return "2\n1\n0\n" + answer + "\n5\n";
+    return "2\n1\n0\n" + answer + "\n0\n";
 }
 
 // ---------- answer rules straight from the profile ----------
@@ -72,7 +72,7 @@ void testTestishWordListsLoad() {
 
 void testTestishSessionUsesItsOwnFilesAndTexts() {
     test_support::TempDir root;
-    const std::string out = runTestishSession(root.path(), addWord("ka mâtra", "die Mutter") + learnOnce("Mutter") + "5\n");
+    const std::string out = runTestishSession(root.path(), addWord("ka mâtra", "die Mutter") + learnOnce("Mutter") + "q\n");
     CHECK(contains(out, "Language: Testish (XX)   Direction: XX -> DE"));
     CHECK(contains(out, "--- My Words (Testish - German) ---"));
     CHECK(contains(out, "Testish word: "));
@@ -104,7 +104,7 @@ void testTestishRulesApplyWhenAnsweringInTestish() {
     };
     for (const auto& c : cases) {
         test_support::TempDir root;
-        const std::string out = runTestishSession(root.path(), addWord("ka mâtra", "die Mutter") + "3\n" + learnOnce(c.answer) + "5\n");
+        const std::string out = runTestishSession(root.path(), addWord("ka mâtra", "die Mutter") + "3\n" + learnOnce(c.answer) + "q\n");
         CHECK(contains(out, "Your answer (Testish)"));
         CHECK(contains(out, c.expectedText));
         const MyWordsLoad load = loadMyWordsData(root.path(), "xx", "de");
@@ -115,7 +115,7 @@ void testTestishRulesApplyWhenAnsweringInTestish() {
 
 void testTestishSpellingRuleInSession() {
     test_support::TempDir root;
-    const std::string out = runTestishSession(root.path(), addWord("lo qolo", "der Hof") + "3\n" + learnOnce("lo kwolo") + "5\n");
+    const std::string out = runTestishSession(root.path(), addWord("lo qolo", "der Hof") + "3\n" + learnOnce("lo kwolo") + "q\n");
     CHECK(contains(out, "Correct!"));
 }
 

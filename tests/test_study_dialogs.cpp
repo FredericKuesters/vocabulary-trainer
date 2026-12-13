@@ -1,6 +1,7 @@
 // Tests for src/Presentation/StudyQuiz.* and src/Presentation/MyWordsDialogs.*
 #include "Presentation/ConsoleInput.h"
 #include "Presentation/MyWordsDialogs.h"
+#include "Presentation/Navigation.h"
 #include "Presentation/StudyQuiz.h"
 #include "test_profiles.h"
 #include "test_support.h"
@@ -165,7 +166,7 @@ void testNewWordRequiresBothWordsAndRejectsTabs() {
 void testNewWordAfterMenuChoiceKeepsFirstField() {
     std::istringstream in("2\nel gato\ndie Katze\n\n\n\n");
     std::ostringstream out;
-    CHECK_EQ(readMenuNumber(in, out), 2);
+    CHECK_EQ(readMenuChoice(in, out).number, 2);
     CHECK_EQ(readNewMyWord("custom_0001", kNames, in, out).value_or(MyWord{}).targetWord, std::string("el gato"));
 }
 
@@ -224,6 +225,60 @@ void testAskYesNo() {
     CHECK(!askYesNo("Delete?", ended, out).has_value());
 }
 
+// ---------- quiz shortcuts ----------
+
+void testQuizJumpStopsWithoutGrading() {
+    const std::vector<StudyItem> items = {
+        item("custom_0001", "der Hund", "el perro", "es"),
+        item("custom_0002", "die Katze", "el gato", "es"),
+        item("custom_0003", "der Kaffee", "el café", "es"),
+    };
+    ProgressMap progress = {{"custom_0002", 3}};
+    std::istringstream in("el perro\n /M \nel café\n");
+    std::ostringstream out;
+    const StudySummary summary = runStudyQuiz(items, progress, kProfiles, in, out);
+    CHECK(summary.jump == Jump::MainMenu);
+    CHECK(!summary.cancelled);
+    CHECK_EQ(summary.answered, 1u);
+    CHECK_EQ(boxOf(progress, "custom_0001"), 1);   // answered before the jump
+    CHECK_EQ(boxOf(progress, "custom_0002"), 3);   // asked when jumping: not graded
+    CHECK_EQ(boxOf(progress, "custom_0003"), 0);   // never asked
+    CHECK(out.str().find("Word: die Katze") != std::string::npos);
+    CHECK(out.str().find("Word: der Kaffee") == std::string::npos);
+    CHECK(out.str().find("[/q] Quit  [/m] Main menu  [/l] Level  [/c] Chapter") != std::string::npos);
+}
+
+void testQuizJumpAsFirstAnswer() {
+    const std::vector<StudyItem> items = {item("custom_0001", "der Hund", "el perro", "es")};
+    ProgressMap progress;
+    std::istringstream in("/q\n");
+    std::ostringstream out;
+    const StudySummary summary = runStudyQuiz(items, progress, kProfiles, in, out);
+    CHECK(summary.jump == Jump::Quit);
+    CHECK_EQ(summary.answered, 0u);
+    CHECK(progress.empty());
+}
+
+void testPlainLetterIsAnAnswerInTheQuiz() {
+    const std::vector<StudyItem> items = {item("custom_0001", "der Hund", "el perro", "es")};
+    ProgressMap progress;
+    std::istringstream in("q\n");
+    std::ostringstream out;
+    const StudySummary summary = runStudyQuiz(items, progress, kProfiles, in, out);
+    CHECK(summary.jump == Jump::None);
+    CHECK_EQ(summary.answered, 1u);
+    CHECK(out.str().find("Wrong. Correct answer: el perro") != std::string::npos);
+}
+
+void testEmptyQuizShowsNoBar() {
+    ProgressMap progress;
+    std::istringstream in("");
+    std::ostringstream out;
+    const StudySummary summary = runStudyQuiz({}, progress, kProfiles, in, out);
+    CHECK(summary.jump == Jump::None);
+    CHECK(out.str().empty());
+}
+
 } // namespace
 
 int main() {
@@ -242,5 +297,9 @@ int main() {
     testEditRequiredFieldCannotBeEmptied();
     testEditEndOfInputKeepsWord();
     testAskYesNo();
+    testQuizJumpStopsWithoutGrading();
+    testQuizJumpAsFirstAnswer();
+    testPlainLetterIsAnAnswerInTheQuiz();
+    testEmptyQuizShowsNoBar();
     return test_support::summary();
 }

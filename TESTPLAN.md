@@ -19,7 +19,7 @@ Use a test folder so your real progress stays untouched: `mkdir -p /tmp/vt && cp
    - [ ] The chapter line, the A1 line and the main menu show increasing percentages (sum of boxes / (words × 6)).
    - [ ] *Switch direction* → DE -> ES: everything starts again at 0 % and only chapter 1 is unlocked.
 5. **Progress after restart**
-   - [ ] Quit (5) and start again with `/tmp/vt`: percentages and unlocked chapters are unchanged in both directions.
+   - [ ] Quit (`q`) and start again with `/tmp/vt`: percentages and unlocked chapters are unchanged in both directions.
    - [ ] `/tmp/vt/progress/` contains `es_de.tsv`, `es_de_unlock.tsv` (and the DE -> ES files if used); `/tmp/vt/data/` is unchanged.
 6. **My Words (short check)**
    - [ ] Add a word, learn it, restart: it is still there with its box.
@@ -115,7 +115,7 @@ No visible change in the program yet (the Level Mode menu comes in M7).
 - [ ] `python3 tools/validate_data.py tests/fixtures/chain/data`: 0 errors (warnings for the two intentionally untranslated test entries).
 
 ## M7 – Level Mode menu
-- [ ] Main menu: `Level Mode: 0 % (A1 0 %) | My Words: …`, items 1 Level Mode … 5 Quit.
+- [ ] Main menu: `Level Mode: 0 % (A1 0 %) | My Words: …`, items 1 Level Mode … 4 Switch language (quit with `q`).
 - [ ] Level Mode → A1: chapter 1 "Greetings" open, chapters 2–24 `[locked]`; choosing a locked chapter shows a hint.
 - [ ] Chapter menu has exactly two options: *Learn a round (17 words, lowest boxes first)* and *Learn one box (0-6)*.
 - [ ] After learning every word of chapter 1 correctly once: "*** Chapter 02 People (A1) unlocked! ***".
@@ -123,3 +123,42 @@ No visible change in the program yet (the Level Mode menu comes in M7).
 - [ ] Collision: ES -> DE "el tiempo" accepts "Zeit" and "Wetter".
 - [ ] Switch direction: the other direction starts again at chapter 1, with its own percentages.
 - [ ] Restart: unlocked chapters and percentages are still there; `data/` is unchanged (`git status`).
+
+## Menu navigation M1 – shortcut module
+No visible change in the program yet (menus use the shortcuts from M2 on).
+- [ ] All tests pass, including `test_navigation`.
+
+## Menu navigation M2 – main menu and Level Mode
+Use a test folder: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`, start with `./build/vocabulary_trainer /tmp/vt`.
+- [ ] Main menu, level list, chapter list and chapter menu end with `[q] Quit  [m] Main menu  [l] Level  [c] Chapter`.
+- [ ] Chapter menu → `q`: the program ends at once ("Goodbye!").
+- [ ] Chapter menu → `m`: main menu directly (no 0 0 0).
+- [ ] Chapter menu → `l`: chapter list of A1; `0` there goes back to the level list.
+- [ ] Fresh start → `c` in the main menu: chapter 01 Greetings opens; `l`: chapter list of A1.
+- [ ] Open a chapter, `m`, then `c`: the same chapter opens again.
+- [ ] Learn a round, then `q` right away; restart: the percentages of the round are there.
+- [ ] Upper case (`Q`, `M`) works; `x` or `qq` shows an error and asks again.
+- [ ] My Words still works with its numbers (shortcuts there come in M3).
+
+## Menu navigation M3 – My Words, language switch, box prompt
+- [ ] My Words menu: `0. Back` (no longer 5) and the jump bar; `m` → main menu, `q` → program ends.
+- [ ] *Learn* in My Words and *Learn one box* in Level Mode: the box question shows the jump bar; `m` jumps, `9` shows an error.
+- [ ] Edit/Delete with more than 20 own words: `>` next page, `<` previous page, `0` back to My Words; `n` is an error now.
+- [ ] Edit menu: `0. Back` (no longer 6) and the jump bar; `q` ends the program, an edited field is already saved.
+- [ ] Forms: adding a word with the Spanish word `q` stores `q` (no jump); searching `m` searches for "m".
+- [ ] Delete question: only `y`/`n`; `q` asks again.
+- [ ] My Words → `c`: Level Mode opens at the remembered or highest unlocked chapter.
+- [ ] Switch language (needs a second language folder, otherwise only an info): jump bar shown, `0` cancels, `m` back to the main menu.
+
+## Menu navigation M4 – jumps in the quiz
+- [ ] A round starts with the line `[/q] Quit  [/m] Main menu  [/l] Level  [/c] Chapter`.
+- [ ] Answer two words, then `/m`: "Round stopped. The current word was not graded.", the result shows 2 answers, then the main menu.
+- [ ] Restart: the two answered words kept their new boxes, the word asked at `/m` did not change.
+- [ ] `/c` goes back to the chapter menu, `/l` to the chapter list, `/q` ends the program; upper case works (`/M`).
+- [ ] A plain `q` in the quiz is an answer (graded as wrong), not a jump.
+- [ ] My Words → Learn: `/q` ends the program; the answered words are saved.
+
+## Menu navigation fix – no quit number in the main menu
+- [ ] Main menu lists only 1 Level Mode … 4 Switch language, then the jump bar (no `5. Quit`).
+- [ ] `5` in the main menu: "[Error] Invalid choice! Please try again." and the main menu again.
+- [ ] `q` (and `Q`) in the main menu ends the program; `Ctrl+D` too.

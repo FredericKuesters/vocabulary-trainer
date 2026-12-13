@@ -50,19 +50,6 @@ std::optional<std::string> readMenuText(std::istream& in) {
     return trim(line);
 }
 
-int readMenuNumber(std::istream& in, std::ostream& out) {
-    while (true) {
-        const std::optional<std::string> line = readMenuText(in);
-        if (!line) {
-            return kInputClosed;
-        }
-        if (const std::optional<int> number = parseNumber(*line)) {
-            return *number;
-        }
-        out << "[Error] Invalid input! Please enter a number: ";
-    }
-}
-
 std::optional<std::string> readInputLine(std::istream& in) {
     std::string line;
     if (!std::getline(in, line)) {

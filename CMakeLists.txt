@@ -13,6 +13,7 @@ add_library(trainer_core STATIC
         src/Engine/LevelChain.cpp
         src/Engine/LevelProgress.cpp
         src/Engine/LevelRound.cpp
+        src/Engine/LevelNavigation.cpp
         src/Engine/MyWords.cpp
         src/Engine/Progress.cpp
         src/Engine/StudyItem.cpp
@@ -31,6 +32,7 @@ target_include_directories(trainer_core PUBLIC src)
 # Stream-based console input and dialogs (testable without a terminal).
 add_library(console_io STATIC
         src/Presentation/ConsoleInput.cpp
+        src/Presentation/Navigation.cpp
         src/Presentation/MyWordsDialogs.cpp
         src/Presentation/MyWordsMenu.cpp
         src/Presentation/LevelMenu.cpp

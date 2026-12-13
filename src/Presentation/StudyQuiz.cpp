@@ -1,6 +1,7 @@
 #include "Presentation/StudyQuiz.h"
 
 #include "Engine/AnswerCheck.h"
+#include "Engine/Leitner.h"
 #include "Presentation/ConsoleInput.h"
 
 #include <optional>
@@ -85,15 +86,30 @@ void count(StudySummary& summary, AnswerResult result) {
 
 } // namespace
 
+std::optional<MenuChoice> askBoxToLearn(std::istream& in, std::ostream& out) {
+    out << jumpBar() << "\nWhich box do you want to learn? (0-6): ";
+    const MenuChoice choice = readMenuChoice(in, out);
+    if (choice.jump == Jump::None && choice.number > kMaxBox) {
+        out << "[Error] Please choose a box from 0 to 6.\n";
+        return std::nullopt;
+    }
+    return choice;
+}
+
 StudySummary runStudyQuiz(const std::vector<StudyItem>& items, ProgressMap& progress,
                           const LanguageProfiles& profiles, std::istream& in, std::ostream& out) {
     StudySummary summary;
+    if (!items.empty()) out << "\n" << jumpBar(std::string(1, kQuizPrefix)) << "\n";
     for (const StudyItem& item : items) {
         const LanguageProfile& language = profiles.at(item.answerLanguage);
         showQuestion(item, out);
         const std::optional<std::string> answer = askAnswer(item, language, in, out);
         if (!answer) {
             summary.cancelled = true;
+            break;
+        }
+        if (const std::optional<Jump> jump = parseQuizJump(*answer)) {
+            summary.jump = *jump;
             break;
         }
         const AnswerResult result = checkAllAnswers(*answer, item, language);

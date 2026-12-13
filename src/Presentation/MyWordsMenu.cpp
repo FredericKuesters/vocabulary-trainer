@@ -56,8 +56,8 @@ void showMenu(const Context& c) {
         c.out << " | " << directionLabel(c.session, direction) << " " << percent << " %";
     }
     c.out << "\nLearning direction: " << directionLabel(c.session, c.session.direction) << "\n\n";
-    c.out << "1. Learn\n2. Add word\n3. Edit word\n4. Delete word\n5. Back\n";
-    c.out << "Your choice: ";
+    c.out << "1. Learn\n2. Add word\n3. Edit word\n4. Delete word\n0. Back\n";
+    c.out << jumpBar() << "\nYour choice: ";
 }
 
 // ---------- learning ----------
@@ -97,48 +97,49 @@ void reportQuiz(Context& c, const StudySummary& summary) {
     if (summary.cancelled) {
         c.out << "\n[Info] Quiz cancelled (input ended). The current word was not graded.\n";
     }
+    if (summary.jump != Jump::None) {
+        c.out << "\n[Info] Quiz stopped. The current word was not graded.\n";
+    }
     c.out << "\n--- Quiz finished ---\n";
     c.out << "You knew " << summary.correct << " of " << summary.answered << " words";
     if (summary.almost > 0) c.out << " (" << summary.almost << " almost - check the accents)";
     c.out << ".\n";
 }
 
-void learn(Context& c) {
+Jump learn(Context& c) {
     if (c.data.words.empty()) {
         c.out << "[Info] No words yet. Please add words first (option 2).\n";
-        return;
+        return Jump::None;
     }
     ProgressMap& progress = c.data.progressFor(c.session.direction);
     showBoxCounts(c, progress);
-    c.out << "Which box do you want to learn? (0-6): ";
-    const int box = readMenuNumber(c.in, c.out);
-    if (box == kInputClosed) return;
-    if (box > kMaxBox) {
-        c.out << "[Error] Please choose a box from 0 to 6.\n";
-        return;
-    }
-    const std::vector<std::size_t> positions = myWordsInBox(c.data.words, progress, box);
+    const std::optional<MenuChoice> box = askBoxToLearn(c.in, c.out);
+    if (!box || box->jump != Jump::None) return box ? box->jump : Jump::None;
+    const std::vector<std::size_t> positions = myWordsInBox(c.data.words, progress, box->number);
     if (positions.empty()) {
-        c.out << "[Info] Box " << box << " is empty.\n";
-        return;
+        c.out << "[Info] Box " << box->number << " is empty.\n";
+        return Jump::None;
     }
     const StudySummary summary = runStudyQuiz(shuffledItems(c, positions), progress, c.session.profiles, c.in, c.out);
     reportQuiz(c, summary);
-    if (summary.answered > 0) saveProgress(c, c.session.direction);
+    if (summary.answered > 0) saveProgress(c, c.session.direction);  // before following the jump
+    return summary.jump;
 }
 
 // ---------- adding ----------
 
-void addWord(Context& c) {
+// A form: no shortcuts. Returns Jump::Quit only when the input ended.
+Jump addWord(Context& c) {
     c.out << "\n--- Add a new word ---\n";
     const std::optional<MyWord> word = readNewMyWord(nextCustomId(c.data.words), c.names(), c.in, c.out);
     if (!word) {
         c.out << "\n[Info] Input ended, word not added.\n";
-        return;
+        return Jump::Quit;
     }
     c.data.words.push_back(*word);
     saveList(c);
     c.out << "[Success] Word added (" << word->id << ").\n";
+    return Jump::None;
 }
 
 // ---------- choosing a word ----------
@@ -148,34 +149,41 @@ void showPage(const Context& c, const std::vector<std::size_t>& hits, std::size_
     for (std::size_t i = start; i < std::min(start + kPageSize, hits.size()); ++i) {
         c.out << i + 1 << ". " << entryText(c.data.words[hits[i]]) << "\n";
     }
-    c.out << "\nEnter a number, 'n' next page, 'p' previous page, 'q' cancel: ";
+    c.out << "\n" << jumpBar() << "\nEnter a number, '>' next page, '<' previous page, 0 = back: ";
 }
 
-// Lets the user search and pick one word. Returns its position, or nothing if cancelled.
-std::optional<std::size_t> chooseWord(Context& c) {
+// Result of choosing a word: its position, or none with the jump to follow (Jump::None = back).
+struct WordChoice {
+    std::optional<std::size_t> position;
+    Jump jump = Jump::None;
+};
+
+// Lets the user search and pick one word. The search line is free text (no shortcuts); the
+// word list is a menu with the jump bar.
+WordChoice chooseWord(Context& c) {
     if (c.data.words.empty()) {
         c.out << "[Info] No words yet. Please add words first (option 2).\n";
-        return std::nullopt;
+        return {};
     }
     c.out << "Search (part of a word, empty = all words): ";
     const std::optional<std::string> term = readMenuText(c.in);
-    if (!term) return std::nullopt;
+    if (!term) return {std::nullopt, Jump::Quit};
     const std::vector<std::size_t> hits = searchMyWords(c.data.words, *term);
     if (hits.empty()) {
         c.out << "[Info] No word matches \"" << *term << "\".\n";
-        return std::nullopt;
+        return {};
     }
     std::size_t start = 0;
     while (true) {
         showPage(c, hits, start);
         const std::optional<std::string> input = readMenuText(c.in);
-        if (!input || *input == "q") return std::nullopt;
-        if (*input == "n" && start + kPageSize < hits.size()) { start += kPageSize; continue; }
-        if (*input == "p" && start >= kPageSize) { start -= kPageSize; continue; }
+        if (!input) return {std::nullopt, Jump::Quit};
+        if (*input == ">" && start + kPageSize < hits.size()) { start += kPageSize; continue; }
+        if (*input == "<" && start >= kPageSize) { start -= kPageSize; continue; }
+        if (const std::optional<Jump> jump = parseJump(*input)) return {std::nullopt, *jump};
         const std::optional<int> number = parseNumber(*input);
-        if (number && *number >= 1 && static_cast<std::size_t>(*number) <= hits.size()) {
-            return hits[*number - 1];
-        }
+        if (number == 0) return {};
+        if (number && static_cast<std::size_t>(*number) <= hits.size()) return {hits[*number - 1]};
         c.out << "[Error] Invalid input!\n";
     }
 }
@@ -191,20 +199,22 @@ void showEditMenu(const Context& c, const MyWord& word) {
     c.out << "3. Hint: " << show(word.hint) << "\n";
     c.out << "4. " << names.target << " example: " << show(word.targetExample) << "\n";
     c.out << "5. " << names.native << " example: " << show(word.nativeExample) << "\n";
-    c.out << "6. Back\nYour choice: ";
+    c.out << "0. Back\n" << jumpBar() << "\nYour choice: ";
 }
 
-void editWord(Context& c) {
-    const std::optional<std::size_t> position = chooseWord(c);
-    if (!position) return;
+Jump editWord(Context& c) {
+    const WordChoice word = chooseWord(c);
+    if (!word.position) return word.jump;
+    const std::size_t position = *word.position;
     while (true) {
-        showEditMenu(c, c.data.words[*position]);
-        const int choice = readMenuNumber(c.in, c.out);
-        if (choice == 6 || choice == kInputClosed) return;
-        const FieldEdit result = editMyWordField(c.data.words[*position], choice, c.names(), c.in, c.out);
+        showEditMenu(c, c.data.words[position]);
+        const MenuChoice choice = readMenuChoice(c.in, c.out);
+        if (choice.jump != Jump::None) return choice.jump;
+        if (choice.number == 0) return Jump::None;
+        const FieldEdit result = editMyWordField(c.data.words[position], choice.number, c.names(), c.in, c.out);
         if (result == FieldEdit::Cancelled) {
             c.out << "\n[Info] Editing cancelled (input ended). Nothing was saved.\n";
-            return;
+            return Jump::Quit;
         }
         if (result == FieldEdit::Changed) saveList(c);
     }
@@ -212,14 +222,14 @@ void editWord(Context& c) {
 
 // ---------- deleting ----------
 
-void deleteWord(Context& c) {
-    const std::optional<std::size_t> position = chooseWord(c);
-    if (!position) return;
-    const MyWord word = c.data.words[*position];
+Jump deleteWord(Context& c) {
+    const WordChoice choice = chooseWord(c);
+    if (!choice.position) return choice.jump;
+    const MyWord word = c.data.words[*choice.position];
     const std::optional<bool> confirmed = askYesNo("Delete '" + entryText(word) + "'?", c.in, c.out);
     if (!confirmed || !*confirmed) {
         c.out << "[Info] Nothing deleted.\n";
-        return;
+        return confirmed ? Jump::None : Jump::Quit;
     }
     removeMyWord(c.data.words, word.id);
     saveList(c);
@@ -228,6 +238,7 @@ void deleteWord(Context& c) {
         saveProgress(c, direction);
     }
     c.out << "[Success] Word deleted.\n";
+    return Jump::None;
 }
 
 void reportLoadErrors(const std::vector<std::string>& errors, std::ostream& out) {
@@ -248,23 +259,33 @@ std::string myWordsSummary(const AppSession& session) {
     return "My Words: " + std::to_string(count) + (count == 1 ? " word, " : " words, ") + std::to_string(percent) + " %";
 }
 
-void runMyWordsMenu(const AppSession& session, std::istream& in, std::ostream& out) {
+namespace {
+
+// Runs one My Words menu choice (1-4) and returns the jump that follows from it.
+Jump runMyWordsChoice(Context& c, int choice) {
+    switch (choice) {
+        case 1: return learn(c);
+        case 2: return addWord(c);
+        case 3: return editWord(c);
+        case 4: return deleteWord(c);
+        default: c.out << "[Error] Invalid choice! Please try again.\n"; return Jump::None;
+    }
+}
+
+} // namespace
+
+Jump runMyWordsMenu(const AppSession& session, std::istream& in, std::ostream& out) {
     MyWordsLoad load = loadMyWordsData(session.root, session.targetLanguage, session.nativeLanguage);
     if (!load.ok) {
         reportLoadErrors(load.errors, out);
-        return;
+        return Jump::None;
     }
     Context c{session, load.data, in, out};
     while (true) {
         showMenu(c);
-        switch (readMenuNumber(in, out)) {
-            case 1: learn(c); break;
-            case 2: addWord(c); break;
-            case 3: editWord(c); break;
-            case 4: deleteWord(c); break;
-            case 5:
-            case kInputClosed: return;
-            default: out << "[Error] Invalid choice! Please try again.\n"; break;
-        }
+        const MenuChoice choice = readMenuChoice(in, out);
+        if (choice.jump != Jump::None) return choice.jump;
+        if (choice.number == 0) return Jump::None;
+        if (const Jump jump = runMyWordsChoice(c, choice.number); jump != Jump::None) return jump;
     }
 }

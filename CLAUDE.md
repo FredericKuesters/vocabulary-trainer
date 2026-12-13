@@ -36,6 +36,7 @@
 - Once `tools/validate_data.py` exists, it must pass before every content commit.
 
 ## Workflow
-- After every completed milestone (build and tests green): push `valkyrie/level-mode` and `valkyrie-refactor` to origin (github.com). No `--force`, never push or change `main`.
+- New features on `valkyrie/<topic>` branches, one milestone per go.
+- Push only after Frédéric's explicit approval. No `--force`, never push or change `main`.
 - Tags, pull requests and merges only after an explicit go.
-- After v0.1: code changes only for bugs found while testing, each as its own `fix:` commit.
+- Bugs found while testing: each as its own `fix:` commit.
