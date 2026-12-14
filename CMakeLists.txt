@@ -11,6 +11,7 @@ add_library(trainer_core STATIC
         src/Engine/Collisions.cpp
         src/Engine/GapQuiz.cpp
         src/Engine/GapText.cpp
+        src/Engine/Grammar.cpp
         src/Engine/Leitner.cpp
         src/Engine/LevelChain.cpp
         src/Engine/LevelProgress.cpp
@@ -21,6 +22,7 @@ add_library(trainer_core STATIC
         src/Engine/StudyItem.cpp
         src/Engine/Utf8Text.cpp
         src/Storage/GapSentenceFiles.cpp
+        src/Storage/GrammarFiles.cpp
         src/Storage/LanguageProfileFile.cpp
         src/Storage/LevelChainLoader.cpp
         src/Storage/LevelStore.cpp
