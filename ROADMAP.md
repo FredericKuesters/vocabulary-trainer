@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Grammar packs G-M4 done – block 3: A1 packs 25–36 (144 exercises), all 36 A1 packs in their planned chapters (436 exercises)
-- **Nächster Schritt:** Frédéric reviews block 3; then the A2 pack list split into small packs (before G-M5)
-- **Wartet auf Go:** yes – review of block 3
+- **Meilenstein:** Grammar packs for A1 complete (36 packs, 436 exercises); release v0.3.0 prepared (gap texts and A1 grammar); A2 packs postponed
+- **Nächster Schritt:** Frédéric pushes `valkyrie/grammatik`, opens and merges the PR and publishes v0.3.0; afterwards the next item on his go (A2 packs, spaced repetition or chapter progress)
+- **Wartet auf Go:** yes – push, PR, merge and release v0.3.0 are done by Frédéric
 - **Stand:** 2026-12-14, branch `valkyrie/grammatik`
 <!-- STATUS:END -->
 
@@ -62,7 +62,7 @@ the same marks, parser and later the same gap quiz; only word list sentences are
 - [x] G-R2 – engine: form matching from the table, rounds with up to 4 forms, placement and unlocking by words (80 %), word-by-word comparison for translations
 - [x] G-R3 – presentation: forms table after the rule and on `?`, translations shown, explanation and marked mistakes, reward message for new packs; README and test plan
 - [x] G-M4 – content: the 36 A1 packs in three blocks (436 exercises), all in their planned chapters
-- [ ] G-M5 – content: the A2 packs (in two blocks)
+- [ ] G-M5 – content: the A2 packs (postponed after v0.3.0; split the A2 list into small packs first)
 
 Unlocking (revised 2026-12-14, replaces the chapter rule): every example and exercise names the words it
 uses. A pack appears in the first chapter of the chain from which 80 % of its words are introduced (computed,

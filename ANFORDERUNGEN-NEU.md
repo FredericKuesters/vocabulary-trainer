@@ -13,6 +13,8 @@
 8. Nachsprechen (nur wenn der Aufwand vertretbar ist)
 9. Mini-Zertifikatstest pro Niveau (neu, 14.12.2026, später)
 10. Weitere Sprachen (neu, 14.12.2026, später)
+11. Verteiltes Wiederholen (neu, 14.12.2026, später)
+12. Kapitel-Fortschritt mit Grammatik und Lückentexten (neu, 14.12.2026, später)
 
 ## 1. Menüführung
 - Aus jedem Menü direkt springen können, statt mehrfach 0 zu drücken: **Ende**, **zum Kapitel**, **zum Niveau**, **Hauptmenü**.
@@ -67,3 +69,12 @@ Welches Paket zu welchem Kapitel passt, wird in Phase 2 zugeordnet (z. B. Posses
 - Neben Spanisch: Französisch, Portugiesisch, Italienisch, Polnisch, Kroatisch – je eine eigene Meilenstein-Reihe.
 - Polnisch und Kroatisch haben Fälle (Deklination): Das muss in Formentabellen und Grammatikpaketen abbildbar sein.
 - Noch nicht planen, nur festgehalten. Erste Prüfung des Datenformats und offene Punkte: siehe ROADMAP, Punkt 10.
+
+## 11. Verteiltes Wiederholen (neu, 14.12.2026)
+- Ein Wort bzw. eine Übung darf erst nach einer Wartezeit ins nächste Fach, z. B. Fach 0 → 1 nach 1 Stunde, 1 → 2 nach 1 Tag, 2 → 3 nach 2 Tagen, danach länger.
+- Gilt für Vokabeln, Lückentexte und Grammatik.
+- Noch nicht planen, nur festgehalten.
+
+## 12. Kapitel-Fortschritt mit Grammatik und Lückentexten (neu, 14.12.2026)
+- Die Fortschrittsanzeige eines Kapitels soll Grammatik und Lückentexte mit einbeziehen, nicht nur die Vokabeln.
+- Noch nicht planen, nur festgehalten.
