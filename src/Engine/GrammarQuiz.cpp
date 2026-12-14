@@ -168,7 +168,13 @@ std::optional<std::size_t> packHomePosition(const GrammarPack& pack, const WordP
     const std::size_t needed = std::max<std::size_t>(1, (words.size() * 4 + 4) / 5);  // ceil(0.8 * n)
     if (words.empty() || known.size() < needed) return std::nullopt;
     std::sort(known.begin(), known.end());
-    return known[needed - 1];
+    std::size_t home = known[needed - 1];
+    for (const std::string& key : pack.keyWords) {
+        const auto found = positions.find(key);
+        if (found == positions.end()) return std::nullopt;
+        home = std::max(home, found->second);
+    }
+    return home;
 }
 
 std::vector<const GrammarPack*> packsAt(const std::vector<GrammarPack>& packs, std::size_t position,
@@ -189,15 +195,21 @@ double learnedWordShare(const GrammarPack& pack, const ProgressMap& progress, co
     return static_cast<double>(learned) / static_cast<double>(words.size());
 }
 
+bool keyWordsLearned(const GrammarPack& pack, const ProgressMap& progress, const ProgressMap& otherDirection) {
+    return std::all_of(pack.keyWords.begin(), pack.keyWords.end(), [&](const std::string& id) {
+        return std::max(boxOf(progress, id), boxOf(otherDirection, id)) >= kGrammarLearnedBox;
+    });
+}
+
 bool wasPractised(const GrammarPack& pack, const ProgressMap& grammarProgress) {
     const std::vector<std::string> ids = practiceIds(pack);
     return std::any_of(ids.begin(), ids.end(), [&](const std::string& id) { return grammarProgress.count(id) > 0; });
 }
 
-bool isPackUnlocked(const GrammarPack& pack, bool homeChapterUnlocked, double learnedShare,
+bool isPackUnlocked(const GrammarPack& pack, bool homeChapterUnlocked, double learnedShare, bool keyWordsAreLearned,
                     const ProgressMap& grammarProgress) {
     const bool enoughWords = learnedShare + 1e-9 >= kGrammarWordShare;
-    return (homeChapterUnlocked && enoughWords) || wasPractised(pack, grammarProgress);
+    return (homeChapterUnlocked && enoughWords && keyWordsAreLearned) || wasPractised(pack, grammarProgress);
 }
 
 // ---------- forms ----------

@@ -10,4 +10,4 @@ age_0008	complete	Mi padre {tiene} cincuenta años.	tener			Mein Vater ist fünf
 age_0009	complete	Mis primos {tienen} doce años.	tener			Meine Cousins sind zwölf Jahre alt.	ellos → tienen	family_0015 | basic_verbs_0003 | numbers_0013 | calendar_0011
 age_0010	complete	El bebé {tiene} un año.	tener			Das Baby ist ein Jahr alt.	Alter → tener	family_0024 | basic_verbs_0003 | numbers_0002 | calendar_0011
 age_0011	apply	Ich bin zehn Jahre alt.			Tengo diez años. | Yo tengo diez años.		Alter → tener	basic_verbs_0003 | numbers_0011 | calendar_0011
-age_0012	apply	Wie alt bist du?			¿Cuántos años tienes? | ¿Cuántos años tienes tú?		wie alt → ¿cuántos años …?	questions_0009 | calendar_0011 | basic_verbs_0003
+age_0012	apply	Wie alt ist dein Bruder?			¿Cuántos años tiene tu hermano?		wie alt → ¿cuántos años …?, él → tiene	questions_0009 | calendar_0011 | basic_verbs_0003 | family_0007

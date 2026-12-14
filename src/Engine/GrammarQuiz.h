@@ -17,9 +17,9 @@
 
 // Grammar packs: where they appear, when they unlock, rounds and answer checks. Pure logic, no I/O.
 //
-// A pack appears in the first chapter of the chain from which 80 % of its words are introduced,
-// and unlocks when 80 % of its words are in box 1 or higher (the better direction per word) and
-// that chapter is unlocked. A practised pack stays unlocked. Every practice task (forms from the
+// A pack appears in the first chapter of the chain from which 80 % of its words and all its key
+// words are introduced, and unlocks when 80 % of its words and all its key words are in box 1 or
+// higher (the better direction per word) and that chapter is unlocked. A practised pack stays unlocked. Every practice task (forms from the
 // table, recognize, complete, apply) has its own Leitner box (progress key "<target>_grammar");
 // grammar never changes word percentages or the unlocking of chapters.
 
@@ -41,8 +41,8 @@ WordPositions wordPositions(const LevelChain& chain);
 // The words of the pack (examples and exercises), each once, in file order.
 std::vector<std::string> packWords(const GrammarPack& pack);
 
-// First chain position from which 80 % of the pack's words are introduced; nothing if that never
-// happens (too many unknown words).
+// First chain position from which 80 % of the pack's words and all its key words are introduced;
+// nothing if that never happens (too many unknown words or an unknown key word).
 std::optional<std::size_t> packHomePosition(const GrammarPack& pack, const WordPositions& positions);
 
 // The packs that appear in the chapter at `position`, in load order (level, then folder).
@@ -52,11 +52,15 @@ std::vector<const GrammarPack*> packsAt(const std::vector<GrammarPack>& packs, s
 // Share (0-1) of the pack's words that are in box 1 or higher in at least one direction.
 double learnedWordShare(const GrammarPack& pack, const ProgressMap& progress, const ProgressMap& otherDirection);
 
+// True if every key word of the pack is in box 1 or higher in at least one direction (also if it has none).
+bool keyWordsLearned(const GrammarPack& pack, const ProgressMap& progress, const ProgressMap& otherDirection);
+
 // True if any practice task of the pack has progress (then it stays unlocked).
 bool wasPractised(const GrammarPack& pack, const ProgressMap& grammarProgress);
 
-// Unlocked: the home chapter is unlocked and 80 % of the words are learned, or it was practised.
-bool isPackUnlocked(const GrammarPack& pack, bool homeChapterUnlocked, double learnedShare,
+// Unlocked: the home chapter is unlocked, 80 % of the words and all key words are learned, or it was
+// practised.
+bool isPackUnlocked(const GrammarPack& pack, bool homeChapterUnlocked, double learnedShare, bool keyWordsAreLearned,
                     const ProgressMap& grammarProgress);
 
 // ---------- forms ----------

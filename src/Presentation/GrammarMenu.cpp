@@ -32,7 +32,8 @@ double learnedShare(const LevelData& data, const GrammarPack& pack) {
 bool unlocked(const LevelData& data, const WordPositions& positions, const GrammarPack& pack) {
     const std::optional<std::size_t> home = packHomePosition(pack, positions);
     const bool homeUnlocked = home && *home <= data.unlocked;
-    return isPackUnlocked(pack, homeUnlocked, learnedShare(data, pack), data.grammarProgress);
+    return isPackUnlocked(pack, homeUnlocked, learnedShare(data, pack),
+                          keyWordsLearned(pack, data.progress, data.otherProgress), data.grammarProgress);
 }
 
 void readPack(const GrammarPack& pack, std::ostream& out) {
@@ -92,8 +93,10 @@ std::string lockText(const LevelData& data, const GrammarPack& pack) {
     const std::size_t words = packWords(pack).size();
     const auto learned = static_cast<std::size_t>(std::lround(learnedShare(data, pack) * static_cast<double>(words)));
     const auto needed = static_cast<std::size_t>(std::ceil(kGrammarWordShare * static_cast<double>(words) - 1e-9));
-    return std::to_string(learned) + " of " + std::to_string(words) + " words learned, " + std::to_string(needed) +
-           " needed";
+    std::string text = std::to_string(learned) + " of " + std::to_string(words) + " words learned, " +
+                       std::to_string(needed) + " needed";
+    if (!keyWordsLearned(pack, data.progress, data.otherProgress)) text += ", key words not learned yet";
+    return text;
 }
 
 void showPacks(const Context& c, const WordPositions& positions, const std::vector<const GrammarPack*>& packs,

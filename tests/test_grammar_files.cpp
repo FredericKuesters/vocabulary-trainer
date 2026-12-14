@@ -12,7 +12,8 @@ namespace fs = std::filesystem;
 
 const std::string kPack =
     "key\tvalue\ntitle\tser und estar\nrule\tZwei Verben.\n"
-    "mistake\tEstoy profesora.\ncorrection\tSoy profesora.\nforms_header\tser | estar\n";
+    "mistake\tEstoy profesora.\ncorrection\tSoy profesora.\nforms_header\tser | estar\n"
+    "key_words\tbasic_verbs_0001 | basic_verbs_0002\n";
 const std::string kForms = "label\tforms\nyo\tsoy | estoy\ntú\teres | estás\n";
 const std::string kHeader = "id\tstage\tprompt\tcue\tchoices\tanswer\ttranslation\texplanation\twords\n";
 const std::string kExercises =
@@ -63,6 +64,7 @@ void testValidPackLoads() {
     CHECK_EQ(pack.title, std::string("ser und estar"));
     CHECK_EQ(pack.correction, std::string("Soy profesora."));
     CHECK(pack.formsHeader == std::vector<std::string>({"ser", "estar"}));
+    CHECK(pack.keyWords == std::vector<std::string>({"basic_verbs_0001", "basic_verbs_0002"}));
     CHECK_EQ(pack.forms.size(), 2u);
     CHECK_EQ(pack.forms.at(1).label, std::string("tú"));
     CHECK(pack.forms.at(1).forms == std::vector<std::string>({"eres", "estás"}));

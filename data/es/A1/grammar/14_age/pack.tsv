@@ -3,3 +3,4 @@ title	Alter mit tener
 rule	Das Alter sagt man mit tener, nicht mit ser: Tengo veinte años, wörtlich „Ich habe zwanzig Jahre“. Die Frage heißt ¿Cuántos años tienes? oder höflich ¿Cuántos años tiene usted?
 mistake	Soy veinte años.
 correction	Tengo veinte años. Das Alter steht mit tener.
+key_words	questions_0009 | basic_verbs_0003

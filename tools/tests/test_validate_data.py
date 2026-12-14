@@ -458,6 +458,20 @@ class GrammarTests(ValidatorTestCase):
         rows = [row.replace(W, f"{W} | family_0001") for row in EXERCISES]  # 50 % of the words are in 05
         self.assertTrue(any("appears in A1 05_family" in n for n in self.pack(*rows).notes))
 
+    def test_key_words_move_the_pack_and_must_exist(self) -> None:
+        self.data.chapter("de", "05_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
+        self.data.chapter("es", "05_family.tsv", "family_0001\tla madre\t\tfeminin\tMi {madre}.")
+        report = self.pack(*EXERCISES, pack=PACK + "key_words\tfamily_0001\n")
+        self.assertClean(report)
+        self.assertTrue(any("appears in A1 05_family" in n for n in report.notes))
+        self.assertError(self.pack(*EXERCISES, pack=PACK + "key_words\tfood_0009\n"), "key word id food_0009 does not exist")
+
+    def test_same_sentence_twice_in_a_pack(self) -> None:
+        twice = f"ser_estar_0007\tapply\tIch bin aus Deutschland.\t\t\tSoy de Alemania.\t\tser\t{W}"
+        self.assertError(self.pack(*EXERCISES, twice), "the sentence 'Soy de Alemania.' is already used in ser_estar_0001")
+        again = f"ser_estar_0007\tcomplete\t¿{{Soy}} de Alemania?\t\t\t\tBin ich aus Deutschland?\tser\t{W}"
+        self.assertError(self.pack(*EXERCISES, again), "already used in ser_estar_0001")  # punctuation does not count
+
     def test_pack_info_rules(self) -> None:
         self.assertError(self.pack(*EXERCISES, pack=PACK.replace("rule\tZwei Verben.\n", "")), "missing or empty: rule")
         self.assertError(self.pack(*EXERCISES, pack=PACK + "chapter\tpeople\n"), "unknown key 'chapter'")

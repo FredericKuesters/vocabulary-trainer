@@ -43,6 +43,7 @@ struct GrammarPack {
     std::string rule;        // the rule in 2-3 sentences (native language)
     std::string mistake;     // a typical mistake of native speakers
     std::string correction;  // the right form and why
+    std::vector<std::string> keyWords;       // word list IDs the pack is about (optional), e.g. {"basic_verbs_0001"}
     std::vector<std::string> formsHeader;    // column names of the table, e.g. {"ser", "estar"} (may be empty)
     std::vector<GrammarFormRow> forms;       // rows of the table (empty if the pack has none)
     std::vector<GrammarExercise> exercises;  // in file order

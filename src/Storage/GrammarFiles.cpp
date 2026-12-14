@@ -13,6 +13,7 @@ namespace {
 
 const std::vector<std::string> kRequiredKeys = {"title", "rule", "mistake", "correction"};
 const std::string kFormsHeaderKey = "forms_header";
+const std::string kKeyWordsKey = "key_words";
 
 std::vector<fs::path> packFolders(const fs::path& grammarFolder) {
     std::vector<fs::path> folders;
@@ -31,7 +32,7 @@ std::string readPackInfo(const fs::path& file, GrammarPack& pack) {
     if (read.status == TsvStatus::Invalid) return read.error;
     std::map<std::string, std::string> values;
     for (const auto& row : read.table.rows) {
-        const bool known = row[0] == kFormsHeaderKey ||
+        const bool known = row[0] == kFormsHeaderKey || row[0] == kKeyWordsKey ||
                            std::find(kRequiredKeys.begin(), kRequiredKeys.end(), row[0]) != kRequiredKeys.end();
         if (!known) return file.string() + ": unknown key '" + row[0] + "'";
         if (!values.emplace(row[0], row[1]).second) return file.string() + ": key '" + row[0] + "' appears twice";
@@ -41,6 +42,7 @@ std::string readPackInfo(const fs::path& file, GrammarPack& pack) {
     }
     pack.title = values["title"];
     pack.formsHeader = splitAlternatives(values[kFormsHeaderKey]);
+    pack.keyWords = splitAlternatives(values[kKeyWordsKey]);
     pack.rule = values["rule"];
     pack.mistake = values["mistake"];
     pack.correction = values["correction"];

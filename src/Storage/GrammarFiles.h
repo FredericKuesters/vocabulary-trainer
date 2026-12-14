@@ -8,7 +8,8 @@
 #include <vector>
 
 // Read-only access to the grammar packs: data/<lang>/<level>/grammar/<NN_rule>/ with
-//   pack.tsv       key/value: title, rule, mistake, correction (each once), forms_header (optional)
+//   pack.tsv       key/value: title, rule, mistake, correction (each once), forms_header and
+//                  key_words (optional; word IDs separated by " | ")
 //   forms.tsv      label, forms (optional; forms separated by " | ", one per forms_header column)
 //   exercises.tsv  id, stage, prompt, cue, choices, answer, translation, explanation, words
 //                  (choices and words separated by " | ")

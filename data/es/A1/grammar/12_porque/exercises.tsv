@@ -9,5 +9,5 @@ porque_0007	recognize	Hablo español {porque} mi madre es de Sevilla.		por qué 
 porque_0008	complete	¿{Por qué} necesitas el número?	warum			Warum brauchst du die Nummer?	Frage → por qué	questions_0008 | basic_verbs_0017 | numbers_0020
 porque_0009	complete	Ayudo a Ana {porque} es mi amiga.	weil			Ich helfe Ana, weil sie meine Freundin ist.	weil → porque	basic_verbs_0025 | questions_0025 | basic_verbs_0001 | people_0014
 porque_0010	complete	– ¿{Por qué} preguntas? – {Porque} no sé.	warum, weil			– Warum fragst du? – Weil ich es nicht weiß.	Frage → por qué, Antwort → porque	questions_0008 | basic_verbs_0023 | questions_0025 | questions_0014 | basic_verbs_0011
-porque_0011	apply	Warum kommst du nicht?			¿Por qué no vienes?		warum → por qué	questions_0008 | questions_0014 | basic_verbs_0005
+porque_0011	apply	Warum hilfst du nicht?			¿Por qué no ayudas?		warum → por qué	questions_0008 | questions_0014 | basic_verbs_0025
 porque_0012	apply	Weil ich Spanisch spreche.			Porque hablo español. | Porque yo hablo español.		weil → porque	questions_0025 | basic_verbs_0009

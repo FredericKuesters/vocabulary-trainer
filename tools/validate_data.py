@@ -30,8 +30,9 @@ Checks
                exercises.tsv (id, stage, prompt, cue, choices, answer, translation, explanation,
                words): target languages only, ids <rule>_<NNNN> unique, 3-5 examples and at least
                one exercise of each stage, per stage the rules in check_exercise, every word id
-               exists; the note names the chapter where each pack appears (first chapter of the
-               chain from which 80 % of its words are introduced)
+               and key word (optional key_words in pack.tsv) exists, no sentence twice in a pack;
+               the note names the chapter where each pack appears (first chapter of the chain
+               from which 80 % of its words and all key words are introduced)
 
 Exit code 0 if there are no errors, 1 otherwise. Warnings and notes do not fail the run.
 """
@@ -51,6 +52,7 @@ GRAMMAR_FOLDER = "grammar"
 PACK_HEADER = ["key", "value"]
 PACK_KEYS = ["title", "rule", "mistake", "correction"]
 FORMS_KEY = "forms_header"
+KEY_WORDS_KEY = "key_words"
 FORMS_HEADER = ["label", "forms"]
 EXERCISE_HEADER = ["id", "stage", "prompt", "cue", "choices", "answer", "translation", "explanation", "words"]
 WORD_SHARE = 0.8  # a pack appears and unlocks when 80 % of its words are introduced / learned
@@ -549,7 +551,7 @@ def read_pack_info(path: Path, report: Report) -> dict[str, str] | None:
         return None
     values: dict[str, str] = {}
     for number, (key, value) in rows:
-        if key not in PACK_KEYS and key != FORMS_KEY:
+        if key not in PACK_KEYS and key not in (FORMS_KEY, KEY_WORDS_KEY):
             report.error(f"{path}:{number}: unknown key '{key}'")
         elif key in values:
             report.error(f"{path}:{number}: key '{key}' appears twice")
@@ -582,8 +584,9 @@ def check_forms(folder: Path, header: str, report: Report) -> None:
             report.error(f"{path}:{number}: needs a label and {len(columns)} forms ({' | '.join(columns)})")
 
 
-def check_pack(folder: Path, rule: str, known_words: set[str], used_ids: set[str], report: Report) -> list[str] | None:
-    """Checks one pack folder. Returns the word ids of the pack (in order, once) or None if it is invalid."""
+def check_pack(folder: Path, rule: str, known_words: set[str], used_ids: set[str],
+               report: Report) -> tuple[list[str], list[str]] | None:
+    """Checks one pack folder. Returns (word ids in order and once, key word ids) or None if it is invalid."""
     if not (folder / "pack.tsv").exists() or not (folder / "exercises.tsv").exists():
         report.error(f"{folder}: needs pack.tsv and exercises.tsv")
         return None
@@ -592,8 +595,12 @@ def check_pack(folder: Path, rule: str, known_words: set[str], used_ids: set[str
     if info is None or rows is None:
         return None
     check_forms(folder, info.get(FORMS_KEY, ""), report)
+    for key in alternatives(info.get(KEY_WORDS_KEY, "")):
+        if key not in known_words:
+            report.error(f"{folder}/pack.tsv: key word id {key} does not exist")
     counts = {stage: 0 for stage in STAGES}
     words: list[str] = []
+    sentences: dict[str, str] = {}
     for number, values in rows:
         fields = dict(zip(EXERCISE_HEADER, values))
         where = f"{folder}/exercises.tsv:{number}"
@@ -612,13 +619,31 @@ def check_pack(folder: Path, rule: str, known_words: set[str], used_ids: set[str
             continue
         counts[stage] += 1
         check_exercise(where, stage, fields, known_words, report)
+        for sentence in solved_sentences(stage, fields):
+            key = sentence_key(sentence)
+            if key in sentences:
+                report.error(f"{where}: the sentence '{sentence}' is already used in {sentences[key]}")
+            else:
+                sentences[key] = entry_id
         words += [w for w in alternatives(fields["words"]) if w not in words]
     if not 3 <= counts["example"] <= 5:
         report.error(f"{folder}: needs 3-5 examples, found {counts['example']}")
     for stage in STAGES[1:]:
         if counts[stage] == 0:
             report.error(f"{folder}: needs at least one {stage} exercise")
-    return words
+    return words, alternatives(info.get(KEY_WORDS_KEY, ""))
+
+
+def solved_sentences(stage: str, fields: dict[str, str]) -> list[str]:
+    """The target sentences an exercise teaches: the filled prompt, for apply every solution."""
+    if stage == "apply":
+        return alternatives(fields["answer"])
+    return [filled(fields["prompt"])]
+
+
+def sentence_key(sentence: str) -> str:
+    """Comparison form: lower case, without punctuation and extra spaces."""
+    return " ".join(re.sub(r"[¿?¡!.,;:\"'«»()–—-]", " ", sentence.lower()).split())
 
 
 def chain_positions(entries: list[Entry]) -> tuple[dict[str, int], list[str]]:
@@ -629,13 +654,13 @@ def chain_positions(entries: list[Entry]) -> tuple[dict[str, int], list[str]]:
     return {e.id: index[(e.level, e.chapter)] for e in entries}, names
 
 
-def home_chapter(words: list[str], positions: dict[str, int]) -> int | None:
-    """First chapter position from which 80 % of the words are introduced, or None."""
+def home_chapter(words: list[str], key_words: list[str], positions: dict[str, int]) -> int | None:
+    """First chapter position from which 80 % of the words and all key words are introduced, or None."""
     known = sorted(positions[w] for w in words if w in positions)
     needed = max(1, -(-len(words) * 4 // 5))  # ceil(0.8 * n)
-    if not words or len(known) < needed:
+    if not words or len(known) < needed or any(k not in positions for k in key_words):
         return None
-    return known[needed - 1]
+    return max([known[needed - 1]] + [positions[k] for k in key_words])
 
 
 def check_grammar(data: Path, code: str, is_native: bool, entries: list[Entry], report: Report) -> tuple[int, int]:
@@ -659,10 +684,10 @@ def check_grammar(data: Path, code: str, is_native: bool, entries: list[Entry], 
                 report.error(f"{folder}: folder name must be NN_<rule> (lower case, digits, _)")
                 continue
             before = len(used_ids)
-            words = check_pack(folder, match.group(1), set(positions), used_ids, report)
-            if words is None:
+            result = check_pack(folder, match.group(1), set(positions), used_ids, report)
+            if result is None:
                 continue
-            home = home_chapter(words, positions)
+            home = home_chapter(*result, positions)
             if home is None:
                 report.error(f"{folder}: less than 80 % of its words exist, so it never appears")
             else:

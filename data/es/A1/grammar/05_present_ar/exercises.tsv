@@ -9,5 +9,5 @@ present_ar_0007	recognize	Los chicos {preguntan} el nombre.		preguntan | pregunt
 present_ar_0008	complete	Yo ayud{o} a mi vecina.	ayudar			Ich helfe meiner Nachbarin.	yo → -o	basic_verbs_0025 | people_0015
 present_ar_0009	complete	Vosotros habl{áis} español.	hablar			Ihr sprecht Spanisch.	vosotros → -áis	basic_verbs_0009
 present_ar_0010	complete	La mujer pregunt{a} mi nombre.	preguntar			Die Frau fragt nach meinem Namen.	la mujer = ella → -a	people_0009 | basic_verbs_0023 | people_0016
-present_ar_0011	apply	Ich spreche Spanisch.			Hablo español. | Yo hablo español.		yo → hablo	basic_verbs_0009
+present_ar_0011	apply	Wir hören der Frau zu.			Escuchamos a la mujer. | Nosotros escuchamos a la mujer.		nosotros → escuchamos	basic_verbs_0026 | people_0009
 present_ar_0012	apply	Sie hilft dem Jungen.			Ella ayuda al chico. | Ayuda al chico.		ella → -a; a + el = al	basic_verbs_0025 | people_0011

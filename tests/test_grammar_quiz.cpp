@@ -77,14 +77,34 @@ void testUnlockingByLearnedWords() {
     CHECK(learnedWordShare(pack, esDe, deEs) == 0.8);  // the better direction per word
     CHECK(learnedWordShare(GrammarPack{}, esDe, deEs) == 0.0);
 
-    CHECK(isPackUnlocked(pack, true, 0.8, {}));
-    CHECK(!isPackUnlocked(pack, true, 0.79, {}));
-    CHECK(!isPackUnlocked(pack, false, 1.0, {}));             // its chapter is still locked
-    CHECK(isPackUnlocked(pack, false, 0.0, {{"se_0003", 0}}));  // practised once: stays unlocked
-    CHECK(isPackUnlocked(pack, false, 0.0, {{"ser_estar_form_1_1", 2}}));
-    CHECK(!isPackUnlocked(pack, false, 0.0, {{"se_0001", 3}}));  // examples have no box
+    CHECK(isPackUnlocked(pack, true, 0.8, true, {}));
+    CHECK(!isPackUnlocked(pack, true, 0.79, true, {}));
+    CHECK(!isPackUnlocked(pack, false, 1.0, true, {}));             // its chapter is still locked
+    CHECK(!isPackUnlocked(pack, true, 1.0, false, {}));             // a key word is not learned yet
+    CHECK(isPackUnlocked(pack, false, 0.0, false, {{"se_0003", 0}}));  // practised once: stays unlocked
+    CHECK(isPackUnlocked(pack, false, 0.0, false, {{"ser_estar_form_1_1", 2}}));
+    CHECK(!isPackUnlocked(pack, false, 0.0, false, {{"se_0001", 3}}));  // examples have no box
     CHECK(wasPractised(pack, {{"se_0002", 0}}));
     CHECK(!wasPractised(pack, {}));
+}
+
+void testKeyWords() {
+    GrammarPack pack = serEstar();  // words w_1 ... w_5
+    const LevelChain chain = {chapter("a", {"w_1", "w_2"}), chapter("b", {"x"}), chapter("c", {"w_3", "w_4"}),
+                              chapter("d", {"w_5", "k_1"})};
+    const WordPositions positions = wordPositions(chain);
+    CHECK(packHomePosition(pack, positions) == std::optional<std::size_t>(3));
+    pack.keyWords = {"w_1"};  // an early key word changes nothing
+    CHECK(packHomePosition(pack, positions) == std::optional<std::size_t>(3));
+    pack.keyWords = {"w_1", "k_1"};  // a later key word moves the pack
+    CHECK(packHomePosition(pack, positions) == std::optional<std::size_t>(4));
+    pack.keyWords = {"unknown"};
+    CHECK(!packHomePosition(pack, positions).has_value());
+
+    pack.keyWords = {"w_1", "k_1"};
+    CHECK(!keyWordsLearned(pack, {{"w_1", 2}}, {}));
+    CHECK(keyWordsLearned(pack, {{"w_1", 2}}, {{"k_1", 1}}));  // the better direction per word
+    CHECK(keyWordsLearned(serEstar(), {}, {}));               // no key words
 }
 
 void testFormsTableItems() {
@@ -271,6 +291,7 @@ void testShippedPacksAppearInAChapter() {
 int main() {
     testKeyWordsAndPositions();
     testUnlockingByLearnedWords();
+    testKeyWords();
     testFormsTableItems();
     testPracticeIdsAndPercent();
     testRoundHasAtMostFourFormsFirst();
