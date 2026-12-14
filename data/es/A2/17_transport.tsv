@@ -1,31 +1,31 @@
 id	word	context	hint	example_sentence
-transport_0027	la gasolinera | la estación de servicio		feminin, endet auf -era	Paramos en la gasolinera.
-transport_0028	la gasolina | la nafta		feminin	La gasolina es cara.
-transport_0029	aparcar | estacionar		Verb auf -ar, c wird vor e zu qu	Aquí no se puede aparcar.
-transport_0030	el aparcamiento | el estacionamiento | el parking		maskulin, endet auf -miento	El aparcamiento está lleno.
-transport_0031	el atasco | el embotellamiento		maskulin	Estuvimos una hora en un atasco.
-transport_0032	el carné de conducir | el permiso de conducir | la licencia de conducir		maskulin, Ausdruck aus drei Wörtern	Mi hijo se saca el carné de conducir.
-transport_0033	perder		Verb auf -er, bedeutet auch verlieren	He perdido el tren.
-transport_0034	la conexión | el enlace		feminin, endet auf -xión	En Madrid tengo conexión con el tren a Sevilla.
-transport_0035	la salida		feminin, bedeutet auch Ausgang	La salida del autobús es a las seis.
-transport_0036	la llegada		feminin, Partizip als Nomen	La llegada está prevista a las diez.
-transport_0037	el horario		maskulin, stummes h	Mira el horario de los trenes.
-transport_0038	el andén		maskulin, mit Akzent	El tren sale del andén cuatro.
-transport_0039	la autopista		feminin	En la autopista hay mucho tráfico.
-transport_0040	el accidente		maskulin, endet auf -ente	Hubo un accidente en la carretera.
-transport_0041	la rotonda | la glorieta		feminin	En la rotonda, toma la segunda salida.
-transport_0042	la velocidad		feminin, endet auf -dad	La velocidad máxima es de cien kilómetros por hora.
-transport_0043	frenar		Verb auf -ar	El conductor frena de repente.
-transport_0044	la avería		feminin, mit Akzent	El coche tiene una avería.
-transport_0045	el taller		maskulin, mit ll	Llevo el coche al taller.
-transport_0046	arreglar | reparar		Verb auf -ar	El mecánico arregla los frenos.
-transport_0047	el neumático | la llanta		maskulin, mit Akzent	Tengo que cambiar un neumático.
-transport_0048	la moto | la motocicleta		feminin, die kurze Form endet auf -o	Mi hermano va a trabajar en moto.
-transport_0049	el peatón		maskulin, mit Akzent	Los coches tienen que parar para los peatones.
-transport_0050	el ferry | el transbordador		maskulin, englisches Wort	Vamos a la isla en ferry.
-transport_0051	el barco		maskulin	El barco sale del puerto a las nueve.
-transport_0052	el puerto		maskulin, bedeutet auch Bergpass	El puerto de Barcelona es muy grande.
-transport_0053	ida y vuelta | de ida y vuelta		Ausdruck: Hinweg und Rückweg	Un billete de ida y vuelta, por favor.
-transport_0054	abrocharse el cinturón | ponerse el cinturón		reflexiver Ausdruck mit dem Gurt	Abróchate el cinturón antes de salir.
-transport_0055	adelantar | rebasar		Verb auf -ar	Aquí está prohibido adelantar.
-transport_0056	el revisor		maskulin, endet auf -or	El revisor pide los billetes.
+transport_0027	la gasolinera | la estación de servicio		feminin, endet auf -era	Paramos en la {gasolinera | estación de servicio}.
+transport_0028	la gasolina | la nafta		feminin	La {gasolina | nafta} es cara.
+transport_0029	aparcar | estacionar		Verb auf -ar, c wird vor e zu qu	Aquí no se puede {aparcar | estacionar}.
+transport_0030	el aparcamiento | el estacionamiento | el parking		maskulin, endet auf -miento	El {aparcamiento | estacionamiento | parking} está lleno.
+transport_0031	el atasco | el embotellamiento		maskulin	Estuvimos una hora en un {atasco | embotellamiento}.
+transport_0032	el carné de conducir | el permiso de conducir | la licencia de conducir		maskulin, Ausdruck aus drei Wörtern	Mi hijo se saca el {carné de conducir | permiso de conducir}.
+transport_0033	perder		Verb auf -er, bedeutet auch verlieren	He {perdido} el tren.
+transport_0034	la conexión | el enlace		feminin, endet auf -xión	En Madrid tengo {conexión} con el tren a Sevilla.
+transport_0035	la salida		feminin, bedeutet auch Ausgang	La {salida} del autobús es a las seis.
+transport_0036	la llegada		feminin, Partizip als Nomen	La {llegada} está prevista a las diez.
+transport_0037	el horario		maskulin, stummes h	Mira el {horario} de los trenes.
+transport_0038	el andén		maskulin, mit Akzent	El tren sale del {andén} cuatro.
+transport_0039	la autopista		feminin	En la {autopista} hay mucho tráfico.
+transport_0040	el accidente		maskulin, endet auf -ente	Hubo un {accidente} en la carretera.
+transport_0041	la rotonda | la glorieta		feminin	En la {rotonda | glorieta}, toma la segunda salida.
+transport_0042	la velocidad		feminin, endet auf -dad	La {velocidad} máxima es de cien kilómetros por hora.
+transport_0043	frenar		Verb auf -ar	El conductor {frena} de repente.
+transport_0044	la avería		feminin, mit Akzent	El coche tiene una {avería}.
+transport_0045	el taller		maskulin, mit ll	Llevo el coche al {taller}.
+transport_0046	arreglar | reparar		Verb auf -ar	El mecánico {arregla | repara} los frenos.
+transport_0047	el neumático | la llanta		maskulin, mit Akzent	Tengo que cambiar un {neumático}.
+transport_0048	la moto | la motocicleta		feminin, die kurze Form endet auf -o	Mi hermano va a trabajar en {moto | motocicleta}.
+transport_0049	el peatón		maskulin, mit Akzent	Los coches tienen que parar para los {peatones}.
+transport_0050	el ferry | el transbordador		maskulin, englisches Wort	Vamos a la isla en {ferry | transbordador}.
+transport_0051	el barco		maskulin	El {barco} sale del puerto a las nueve.
+transport_0052	el puerto		maskulin, bedeutet auch Bergpass	El {puerto} de Barcelona es muy grande.
+transport_0053	ida y vuelta | de ida y vuelta		Ausdruck: Hinweg und Rückweg	Un billete de {ida y vuelta}, por favor.
+transport_0054	abrocharse el cinturón | ponerse el cinturón		reflexiver Ausdruck mit dem Gurt	{Abróchate el cinturón | Ponte el cinturón} antes de salir.
+transport_0055	adelantar | rebasar		Verb auf -ar	Aquí está prohibido {adelantar | rebasar}.
+transport_0056	el revisor		maskulin, endet auf -or	El {revisor} pide los billetes.

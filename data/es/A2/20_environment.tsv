@@ -1,31 +1,31 @@
 id	word	context	hint	example_sentence
-environment_0001	el medio ambiente | el medioambiente		maskulin, Ausdruck aus zwei Wörtern	Tenemos que cuidar el medio ambiente.
-environment_0002	proteger		Verb auf -er, g wird vor a und o zu j	Queremos proteger los bosques.
-environment_0003	reciclar		Verb auf -ar	En casa reciclamos el papel y el vidrio.
-environment_0004	la energía		feminin, mit Akzent	La energía del sol es limpia.
-environment_0005	la electricidad | la luz		feminin, endet auf -dad	La electricidad es cada vez más cara.
-environment_0006	el plástico		maskulin, mit Akzent	Hay mucho plástico en el mar.
-environment_0007	la basura | los residuos		feminin	Saca la basura, por favor.
-environment_0008	el envase | el embalaje		maskulin	Este envase se puede reciclar.
-environment_0009	desperdiciar | malgastar		Verb auf -ar	No hay que desperdiciar el agua.
-environment_0010	el aire		maskulin	En el campo el aire es limpio.
-environment_0011	el planeta		maskulin, endet trotzdem auf -a	Solo tenemos un planeta.
-environment_0012	el cambio climático		maskulin, Ausdruck aus zwei Wörtern	El cambio climático es un problema grave.
-environment_0013	sostenible | sustentable		Adjektiv, gleich für m. und f., endet auf -ble	Queremos un turismo sostenible.
-environment_0014	ecológico		Adjektiv mit Akzent, männliche Form	La bicicleta es un medio de transporte ecológico.
-environment_0015	el depósito		maskulin, endet auf -ito	Por esta botella pagas un depósito.
-environment_0016	extinguirse		reflexives Verb auf -irse	Muchos animales pueden extinguirse.
-environment_0017	consumir		Verb auf -ir	Este coche consume poca gasolina.
-environment_0018	orgánico | biológico		Adjektiv mit Akzent, männliche Form	Compramos fruta orgánica en el mercado.
-environment_0019	apagar		Verb auf -ar, g wird vor e zu gu	Apaga la luz al salir.
-environment_0020	encender | prender		Verb auf -er, e wird zu ie	¿Puedes encender la calefacción?
-environment_0021	la inundación		feminin, endet auf -ción	Después de la lluvia hubo una inundación.
-environment_0022	la sequía		feminin, mit Akzent	La sequía es un problema en el sur.
-environment_0023	la catástrofe		feminin, mit Akzent	El terremoto fue una catástrofe.
-environment_0024	el futuro		maskulin	Pensamos en el futuro de nuestros hijos.
-environment_0025	el compost		maskulin, fast wie im Deutschen	Los restos de fruta van al compost.
-environment_0026	la pila		feminin, kurzes Wort	El mando necesita pilas nuevas.
-environment_0027	el coche eléctrico | el carro eléctrico		maskulin, Ausdruck aus zwei Wörtern	Mi vecino tiene un coche eléctrico.
-environment_0028	las placas solares | los paneles solares		feminin, Mehrzahl, Ausdruck aus zwei Wörtern	Hemos puesto placas solares en el tejado.
-environment_0029	tóxico | venenoso		Adjektiv mit Akzent, männliche Form	Estas setas son tóxicas.
-environment_0030	el carbón		maskulin, mit Akzent	Antes se usaba mucho carbón para la calefacción.
+environment_0001	el medio ambiente | el medioambiente		maskulin, Ausdruck aus zwei Wörtern	Tenemos que cuidar el {medio ambiente | medioambiente}.
+environment_0002	proteger		Verb auf -er, g wird vor a und o zu j	Queremos {proteger} los bosques.
+environment_0003	reciclar		Verb auf -ar	En casa {reciclamos} el papel y el vidrio.
+environment_0004	la energía		feminin, mit Akzent	La {energía} del sol es limpia.
+environment_0005	la electricidad | la luz		feminin, endet auf -dad	La {electricidad | luz} es cada vez más cara.
+environment_0006	el plástico		maskulin, mit Akzent	Hay mucho {plástico} en el mar.
+environment_0007	la basura | los residuos		feminin	Saca la {basura}, por favor.
+environment_0008	el envase | el embalaje		maskulin	Este {envase | embalaje} se puede reciclar.
+environment_0009	desperdiciar | malgastar		Verb auf -ar	No hay que {desperdiciar | malgastar} el agua.
+environment_0010	el aire		maskulin	En el campo el {aire} es limpio.
+environment_0011	el planeta		maskulin, endet trotzdem auf -a	Solo tenemos un {planeta}.
+environment_0012	el cambio climático		maskulin, Ausdruck aus zwei Wörtern	El {cambio climático} es un problema grave.
+environment_0013	sostenible | sustentable		Adjektiv, gleich für m. und f., endet auf -ble	Queremos un turismo {sostenible | sustentable}.
+environment_0014	ecológico		Adjektiv mit Akzent, männliche Form	La bicicleta es un medio de transporte {ecológico}.
+environment_0015	el depósito		maskulin, endet auf -ito	Por esta botella pagas un {depósito}.
+environment_0016	extinguirse		reflexives Verb auf -irse	Muchos animales pueden {extinguirse}.
+environment_0017	consumir		Verb auf -ir	Este coche {consume} poca gasolina.
+environment_0018	orgánico | biológico		Adjektiv mit Akzent, männliche Form	Compramos fruta {orgánica | biológica} en el mercado.
+environment_0019	apagar		Verb auf -ar, g wird vor e zu gu	{Apaga} la luz al salir.
+environment_0020	encender | prender		Verb auf -er, e wird zu ie	¿Puedes {encender | prender} la calefacción?
+environment_0021	la inundación		feminin, endet auf -ción	Después de la lluvia hubo una {inundación}.
+environment_0022	la sequía		feminin, mit Akzent	La {sequía} es un problema en el sur.
+environment_0023	la catástrofe		feminin, mit Akzent	El terremoto fue una {catástrofe}.
+environment_0024	el futuro		maskulin	Pensamos en el {futuro} de nuestros hijos.
+environment_0025	el compost		maskulin, fast wie im Deutschen	Los restos de fruta van al {compost}.
+environment_0026	la pila		feminin, kurzes Wort	El mando necesita {pilas} nuevas.
+environment_0027	el coche eléctrico | el carro eléctrico		maskulin, Ausdruck aus zwei Wörtern	Mi vecino tiene un {coche eléctrico | carro eléctrico}.
+environment_0028	las placas solares | los paneles solares		feminin, Mehrzahl, Ausdruck aus zwei Wörtern	Hemos puesto {placas solares} en el tejado.
+environment_0029	tóxico | venenoso		Adjektiv mit Akzent, männliche Form	Estas setas son {tóxicas | venenosas}.
+environment_0030	el carbón		maskulin, mit Akzent	Antes se usaba mucho {carbón} para la calefacción.

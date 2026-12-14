@@ -9,6 +9,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(trainer_core STATIC
         src/Engine/AnswerCheck.cpp
         src/Engine/Collisions.cpp
+        src/Engine/GapQuiz.cpp
+        src/Engine/GapText.cpp
         src/Engine/Leitner.cpp
         src/Engine/LevelChain.cpp
         src/Engine/LevelProgress.cpp
@@ -18,6 +20,7 @@ add_library(trainer_core STATIC
         src/Engine/Progress.cpp
         src/Engine/StudyItem.cpp
         src/Engine/Utf8Text.cpp
+        src/Storage/GapSentenceFiles.cpp
         src/Storage/LanguageProfileFile.cpp
         src/Storage/LevelChainLoader.cpp
         src/Storage/LevelStore.cpp
@@ -32,6 +35,7 @@ target_include_directories(trainer_core PUBLIC src)
 # Stream-based console input and dialogs (testable without a terminal).
 add_library(console_io STATIC
         src/Presentation/ConsoleInput.cpp
+        src/Presentation/GapQuizDialog.cpp
         src/Presentation/Navigation.cpp
         src/Presentation/MyWordsDialogs.cpp
         src/Presentation/MyWordsMenu.cpp

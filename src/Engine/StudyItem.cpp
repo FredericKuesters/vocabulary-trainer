@@ -1,5 +1,7 @@
 #include "Engine/StudyItem.h"
 
+#include "Engine/GapText.h"
+
 std::string questionLanguageOf(Direction direction, const std::string& target, const std::string& native) {
     return direction == Direction::TargetToNative ? target : native;
 }
@@ -38,8 +40,8 @@ StudyItem studyItemFromTerms(const Term& targetTerm, const Term& nativeTerm, Dir
     item.questionContext = asked.context;
     item.answer = expected.word;
     item.hint = expected.hint;
-    item.questionExample = asked.exampleSentence;
-    item.answerExample = expected.exampleSentence;
+    item.questionExample = displayText(asked.exampleSentence);  // gap marks {…} are not shown here
+    item.answerExample = displayText(expected.exampleSentence);
     item.questionLanguage = questionLanguageOf(direction, target, native);
     item.answerLanguage = answerLanguageOf(direction, target, native);
     return item;

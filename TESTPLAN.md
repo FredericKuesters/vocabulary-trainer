@@ -196,3 +196,51 @@ Test folder with A2 unlocked, as in M5 (`topic` = `connectors` unlocks all A2 ch
 - [ ] Collisions accept every fitting answer, e.g. ES -> DE "perder": "verlieren" and "verpassen"; "el sello": "Briefmarke" and "Stempel".
 - [ ] Chapter 24 Connectors: hints give grammar notes only (e.g. "danach Subjuntivo"), never the Spanish word.
 - [ ] Spot checks in `data/es/A2/13_…` to `24_…`: no hint gives away the answer or a part of it.
+
+## Gap texts M1 – gap marks in example sentences
+No visible change yet (the data has no gaps; the quiz comes in M4/M5).
+- [ ] All tests pass, including `test_gap_text` and the validator tests for gaps.
+- [ ] `python3 tools/validate_data.py`: 0 errors; one warning "1329 example sentences without a gap".
+- [ ] Try it in a test folder (`cp -r data /tmp/vt/`): mark `{Soy}` in `es/A1` (ser), start `./build/vocabulary_trainer /tmp/vt`: the quiz shows "Soy profesora." without braces.
+- [ ] In the test folder, `{Soy profesora.` or `{Soy} {profesora}.` makes the validator report an error; braces in a German sentence too.
+
+## Gap texts M2 – gaps in Spanish A1
+- [ ] `python3 tools/validate_data.py`: 0 errors; the warning now lists 727 sentences without a gap (only A2 left).
+- [ ] Spot checks in `data/es/A1/`: every sentence has one gap around the asked word, in the form used in the sentence (`{Soy} profesora.`, `Me {levanto} a las siete.`, `Los {zapatos} son nuevos.`); the article stays outside.
+- [ ] Alternatives in a gap fit the sentence: `Mi {coche | carro} es rojo.`, `{Tomo | Cojo} el autobús de las ocho.`
+- [ ] Rewritten: `basic_verbs_0024` "Por favor, {contesta | responde} pronto." (was "Por favor, contéstame pronto.").
+- [ ] Level Mode A1, ES -> DE and DE -> ES: the example sentences appear without braces.
+
+## Gap texts M3 – gaps in Spanish A2, missing gap is an error
+- [ ] `python3 tools/validate_data.py`: 0 errors, 0 warnings.
+- [ ] In a test folder, remove the braces of one Spanish sentence: the validator reports "has 0 gaps, word lists need exactly one" and exits with code 1.
+- [ ] Spot checks in `data/es/A2/`: one gap per sentence, pronouns outside (`Me {alegro} mucho de tu visita.`), alternatives fit the sentence (`Estas setas son {tóxicas | venenosas}.`).
+- [ ] Rewritten sentences (see the M3 report): e.g. `relationships_0019` "{Echo de menos | Extraño} mucho a mi familia.", `transport_0054` "Me {abrocho el cinturón | pongo el cinturón} antes de salir."
+- [ ] Level Mode A2: the example sentences appear without braces.
+
+## Gap texts M3b – extra gap sentences
+- [ ] `python3 tools/validate_data.py`: 0 errors, 0 warnings; a note "es: 7 extra gap sentences in gaps/".
+- [ ] Main sentences have their imperative back, the whole word in the gap: `{Tráeme} un vaso de agua, por favor.`, `{Siéntese}, por favor.`, `Por favor, {contéstame | respóndeme} pronto.`
+- [ ] `data/es/A1/gaps/03_basic_verbs.tsv` and `data/es/A2/gaps/*.tsv` hold the rewritten sentences (`¿Me {traes} un vaso de agua, por favor?` …).
+- [ ] Attached pronouns: `¿Puede {repetirlo}, por favor?`, `Quiero {quejarme} del servicio.`
+- [ ] Level Mode: the vocabulary quiz shows only the main sentence (e.g. "Tráeme un vaso de agua, por favor."), without braces; the program starts without errors.
+- [ ] In a test folder: a row in `gaps/` with an unknown id, two gaps or the main sentence again makes the validator fail.
+
+## Gap texts M4 – gap quiz engine
+No visible change yet (the menu comes in M5).
+- [ ] All tests pass, including `test_gap_quiz` (it also builds a gap item for all 1329 Spanish words: new words get 4 choices, 7 words have extra sentences).
+- [ ] `python3 tools/validate_data.py`: 0 errors, 0 warnings.
+
+## Gap texts M5 – gap text round
+Use a test folder: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`, start with `./build/vocabulary_trainer /tmp/vt`.
+- [ ] Chapter menu shows `Gap texts: 0 %` and `3. Gap text round (17 sentences, choose or type the missing word)`.
+- [ ] A new chapter: every question shows `Sentence: … ___ …`, `Word: …` (with the meaning note, e.g. `sein (dauerhaft)`) and 4 numbered words; exactly one fits.
+- [ ] After an article before the gap (`Una ___`, `Los ___`) the other words have the same gender and number.
+- [ ] `?` shows the hint; `0`, `5` or a typed word in a choice give "Please type a number from 1 to 4." and ask again.
+- [ ] After each answer: "Correct!" or "Wrong. Correct answer: …", then the full sentence.
+- [ ] After the round: "You knew x of y gaps." and `Gap texts 01 Greetings: 0 % -> …`; `/tmp/vt/progress/es_gap.tsv` exists, `es_de.tsv` is not changed by gap rounds; no chapter is unlocked by gap texts.
+- [ ] A word answered correctly twice (box 2) is asked by typing: `Your answer (Spanish)`; `traeme` for `Tráeme` gives "Almost - check the accents" (counts as wrong).
+- [ ] A2 05 Basic verbs: "Tráeme un vaso de agua" and "¿Me traes un vaso de agua?" both appear over several rounds (sentence pool).
+- [ ] `/m` during the round: "Round stopped. The current sentence was not graded.", the answered gaps are saved; `/c`, `/l`, `/q` work as in the word quiz.
+- [ ] Switch direction (DE -> ES): the gap boxes are the same (one gap file per target language).
+- [ ] A broken `progress/es_gap.tsv` (e.g. one line `broken`): Level Mode reports the invalid file and does not overwrite it.

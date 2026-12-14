@@ -20,6 +20,8 @@ Checks
   context      only for meaning pairs, at most 30 characters, no brackets, and it must not
                reveal the target answer of the same ID
   hints        a hint must not contain its own answer word (article removed, case ignored)
+  gaps         example sentences: gap marks {…} (answers separated by " | ") only in target
+               languages, well formed (no nesting, nothing empty), exactly one gap per target sentence
 
 Exit code 0 if there are no errors, 1 otherwise. Warnings and notes do not fail the run.
 """
@@ -33,6 +35,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 WORD_LIST_HEADER = ["id", "word", "context", "hint", "example_sentence"]
+GAP_HEADER = ["id", "sentence"]
+GAP_FOLDER = "gaps"
 OPTIONAL_COLUMNS = {"context"}
 PROFILE_HEADER = ["key", "value"]
 CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
@@ -199,6 +203,8 @@ def load_entries(data: Path, code: str, report: Report) -> list[Entry]:
             continue
         topics: dict[str, str] = {}
         for path in sorted(level_folder.iterdir()):
+            if path.name == GAP_FOLDER and path.is_dir():
+                continue  # extra gap sentences, see check_gap_files
             if path.suffix != ".tsv":
                 report.warning(f"{path}: ignored (not a .tsv file)")
                 continue
@@ -390,6 +396,87 @@ def check_against_master(target: dict[str, Entry], master: dict[str, Entry], pro
         report.warning(f"{code}: {len(missing)} master ids not translated yet (e.g. {', '.join(missing[:3])})")
 
 
+def parse_gaps(text: str) -> tuple[int, str]:
+    """Counts the gaps {…} in a text (same rules as Engine/GapText). Returns (count, error)."""
+    count = 0
+    position = 0
+    while True:
+        start = next((i for i in range(position, len(text)) if text[i] in "{}"), -1)
+        if start < 0:
+            return count, ""
+        if text[start] == "}":
+            return count, f"'}}' at position {start + 1} has no '{{'"
+        end = next((i for i in range(start + 1, len(text)) if text[i] in "{}"), -1)
+        if end < 0:
+            return count, f"'{{' at position {start + 1} is never closed"
+        if text[end] == "{":
+            return count, f"'{{' at position {end + 1} is inside another gap"
+        if any(not answer.strip() for answer in text[start + 1:end].split("|")):
+            return count, f"gap at position {start + 1} is empty or has an empty answer"
+        count += 1
+        position = end + 1
+
+
+def check_gaps(entries: list[Entry], code: str, is_native: bool, report: Report) -> None:
+    for entry in entries:
+        count, error = parse_gaps(entry.example)
+        if error:
+            report.error(f"{code}/{entry.where}: example sentence: {error}")
+        elif is_native and count:
+            report.error(f"{code}/{entry.where}: gap marks {{…}} are only allowed in target languages")
+        elif not is_native and count != 1:
+            report.error(f"{code}/{entry.where}: example sentence has {count} gaps, word lists need exactly one")
+
+
+def filled(text: str) -> str:
+    """The sentence as shown without gaps (main form of every gap), for duplicate checks."""
+    return re.sub(r"\{([^{}|]*)[^{}]*\}", lambda m: m.group(1).strip(), text).strip()
+
+
+def check_gap_files(data: Path, code: str, is_native: bool, entries: list[Entry], report: Report) -> int:
+    """Checks data/<code>/<level>/gaps/*.tsv. Returns the number of extra gap sentences."""
+    by_chapter: dict[tuple[str, str], dict[str, Entry]] = {}
+    for entry in entries:
+        by_chapter.setdefault((entry.level, entry.chapter), {})[entry.id] = entry
+    count = 0
+    for folder in sorted((data / code).glob(f"*/{GAP_FOLDER}")):
+        if not folder.is_dir() or folder.parent.name not in CEFR_LEVELS:
+            continue
+        if is_native:
+            report.error(f"{folder}: extra gap sentences are only allowed in target languages")
+            continue
+        for path in sorted(folder.iterdir()):
+            if path.suffix != ".tsv":
+                report.warning(f"{path}: ignored (not a .tsv file)")
+                continue
+            chapter = by_chapter.get((folder.parent.name, path.name))
+            if chapter is None:
+                report.error(f"{path}: no chapter file {folder.parent.name}/{path.name} with words")
+                continue
+            rows = read_tsv(path, GAP_HEADER, report)
+            if rows is None:
+                continue
+            if not rows:
+                report.error(f"{path}: file has no sentences (empty files are not allowed)")
+            seen = {entry_id: {filled(entry.example)} for entry_id, entry in chapter.items()}
+            for number, (entry_id, sentence) in rows:
+                where = f"{path}:{number}"
+                if entry_id not in chapter:
+                    report.error(f"{where}: id {entry_id} is not in {folder.parent.name}/{path.name}")
+                    continue
+                gaps, error = parse_gaps(sentence)
+                if error:
+                    report.error(f"{where}: sentence: {error}")
+                elif gaps != 1:
+                    report.error(f"{where}: sentence has {gaps} gaps, word lists need exactly one")
+                elif filled(sentence) in seen[entry_id]:
+                    report.error(f"{where}: sentence of {entry_id} is already used for this word")
+                else:
+                    seen[entry_id].add(filled(sentence))
+                    count += 1
+    return count
+
+
 def chapter_summary(entries: list[Entry]) -> dict[str, int]:
     counts: dict[str, int] = {}
     for entry in entries:
@@ -417,6 +504,10 @@ def validate(data: Path, native: str = "de") -> tuple[Report, dict[str, dict[str
         check_duplicates(entries, profile, code == native, report)
         check_context_format(entries, code, report)
         check_hints(entries, profile, report)
+        check_gaps(entries, code, code == native, report)
+        extra = check_gap_files(data, code, code == native, entries, report)
+        if extra:
+            report.note(f"{code}: {extra} extra gap sentences in gaps/")
         summaries[code] = chapter_summary(entries)
         if code == native:
             check_numbering_across_levels(entries, code, report)

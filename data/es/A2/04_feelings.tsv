@@ -1,31 +1,31 @@
 id	word	context	hint	example_sentence
-feelings_0001	el sentimiento | la sensación		maskulin oder feminin	Tengo una buena sensación con el examen.
-feelings_0002	sentirse		reflexives Verb, e wird zu ie	¿Cómo te sientes hoy?
-feelings_0003	el miedo		maskulin, mit tener	Mi hijo tiene miedo de los perros.
-feelings_0004	alegrarse		reflexives Verb auf -arse, mit de	Me alegro mucho de tu visita.
-feelings_0005	la alegría		feminin, mit Akzent	Los niños saltan de alegría.
-feelings_0006	enfadarse | enojarse		reflexives Verb auf -arse; Lateinamerika mit -oj-	Me enfado por el atasco.
-feelings_0007	furioso		Adjektiv	El jefe estaba furioso porque no vino nadie.
-feelings_0008	nervioso		Adjektiv, fast wie im Deutschen	Antes de una entrevista siempre estoy nervioso.
-feelings_0009	orgulloso		Adjektiv, mit de	Los padres están orgullosos de su hija.
-feelings_0010	satisfecho		Adjektiv, Partizip	¿Estás satisfecho con el nuevo trabajo?
-feelings_0011	decepcionado		Adjektiv, Partizip	Estaba decepcionado con la película.
-feelings_0012	sorprendido		Adjektiv, Partizip	Estaba sorprendida cuando vio a todos sus amigos.
-feelings_0013	emocionado		Adjektiv, Partizip	Los niños están muy emocionados antes de Navidad.
-feelings_0014	aburrirse		reflexives Verb auf -irse	Me aburrí en la sala de espera.
-feelings_0015	aburrido		Adjektiv, mit ser	La charla fue muy aburrida.
-feelings_0016	solitario		Adjektiv	Lleva una vida muy solitaria.
-feelings_0017	la preocupación		feminin, endet auf -ción	Tiene muchas preocupaciones.
-feelings_0018	contento		Adjektiv, meist mit estar	Estoy contento de que estés aquí.
-feelings_0019	el humor		maskulin, mit buen oder mal	Hoy está de mal humor.
-feelings_0020	reír | reírse		unregelmäßiges Verb mit Akzent	Todos se rieron del chiste.
-feelings_0021	llorar		Verb auf -ar	El bebé llora porque tiene hambre.
-feelings_0022	sonreír		unregelmäßiges Verb mit Akzent auf dem i	Ella sonríe en la foto.
-feelings_0023	la esperanza		feminin	Todavía tenemos esperanza de que se cure.
-feelings_0024	esperar		Verb auf -ar, bedeutet auch warten	Espero que mañana haga buen tiempo.
-feelings_0025	las ganas		feminin, Mehrzahl, mit tener	¿Tienes ganas de un helado?
-feelings_0026	vergonzoso		Adjektiv	Fue muy vergonzoso olvidar su nombre.
-feelings_0027	asustarse		reflexives Verb auf -arse	Me asusté por el ruido fuerte.
-feelings_0028	relajado		Adjektiv, Partizip	Después de las vacaciones estoy muy relajado.
-feelings_0029	el estrés		maskulin, mit Akzent	Antes de los exámenes tengo mucho estrés.
-feelings_0030	sorprenderse | extrañarse		reflexives Verb	Nos sorprendimos de que no estuviera en casa.
+feelings_0001	el sentimiento | la sensación		maskulin oder feminin	Tengo una buena {sensación} con el examen.
+feelings_0002	sentirse		reflexives Verb, e wird zu ie	¿Cómo te {sientes} hoy?
+feelings_0003	el miedo		maskulin, mit tener	Mi hijo tiene {miedo} de los perros.
+feelings_0004	alegrarse		reflexives Verb auf -arse, mit de	Me {alegro} mucho de tu visita.
+feelings_0005	la alegría		feminin, mit Akzent	Los niños saltan de {alegría}.
+feelings_0006	enfadarse | enojarse		reflexives Verb auf -arse; Lateinamerika mit -oj-	Me {enfado | enojo} por el atasco.
+feelings_0007	furioso		Adjektiv	El jefe estaba {furioso} porque no vino nadie.
+feelings_0008	nervioso		Adjektiv, fast wie im Deutschen	Antes de una entrevista siempre estoy {nervioso}.
+feelings_0009	orgulloso		Adjektiv, mit de	Los padres están {orgullosos} de su hija.
+feelings_0010	satisfecho		Adjektiv, Partizip	¿Estás {satisfecho} con el nuevo trabajo?
+feelings_0011	decepcionado		Adjektiv, Partizip	Estaba {decepcionado} con la película.
+feelings_0012	sorprendido		Adjektiv, Partizip	Estaba {sorprendida} cuando vio a todos sus amigos.
+feelings_0013	emocionado		Adjektiv, Partizip	Los niños están muy {emocionados} antes de Navidad.
+feelings_0014	aburrirse		reflexives Verb auf -irse	Me {aburrí} en la sala de espera.
+feelings_0015	aburrido		Adjektiv, mit ser	La charla fue muy {aburrida}.
+feelings_0016	solitario		Adjektiv	Lleva una vida muy {solitaria}.
+feelings_0017	la preocupación		feminin, endet auf -ción	Tiene muchas {preocupaciones}.
+feelings_0018	contento		Adjektiv, meist mit estar	Estoy {contento} de que estés aquí.
+feelings_0019	el humor		maskulin, mit buen oder mal	Hoy está de mal {humor}.
+feelings_0020	reír | reírse		unregelmäßiges Verb mit Akzent	Todos se {rieron} del chiste.
+feelings_0021	llorar		Verb auf -ar	El bebé {llora} porque tiene hambre.
+feelings_0022	sonreír		unregelmäßiges Verb mit Akzent auf dem i	Ella {sonríe} en la foto.
+feelings_0023	la esperanza		feminin	Todavía tenemos {esperanza} de que se cure.
+feelings_0024	esperar		Verb auf -ar, bedeutet auch warten	{Espero} que mañana haga buen tiempo.
+feelings_0025	las ganas		feminin, Mehrzahl, mit tener	¿Tienes {ganas} de un helado?
+feelings_0026	vergonzoso		Adjektiv	Fue muy {vergonzoso} olvidar su nombre.
+feelings_0027	asustarse		reflexives Verb auf -arse	Me {asusté} por el ruido fuerte.
+feelings_0028	relajado		Adjektiv, Partizip	Después de las vacaciones estoy muy {relajado}.
+feelings_0029	el estrés		maskulin, mit Akzent	Antes de los exámenes tengo mucho {estrés}.
+feelings_0030	sorprenderse | extrañarse		reflexives Verb	Nos {sorprendimos | extrañamos} de que no estuviera en casa.

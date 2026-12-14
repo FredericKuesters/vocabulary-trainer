@@ -1,31 +1,31 @@
 id	word	context	hint	example_sentence
-celebrations_0001	celebrar | festejar		Verb auf -ar	Celebramos el cumpleaños de mi madre.
-celebrations_0002	la fiesta		feminin	La fiesta del pueblo es en agosto.
-celebrations_0003	felicitar		Verb auf -ar	Te felicito por tu nuevo trabajo.
-celebrations_0004	el cumpleaños		maskulin, auch in der Einzahl mit -s	Mañana es mi cumpleaños.
-celebrations_0005	el regalo		maskulin	Este regalo es para ti.
-celebrations_0006	la Navidad | las Navidades		feminin, großgeschrieben	En Navidad toda la familia está junta.
-celebrations_0007	la Semana Santa | la Pascua		feminin, Ausdruck: heilige Woche	En Semana Santa hay procesiones en Sevilla.
-celebrations_0008	la Nochevieja		feminin, ein Wort aus Nacht und alt	En Nochevieja comemos doce uvas.
-celebrations_0009	la vela		feminin	En la tarta hay diez velas.
-celebrations_0010	la invitación		feminin, endet auf -ción	Gracias por la invitación.
-celebrations_0011	la tarta | el pastel		feminin	La tarta de chocolate está riquísima.
-celebrations_0012	el globo		maskulin	Los niños juegan con los globos.
-celebrations_0013	la sorpresa		feminin	¡Qué sorpresa verte aquí!
-celebrations_0014	brindar		Verb auf -ar	Brindamos por los novios.
-celebrations_0015	la tradición		feminin, endet auf -ción	Es una tradición muy antigua.
-celebrations_0016	el carnaval		maskulin, fast wie im Deutschen	El carnaval de Cádiz es muy famoso.
-celebrations_0017	los fuegos artificiales		maskulin, Mehrzahl, Ausdruck aus zwei Wörtern	A medianoche hay fuegos artificiales.
-celebrations_0018	el aniversario		maskulin, endet auf -ario	Mis padres celebran su aniversario de boda.
-celebrations_0019	el compromiso		maskulin	Anunciaron su compromiso en la cena.
-celebrations_0020	disfrazarse		reflexives Verb auf -arse, mit z	En carnaval nos disfrazamos de piratas.
-celebrations_0021	el disfraz		maskulin, endet auf -z	Mi hijo lleva un disfraz de león.
-celebrations_0022	decorar | adornar		Verb auf -ar	Decoramos el árbol de Navidad.
-celebrations_0023	el bautizo		maskulin, mit z	El bautizo es en la iglesia del pueblo.
-celebrations_0024	hacer una barbacoa | asar a la parrilla		Ausdruck aus drei Wörtern	El domingo hacemos una barbacoa en el jardín.
-celebrations_0025	el picnic		maskulin, englisches Wort	Hacemos un picnic en el parque.
-celebrations_0026	envolver		Verb auf -er, o wird zu ue	Envuelvo el regalo en papel rojo.
-celebrations_0027	desenvolver | abrir		Verb auf -er, Gegenteil von einpacken mit Vorsilbe	Los niños desenvuelven los regalos.
-celebrations_0028	el ambiente		maskulin, endet auf -ente	En la fiesta hay muy buen ambiente.
-celebrations_0029	el anfitrión		maskulin, mit Akzent	El anfitrión nos recibe en la puerta.
-celebrations_0030	el Año Nuevo		maskulin, Ausdruck aus zwei Wörtern, großgeschrieben	En Año Nuevo vamos a casa de los abuelos.
+celebrations_0001	celebrar | festejar		Verb auf -ar	{Celebramos | Festejamos} el cumpleaños de mi madre.
+celebrations_0002	la fiesta		feminin	La {fiesta} del pueblo es en agosto.
+celebrations_0003	felicitar		Verb auf -ar	Te {felicito} por tu nuevo trabajo.
+celebrations_0004	el cumpleaños		maskulin, auch in der Einzahl mit -s	Mañana es mi {cumpleaños}.
+celebrations_0005	el regalo		maskulin	Este {regalo} es para ti.
+celebrations_0006	la Navidad | las Navidades		feminin, großgeschrieben	En {Navidad} toda la familia está junta.
+celebrations_0007	la Semana Santa | la Pascua		feminin, Ausdruck: heilige Woche	En {Semana Santa | Pascua} hay procesiones en Sevilla.
+celebrations_0008	la Nochevieja		feminin, ein Wort aus Nacht und alt	En {Nochevieja} comemos doce uvas.
+celebrations_0009	la vela		feminin	En la tarta hay diez {velas}.
+celebrations_0010	la invitación		feminin, endet auf -ción	Gracias por la {invitación}.
+celebrations_0011	la tarta | el pastel		feminin	La {tarta} de chocolate está riquísima.
+celebrations_0012	el globo		maskulin	Los niños juegan con los {globos}.
+celebrations_0013	la sorpresa		feminin	¡Qué {sorpresa} verte aquí!
+celebrations_0014	brindar		Verb auf -ar	{Brindamos} por los novios.
+celebrations_0015	la tradición		feminin, endet auf -ción	Es una {tradición} muy antigua.
+celebrations_0016	el carnaval		maskulin, fast wie im Deutschen	El {carnaval} de Cádiz es muy famoso.
+celebrations_0017	los fuegos artificiales		maskulin, Mehrzahl, Ausdruck aus zwei Wörtern	A medianoche hay {fuegos artificiales}.
+celebrations_0018	el aniversario		maskulin, endet auf -ario	Mis padres celebran su {aniversario} de boda.
+celebrations_0019	el compromiso		maskulin	Anunciaron su {compromiso} en la cena.
+celebrations_0020	disfrazarse		reflexives Verb auf -arse, mit z	En carnaval nos {disfrazamos} de piratas.
+celebrations_0021	el disfraz		maskulin, endet auf -z	Mi hijo lleva un {disfraz} de león.
+celebrations_0022	decorar | adornar		Verb auf -ar	{Decoramos | Adornamos} el árbol de Navidad.
+celebrations_0023	el bautizo		maskulin, mit z	El {bautizo} es en la iglesia del pueblo.
+celebrations_0024	hacer una barbacoa | asar a la parrilla		Ausdruck aus drei Wörtern	El domingo {hacemos una barbacoa} en el jardín.
+celebrations_0025	el picnic		maskulin, englisches Wort	Hacemos un {picnic} en el parque.
+celebrations_0026	envolver		Verb auf -er, o wird zu ue	{Envuelvo} el regalo en papel rojo.
+celebrations_0027	desenvolver | abrir		Verb auf -er, Gegenteil von einpacken mit Vorsilbe	Los niños {desenvuelven | abren} los regalos.
+celebrations_0028	el ambiente		maskulin, endet auf -ente	En la fiesta hay muy buen {ambiente}.
+celebrations_0029	el anfitrión		maskulin, mit Akzent	El {anfitrión} nos recibe en la puerta.
+celebrations_0030	el Año Nuevo		maskulin, Ausdruck aus zwei Wörtern, großgeschrieben	En {Año Nuevo} vamos a casa de los abuelos.

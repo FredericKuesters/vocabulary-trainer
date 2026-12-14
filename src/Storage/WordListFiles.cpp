@@ -1,5 +1,6 @@
 #include "Storage/WordListFiles.h"
 
+#include "Storage/GapSentenceFiles.h"
 #include "Storage/TsvFile.h"
 
 #include <algorithm>
@@ -26,6 +27,25 @@ std::vector<std::string> chapterFileNames(const fs::path& folder) {
 bool isZeroBytes(const fs::path& path) {
     std::error_code error;
     return fs::file_size(path, error) == 0 && !error;
+}
+
+// Attaches the extra gap sentences of gaps/<file name> to the terms of the chapter.
+void attachGapSentences(Chapter& chapter, const fs::path& levelFolder, std::vector<std::string>& errors) {
+    const fs::path file = levelFolder / kGapFolderName / chapter.fileName;
+    GapSentencesLoad load = loadGapSentences(file);
+    if (!load.error.empty()) {
+        errors.push_back(load.error);
+        return;
+    }
+    for (auto& [id, sentences] : load.byId) {
+        const auto term = std::find_if(chapter.terms.begin(), chapter.terms.end(),
+                                       [&id](const Term& t) { return t.id == id; });
+        if (term == chapter.terms.end()) {
+            errors.push_back(file.string() + ": id " + id + " is not in the chapter");
+            continue;
+        }
+        term->extraGapSentences = std::move(sentences);
+    }
 }
 
 Term termFromRow(const std::vector<std::string>& row) {
@@ -70,6 +90,7 @@ LevelLoadResult loadLevel(const fs::path& dataRoot, const std::string& language,
         for (const auto& row : read.table.rows) {
             chapter.terms.push_back(termFromRow(row));
         }
+        attachGapSentences(chapter, folder, result.errors);
         result.chapters.push_back(std::move(chapter));
     }
     return result;

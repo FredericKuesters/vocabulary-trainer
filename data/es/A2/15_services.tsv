@@ -1,31 +1,31 @@
 id	word	context	hint	example_sentence
-services_0001	la cuenta		feminin, bedeutet auch Rechnung	Quiero abrir una cuenta en este banco.
-services_0002	transferir | hacer una transferencia		Verb auf -ir, e wird zu ie	Te transfiero el dinero mañana.
-services_0003	el cajero automático | el cajero		maskulin, Ausdruck aus zwei Wörtern	Hay un cajero automático al lado de la farmacia.
-services_0004	sacar dinero | sacar		Ausdruck: herausnehmen + Geld	Tengo que sacar dinero antes del viaje.
-services_0005	ingresar | depositar		Verb auf -ar	Ingreso el dinero en mi cuenta.
-services_0006	la tasa | la comisión		feminin	El banco cobra una comisión de dos euros.
-services_0007	el formulario		maskulin, endet auf -ario	Rellene este formulario, por favor.
-services_0008	rellenar | llenar		Verb auf -ar, mit ll	Hay que rellenar todos los campos.
-services_0009	firmar		Verb auf -ar	Firme aquí, por favor.
-services_0010	el paquete		maskulin, mit qu	El paquete llega mañana.
-services_0011	la carta		feminin	Escribo una carta a mi abuela.
-services_0012	el sello | la estampilla		maskulin; Lateinamerika: feminin	Necesito un sello para Alemania.
-services_0013	el sobre		maskulin, bedeutet als Präposition über	Pon la carta en el sobre.
-services_0014	el remitente		maskulin, endet auf -ente	El remitente está en la parte de atrás.
-services_0015	el destinatario		maskulin, endet auf -ario	Escribe la dirección del destinatario.
-services_0016	la administración		feminin, endet auf -ción	Tengo que ir a la administración por el pasaporte.
-services_0017	el carné de identidad | el documento de identidad | la cédula		maskulin, Ausdruck aus drei Wörtern	En el aeropuerto enseño mi carné de identidad.
-services_0018	solicitar		Verb auf -ar	He solicitado un pasaporte nuevo.
-services_0019	inscribirse | registrarse		reflexives Verb auf -irse	Me inscribo en un curso de alemán.
-services_0020	el seguro		maskulin, bedeutet als Adjektiv sicher	El seguro paga la reparación.
-services_0021	la ventanilla		feminin, kleines Fenster	Pregunte en la ventanilla número tres.
-services_0022	prestar		Verb auf -ar	¿Me prestas tu bici?
-services_0023	pedir prestado		Ausdruck: bitten + Partizip	Le pedí prestado el coche a mi hermano.
-services_0024	los papeles | la documentación		maskulin, Mehrzahl	Traiga todos los papeles a la cita.
-services_0025	el documento		maskulin, fast wie im Deutschen	Este documento es muy importante.
-services_0026	la copia | la fotocopia		feminin	Necesito una copia del contrato.
-services_0027	el sello		maskulin; dasselbe Wort wie für Briefmarke	Falta el sello de la oficina.
-services_0028	el impuesto		maskulin, Partizip als Nomen	Todos pagamos impuestos.
-services_0029	el código postal		maskulin, Ausdruck aus zwei Wörtern	¿Cuál es tu código postal?
-services_0030	el efectivo | el dinero en efectivo		maskulin, bedeutet als Adjektiv wirksam	¿Paga con tarjeta o en efectivo?
+services_0001	la cuenta		feminin, bedeutet auch Rechnung	Quiero abrir una {cuenta} en este banco.
+services_0002	transferir | hacer una transferencia		Verb auf -ir, e wird zu ie	Te {transfiero} el dinero mañana.
+services_0003	el cajero automático | el cajero		maskulin, Ausdruck aus zwei Wörtern	Hay un {cajero automático | cajero} al lado de la farmacia.
+services_0004	sacar dinero | sacar		Ausdruck: herausnehmen + Geld	Tengo que {sacar dinero} antes del viaje.
+services_0005	ingresar | depositar		Verb auf -ar	{Ingreso | Deposito} el dinero en mi cuenta.
+services_0006	la tasa | la comisión		feminin	El banco cobra una {comisión | tasa} de dos euros.
+services_0007	el formulario		maskulin, endet auf -ario	Rellene este {formulario}, por favor.
+services_0008	rellenar | llenar		Verb auf -ar, mit ll	Hay que {rellenar | llenar} todos los campos.
+services_0009	firmar		Verb auf -ar	{Firme} aquí, por favor.
+services_0010	el paquete		maskulin, mit qu	El {paquete} llega mañana.
+services_0011	la carta		feminin	Escribo una {carta} a mi abuela.
+services_0012	el sello | la estampilla		maskulin; Lateinamerika: feminin	Necesito un {sello} para Alemania.
+services_0013	el sobre		maskulin, bedeutet als Präposition über	Pon la carta en el {sobre}.
+services_0014	el remitente		maskulin, endet auf -ente	El {remitente} está en la parte de atrás.
+services_0015	el destinatario		maskulin, endet auf -ario	Escribe la dirección del {destinatario}.
+services_0016	la administración		feminin, endet auf -ción	Tengo que ir a la {administración} por el pasaporte.
+services_0017	el carné de identidad | el documento de identidad | la cédula		maskulin, Ausdruck aus drei Wörtern	En el aeropuerto enseño mi {carné de identidad | documento de identidad}.
+services_0018	solicitar		Verb auf -ar	He {solicitado} un pasaporte nuevo.
+services_0019	inscribirse | registrarse		reflexives Verb auf -irse	Me {inscribo | registro} en un curso de alemán.
+services_0020	el seguro		maskulin, bedeutet als Adjektiv sicher	El {seguro} paga la reparación.
+services_0021	la ventanilla		feminin, kleines Fenster	Pregunte en la {ventanilla} número tres.
+services_0022	prestar		Verb auf -ar	¿Me {prestas} tu bici?
+services_0023	pedir prestado		Ausdruck: bitten + Partizip	Le {pedí prestado} el coche a mi hermano.
+services_0024	los papeles | la documentación		maskulin, Mehrzahl	Traiga todos los {papeles} a la cita.
+services_0025	el documento		maskulin, fast wie im Deutschen	Este {documento} es muy importante.
+services_0026	la copia | la fotocopia		feminin	Necesito una {copia | fotocopia} del contrato.
+services_0027	el sello		maskulin; dasselbe Wort wie für Briefmarke	Falta el {sello} de la oficina.
+services_0028	el impuesto		maskulin, Partizip als Nomen	Todos pagamos {impuestos}.
+services_0029	el código postal		maskulin, Ausdruck aus zwei Wörtern	¿Cuál es tu {código postal}?
+services_0030	el efectivo | el dinero en efectivo		maskulin, bedeutet als Adjektiv wirksam	¿Paga con tarjeta o en {efectivo}?

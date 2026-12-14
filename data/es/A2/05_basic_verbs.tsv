@@ -1,35 +1,35 @@
 id	word	context	hint	example_sentence
-basic_verbs_0027	intentar | tratar de		Verb auf -ar	Intento beber más agua.
-basic_verbs_0028	olvidar | olvidarse		Verb auf -ar, auch reflexiv mit de	He olvidado la llave en casa.
-basic_verbs_0029	acordarse | recordar		reflexiv mit de, o wird zu ue	¿Te acuerdas de nuestras primeras vacaciones?
-basic_verbs_0030	decidir		Verb auf -ir	Tienes que decidir hoy si vienes.
-basic_verbs_0031	permitir		Verb auf -ir	Mis padres me permiten salir más tarde.
-basic_verbs_0032	prohibir		Verb auf -ir, stummes h	Aquí está prohibido fumar.
-basic_verbs_0033	pertenecer		Verb auf -er, mit a	Este libro pertenece a la biblioteca.
-basic_verbs_0034	usar | utilizar		Verb auf -ar	¿Puedo usar tu teléfono?
-basic_verbs_0035	poder		unregelmäßig; hier: Erlaubnis haben	¿Puedo aparcar aquí?
-basic_verbs_0036	deber		Verb auf -er, Pflicht oder Rat	El médico dice que debo dormir más.
-basic_verbs_0037	creer		Verb auf -er	Creo que hoy va a llover.
-basic_verbs_0038	pensar		Verb auf -ar, e wird zu ie	¿En qué piensas?
-basic_verbs_0039	opinar		Verb auf -ar	¿Qué opinas de la propuesta?
-basic_verbs_0040	mostrar | enseñar		Verb auf -ar	¿Me puedes enseñar el camino a la estación?
-basic_verbs_0041	contar		Verb auf -ar, o wird zu ue, bedeutet auch zählen	La abuela cuenta historias de antes.
-basic_verbs_0042	recibir		Verb auf -ir	He recibido una carta de mi amiga.
-basic_verbs_0043	enviar | mandar		Verb auf -ar	Envíame la dirección, por favor.
-basic_verbs_0044	poner		unregelmäßiges Verb auf -er	Pon las botellas en la nevera.
-basic_verbs_0045	estar tumbado | estar acostado		Ausdruck: sein + Partizip	Mi abuelo está tumbado en la cama.
-basic_verbs_0046	estar de pie		Ausdruck aus drei Wörtern	Estamos de pie en la cola desde hace diez minutos.
-basic_verbs_0047	estar sentado		Ausdruck: sein + Partizip	El gato está sentado en el sofá.
-basic_verbs_0048	sentarse		reflexives Verb, e wird zu ie	Siéntese, por favor.
-basic_verbs_0049	dejar		Verb auf -ar	Deja la ventana abierta, por favor.
-basic_verbs_0050	quedarse		reflexives Verb auf -arse	Hoy me quedo en casa.
-basic_verbs_0051	pasar		Verb auf -ar, bedeutet auch verbringen	¿Qué ha pasado aquí?
-basic_verbs_0052	esperar		Verb auf -ar, bedeutet auch hoffen	Espero el autobús.
-basic_verbs_0053	ir a buscar		Ausdruck: gehen + Infinitiv	Voy a buscar pan a la panadería.
-basic_verbs_0054	abrir		Verb auf -ir	¿Puedes abrir la ventana?
-basic_verbs_0055	cerrar		Verb auf -ar, e wird zu ie	Por favor, cierre la puerta.
-basic_verbs_0056	cambiar		Verb auf -ar	Tenemos que cambiar nuestro plan.
-basic_verbs_0057	traer		unregelmäßig, Richtung zum Sprecher	Tráeme un vaso de agua, por favor.
-basic_verbs_0058	llevar		Verb auf -ar, Richtung weg vom Sprecher	Llevo a los niños al colegio.
-basic_verbs_0059	encontrar		Verb auf -ar, o wird zu ue	No encuentro mis gafas.
-basic_verbs_0060	parecer | creer | opinar		drei Möglichkeiten; die erste wie gustar mit Dativ	¿Qué te parece la nueva película?
+basic_verbs_0027	intentar | tratar de		Verb auf -ar	{Intento | Trato de} beber más agua.
+basic_verbs_0028	olvidar | olvidarse		Verb auf -ar, auch reflexiv mit de	He {olvidado} la llave en casa.
+basic_verbs_0029	acordarse | recordar		reflexiv mit de, o wird zu ue	¿Te {acuerdas} de nuestras primeras vacaciones?
+basic_verbs_0030	decidir		Verb auf -ir	Tienes que {decidir} hoy si vienes.
+basic_verbs_0031	permitir		Verb auf -ir	Mis padres me {permiten} salir más tarde.
+basic_verbs_0032	prohibir		Verb auf -ir, stummes h	Aquí está {prohibido} fumar.
+basic_verbs_0033	pertenecer		Verb auf -er, mit a	Este libro {pertenece} a la biblioteca.
+basic_verbs_0034	usar | utilizar		Verb auf -ar	¿Puedo {usar | utilizar} tu teléfono?
+basic_verbs_0035	poder		unregelmäßig; hier: Erlaubnis haben	¿{Puedo} aparcar aquí?
+basic_verbs_0036	deber		Verb auf -er, Pflicht oder Rat	El médico dice que {debo} dormir más.
+basic_verbs_0037	creer		Verb auf -er	{Creo} que hoy va a llover.
+basic_verbs_0038	pensar		Verb auf -ar, e wird zu ie	¿En qué {piensas}?
+basic_verbs_0039	opinar		Verb auf -ar	¿Qué {opinas} de la propuesta?
+basic_verbs_0040	mostrar | enseñar		Verb auf -ar	¿Me puedes {enseñar | mostrar} el camino a la estación?
+basic_verbs_0041	contar		Verb auf -ar, o wird zu ue, bedeutet auch zählen	La abuela {cuenta} historias de antes.
+basic_verbs_0042	recibir		Verb auf -ir	He {recibido} una carta de mi amiga.
+basic_verbs_0043	enviar | mandar		Verb auf -ar	{Envíame | Mándame} la dirección, por favor.
+basic_verbs_0044	poner		unregelmäßiges Verb auf -er	{Pon} las botellas en la nevera.
+basic_verbs_0045	estar tumbado | estar acostado		Ausdruck: sein + Partizip	Mi abuelo {está tumbado | está acostado} en la cama.
+basic_verbs_0046	estar de pie		Ausdruck aus drei Wörtern	{Estamos de pie} en la cola desde hace diez minutos.
+basic_verbs_0047	estar sentado		Ausdruck: sein + Partizip	El gato {está sentado} en el sofá.
+basic_verbs_0048	sentarse		reflexives Verb, e wird zu ie	{Siéntese}, por favor.
+basic_verbs_0049	dejar		Verb auf -ar	{Deja} la ventana abierta, por favor.
+basic_verbs_0050	quedarse		reflexives Verb auf -arse	Hoy me {quedo} en casa.
+basic_verbs_0051	pasar		Verb auf -ar, bedeutet auch verbringen	¿Qué ha {pasado} aquí?
+basic_verbs_0052	esperar		Verb auf -ar, bedeutet auch hoffen	{Espero} el autobús.
+basic_verbs_0053	ir a buscar		Ausdruck: gehen + Infinitiv	{Voy a buscar} pan a la panadería.
+basic_verbs_0054	abrir		Verb auf -ir	¿Puedes {abrir} la ventana?
+basic_verbs_0055	cerrar		Verb auf -ar, e wird zu ie	Por favor, {cierre} la puerta.
+basic_verbs_0056	cambiar		Verb auf -ar	Tenemos que {cambiar} nuestro plan.
+basic_verbs_0057	traer		unregelmäßig, Richtung zum Sprecher	{Tráeme} un vaso de agua, por favor.
+basic_verbs_0058	llevar		Verb auf -ar, Richtung weg vom Sprecher	{Llevo} a los niños al colegio.
+basic_verbs_0059	encontrar		Verb auf -ar, o wird zu ue	No {encuentro} mis gafas.
+basic_verbs_0060	parecer | creer | opinar		drei Möglichkeiten; die erste wie gustar mit Dativ	¿Qué te {parece} la nueva película?
