@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Grammar packs – Phase 1 of the didactic revision (forms table, unlocking by words, translations, feedback) after Frédéric's G-M3 test; G-M1–G-M3 done
-- **Nächster Schritt:** Frédéric decides on the revision plan (open questions); then G-R1 to G-R3, then G-M4 (A1 content)
-- **Wartet auf Go:** yes – decisions on the grammar revision plan
+- **Meilenstein:** Grammar packs G-R1–G-R3 – forms table and form tasks, placement and unlocking by words (80 %), translations, explanations, marked mistakes, reward message; ser/estar revised (appears in A1 11 home)
+- **Nächster Schritt:** Frédéric tests ser/estar again (TESTPLAN.md, grammar revision); after that G-M4 (A1 content)
+- **Wartet auf Go:** yes – Frédéric's test of the revised ser/estar pack
 - **Stand:** 2026-12-14, branch `valkyrie/grammatik`
 <!-- STATUS:END -->
 
@@ -57,14 +57,18 @@ the same marks, parser and later the same gap quiz; only word list sentences are
 - [x] G-M1 – data format (`data/<target>/<level>/grammar/<NN_rule>/pack.tsv` + `exercises.tsv`), loader, validator, rule in CLAUDE.md; one sample pack (ser and estar)
 - [x] G-M2 – engine: pack unlocking per chapter, rounds, checks for the three stages (choice, gaps, sentence), progress `progress/<target>_grammar.tsv`
 - [x] G-M3 – chapter menu "Grammar", read a pack, practise round; README and test plan
-- [x] Phase 1b – plan for the didactic revision after Frédéric's G-M3 test (waiting for decisions)
-- [ ] G-R1 – data: forms table (`forms.tsv`), exercise columns `translation`, `explanation`, `words`; loader, validator (word IDs exist, none from a later chapter); ser/estar pack migrated
-- [ ] G-R2 – engine: form matching from the table, rounds with up to 4 forms, unlocking by words (80 % in box 1 or higher), word-by-word comparison for translations
-- [ ] G-R3 – presentation: forms table after the rule and on `?`, translations shown, explanation and marked mistakes, reward message for new packs; README and test plan
+- [x] Phase 1b – plan for the didactic revision after Frédéric's G-M3 test; approved with one change (placement computed from the words)
+- [x] G-R1 – data: forms table (`forms.tsv`), exercise columns `translation`, `explanation`, `words`; no `chapter`/`order` any more; loader, validator (word IDs exist, names the computed chapter); ser/estar pack migrated
+- [x] G-R2 – engine: form matching from the table, rounds with up to 4 forms, placement and unlocking by words (80 %), word-by-word comparison for translations
+- [x] G-R3 – presentation: forms table after the rule and on `?`, translations shown, explanation and marked mistakes, reward message for new packs; README and test plan
 - [ ] G-M4 – content: the A1 packs (in two blocks); ser/estar: mention the two typical exceptions briefly (estar muerto; ser for the place of events, e.g. `La fiesta es en mi casa.`)
 - [ ] G-M5 – content: the A2 packs (in two blocks)
 
-Unlocking (approved): all words of a chapter out of box 0 → pack 1 of the chapter, out of box 1 → pack 2, and so on.
+Unlocking (revised 2026-12-14, replaces the chapter rule): every example and exercise names the words it
+uses. A pack appears in the first chapter of the chain from which 80 % of its words are introduced (computed,
+the validator names it) and unlocks when 80 % of its words are in box 1 or higher (better direction per word);
+a practised pack stays unlocked. Words may come from any chapter: each pack uses natural sentences. The
+columns `chapter` and `order` were dropped; the level folder and `NN_` only group and order the packs.
 
 Decisions (2026-12-14): one folder per pack (`pack.tsv`, `exercises.tsv`); the better lowest box of both
 directions counts; an unlocked pack stays unlocked; apply answers ignore punctuation and case, word order
@@ -77,7 +81,7 @@ grammar sentences may hold several gaps and gaps inside a word (`habl{amos}`). T
 expressions (`Echo mucho de menos a mi familia.`, `Hoy tienes muy buen aspecto.`) come back here as
 sentences with two gaps.
 
-**Rule list with chapters (proposal, to be agreed):**
+**Rule list (starting point only; the chapter column was the first idea, the real chapter is computed from the words):**
 
 | Level | Rule | Chapter (pack no.) | Example gap |
 |---|---|---|---|

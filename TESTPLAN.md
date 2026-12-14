@@ -271,3 +271,19 @@ Test folder with A1 02 People unlocked and its words out of box 1, so pack 2 (se
 - [ ] `/m` in a grammar round goes straight to the main menu, `/c` back to the chapter menu; answered exercises are saved.
 - [ ] A word round that moves every word of a chapter out of box 0/1 shows `*** Grammar pack "…" unlocked! ***` (needs a chapter with a pack of that number).
 - [ ] Switch direction (DE -> ES): the pack stays unlocked and keeps its percentage.
+
+## Grammar packs G-R1–G-R3 – revision (forms, unlocking by words, feedback)
+Test folder where ser/estar is free (it appears in A1 11 Home):
+`mkdir -p /tmp/vt/progress && cp -r data /tmp/vt/`, then
+`printf 'key\tvalue\nlevel\tA1\ntopic\thome\n' > /tmp/vt/progress/es_de_unlock.tsv` and
+`(printf 'id\tbox\n'; cat data/es/A1/*.tsv | grep -v '^id' | cut -f1 | sed 's/$/\t1/') > /tmp/vt/progress/es_de.tsv`.
+- [ ] `python3 tools/validate_data.py`: 0 errors; note "grammar pack A1/02_ser_estar appears in A1 11_home".
+- [ ] A1 11 Home: `4. Grammar (1 pack)`; the pack list shows `1. ser und estar   NEW`. Other chapters: `no packs yet`.
+- [ ] Without the `es_de.tsv` above the pack shows `[locked: x of 24 words learned, 20 needed]`.
+- [ ] Opening the pack: rule with the two exceptions (estar muerto, La fiesta es en mi casa), the table of forms, 5 examples with translation, the typical mistake.
+- [ ] Practise: first up to 4 form tasks (`Form: ser - tú -> ?`), then recognize and complete with the German translation in brackets, then translate.
+- [ ] `?` shows the rule and the table of forms.
+- [ ] After every answer a line `-> …` with the reason (e.g. `Ort → estar: ellos → están`).
+- [ ] Complete with a wrong form: `Gap 1: »son« -> sois`. Translate with a wrong word: `Your answer: mi madre »es« en la cocina` / `Correct: Mi madre »está« en la cocina.`
+- [ ] After the round the pack shows a percentage instead of `NEW`; switching direction keeps it.
+- [ ] Reward: with `es_de.tsv` where the ser/estar words are still in box 0, learn them in a word round to box 1; after the round a box `New grammar pack: ser und estar` names `A1 - 11 Home`.

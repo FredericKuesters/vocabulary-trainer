@@ -28,7 +28,7 @@ This repository acts as an educational project to understand complex state behav
 * **Progress in Percent:** sum of boxes / (number of words × 6), shown per direction.
 * **Level Mode:** Choose level → chapter → *Learn a round* (17 words, lowest boxes first) or *Learn one box*. All chapters of all levels form one chain. Chapter 1 is free; a chapter k unlocks up to k + (lowest box in k), so chapter 1 completely in box 6 unlocks chapters 1–7. Newly unlocked chapters and levels are announced after a round and stay unlocked. Progress in percent per chapter, level and language, separately per direction. The word lists are read-only; only `progress/` is written.
 * **Gap texts:** In every chapter, *Gap text round* shows the example sentences with the word missing (`___ profesora.`) and the German word (`sein (dauerhaft)`). New gaps (boxes 0–1): choose from 4 words of the chapter; from box 2: type the word. Gap texts have their own boxes per word (`progress/es_gap.tsv`) and do not change the word percentages or the unlocking.
-* **Grammar packs:** Chapters can have grammar packs (menu item 4): a short rule in German with examples and a typical mistake, then exercises in three stages – *recognize* (choose the right form), *complete* (type the missing forms) and *translate*. Pack n of a chapter unlocks when every word of the chapter is out of box n − 1 (in either direction) and stays unlocked. Own boxes per exercise (`progress/es_grammar.tsv`).
+* **Grammar packs:** Chapters can have grammar packs (menu item 4): a short rule in German with a table of forms, examples with translation and a typical mistake, then exercises – *forms* (pick the form from the table), *recognize* (choose the right form), *complete* (type the missing forms) and *translate*. After every answer a short reason is shown (`tú → eres`); wrong words of a translation are marked with `»…«`. A pack appears in the chapter from which 80 % of its words are introduced and unlocks when 80 % of its words are in box 1 or higher; a new pack is announced after the round and marked `NEW`. Own boxes per exercise (`progress/es_grammar.tsv`).
 * **Planned:** *Blitz Mode* (rapid randomized review).
 
 ## 🛠️ Tech Stack & Current Architecture
@@ -91,12 +91,14 @@ Word: das Bier
 Your choice (1-4) [? for a hint]: 1
 Correct!
 ```
-6. *Grammar* (menu item 4): choose an unlocked pack; it starts with the rule, then *Practise* asks up to 10 exercises (lowest boxes first, recognize → complete → translate). `?` shows the rule again. Translations ignore case and punctuation; missing accents count as wrong.
+6. *Grammar* (menu item 4): choose an unlocked pack; it starts with the rule and the table of forms, then *Practise* asks up to 10 tasks (at most 4 forms, then recognize → complete → translate, lowest boxes first). `?` shows the rule and the table again. Translations ignore case and punctuation; missing accents count as wrong.
 ```
 Choose: La sopa ___ fría.
+        (Die Suppe ist kalt.)
 1. es   2. está
 Your choice (1-2) [? for the rule]: 2
 Correct! La sopa está fría.
+-> Zustand (gerade kalt) → estar
 ```
 
 **My Words**
@@ -115,7 +117,7 @@ Correct! La sopa está fría.
 | `data/<lang>/language.tsv` | Language profile (`key`, `value`): `name`, `article`, `answer_article` (required/optional), `spelling` (`ä=ae`), `accent` (`á=a`) | yes (CC BY 4.0) |
 | `data/<lang>/<level>/<NN_topic>.tsv` | Master word lists (`id`, `word`, `context`, `hint`, `example_sentence`; `context` only for meaning pairs; target sentences mark the asked word as a gap, e.g. `{Soy} profesora.`); level and chapter come from the path | yes (CC BY 4.0) |
 | `data/<lang>/<level>/gaps/<NN_topic>.tsv` | Extra gap sentences for words of the chapter (`id`, `sentence`), e.g. `¿Me {traes} un vaso de agua?`; the gap text round picks one sentence per word at random | yes (CC BY 4.0) |
-| `data/<lang>/<level>/grammar/<NN_rule>/` | Grammar pack: `pack.tsv` (title, chapter, pack number, rule, typical mistake) and `exercises.tsv` (examples and exercises in the stages recognize, complete, apply) | yes (CC BY 4.0) |
+| `data/<lang>/<level>/grammar/<NN_rule>/` | Grammar pack: `pack.tsv` (title, rule, typical mistake, columns of the table), `forms.tsv` (table of forms) and `exercises.tsv` (examples and exercises with translation, explanation and the word IDs they use) | yes (CC BY 4.0) |
 | `user/my_words_<target>_<native>.tsv` | My Words (`id`, `<target>_word`, `<native>_word`, `hint`, `<target>_example`, `<native>_example`), IDs `custom_0001…` | no |
 | `progress/<from>_<to>.tsv` | Box per word ID and direction (`id`, `box`), e.g. `es_de.tsv`, `de_es.tsv` | no |
 | `progress/<from>_<to>_unlock.tsv` | Highest unlocked Level Mode chapter per direction (`key`/`value`: `level`, `topic`) | no |
