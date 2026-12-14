@@ -37,6 +37,13 @@ from pathlib import Path
 WORD_LIST_HEADER = ["id", "word", "context", "hint", "example_sentence"]
 GAP_HEADER = ["id", "sentence"]
 GAP_FOLDER = "gaps"
+GRAMMAR_FOLDER = "grammar"
+PACK_HEADER = ["key", "value"]
+PACK_KEYS = ["title", "chapter", "order", "rule", "mistake", "correction"]
+EXERCISE_HEADER = ["id", "stage", "prompt", "cue", "choices", "answer"]
+STAGES = ["example", "recognize", "complete", "apply"]
+PACK_FOLDER = re.compile(r"^\d\d_([a-z0-9]+(?:_[a-z0-9]+)*)$")
+MAX_ORDER = 6
 OPTIONAL_COLUMNS = {"context"}
 PROFILE_HEADER = ["key", "value"]
 CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
@@ -203,8 +210,8 @@ def load_entries(data: Path, code: str, report: Report) -> list[Entry]:
             continue
         topics: dict[str, str] = {}
         for path in sorted(level_folder.iterdir()):
-            if path.name == GAP_FOLDER and path.is_dir():
-                continue  # extra gap sentences, see check_gap_files
+            if path.name in (GAP_FOLDER, GRAMMAR_FOLDER) and path.is_dir():
+                continue  # extra gap sentences and grammar packs have their own checks
             if path.suffix != ".tsv":
                 report.warning(f"{path}: ignored (not a .tsv file)")
                 continue
@@ -477,6 +484,136 @@ def check_gap_files(data: Path, code: str, is_native: bool, entries: list[Entry]
     return count
 
 
+def first_gap_answers(text: str) -> list[str]:
+    match = re.search(r"\{([^{}]*)\}", text)
+    return [a.strip() for a in match.group(1).split("|")] if match else []
+
+
+def check_exercise(where: str, stage: str, prompt: str, choices: str, answer: str, report: Report) -> None:
+    """Rules per stage. Gaps {…} mark the grammar point in target sentences."""
+    gaps, error = parse_gaps(prompt)
+    if error:
+        report.error(f"{where}: prompt: {error}")
+        return
+    options = alternatives(choices)
+    if stage != "recognize" and options:
+        report.error(f"{where}: only recognize exercises have choices")
+    if stage in ("recognize", "complete") and answer:
+        report.error(f"{where}: {stage} exercises take their answer from the gaps, answer must be empty")
+    if stage == "example" and not answer:
+        report.error(f"{where}: example needs its translation in answer")
+    if stage == "recognize":
+        if gaps != 1:
+            report.error(f"{where}: recognize needs exactly one gap, found {gaps}")
+        elif len(options) < 2 or len(set(options)) != len(options):
+            report.error(f"{where}: recognize needs at least two different choices")
+        elif first_gap_answers(prompt)[0] not in options:
+            report.error(f"{where}: the answer '{first_gap_answers(prompt)[0]}' is not among the choices")
+    if stage == "complete" and gaps == 0:
+        report.error(f"{where}: complete needs at least one gap")
+    if stage == "apply":
+        if gaps:
+            report.error(f"{where}: apply prompts are native sentences without gaps")
+        if not answer:
+            report.error(f"{where}: apply needs its solutions in answer")
+    if any(mark in answer for mark in "{}"):
+        report.error(f"{where}: answer must not contain gap marks")
+
+
+def read_pack_info(path: Path, report: Report) -> dict[str, str] | None:
+    rows = read_tsv(path, PACK_HEADER, report)
+    if rows is None:
+        return None
+    values: dict[str, str] = {}
+    for number, (key, value) in rows:
+        if key not in PACK_KEYS:
+            report.error(f"{path}:{number}: unknown key '{key}'")
+        elif key in values:
+            report.error(f"{path}:{number}: key '{key}' appears twice")
+        else:
+            values[key] = value
+    missing = [key for key in PACK_KEYS if not values.get(key)]
+    if missing:
+        report.error(f"{path}: missing or empty: {', '.join(missing)}")
+        return None
+    return values
+
+
+def check_pack(folder: Path, rule: str, topics: set[str], used_ids: set[str], report: Report) -> tuple[str, str, int] | None:
+    """Checks one pack folder. Returns (chapter, order, exercise count) or None if it is invalid."""
+    if not (folder / "pack.tsv").exists() or not (folder / "exercises.tsv").exists():
+        report.error(f"{folder}: needs pack.tsv and exercises.tsv")
+        return None
+    info = read_pack_info(folder / "pack.tsv", report)
+    rows = read_tsv(folder / "exercises.tsv", EXERCISE_HEADER, report)
+    if info is None or rows is None:
+        return None
+    if info["chapter"] not in topics:
+        report.error(f"{folder}/pack.tsv: chapter '{info['chapter']}' is not a chapter of {folder.parent.parent.name}")
+    order = info["order"]
+    if not (order.isdigit() and 1 <= int(order) <= MAX_ORDER):
+        report.error(f"{folder}/pack.tsv: order must be a number from 1 to {MAX_ORDER}")
+    counts = {stage: 0 for stage in STAGES}
+    for number, (entry_id, stage, prompt, _cue, choices, answer) in rows:
+        where = f"{folder}/exercises.tsv:{number}"
+        match = ID_PATTERN.match(entry_id)
+        if not match or match.group(1) != rule:
+            report.error(f"{where}: id '{entry_id}' must be {rule}_<NNNN>")
+        elif entry_id in used_ids:
+            report.error(f"{where}: id {entry_id} is used twice")
+        used_ids.add(entry_id)
+        if stage not in STAGES:
+            report.error(f"{where}: unknown stage '{stage}' (expected one of {', '.join(STAGES)})")
+            continue
+        if not prompt:
+            report.error(f"{where}: prompt is empty")
+            continue
+        counts[stage] += 1
+        check_exercise(where, stage, prompt, choices, answer, report)
+    if not 3 <= counts["example"] <= 5:
+        report.error(f"{folder}: needs 3-5 examples, found {counts['example']}")
+    for stage in STAGES[1:]:
+        if counts[stage] == 0:
+            report.error(f"{folder}: needs at least one {stage} exercise")
+    return info["chapter"], order, sum(counts.values())
+
+
+def check_grammar(data: Path, code: str, is_native: bool, entries: list[Entry], report: Report) -> tuple[int, int]:
+    """Checks data/<code>/<level>/grammar/. Returns (packs, exercises)."""
+    topics_by_level: dict[str, set[str]] = {}
+    for entry in entries:
+        topic = CHAPTER_NAME.match(entry.chapter)
+        if topic:
+            topics_by_level.setdefault(entry.level, set()).add(topic.group(2))
+    packs = exercises = 0
+    used_ids: set[str] = set()
+    for grammar in sorted((data / code).glob(f"*/{GRAMMAR_FOLDER}")):
+        if not grammar.is_dir() or grammar.parent.name not in CEFR_LEVELS:
+            continue
+        if is_native:
+            report.error(f"{grammar}: grammar packs are only allowed in target languages")
+            continue
+        places: dict[tuple[str, str], str] = {}
+        for folder in sorted(grammar.iterdir()):
+            match = PACK_FOLDER.match(folder.name)
+            if not folder.is_dir():
+                report.warning(f"{folder}: ignored (not a pack folder)")
+                continue
+            if not match:
+                report.error(f"{folder}: folder name must be NN_<rule> (lower case, digits, _)")
+                continue
+            result = check_pack(folder, match.group(1), topics_by_level.get(grammar.parent.name, set()), used_ids, report)
+            if result is None:
+                continue
+            chapter, order, count = result
+            if (chapter, order) in places:
+                report.error(f"{folder}: pack {order} of chapter '{chapter}' is already {places[(chapter, order)]}")
+            places[(chapter, order)] = folder.name
+            packs += 1
+            exercises += count
+    return packs, exercises
+
+
 def chapter_summary(entries: list[Entry]) -> dict[str, int]:
     counts: dict[str, int] = {}
     for entry in entries:
@@ -508,6 +645,9 @@ def validate(data: Path, native: str = "de") -> tuple[Report, dict[str, dict[str
         extra = check_gap_files(data, code, code == native, entries, report)
         if extra:
             report.note(f"{code}: {extra} extra gap sentences in gaps/")
+        packs, exercises = check_grammar(data, code, code == native, entries, report)
+        if packs:
+            report.note(f"{code}: {packs} grammar packs with {exercises} exercises")
         summaries[code] = chapter_summary(entries)
         if code == native:
             check_numbering_across_levels(entries, code, report)

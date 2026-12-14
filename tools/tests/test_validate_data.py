@@ -415,6 +415,84 @@ class ExtraGapFileTests(ValidatorTestCase):
         self.assertError(self.gaps("verbs_0001\tBring {mir} Wasser.", lang="de"), "only allowed in target languages")
 
 
+PACK = ("key\tvalue\ntitle\tser und estar\nchapter\tpeople\norder\t2\nrule\tZwei Verben.\n"
+        "mistake\tEstoy profesora.\ncorrection\tSoy profesora.\n")
+EXERCISE_HEADER = "id\tstage\tprompt\tcue\tchoices\tanswer\n"
+EXERCISES = [
+    "ser_estar_0001\texample\t{Soy} de Alemania.\t\t\tIch bin aus Deutschland.",
+    "ser_estar_0002\texample\tMi hermano {es} médico.\t\t\tMein Bruder ist Arzt.",
+    "ser_estar_0003\texample\tHoy {estoy} cansada.\t\t\tHeute bin ich müde.",
+    "ser_estar_0004\trecognize\tAna {es} simpática.\t\tes | está\t",
+    "ser_estar_0005\tcomplete\tTú {eres} mi amigo.\tser\t\t",
+    "ser_estar_0006\tapply\tIch bin Lehrerin.\t\t\tSoy profesora. | Yo soy profesora.",
+]
+
+
+class GrammarTests(ValidatorTestCase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.data.chapter("de", "02_people.tsv", "people_0001\tder Mann\t\tmännliche Person\tDer Mann liest.")
+        self.data.chapter("es", "02_people.tsv", "people_0001\tel hombre\t\tmaskulin\tEl {hombre} lee.")
+
+    def pack(self, *rows: str, pack: str = PACK, folder: str = "02_ser_estar", lang: str = "es") -> validate_data.Report:
+        base = f"{lang}/A1/grammar/{folder}"
+        self.data.write(f"{base}/pack.tsv", pack)
+        self.data.write(f"{base}/exercises.tsv", EXERCISE_HEADER + "".join(row + "\n" for row in rows))
+        return self.data.validate()
+
+    def test_valid_pack(self) -> None:
+        report = self.pack(*EXERCISES)
+        self.assertClean(report)
+        self.assertEqual(report.warnings, [])
+        self.assertTrue(any("1 grammar packs with 6 exercises" in n for n in report.notes))
+
+    def test_pack_info_rules(self) -> None:
+        self.assertError(self.pack(*EXERCISES, pack=PACK.replace("people", "food")), "chapter 'food' is not a chapter")
+        self.assertError(self.pack(*EXERCISES, pack=PACK.replace("order\t2", "order\t7")), "order must be a number")
+        self.assertError(self.pack(*EXERCISES, pack=PACK.replace("rule\tZwei Verben.\n", "")), "missing or empty: rule")
+        self.assertError(self.pack(*EXERCISES, pack=PACK + "level\tA1\n"), "unknown key 'level'")
+
+    def test_folder_and_ids(self) -> None:
+        self.assertError(self.pack(*EXERCISES, folder="ser_estar"), "folder name must be NN_<rule>")
+        self.assertError(self.pack(*EXERCISES, folder="02_ser"), "id 'ser_estar_0001' must be ser_<NNNN>")
+        self.assertError(self.pack(*EXERCISES, EXERCISES[3]), "id ser_estar_0004 is used twice")
+
+    def test_same_chapter_and_order_twice(self) -> None:
+        self.pack(*EXERCISES)
+        other = [row.replace("ser_estar", "ser_estar_b") for row in EXERCISES]
+        self.assertError(self.pack(*other, folder="02_ser_estar_b"), "pack 2 of chapter 'people' is already 02_ser_estar")
+
+    def test_stage_counts(self) -> None:
+        self.assertError(self.pack(*EXERCISES[1:]), "needs 3-5 examples, found 2")
+        self.assertError(self.pack(*EXERCISES[:5]), "needs at least one apply exercise")
+        self.assertError(self.pack(*EXERCISES, "ser_estar_0007\tread\tX.\t\t\t"), "unknown stage 'read'")
+
+    def test_stage_rules(self) -> None:
+        base = EXERCISES[:3] + EXERCISES[4:]
+        cases = [
+            ("ser_estar_0009\trecognize\tAna es simpática.\t\tes | está\t", "recognize needs exactly one gap"),
+            ("ser_estar_0009\trecognize\tAna {es} simpática.\t\tes\t", "at least two different choices"),
+            ("ser_estar_0009\trecognize\tAna {es} simpática.\t\tson | está\t", "'es' is not among the choices"),
+            ("ser_estar_0009\trecognize\tAna {es} simpática.\t\tes | está\tes", "answer must be empty"),
+            ("ser_estar_0009\tcomplete\tTú eres mi amigo.\tser\t\t", "complete needs at least one gap"),
+            ("ser_estar_0009\tcomplete\tTú {eres} mi amigo.\t\teres | es\t", "only recognize exercises have choices"),
+            ("ser_estar_0009\tapply\tIch {bin} Lehrerin.\t\t\tSoy profesora.", "apply prompts are native sentences"),
+            ("ser_estar_0009\tapply\tIch bin Lehrerin.\t\t\t", "apply needs its solutions"),
+            ("ser_estar_0009\tapply\tIch bin Lehrerin.\t\t\t{Soy} profesora.", "answer must not contain gap marks"),
+            ("ser_estar_0009\texample\t{Soy} de aquí.\t\t\t", "example needs its translation"),
+            ("ser_estar_0009\tcomplete\tTú {eres mi amigo.\t\t\t", "is never closed"),
+        ]
+        for row, error in cases:
+            with self.subTest(error=error):
+                self.assertError(self.pack(*base, EXERCISES[3], row), error)
+
+    def test_several_gaps_and_gaps_inside_words_are_allowed(self) -> None:
+        self.assertClean(self.pack(*EXERCISES, "ser_estar_0007\tcomplete\tNosotros habl{amos} y {somos} amigos.\t\t\t"))
+
+    def test_native_language_has_no_packs(self) -> None:
+        self.assertError(self.pack(*EXERCISES, lang="de"), "only allowed in target languages")
+
+
 class CommandLineTests(ValidatorTestCase):
     def test_exit_codes_and_summary(self) -> None:
         self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
