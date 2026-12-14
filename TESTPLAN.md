@@ -256,3 +256,18 @@ No visible change in the program yet (the menu comes in G-M3).
 No visible change in the program yet (the menu comes in G-M3).
 - [ ] All tests pass, including `test_grammar_quiz` (unlocking, rounds, the three checks, loading `progress/es_grammar.tsv`).
 - [ ] Level Mode still opens normally with the real data; a broken `progress/de_es.tsv` while learning ES -> DE only gives a warning.
+
+## Grammar packs G-M3 – menu and exercises
+Test folder with A1 02 People unlocked and its words out of box 1, so pack 2 (ser und estar) is free:
+`mkdir -p /tmp/vt/progress && cp -r data /tmp/vt/`, then
+`printf 'key\tvalue\nlevel\tA1\ntopic\tpeople\n' > /tmp/vt/progress/es_de_unlock.tsv` and
+`(printf 'id\tbox\n'; tail -n +2 data/es/A1/02_people.tsv | cut -f1 | sed 's/$/\t2/') > /tmp/vt/progress/es_de.tsv`.
+- [ ] Chapter menu of A1 02 People: `4. Grammar (1 pack)`; other chapters: `4. Grammar (no packs yet)`, choosing it gives an info.
+- [ ] Pack list shows `1. ser und estar   0 %`; with fresh progress (no `es_de.tsv`) it shows `[locked: every word out of box 1]` and choosing it explains the lock.
+- [ ] Opening the pack shows the rule, 4 examples with translation and the typical mistake (Wrong/Right).
+- [ ] *Practise*: recognize first (numbers only, `?` shows the rule), then complete (with the help in brackets), then translate; after each answer "Correct!/Wrong." and the full sentence.
+- [ ] Translate: `donde esta el hotel` gives "Almost - check the accents"; `¿Dónde está el hotel?` and `dónde está el hotel` are correct.
+- [ ] After the round: "You solved x of y exercises." and the pack percentage; `/tmp/vt/progress/es_grammar.tsv` exists; word percentages are unchanged.
+- [ ] `/m` in a grammar round goes straight to the main menu, `/c` back to the chapter menu; answered exercises are saved.
+- [ ] A word round that moves every word of a chapter out of box 0/1 shows `*** Grammar pack "…" unlocked! ***` (needs a chapter with a pack of that number).
+- [ ] Switch direction (DE -> ES): the pack stays unlocked and keeps its percentage.

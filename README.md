@@ -28,6 +28,7 @@ This repository acts as an educational project to understand complex state behav
 * **Progress in Percent:** sum of boxes / (number of words × 6), shown per direction.
 * **Level Mode:** Choose level → chapter → *Learn a round* (17 words, lowest boxes first) or *Learn one box*. All chapters of all levels form one chain. Chapter 1 is free; a chapter k unlocks up to k + (lowest box in k), so chapter 1 completely in box 6 unlocks chapters 1–7. Newly unlocked chapters and levels are announced after a round and stay unlocked. Progress in percent per chapter, level and language, separately per direction. The word lists are read-only; only `progress/` is written.
 * **Gap texts:** In every chapter, *Gap text round* shows the example sentences with the word missing (`___ profesora.`) and the German word (`sein (dauerhaft)`). New gaps (boxes 0–1): choose from 4 words of the chapter; from box 2: type the word. Gap texts have their own boxes per word (`progress/es_gap.tsv`) and do not change the word percentages or the unlocking.
+* **Grammar packs:** Chapters can have grammar packs (menu item 4): a short rule in German with examples and a typical mistake, then exercises in three stages – *recognize* (choose the right form), *complete* (type the missing forms) and *translate*. Pack n of a chapter unlocks when every word of the chapter is out of box n − 1 (in either direction) and stays unlocked. Own boxes per exercise (`progress/es_grammar.tsv`).
 * **Planned:** *Blitz Mode* (rapid randomized review).
 
 ## 🛠️ Tech Stack & Current Architecture
@@ -90,6 +91,13 @@ Word: das Bier
 Your choice (1-4) [? for a hint]: 1
 Correct!
 ```
+6. *Grammar* (menu item 4): choose an unlocked pack; it starts with the rule, then *Practise* asks up to 10 exercises (lowest boxes first, recognize → complete → translate). `?` shows the rule again. Translations ignore case and punctuation; missing accents count as wrong.
+```
+Choose: La sopa ___ fría.
+1. es   2. está
+Your choice (1-2) [? for the rule]: 2
+Correct! La sopa está fría.
+```
 
 **My Words**
 * Add your own word pairs (both words required, hint and two example sentences optional), edit or delete them (with `y/n` confirmation), and learn them box by box in both directions.
@@ -140,6 +148,7 @@ Done after v0.1:
 - [x] **Menu navigation:** shortcuts `q`, `m`, `l`, `c` in every menu, `/q` … in the quiz, `0` always goes back.
 - [x] **A2 word lists:** 24 chapters in German and Spanish, with new meaning pairs (Freund, bringen, finden, leihen, Decke, Schloss).
 - [x] **Gap texts:** every Spanish example sentence marks its word as a gap; gap text rounds with choices or typing and their own boxes.
+- [ ] **Grammar packs:** menu, unlocking and exercises done; the packs for A1 and A2 follow (one sample pack: ser and estar).
 
 ### Ideas after v0.1
 - Chapter names in the target language (e.g. "Saludos" instead of "Greetings").

@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Grammar packs G-M2 – engine `GrammarQuiz`: unlocking (better direction, stays unlocked), rounds of 10, checks for recognize/complete/apply, progress `progress/es_grammar.tsv`
-- **Nächster Schritt:** Grammar packs G-M3 – chapter menu "Grammar", read a pack, practise round; README and test plan
-- **Wartet auf Go:** yes – go for G-M3
+- **Meilenstein:** Grammar packs G-M3 – chapter menu "4. Grammar", pack list with lock state, read the rule, practise rounds; unlock message after word rounds
+- **Nächster Schritt:** Grammar packs G-M4 – content of the A1 packs (11, in two blocks), including the ser/estar exceptions
+- **Wartet auf Go:** yes – go for G-M4
 - **Stand:** 2026-12-14, branch `valkyrie/grammatik`
 <!-- STATUS:END -->
 
@@ -56,7 +56,7 @@ the same marks, parser and later the same gap quiz; only word list sentences are
 - [x] Phase 1 – analysis and plan; rule list, chapters and all seven answers approved
 - [x] G-M1 – data format (`data/<target>/<level>/grammar/<NN_rule>/pack.tsv` + `exercises.tsv`), loader, validator, rule in CLAUDE.md; one sample pack (ser and estar)
 - [x] G-M2 – engine: pack unlocking per chapter, rounds, checks for the three stages (choice, gaps, sentence), progress `progress/<target>_grammar.tsv`
-- [ ] G-M3 – chapter menu "Grammar", read a pack, practise round; README and test plan
+- [x] G-M3 – chapter menu "Grammar", read a pack, practise round; README and test plan
 - [ ] G-M4 – content: the A1 packs (in two blocks); ser/estar: mention the two typical exceptions briefly (estar muerto; ser for the place of events, e.g. `La fiesta es en mi casa.`)
 - [ ] G-M5 – content: the A2 packs (in two blocks)
 
