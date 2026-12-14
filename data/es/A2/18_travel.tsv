@@ -1,0 +1,31 @@
+id	word	context	hint	example_sentence
+travel_0001	reservar		Verb auf -ar	Hemos reservado un hotel en la playa.
+travel_0002	el alojamiento		maskulin, endet auf -miento	Buscamos un alojamiento barato.
+travel_0003	la recepción		feminin, endet auf -ción	Deje la llave en la recepción.
+travel_0004	el equipaje		maskulin, endet auf -aje	Mi equipaje no ha llegado.
+travel_0005	el lugar de interés | la atracción turística		maskulin, Ausdruck aus drei Wörtern	La Alhambra es el lugar de interés más visitado de Granada.
+travel_0006	el castillo		maskulin, mit ll	En la colina hay un castillo antiguo.
+travel_0007	la pensión | el hostal		feminin, mit Akzent	Dormimos en una pensión pequeña.
+travel_0008	el albergue juvenil		maskulin, Ausdruck aus zwei Wörtern	El albergue juvenil está cerca de la estación.
+travel_0009	la habitación individual		feminin, Ausdruck aus zwei Wörtern	Quisiera una habitación individual para dos noches.
+travel_0010	la habitación doble		feminin, Ausdruck aus zwei Wörtern	La habitación doble tiene vistas al mar.
+travel_0011	pasar la noche | alojarse		Ausdruck: verbringen + Nacht	Pasamos la noche en Toledo.
+travel_0012	la guía		feminin, wenn das Buch gemeint ist	En la guía hay un mapa de la ciudad.
+travel_0013	la visita guiada		feminin, Ausdruck aus zwei Wörtern	La visita guiada dura una hora.
+travel_0014	el turista		maskulin, endet trotzdem auf -a	En verano hay muchos turistas en la playa.
+travel_0015	el mapa		maskulin, endet trotzdem auf -a	Busco el pueblo en el mapa.
+travel_0016	el extranjero		maskulin, bedeutet auch Ausländer	Mi hermano trabaja en el extranjero.
+travel_0017	el visado | la visa		maskulin; Lateinamerika: feminin	Para este país necesitas un visado.
+travel_0018	la aduana		feminin	En la aduana controlan las maletas.
+travel_0019	la frontera		feminin	Cruzamos la frontera con Portugal.
+travel_0020	la tienda de campaña | la carpa		feminin, Ausdruck aus drei Wörtern	Montamos la tienda de campaña junto al río.
+travel_0021	el camping		maskulin, englisches Wort	El camping está cerca del lago.
+travel_0022	la mochila		feminin	Llevo agua y fruta en la mochila.
+travel_0023	hacer la maleta		Ausdruck: machen + Koffer	Esta noche hago la maleta.
+travel_0024	la postal | la tarjeta postal		feminin, endet auf -al	Te mando una postal de Sevilla.
+travel_0025	el recuerdo | el souvenir		maskulin, bedeutet auch Erinnerung	Compré un recuerdo para mi madre.
+travel_0026	la quemadura solar | la quemadura		feminin	Tengo una quemadura solar en la espalda.
+travel_0027	la estancia | la estadía		feminin	Nuestra estancia en Mallorca fue muy bonita.
+travel_0028	visitar		Verb auf -ar	Mañana visitamos el museo del Prado.
+travel_0029	el crucero		maskulin	Mis padres hacen un crucero por el Mediterráneo.
+travel_0030	el viaje de ida		maskulin, Ausdruck aus drei Wörtern	El viaje de ida dura seis horas.

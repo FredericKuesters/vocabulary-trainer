@@ -135,6 +135,45 @@ class IdTests(ValidatorTestCase):
                           level="A2")
         self.assertClean(self.data.validate())
 
+    def test_number_below_lower_level_is_an_error(self) -> None:
+        self.data.chapter("de", "05_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.",
+                          "family_0003\tder Vater\t\tmännliches Elternteil\tSatz.")
+        self.data.chapter("de", "05_family.tsv", "family_0002\tdie Nichte\t\tTochter von Bruder oder Schwester\tSatz.",
+                          level="A2")
+        self.assertError(self.data.validate(),
+                         "id family_0002 must be higher than family_0003 in A1 (numbers continue per topic")
+
+    def test_numbering_is_checked_against_every_lower_level(self) -> None:
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
+        self.data.chapter("de", "01_family.tsv", "family_0005\tdie Nichte\t\tTochter von Bruder oder Schwester\tSatz.",
+                          level="A2")
+        self.data.chapter("de", "01_family.tsv", "family_0004\tdie Schwiegermutter\t\tMutter des Ehepartners\tSatz.",
+                          level="B1")
+        self.assertError(self.data.validate(), "id family_0004 must be higher than family_0005 in A2")
+
+    def test_numbering_ignores_other_topics_and_gaps(self) -> None:
+        self.data.chapter("de", "01_family.tsv", "family_0009\tdie Mutter\t\tweibliches Elternteil\tSatz.")
+        self.data.chapter("de", "01_food.tsv", "food_0001\tdas Brot\t\tGebäck aus Mehl\tSatz.", level="A2")
+        self.data.chapter("de", "02_family.tsv", "family_0020\tdie Nichte\t\tTochter von Bruder oder Schwester\tSatz.",
+                          level="A2")
+        self.assertClean(self.data.validate())
+
+    def test_numbering_order_inside_a_level_is_free(self) -> None:
+        # e.g. a meaning pair added later to A1 (basic_verbs_0026 next to basic_verbs_0021)
+        self.data.chapter("de", "01_family.tsv", "family_0002\tdie Mutter\t\tweibliches Elternteil\tSatz.",
+                          "family_0001\tder Vater\t\tmännliches Elternteil\tSatz.")
+        self.assertClean(self.data.validate())
+
+    def test_numbering_is_only_checked_in_the_master(self) -> None:
+        self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.",
+                          "family_0003\tder Vater\t\tmännliches Elternteil\tSatz.")
+        self.data.chapter("de", "01_family.tsv", "family_0002\tdie Nichte\t\tTochter von Bruder oder Schwester\tSatz.",
+                          level="A2")
+        self.data.chapter("es", "01_family.tsv", "family_0002\tla sobrina\t\tfeminin\tFrase.", level="A2")
+        report = self.data.validate()
+        self.assertEqual(sum("numbers continue" in e for e in report.errors), 1)
+        self.assertTrue(all(e.startswith("de/") for e in report.errors if "numbers continue" in e))
+
     def test_ids_are_unique_across_levels(self) -> None:
         self.data.chapter("de", "05_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
         self.data.chapter("de", "05_family.tsv", "family_0001\tdie Nichte\t\tTochter von Bruder oder Schwester\tSatz.",

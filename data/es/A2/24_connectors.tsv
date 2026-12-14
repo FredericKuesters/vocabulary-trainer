@@ -1,0 +1,31 @@
+id	word	context	hint	example_sentence
+connectors_0001	por eso		Ausdruck aus zwei Wörtern	Estoy cansado, por eso me quedo en casa.
+connectors_0002	sin embargo | aun así		Ausdruck aus zwei Wörtern	Llueve; sin embargo, salimos a pasear.
+connectors_0003	aunque		Konjunktion, ein Wort	Aunque está enfermo, va a trabajar.
+connectors_0004	que		Konjunktion, kurzes Wort ohne Akzent	Creo que tienes razón.
+connectors_0005	si		Konjunktion ohne Akzent; mit Akzent heißt das Wort ja	No sé si viene mañana.
+connectors_0006	para que		Ausdruck aus zwei Wörtern, danach Subjuntivo	Te lo explico para que lo entiendas.
+connectors_0007	sino		Konjunktion nach einer Verneinung	No es alemán, sino austriaco.
+connectors_0008	además		Adverb mit Akzent	Es barato y, además, está cerca.
+connectors_0009	primero		Adverb, wie die Ordnungszahl	Primero desayuno y luego me ducho.
+connectors_0010	después | luego		Adverb mit Akzent	Comemos y después vamos al cine.
+connectors_0011	al final | finalmente		Ausdruck aus zwei Wörtern	Al final decidimos quedarnos en casa.
+connectors_0012	por fin		Ausdruck aus zwei Wörtern	¡Por fin es viernes!
+connectors_0013	en realidad		Ausdruck aus zwei Wörtern	En realidad no tengo hambre.
+connectors_0014	casi		Adverb, kurzes Wort	Son casi las diez.
+connectors_0015	bastante		Adverb, bedeutet auch genug	El examen fue bastante difícil.
+connectors_0016	especialmente | sobre todo		Adverb auf -mente	Me gusta la fruta, especialmente las fresas.
+connectors_0017	realmente | de verdad		Adverb auf -mente	La película es realmente buena.
+connectors_0018	claro | por supuesto | naturalmente		kurzes Wort, bedeutet als Adjektiv hell	¿Me ayudas? – ¡Claro!
+connectors_0019	por desgracia | desafortunadamente | lamentablemente		Ausdruck aus zwei Wörtern	Por desgracia no puedo ir a la fiesta.
+connectors_0020	ojalá		Wort aus dem Arabischen, mit Akzent, danach Subjuntivo	¡Ojalá haga buen tiempo mañana!
+connectors_0021	de repente		Ausdruck aus zwei Wörtern	De repente empezó a llover.
+connectors_0022	enseguida | inmediatamente | ahora mismo		Adverb, ein Wort	Voy enseguida.
+connectors_0023	probablemente		Adverb auf -mente	Probablemente llegamos tarde.
+connectors_0024	aproximadamente | más o menos		Adverb auf -mente	El viaje dura aproximadamente dos horas.
+connectors_0025	desde | desde hace		Präposition; bei Zeiträumen kommt ein Verb dazu	Vivo aquí desde 2020.
+connectors_0026	durante | mientras		Präposition	Durante la clase no se habla.
+connectors_0027	antes de que | antes de		Ausdruck, danach Infinitiv oder Subjuntivo	Lávate las manos antes de comer.
+connectors_0028	después de que | después de		Ausdruck, danach Infinitiv oder Indikativ	Después de comer damos un paseo.
+connectors_0029	por | a causa de | debido a		Präposition, kurzes Wort	No salimos por la lluvia.
+connectors_0030	por ejemplo		Ausdruck aus zwei Wörtern	Me gustan los deportes, por ejemplo el tenis.

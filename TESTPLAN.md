@@ -162,3 +162,37 @@ Use a test folder: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`, start with `./buil
 - [ ] Main menu lists only 1 Level Mode … 4 Switch language, then the jump bar (no `5. Quit`).
 - [ ] `5` in the main menu: "[Error] Invalid choice! Please try again." and the main menu again.
 - [ ] `q` (and `Q`) in the main menu ends the program; `Ctrl+D` too.
+
+## A2 content M1 – validator: numbers continue across levels
+- [ ] `python3 tools/validate_data.py`: 0 errors on the real data.
+- [ ] Try it: copy `data/` to a test folder, add `data/de/A2/01_family.tsv` with the id `family_0010` (A1 goes up to `family_0025`); the validator reports "must be higher than family_0025 in A1".
+
+## A2 content M3 – German master A2, chapters 01–12
+The program shows A2 chapters only once they are translated (M5/M6); these checks are on the files.
+- [ ] `python3 tools/validate_data.py`: 0 errors; the warning lists the untranslated A2 IDs.
+- [ ] DE -> ES in Level Mode, A1 chapter 02 People: the questions show "der Freund (Freundschaft)" and "die Freundin (Freundschaft)".
+- [ ] A1 chapter 16 Directions: the hint of "la esquina" talks about the street corner.
+- [ ] Spot checks in `data/de/A2/`: no hint gives away the answer or a part of it, the example sentences are correct German at A2 level.
+
+## A2 content M4 – German master A2, chapters 13–24
+- [ ] `python3 tools/validate_data.py`: 0 errors; notes list the meaning pairs bringen, finden, leihen, die Decke, das Schloss.
+- [ ] Spot checks in `data/de/A2/13_…` to `24_…`: hints give away neither the answer nor a part of it; example sentences are correct German at A2 level.
+- [ ] `24_connectors.tsv`: every example sentence uses the word as a connector (word order after deshalb, trotzdem, obwohl …).
+
+## A2 content M5 – Spanish A2, chapters 01–12
+Test folder with A2 unlocked: `mkdir -p /tmp/vt/progress && cp -r data /tmp/vt/` and `printf 'key\tvalue\nlevel\tA2\ntopic\tfamily\n' > /tmp/vt/progress/es_de_unlock.tsv`.
+- [ ] Level Mode shows A2 with 12 chapters; chapters 01 and 02 are open.
+- [ ] ES -> DE, chapter 01: "el novio" accepts "Freund"; DE -> ES: "der Freund (Partner)" accepts "el novio", "der Freund (Freundschaft)" (A1) accepts "el amigo".
+- [ ] Latin American variants are accepted, e.g. `extrañar`, `las papas fritas`, `la cobija`.
+- [ ] Collisions accept every fitting answer, e.g. ES -> DE "esperar": "hoffen" and "warten".
+- [ ] DE -> ES "finden (Meinung)" accepts "parecer", "creer" and "opinar".
+
+## A2 content M6 – Spanish A2, chapters 13–24
+Test folder with A2 unlocked, as in M5 (`topic` = `connectors` unlocks all A2 chapters).
+- [ ] `python3 tools/validate_data.py`: 0 errors, 0 warnings (no untranslated IDs left).
+- [ ] Level Mode shows A2 with 24 chapters of about 30 words; the main menu shows the A2 percentage.
+- [ ] DE -> ES: "die Nachricht" → "el mensaje", "die Nachrichten" → "las noticias"; "leihen (jemandem geben)" → "prestar", "leihen (von jemandem bekommen)" → "pedir prestado"; "das Schloss (Gebäude)" → "el castillo".
+- [ ] Latin American variants are accepted, e.g. `la alberca`, `el carro eléctrico`, `la banqueta`.
+- [ ] Collisions accept every fitting answer, e.g. ES -> DE "perder": "verlieren" and "verpassen"; "el sello": "Briefmarke" and "Stempel".
+- [ ] Chapter 24 Connectors: hints give grammar notes only (e.g. "danach Subjuntivo"), never the Spanish word.
+- [ ] Spot checks in `data/es/A2/13_…` to `24_…`: no hint gives away the answer or a part of it.

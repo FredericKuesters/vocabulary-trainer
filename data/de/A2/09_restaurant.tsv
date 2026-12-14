@@ -1,0 +1,31 @@
+id	word	context	hint	example_sentence
+restaurant_0001	reservieren		vorher einen Tisch bestellen	Ich habe für acht Uhr einen Tisch reserviert.
+restaurant_0002	bestellen		sagen, was man essen oder kaufen möchte	Wir möchten jetzt bestellen.
+restaurant_0003	die Vorspeise		kleines Gericht am Anfang des Essens	Als Vorspeise nehme ich eine Suppe.
+restaurant_0004	das Hauptgericht		der wichtigste, größte Teil des Essens	Als Hauptgericht gibt es Fisch mit Reis.
+restaurant_0005	der Nachtisch | die Nachspeise | das Dessert		etwas Süßes am Ende des Essens	Zum Nachtisch nehme ich ein Eis.
+restaurant_0006	das Trinkgeld		kleiner Betrag extra für den Kellner	Wir geben zehn Prozent Trinkgeld.
+restaurant_0007	besetzt		nicht frei, jemand sitzt schon dort	Ist dieser Platz noch frei? – Nein, er ist leider besetzt.
+restaurant_0008	empfehlen		jemandem einen Tipp geben, was gut ist	Was können Sie uns heute empfehlen?
+restaurant_0009	satt		man hat genug gegessen und keinen Hunger mehr	Danke, ich bin satt.
+restaurant_0010	das Menü		mehrere Gänge zu einem festen Preis	Mittags gibt es ein Menü für zwölf Euro.
+restaurant_0011	die Portion		Menge Essen für eine Person	Die Portionen hier sind sehr groß.
+restaurant_0012	die Serviette		Tuch aus Papier oder Stoff für den Mund beim Essen	Könnten wir noch Servietten bekommen?
+restaurant_0013	die Bedienung		Person, die im Lokal das Essen bringt	Die Bedienung war sehr freundlich.
+restaurant_0014	das Lokal		Ort, wo man essen und trinken kann	Das Lokal an der Ecke hat gutes Essen.
+restaurant_0015	die Kneipe		einfaches Lokal, wo man vor allem Bier trinkt	Nach der Arbeit gehen wir in die Kneipe.
+restaurant_0016	der Imbiss		kleiner Stand für schnelles Essen	Am Bahnhof gibt es einen Imbiss.
+restaurant_0017	mitnehmen		etwas nicht dalassen, sondern einpacken	Zum Hieressen oder zum Mitnehmen?
+restaurant_0018	das Besteck		Messer, Gabel und Löffel zusammen	Das Besteck liegt schon auf dem Tisch.
+restaurant_0019	die Spezialität		typisches Gericht einer Region oder eines Kochs	Paella ist eine Spezialität aus Valencia.
+restaurant_0020	die Pommes		frittierte Kartoffelstäbchen	Die Kinder essen Pommes mit Ketchup.
+restaurant_0021	das Eis		kalte, süße Speise, z. B. mit Vanille	Im Sommer essen wir jeden Tag ein Eis.
+restaurant_0022	die Limonade		süßes Getränk mit Kohlensäure	Für mich bitte eine Limonade.
+restaurant_0023	der Sekt		Wein mit Bläschen, zum Anstoßen	Zum Geburtstag trinken wir ein Glas Sekt.
+restaurant_0024	vegetarisch		ohne Fleisch und Fisch	Haben Sie auch vegetarische Gerichte?
+restaurant_0025	schmecken		einen bestimmten Eindruck im Mund geben	Wie schmeckt dir die Pizza?
+restaurant_0026	das Buffet		viele Speisen auf einem Tisch, man nimmt sich selbst	Das Frühstück im Hotel ist ein Buffet.
+restaurant_0027	die Mahlzeit		das Essen am Morgen, Mittag oder Abend	Das Frühstück ist meine wichtigste Mahlzeit.
+restaurant_0028	die Theke		langer Tisch, an dem Getränke ausgegeben werden	Die Gläser stehen auf der Theke.
+restaurant_0029	Prost		Ruf beim Anstoßen mit Gläsern	Prost! Auf deinen neuen Job!
+restaurant_0030	die Soße		flüssige Beilage, z. B. zu Nudeln	Die Nudeln mit Tomatensoße sind lecker.

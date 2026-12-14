@@ -2,7 +2,7 @@
 
 An advanced, logistically planned vocabulary training application based on the **Leitner flashcard system** (boxes 0–6), fed exclusively by the project's own word lists.
 
-> **Status: v0.1 – a complete, playable Spanish ⇄ German trainer for level A1.** More levels follow.  
+> **Status: v0.1 – a complete, playable Spanish ⇄ German trainer for level A1; level A2 is added on top.** More levels follow.  
 > *Code, comments and UI are in English.*
 
 ## 🧠 Development Methodology & Learning Focus
@@ -103,7 +103,7 @@ Level Mode: 12 % (A1 18 %)   |   My Words: 3 words, 17 %
 
 **Adding a language:** create `data/<code>/language.tsv` (and later its word lists) – no code changes needed.
 
-**Word lists so far:** A1 in German (master) and Spanish – 24 topic chapters, 602 entries (25 per chapter, 26 in two chapters with meaning pairs). Topics, selection, hints and example sentences are the project's own work; no official exam lists were used. Spanish uses European Spanish first, common Latin American variants are accepted as alternatives (`el coche | el carro`).
+**Word lists so far:** A1 and A2 in German (master) and Spanish – 24 topic chapters per level, 1,329 entries in total. A1: 602 entries (25 per chapter, 26 in two chapters with meaning pairs). A2: 727 entries (about 30 per chapter, e.g. relationships, services, environment, work, celebrations, connectors); IDs continue per topic across levels (A2 `family` starts at `family_0026`). Words with two meanings get a note, e.g. *der Freund (Freundschaft)* → el amigo and *der Freund (Partner)* → el novio. Topics, selection, hints and example sentences are the project's own work; no official exam lists were used. Spanish uses European Spanish first, common Latin American variants are accepted as alternatives (`el coche | el carro`).
 
 Files that cannot be read are reported and never overwritten.
 
@@ -122,7 +122,13 @@ Done for v0.1 (the transition from a monolithic script to a layered, tested appl
 - [x] **My Words:** Own word list with two learning directions.
 - [x] **Level Mode / Linguistic Categorization:** Training by CEFR level and topic chapters instead of grinding through whole Leitner boxes.
 
+Done after v0.1:
+
+- [x] **Menu navigation:** shortcuts `q`, `m`, `l`, `c` in every menu, `/q` … in the quiz, `0` always goes back.
+- [x] **A2 word lists:** 24 chapters in German and Spanish, with new meaning pairs (Freund, bringen, finden, leihen, Decke, Schloss).
+
 ### Ideas after v0.1
 - Chapter names in the target language (e.g. "Saludos" instead of "Greetings").
-- A2 and higher levels (German master first, then Spanish); split *der Freund* into amigo / novio.
+- B1 and higher levels (German master first, then Spanish, about 40 words per chapter).
+- More meaning pairs in A1: *das Glas*, *die Rechnung*, *die Ecke*.
 - Blitz Mode.

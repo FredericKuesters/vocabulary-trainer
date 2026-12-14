@@ -1,0 +1,31 @@
+id	word	context	hint	example_sentence
+travel_0001	buchen		eine Reise oder ein Hotel fest bestellen	Wir haben einen Flug nach Lissabon gebucht.
+travel_0002	die Unterkunft		Ort, wo man auf einer Reise schläft	Wir suchen eine günstige Unterkunft am Meer.
+travel_0003	die Rezeption		Empfang im Hotel, dort bekommt man den Schlüssel	Bitte geben Sie den Schlüssel an der Rezeption ab.
+travel_0004	das Gepäck		Koffer und Taschen auf einer Reise	Ihr Gepäck ist schon im Zimmer.
+travel_0005	die Sehenswürdigkeit		berühmter Ort, den Touristen besuchen	Der Kölner Dom ist die bekannteste Sehenswürdigkeit der Stadt.
+travel_0006	das Schloss	Gebäude	großes, altes Haus von Königen	Im Sommer besuchen wir ein Schloss am Rhein.
+travel_0007	die Pension		kleines, einfaches Hotel	Wir übernachten in einer Pension am See.
+travel_0008	die Jugendherberge		günstige Unterkunft für Schüler und Gruppen	Die Klasse schläft in einer Jugendherberge.
+travel_0009	das Einzelzimmer		Raum im Hotel für eine Person	Ich hätte gern ein Einzelzimmer für zwei Nächte.
+travel_0010	das Doppelzimmer		Raum im Hotel für zwei Personen	Das Doppelzimmer kostet 90 Euro pro Nacht.
+travel_0011	übernachten		bis zum nächsten Morgen irgendwo schlafen	Wir übernachten bei Freunden in Wien.
+travel_0012	der Reiseführer		Buch oder Person, die alles über einen Ort erklärt	Im Reiseführer stehen gute Restaurants.
+travel_0013	die Führung		Besichtigung mit einer Person, die alles erklärt	Die Führung durch das Museum dauert eine Stunde.
+travel_0014	der Tourist		Person, die Urlaub in einem fremden Ort macht	Im Sommer kommen viele Touristen in die Stadt.
+travel_0015	die Landkarte		Plan von einer Region mit Straßen und Orten	Auf der Landkarte finden wir den kleinen Ort nicht.
+travel_0016	das Ausland		alle Staaten außer dem eigenen	Sie hat ein Jahr im Ausland studiert.
+travel_0017	das Visum		Erlaubnis, in ein anderes Land zu reisen	Für die USA brauchen Sie ein Visum.
+travel_0018	der Zoll		Kontrolle an der Grenze für Waren	Am Flughafen mussten wir durch den Zoll.
+travel_0019	die Grenze		Linie zwischen zwei Ländern	Wir fahren über die Grenze nach Frankreich.
+travel_0020	das Zelt		Haus aus Stoff zum Schlafen draußen	Wir schlafen im Zelt am See.
+travel_0021	der Campingplatz		Gelände, auf dem man mit Wohnwagen oder Zelt Urlaub macht	Der Campingplatz liegt direkt am Strand.
+travel_0022	der Rucksack		Tasche mit zwei Trägern für die Schultern	Pack eine Flasche Wasser in den Rucksack.
+travel_0023	packen		Sachen in einen Koffer oder eine Tasche tun	Hast du schon deinen Koffer gepackt?
+travel_0024	die Postkarte		Bild auf festem Papier, das man aus dem Urlaub schickt	Ich schreibe meiner Oma eine Postkarte aus Rom.
+travel_0025	das Andenken | das Souvenir		kleines Ding, das an eine Reise erinnert	Als Andenken habe ich einen Teller gekauft.
+travel_0026	der Sonnenbrand		rote, schmerzende Haut nach zu viel UV-Strahlung	Nach dem Tag am Strand hatte ich einen Sonnenbrand.
+travel_0027	der Aufenthalt		die Zeit, die man an einem Ort bleibt	Wir wünschen Ihnen einen schönen Aufenthalt!
+travel_0028	besichtigen		einen Ort genau ansehen, z. B. eine Kirche	Morgen besichtigen wir die Altstadt.
+travel_0029	die Kreuzfahrt		lange Reise mit einem großen Schiff	Meine Eltern machen eine Kreuzfahrt im Mittelmeer.
+travel_0030	die Anreise		der Weg zum Urlaubsort	Die Anreise mit dem Zug dauert acht Stunden.
