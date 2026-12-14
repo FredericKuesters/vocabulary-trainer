@@ -20,6 +20,9 @@ Checks
   context      only for meaning pairs, at most 30 characters, no brackets, and it must not
                reveal the target answer of the same ID
   hints        a hint must not contain its own answer word (article removed, case ignored)
+  gaps         example sentences: gap marks {…} (answers separated by " | ") only in target
+               languages, well formed (no nesting, nothing empty), exactly one gap per sentence;
+               target sentences without a gap yet are a warning
 
 Exit code 0 if there are no errors, 1 otherwise. Warnings and notes do not fail the run.
 """
@@ -390,6 +393,44 @@ def check_against_master(target: dict[str, Entry], master: dict[str, Entry], pro
         report.warning(f"{code}: {len(missing)} master ids not translated yet (e.g. {', '.join(missing[:3])})")
 
 
+def parse_gaps(text: str) -> tuple[int, str]:
+    """Counts the gaps {…} in a text (same rules as Engine/GapText). Returns (count, error)."""
+    count = 0
+    position = 0
+    while True:
+        start = next((i for i in range(position, len(text)) if text[i] in "{}"), -1)
+        if start < 0:
+            return count, ""
+        if text[start] == "}":
+            return count, f"'}}' at position {start + 1} has no '{{'"
+        end = next((i for i in range(start + 1, len(text)) if text[i] in "{}"), -1)
+        if end < 0:
+            return count, f"'{{' at position {start + 1} is never closed"
+        if text[end] == "{":
+            return count, f"'{{' at position {end + 1} is inside another gap"
+        if any(not answer.strip() for answer in text[start + 1:end].split("|")):
+            return count, f"gap at position {start + 1} is empty or has an empty answer"
+        count += 1
+        position = end + 1
+
+
+def check_gaps(entries: list[Entry], code: str, is_native: bool, report: Report) -> None:
+    unmarked: list[str] = []
+    for entry in entries:
+        count, error = parse_gaps(entry.example)
+        if error:
+            report.error(f"{code}/{entry.where}: example sentence: {error}")
+        elif is_native and count:
+            report.error(f"{code}/{entry.where}: gap marks {{…}} are only allowed in target languages")
+        elif not is_native and count > 1:
+            report.error(f"{code}/{entry.where}: example sentence has {count} gaps, word lists need exactly one")
+        elif not is_native and count == 0:
+            unmarked.append(entry.id)
+    if unmarked:
+        report.warning(f"{code}: {len(unmarked)} example sentences without a gap {{…}} yet "
+                       f"(e.g. {', '.join(unmarked[:3])})")
+
+
 def chapter_summary(entries: list[Entry]) -> dict[str, int]:
     counts: dict[str, int] = {}
     for entry in entries:
@@ -417,6 +458,7 @@ def validate(data: Path, native: str = "de") -> tuple[Report, dict[str, dict[str
         check_duplicates(entries, profile, code == native, report)
         check_context_format(entries, code, report)
         check_hints(entries, profile, report)
+        check_gaps(entries, code, code == native, report)
         summaries[code] = chapter_summary(entries)
         if code == native:
             check_numbering_across_levels(entries, code, report)

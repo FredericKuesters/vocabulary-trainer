@@ -59,7 +59,7 @@ class ValidatorTestCase(unittest.TestCase):
 class ValidDataTests(ValidatorTestCase):
     def test_valid_master_and_translation(self) -> None:
         self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tMeine Mutter kocht.")
-        self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\t\tfeminin\tMi madre cocina.")
+        self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\t\tfeminin\tMi {madre} cocina.")
         report = self.data.validate()
         self.assertClean(report)
         self.assertEqual(report.warnings, [])
@@ -336,6 +336,48 @@ class ProfileTests(ValidatorTestCase):
     def test_missing_profile(self) -> None:
         (self.data.root / "es" / "language.tsv").unlink()
         self.assertError(self.data.validate(), "language profile is missing")
+
+
+class GapTests(ValidatorTestCase):
+    def master(self, example: str = "Ich bin Lehrerin.") -> None:
+        self.data.chapter("de", "01_verbs.tsv", f"verbs_0001\tsein\t\tEigenschaft\t{example}")
+
+    def target(self, example: str) -> validate_data.Report:
+        self.data.chapter("es", "01_verbs.tsv", f"verbs_0001\tser\t\tunregelmäßig\t{example}")
+        return self.data.validate()
+
+    def test_one_gap_is_valid(self) -> None:
+        self.master()
+        report = self.target("{Soy} profesora.")
+        self.assertClean(report)
+        self.assertEqual(report.warnings, [])
+
+    def test_gap_with_alternatives_and_inside_a_word(self) -> None:
+        self.master()
+        self.assertClean(self.target("{Soy | Estoy} aquí."))
+        self.assertClean(self.target("Nosotros {s}omos de aquí."))
+
+    def test_missing_gap_is_a_warning(self) -> None:
+        self.master()
+        report = self.target("Soy profesora.")
+        self.assertClean(report)
+        self.assertTrue(any("1 example sentences without a gap" in w for w in report.warnings))
+
+    def test_two_gaps_are_an_error(self) -> None:
+        self.master()
+        self.assertError(self.target("{Soy} {profesora}."), "has 2 gaps, word lists need exactly one")
+
+    def test_broken_marks_are_errors(self) -> None:
+        self.master()
+        self.assertError(self.target("{Soy profesora."), "'{' at position 1 is never closed")
+        self.assertError(self.target("Soy} profesora."), "'}' at position 4 has no '{'")
+        self.assertError(self.target("{Soy {muy}} alta."), "is inside another gap")
+        self.assertError(self.target("{ } profesora."), "is empty or has an empty answer")
+        self.assertError(self.target("{Soy | } profesora."), "is empty or has an empty answer")
+
+    def test_native_language_has_no_gaps(self) -> None:
+        self.master("Ich {bin} Lehrerin.")
+        self.assertError(self.target("{Soy} profesora."), "only allowed in target languages")
 
 
 class CommandLineTests(ValidatorTestCase):
