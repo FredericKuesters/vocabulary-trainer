@@ -7,9 +7,11 @@
 #include "Engine/LevelRound.h"
 #include "Presentation/ConsoleInput.h"
 #include "Presentation/GapQuizDialog.h"
+#include "Presentation/GrammarMenu.h"
 #include "Presentation/StudyQuiz.h"
 #include "Storage/LevelStore.h"
 
+#include <algorithm>
 #include <cctype>
 #include <cmath>
 #include <iomanip>
@@ -101,6 +103,7 @@ Jump playRound(Context& c, std::size_t position, const std::vector<std::size_t>&
     }
     const LevelChapter& chapter = c.data.chain[position - 1];
     const long before = percent(chapterPercent(chapter, c.data.progress));
+    const std::vector<std::string> packsBefore = unlockedPackTitles(c.data, chapter);
     const StudySummary summary = runStudyQuiz(roundItems(c, position, words), c.data.progress, c.session.profiles,
                                               c.in, c.out);
     if (summary.cancelled) c.out << "\n[Info] Round cancelled (input ended). The current word was not graded.\n";
@@ -115,6 +118,11 @@ Jump playRound(Context& c, std::size_t position, const std::vector<std::size_t>&
     if (summary.answered == 0) return summary.jump;
 
     if (!saveLevelProgress(c.session.root, c.data)) c.out << "[Error] Could not save the progress.\n";
+    for (const std::string& pack : unlockedPackTitles(c.data, chapter)) {
+        if (std::find(packsBefore.begin(), packsBefore.end(), pack) == packsBefore.end()) {
+            c.out << "*** Grammar pack \"" << pack << "\" unlocked! ***\n";
+        }
+    }
     const std::size_t unlockedBefore = c.data.unlocked;
     c.data.unlocked = unlockedChapterCount(c.data.chain, c.data.progress, unlockedBefore);
     if (c.data.unlocked > unlockedBefore) {
@@ -165,6 +173,7 @@ void showChapterMenu(const Context& c, std::size_t position) {
     c.out << "\n1. Learn a round (" << kRoundSize << " words, lowest boxes first)\n";
     c.out << "2. Learn one box (0-6)\n";
     c.out << "3. Gap text round (" << kRoundSize << " sentences, choose or type the missing word)\n";
+    c.out << "4. " << grammarMenuLabel(c.data, chapter) << "\n";
     c.out << "0. Back\n" << jumpBar() << "\nYour choice: ";
 }
 
@@ -197,6 +206,9 @@ Jump runChapter(Context& c, std::size_t position) {
             jump = playRound(c, position, boxPositions(chapter, c.data.progress, box->number, random));
         } else if (choice.number == 3) {
             jump = playGapRound(c, position, random);
+        } else if (choice.number == 4) {
+            const std::string title = chapter.level + " - " + chapterTitle(c.data.chain, position);
+            jump = runGrammarMenu(c.session, c.data, position, title, random, c.in, c.out);
         } else {
             c.out << "[Error] Invalid choice! Please try again.\n";
         }

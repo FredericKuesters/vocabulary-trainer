@@ -39,6 +39,8 @@ target_include_directories(trainer_core PUBLIC src)
 add_library(console_io STATIC
         src/Presentation/ConsoleInput.cpp
         src/Presentation/GapQuizDialog.cpp
+        src/Presentation/GrammarMenu.cpp
+        src/Presentation/GrammarQuizDialog.cpp
         src/Presentation/Navigation.cpp
         src/Presentation/MyWordsDialogs.cpp
         src/Presentation/MyWordsMenu.cpp
