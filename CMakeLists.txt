@@ -12,6 +12,7 @@ add_library(trainer_core STATIC
         src/Engine/GapQuiz.cpp
         src/Engine/GapText.cpp
         src/Engine/Grammar.cpp
+        src/Engine/GrammarQuiz.cpp
         src/Engine/Leitner.cpp
         src/Engine/LevelChain.cpp
         src/Engine/LevelProgress.cpp
