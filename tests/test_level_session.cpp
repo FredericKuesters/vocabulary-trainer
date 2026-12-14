@@ -84,7 +84,8 @@ void testRoundUnlocksNextChapter() {
     installChainData(root.path());
     seedFamily(root.path());
     const std::string out = runSession(root.path(), "1\n1\n1\n1\nMutter\nVater\n" + kBackToMainAndQuit);
-    CHECK(contains(out, "1. Learn a round (17 words, lowest boxes first)\n2. Learn one box (0-6)\n0. Back"));
+    CHECK(contains(out, "1. Learn a round (17 words, lowest boxes first)\n2. Learn one box (0-6)\n"
+                        "3. Gap text round (17 sentences, choose or type the missing word)\n0. Back"));
     CHECK(contains(out, "Word: la madre"));
     CHECK(contains(out, "You knew 2 of 2 words."));
     CHECK(contains(out, "Chapter 01 Family: 8 % -> 25 %"));
@@ -206,7 +207,8 @@ void testJumpBarIsShownInEveryMenu() {
     CHECK(contains(out, "4. Switch language\n" + kBar + "\nYour choice: "));                    // main menu
     CHECK(contains(out, "0. Back\n" + kBar + "\nYour choice: "));                    // level list
     CHECK(contains(out, "\n" + kBar + "\nChoose a chapter (0 = back): "));           // chapter list
-    CHECK(contains(out, "2. Learn one box (0-6)\n0. Back\n" + kBar + "\nYour choice: "));  // chapter menu
+    CHECK(contains(out, "3. Gap text round (17 sentences, choose or type the missing word)\n0. Back\n" + kBar +
+                        "\nYour choice: "));  // chapter menu
     CHECK_EQ(countOf(out, kBar), 7u);
 }
 
@@ -367,9 +369,73 @@ void testQuizJumpToChapterAndLevel() {
     CHECK(!std::filesystem::exists(progressFilePath(root.path(), "es_de")));  // nothing answered
 }
 
+// ---------- gap texts ----------
+
+std::string readFile(const std::filesystem::path& path) {
+    std::ifstream file(path);
+    return std::string(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
+}
+
+void testGapRoundWithChoicesSavesOnlyGapProgress() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    const std::string out = runSession(root.path(), "1\n1\n1\n3\n1\n1\n0\n0\n0\nq\n");
+    CHECK(contains(out, "Gap texts: 0 %"));
+    CHECK(contains(out, "Sentence: Mi ___ cocina.") || contains(out, "Sentence: Mi ___ lee."));
+    CHECK(contains(out, "Word: die Mutter") || contains(out, "Word: der Vater"));
+    CHECK(contains(out, "Your choice (1-2) [? for a hint]: "));
+    CHECK(contains(out, "--- Gap text round finished ---"));
+    CHECK(contains(out, "of 2 gaps"));
+    const std::string saved = readFile(root.path() / "progress" / "es_gap.tsv");
+    CHECK(contains(saved, "family_0001\t"));
+    CHECK(contains(saved, "family_0002\t"));
+    CHECK(!std::filesystem::exists(progressFilePath(root.path(), "es_de")));  // word progress untouched
+}
+
+void testGapRoundTypingFromBoxTwo() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    std::filesystem::create_directories(root.path() / "progress");
+    std::ofstream(root.path() / "progress" / "es_gap.tsv") << "id\tbox\nfamily_0001\t2\nfamily_0002\t3\n";
+    // madre (box 2) comes first, then padre (box 3); "?" shows the hint.
+    const std::string out = runSession(root.path(), "1\n1\n1\n3\n?\nmadre\npadre\n0\n0\n0\nq\n");
+    CHECK(contains(out, "Your answer (Spanish) [? for a hint]: "));
+    CHECK(contains(out, "[Hint] feminin"));
+    CHECK(contains(out, "Sentence: Mi madre cocina."));
+    CHECK(contains(out, "You knew 2 of 2 gaps."));
+    CHECK(contains(out, "Gap texts 01 Family: 42 % -> 58 %"));
+    const std::string saved = readFile(root.path() / "progress" / "es_gap.tsv");
+    CHECK(contains(saved, "family_0001\t3"));
+    CHECK(contains(saved, "family_0002\t4"));
+}
+
+void testGapRoundJumpSavesNothingUnanswered() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    const std::string out = runSession(root.path(), "1\n1\n1\n3\n9\n/m\nq\n");
+    CHECK(contains(out, "[Error] Please type a number from 1 to 2."));
+    CHECK(contains(out, "[Info] Round stopped. The current sentence was not graded."));
+    CHECK_EQ(countOf(out, "--- Main menu ---"), 2u);
+    CHECK(!std::filesystem::exists(root.path() / "progress" / "es_gap.tsv"));
+}
+
+void testInvalidGapProgressBlocksLevelMode() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    std::filesystem::create_directories(root.path() / "progress");
+    std::ofstream(root.path() / "progress" / "es_gap.tsv") << "broken\n";
+    const std::string out = runSession(root.path(), "1\nq\n");
+    CHECK(contains(out, "Level Mode cannot be opened because a file is invalid"));
+    CHECK_EQ(readFile(root.path() / "progress" / "es_gap.tsv"), std::string("broken\n"));
+}
+
 } // namespace
 
 int main() {
+    testGapRoundWithChoicesSavesOnlyGapProgress();
+    testGapRoundTypingFromBoxTwo();
+    testGapRoundJumpSavesNothingUnanswered();
+    testInvalidGapProgressBlocksLevelMode();
     testTopicDisplayName();
     testOverviewLockedLevelAndChapter();
     testRoundUnlocksNextChapter();

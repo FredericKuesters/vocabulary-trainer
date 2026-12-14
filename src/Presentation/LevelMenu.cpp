@@ -1,10 +1,12 @@
 #include "Presentation/LevelMenu.h"
 
 #include "Engine/Collisions.h"
+#include "Engine/GapQuiz.h"
 #include "Engine/Leitner.h"
 #include "Engine/LevelNavigation.h"
 #include "Engine/LevelRound.h"
 #include "Presentation/ConsoleInput.h"
+#include "Presentation/GapQuizDialog.h"
 #include "Presentation/StudyQuiz.h"
 #include "Storage/LevelStore.h"
 
@@ -122,6 +124,32 @@ Jump playRound(Context& c, std::size_t position, const std::vector<std::size_t>&
     return summary.jump;
 }
 
+// Plays one gap text round and saves the gap boxes. Gap texts do not unlock chapters.
+Jump playGapRound(Context& c, std::size_t position, std::mt19937& random) {
+    const LevelChapter& chapter = c.data.chain[position - 1];
+    const LanguageProfile& target = c.session.target();
+    const std::vector<GapItem> items = gapRoundItems(chapter, c.data.gapProgress, kRoundSize, target, random);
+    if (items.empty()) {
+        c.out << "[Info] There are no gap sentences in this chapter.\n";
+        return Jump::None;
+    }
+    const long before = percent(progressPercent(chapter.ids(), c.data.gapProgress));
+    const StudySummary summary = runGapQuiz(items, c.data.gapProgress, target, c.in, c.out);
+    if (summary.cancelled) c.out << "\n[Info] Round cancelled (input ended). The current sentence was not graded.\n";
+    if (summary.jump != Jump::None) c.out << "\n[Info] Round stopped. The current sentence was not graded.\n";
+
+    c.out << "\n--- Gap text round finished ---\n";
+    c.out << "You knew " << summary.correct << " of " << summary.answered << " gaps";
+    if (summary.almost > 0) c.out << " (" << summary.almost << " almost - check the accents)";
+    c.out << ".\n";
+    c.out << "Gap texts " << chapterTitle(c.data.chain, position) << ": " << before << " % -> "
+          << percent(progressPercent(chapter.ids(), c.data.gapProgress)) << " %\n";
+    if (summary.answered > 0 && !saveGapProgress(c.session.root, c.data)) {
+        c.out << "[Error] Could not save the gap text progress.\n";
+    }
+    return summary.jump;
+}
+
 // ---------- chapter ----------
 
 void showChapterMenu(const Context& c, std::size_t position) {
@@ -133,8 +161,11 @@ void showChapterMenu(const Context& c, std::size_t position) {
     c.out << "Words per box:";
     const std::vector<std::size_t> counts = boxCounts(chapter, c.data.progress);
     for (std::size_t box = 0; box < counts.size(); ++box) c.out << "  " << box << ": " << counts[box];
-    c.out << "\n\n1. Learn a round (" << kRoundSize << " words, lowest boxes first)\n";
-    c.out << "2. Learn one box (0-6)\n0. Back\n" << jumpBar() << "\nYour choice: ";
+    c.out << "\nGap texts: " << percent(progressPercent(chapter.ids(), c.data.gapProgress)) << " %\n";
+    c.out << "\n1. Learn a round (" << kRoundSize << " words, lowest boxes first)\n";
+    c.out << "2. Learn one box (0-6)\n";
+    c.out << "3. Gap text round (" << kRoundSize << " sentences, choose or type the missing word)\n";
+    c.out << "0. Back\n" << jumpBar() << "\nYour choice: ";
 }
 
 void rememberChapter(Context& c, std::size_t position) {
@@ -164,6 +195,8 @@ Jump runChapter(Context& c, std::size_t position) {
             if (!box || box->jump == Jump::Chapter) continue;  // invalid box, or already here
             if (box->jump != Jump::None) return box->jump;
             jump = playRound(c, position, boxPositions(chapter, c.data.progress, box->number, random));
+        } else if (choice.number == 3) {
+            jump = playGapRound(c, position, random);
         } else {
             c.out << "[Error] Invalid choice! Please try again.\n";
         }
