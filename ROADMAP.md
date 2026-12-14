@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Gap texts M3b – extra gap sentences in `gaps/` (7 sentences), imperatives restored in the main sentences, loader and validator
-- **Nächster Schritt:** Gap texts M4 – engine: gap items with the sentence pool, 4 choices from the same chapter, mode by gap box, own gap progress
-- **Wartet auf Go:** yes – go for M4
+- **Meilenstein:** Gap texts M4 – engine `GapQuiz`: sentence pool, 4 choices (boxes 0–1) or typing, own progress key `es_gap`
+- **Nächster Schritt:** Gap texts M5 – chapter menu "Gap text round", quiz dialog with choices or typing, saving `progress/es_gap.tsv`, README and test plan
+- **Wartet auf Go:** yes – go for M5
 - **Stand:** 2026-12-14, branch `valkyrie/lueckentexte`
 <!-- STATUS:END -->
 
@@ -39,7 +39,7 @@ Each item gets its own milestones with Phase 1/2 and Frédéric's go.
 - [x] M3 – mark the gaps in Spanish A2
 - [x] Phase 1b – plan for extra gap sentences; all six answers approved
 - [x] M3b – extra gap sentences: file `data/<lang>/<level>/gaps/<NN_topic>.tsv` (`id`, `sentence`), loader, validator; the 7 rewritten imperative sentences move there, the main sentences get their original form back (the 2 split expressions keep the rewritten main sentence)
-- [ ] M4 – engine: gap items, 4 choices from the same chapter, mode by gap box, own gap progress
+- [x] M4 – engine: gap items, 4 choices from the same chapter, mode by gap box, own gap progress
 - [ ] M5 – chapter menu "Gap text round", quiz with choices or typing, README and test plan
 - Done in M3: a target sentence without exactly one gap is a validator error.
 

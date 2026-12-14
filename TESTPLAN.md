@@ -225,3 +225,8 @@ No visible change yet (the data has no gaps; the quiz comes in M4/M5).
 - [ ] Attached pronouns: `¿Puede {repetirlo}, por favor?`, `Quiero {quejarme} del servicio.`
 - [ ] Level Mode: the vocabulary quiz shows only the main sentence (e.g. "Tráeme un vaso de agua, por favor."), without braces; the program starts without errors.
 - [ ] In a test folder: a row in `gaps/` with an unknown id, two gaps or the main sentence again makes the validator fail.
+
+## Gap texts M4 – gap quiz engine
+No visible change yet (the menu comes in M5).
+- [ ] All tests pass, including `test_gap_quiz` (it also builds a gap item for all 1329 Spanish words: new words get 4 choices, 7 words have extra sentences).
+- [ ] `python3 tools/validate_data.py`: 0 errors, 0 warnings.
