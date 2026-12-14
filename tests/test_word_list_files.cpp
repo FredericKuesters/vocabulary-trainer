@@ -78,6 +78,48 @@ void testContextColumnIsRead() {
     CHECK_EQ(loadLevel(folder.path(), "de", "A1").errors.size(), 1u);  // old 4-column format is rejected
 }
 
+void testExtraGapSentencesAreAttached() {
+    test_support::TempDir folder;
+    const auto level = folder.path() / "es" / "A1";
+    std::filesystem::create_directories(level / "gaps");
+    std::ofstream(level / "01_verbs.tsv") << "id\tword\tcontext\thint\texample_sentence\n"
+                                          << "verbs_0001\ttraer\t\tVerb\t{Tráeme} agua.\n"
+                                          << "verbs_0002\tsentarse\t\tVerb\t{Siéntese}.\n";
+    std::ofstream(level / "gaps" / "01_verbs.tsv") << "id\tsentence\n"
+                                                   << "verbs_0001\t¿Me {traes} agua?\n"
+                                                   << "verbs_0001\tTe {traigo} agua.\n";
+    const LevelLoadResult result = loadLevel(folder.path(), "es", "A1");
+    CHECK(result.errors.empty());
+    CHECK_EQ(result.chapters.size(), 1u);  // the gaps folder is no chapter
+    const auto& extra = result.chapters.at(0).extraGapSentences;
+    CHECK_EQ(extra.size(), 1u);
+    CHECK(extra.at("verbs_0001") == std::vector<std::string>({"¿Me {traes} agua?", "Te {traigo} agua."}));
+    CHECK(extra.find("verbs_0002") == extra.end());
+}
+
+void testMissingGapFileMeansNoExtraSentences() {
+    const LevelLoadResult result = loadLevel(kData, "es", "A1");
+    CHECK(result.errors.empty());
+    CHECK(result.chapters.at(0).extraGapSentences.empty());
+}
+
+void testBrokenGapFileAndUnknownIdAreReported() {
+    test_support::TempDir folder;
+    const auto level = folder.path() / "es" / "A1";
+    std::filesystem::create_directories(level / "gaps");
+    std::ofstream(level / "01_verbs.tsv") << "id\tword\tcontext\thint\texample_sentence\n"
+                                          << "verbs_0001\ttraer\t\tVerb\t{Tráeme} agua.\n";
+    std::ofstream(level / "02_food.tsv") << "id\tword\tcontext\thint\texample_sentence\n"
+                                         << "food_0001\tel pan\t\tmaskulin\tEl {pan}.\n";
+    std::ofstream(level / "gaps" / "01_verbs.tsv") << "id\tsentence\nverbs_0009\tTe {traigo} agua.\n";
+    std::ofstream(level / "gaps" / "02_food.tsv") << "id\tword\n";
+    const LevelLoadResult result = loadLevel(folder.path(), "es", "A1");
+    CHECK_EQ(result.chapters.size(), 2u);  // both chapters still load
+    CHECK_EQ(result.errors.size(), 2u);
+    CHECK(result.errors.at(0).find("id verbs_0009 is not in the chapter") != std::string::npos);
+    CHECK(result.errors.at(1).find("02_food.tsv:1:") != std::string::npos);
+}
+
 // The shipped word lists (master and every target language) must load in the program exactly as
 // the validator sees them.
 void checkShippedLanguage(const std::filesystem::path& data, const std::string& language) {
@@ -117,5 +159,8 @@ int main() {
     testLoadLevelReadsTerms();
     testMissingLevelIsEmpty();
     testInvalidFileIsReportedAndSkipped();
+    testExtraGapSentencesAreAttached();
+    testMissingGapFileMeansNoExtraSentences();
+    testBrokenGapFileAndUnknownIdAreReported();
     return test_support::summary();
 }

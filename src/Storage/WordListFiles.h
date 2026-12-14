@@ -5,6 +5,7 @@
 
 #include <array>
 #include <filesystem>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -19,6 +20,8 @@ struct Chapter {
     std::string fileName;  // "01_family.tsv"
     std::string topic;     // "family"
     std::vector<Term> terms;
+    // Extra gap sentences per ID from gaps/<fileName> (target languages; empty if there is none).
+    std::map<std::string, std::vector<std::string>> extraGapSentences;
 };
 
 struct LevelLoadResult {
@@ -33,6 +36,8 @@ std::string topicFromFileName(const std::string& fileName);
 std::vector<std::string> availableLevels(const std::filesystem::path& dataRoot, const std::string& language);
 
 // All chapters of one level. Empty files (0 bytes or header only) are not counted as chapters.
+// Extra gap sentences are read from gaps/<file name>; an invalid gap file or a row whose ID is not
+// in the chapter is reported in `errors` (the chapter itself still loads).
 LevelLoadResult loadLevel(const std::filesystem::path& dataRoot, const std::string& language,
                           const std::string& level);
 
