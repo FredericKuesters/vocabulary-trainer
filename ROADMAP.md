@@ -1,9 +1,9 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Item 4 grammar packs – Phase 1 (analysis and plan) done; gap texts (item 3) tested by Frédéric, PR text ready
-- **Nächster Schritt:** Frédéric pushes and merges `valkyrie/lueckentexte`; he decides on the grammar pack plan (rule list, chapters, open questions); then G-M1 on `valkyrie/grammatik` from `main`
-- **Wartet auf Go:** yes – decisions on the grammar pack plan and merge of the gap texts
-- **Stand:** 2026-12-14, branch `valkyrie/lueckentexte`
+- **Meilenstein:** Grammar packs G-M1 – data format (`grammar/<NN_rule>/pack.tsv` + `exercises.tsv`), loader, validator, sample pack ser/estar (A1 02 people, pack 2)
+- **Nächster Schritt:** Grammar packs G-M2 – engine: unlocking per chapter (better direction, stays unlocked), rounds of 10, checks for the three stages, progress `progress/es_grammar.tsv`
+- **Wartet auf Go:** yes – go for G-M2
+- **Stand:** 2026-12-14, branch `valkyrie/grammatik`
 <!-- STATUS:END -->
 
 # Roadmap
@@ -53,14 +53,19 @@ alternatives (`{es | está}`). Grammar packs keep their own files and rules (e.g
 the same marks, parser and later the same gap quiz; only word list sentences are limited to one gap.
 
 ## 4. Grammar packs (`valkyrie/grammatik`, planned)
-- [x] Phase 1 – analysis and plan (waiting for decisions)
-- [ ] G-M1 – data format (`data/<target>/<level>/grammar/<NN_rule>/pack.tsv` + `exercises.tsv`), loader, validator, rule in CLAUDE.md; one sample pack (ser and estar)
+- [x] Phase 1 – analysis and plan; rule list, chapters and all seven answers approved
+- [x] G-M1 – data format (`data/<target>/<level>/grammar/<NN_rule>/pack.tsv` + `exercises.tsv`), loader, validator, rule in CLAUDE.md; one sample pack (ser and estar)
 - [ ] G-M2 – engine: pack unlocking per chapter, rounds, checks for the three stages (choice, gaps, sentence), progress `progress/<target>_grammar.tsv`
 - [ ] G-M3 – chapter menu "Grammar", read a pack, practise round; README and test plan
 - [ ] G-M4 – content: the A1 packs (in two blocks)
 - [ ] G-M5 – content: the A2 packs (in two blocks)
 
 Unlocking (approved): all words of a chapter out of box 0 → pack 1 of the chapter, out of box 1 → pack 2, and so on.
+
+Decisions (2026-12-14): one folder per pack (`pack.tsv`, `exercises.tsv`); the better lowest box of both
+directions counts; an unlocked pack stays unlocked; apply answers ignore punctuation and case, word order
+variants are alternatives; rounds of 10 exercises in the order recognize → complete → apply; own percent
+per pack (no effect on word percentages).
 
 **Goal (Frédéric, 2026-12-14):** every important grammar rule gets its own gap sentences, e.g. ser/estar,
 imperative with pronoun, subjuntivo after connectors. They use the gap format `{…}` and the gap quiz;

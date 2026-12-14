@@ -244,3 +244,10 @@ Use a test folder: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`, start with `./buil
 - [ ] `/m` during the round: "Round stopped. The current sentence was not graded.", the answered gaps are saved; `/c`, `/l`, `/q` work as in the word quiz.
 - [ ] Switch direction (DE -> ES): the gap boxes are the same (one gap file per target language).
 - [ ] A broken `progress/es_gap.tsv` (e.g. one line `broken`): Level Mode reports the invalid file and does not overwrite it.
+
+## Grammar packs G-M1 – data format and sample pack
+No visible change in the program yet (the menu comes in G-M3).
+- [ ] All tests pass, including `test_grammar_files` and the validator tests for grammar packs.
+- [ ] `python3 tools/validate_data.py`: 0 errors, 0 warnings; note "es: 1 grammar packs with 14 exercises".
+- [ ] Read `data/es/A1/grammar/02_ser_estar/`: rule, typical mistake, 4 examples, 4 recognize, 4 complete and 2 apply exercises are correct Spanish and correct German.
+- [ ] In a test folder: a pack with a wrong chapter, order 7, a recognize answer missing in the choices or only 2 examples makes the validator fail.

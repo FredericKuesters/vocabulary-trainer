@@ -107,6 +107,7 @@ Correct!
 | `data/<lang>/language.tsv` | Language profile (`key`, `value`): `name`, `article`, `answer_article` (required/optional), `spelling` (`ä=ae`), `accent` (`á=a`) | yes (CC BY 4.0) |
 | `data/<lang>/<level>/<NN_topic>.tsv` | Master word lists (`id`, `word`, `context`, `hint`, `example_sentence`; `context` only for meaning pairs; target sentences mark the asked word as a gap, e.g. `{Soy} profesora.`); level and chapter come from the path | yes (CC BY 4.0) |
 | `data/<lang>/<level>/gaps/<NN_topic>.tsv` | Extra gap sentences for words of the chapter (`id`, `sentence`), e.g. `¿Me {traes} un vaso de agua?`; the gap text round picks one sentence per word at random | yes (CC BY 4.0) |
+| `data/<lang>/<level>/grammar/<NN_rule>/` | Grammar pack: `pack.tsv` (title, chapter, pack number, rule, typical mistake) and `exercises.tsv` (examples and exercises in the stages recognize, complete, apply) | yes (CC BY 4.0) |
 | `user/my_words_<target>_<native>.tsv` | My Words (`id`, `<target>_word`, `<native>_word`, `hint`, `<target>_example`, `<native>_example`), IDs `custom_0001…` | no |
 | `progress/<from>_<to>.tsv` | Box per word ID and direction (`id`, `box`), e.g. `es_de.tsv`, `de_es.tsv` | no |
 | `progress/<from>_<to>_unlock.tsv` | Highest unlocked Level Mode chapter per direction (`key`/`value`: `level`, `topic`) | no |
