@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Gap texts M5 – chapter menu "3. Gap text round", choose or type, own progress `progress/es_gap.tsv`; item 3 (gap texts) complete
-- **Nächster Schritt:** Frédéric tests the gap texts (TESTPLAN.md, gap texts M5); after that a PR text for `valkyrie/lueckentexte` → `main`
-- **Wartet auf Go:** yes – Frédéric's manual test of the gap texts
+- **Meilenstein:** Item 4 grammar packs – Phase 1 (analysis and plan) done; gap texts (item 3) tested by Frédéric, PR text ready
+- **Nächster Schritt:** Frédéric pushes and merges `valkyrie/lueckentexte`; he decides on the grammar pack plan (rule list, chapters, open questions); then G-M1 on `valkyrie/grammatik` from `main`
+- **Wartet auf Go:** yes – decisions on the grammar pack plan and merge of the gap texts
 - **Stand:** 2026-12-14, branch `valkyrie/lueckentexte`
 <!-- STATUS:END -->
 
@@ -52,8 +52,15 @@ parses any text with gaps: several gaps per text, gaps inside a word (verb endin
 alternatives (`{es | está}`). Grammar packs keep their own files and rules (e.g. ser/estar or endings) but use
 the same marks, parser and later the same gap quiz; only word list sentences are limited to one gap.
 
-## 4. Grammar packs (later, own Phase 1/2)
-Unlocking (approved): all words of a chapter out of box 0 → pack 1, out of box 1 → pack 2, and so on.
+## 4. Grammar packs (`valkyrie/grammatik`, planned)
+- [x] Phase 1 – analysis and plan (waiting for decisions)
+- [ ] G-M1 – data format (`data/<target>/<level>/grammar/<NN_rule>/pack.tsv` + `exercises.tsv`), loader, validator, rule in CLAUDE.md; one sample pack (ser and estar)
+- [ ] G-M2 – engine: pack unlocking per chapter, rounds, checks for the three stages (choice, gaps, sentence), progress `progress/<target>_grammar.tsv`
+- [ ] G-M3 – chapter menu "Grammar", read a pack, practise round; README and test plan
+- [ ] G-M4 – content: the A1 packs (in two blocks)
+- [ ] G-M5 – content: the A2 packs (in two blocks)
+
+Unlocking (approved): all words of a chapter out of box 0 → pack 1 of the chapter, out of box 1 → pack 2, and so on.
 
 **Goal (Frédéric, 2026-12-14):** every important grammar rule gets its own gap sentences, e.g. ser/estar,
 imperative with pronoun, subjuntivo after connectors. They use the gap format `{…}` and the gap quiz;
@@ -61,31 +68,31 @@ grammar sentences may hold several gaps and gaps inside a word (`habl{amos}`). T
 expressions (`Echo mucho de menos a mi familia.`, `Hoy tienes muy buen aspecto.`) come back here as
 sentences with two gaps.
 
-**First list of important rules (proposal, to be agreed in Phase 2):**
+**Rule list with chapters (proposal, to be agreed):**
 
-| Level | Rule | Example gap |
-|---|---|---|
-| A1 | Article and gender | `{La} mesa es nueva.` |
-| A1 | Plural of nouns and adjectives | `Las casas son {blancas}.` |
-| A1 | Present tense of regular verbs (-ar, -er, -ir) | `Nosotros habl{amos} español.` |
-| A1 | ser and estar | `Hoy {estoy} cansado. / {Soy} profesora.` |
-| A1 | tener and hay | `En la nevera {hay} leche.` |
-| A1 | Question words and negation | `¿{Dónde} vives? – {No} vivo aquí.` |
-| A1 | Possessives | `{Mi} hermano y {sus} hijos.` |
-| A1 | Important irregular verbs (ir, hacer, querer, poder) | `{Voy} al cine.` |
-| A1 | gustar | `Me {gustan} las fresas.` |
-| A1 | Reflexive verbs | `{Me} levanto a las siete.` |
-| A1 | Future with ir a + infinitive | `{Voy a} viajar mañana.` |
-| A2 | Pretérito perfecto (he hablado) | `{He} {comido} ya.` |
-| A2 | Pretérito indefinido (hablé) and its irregular forms | `Ayer {fui} al médico.` |
-| A2 | Imperfecto vs. indefinido | `{Llovía} cuando {salí}.` |
-| A2 | Direct and indirect object pronouns | `¿El libro? {Lo} tengo yo.` |
-| A2 | Imperative with attached pronoun | `{Tráeme} un vaso de agua.` |
-| A2 | por and para | `Gracias {por} todo. / Es {para} ti.` |
-| A2 | Comparison (más … que, tan … como) | `Es {más} alto {que} yo.` |
-| A2 | Subjuntivo after connectors and wishes (para que, ojalá, espero que) | `Ojalá {haga} buen tiempo.` |
-| A2 | estar + gerundio | `Estoy {comiendo}.` |
-| A2 | Future tense (hablaré) | `Mañana {lloverá}.` |
+| Level | Rule | Chapter (pack no.) | Example gap |
+|---|---|---|---|
+| A1 | Article and gender | 02 people (1) | `{La} mesa es nueva.` |
+| A1 | ser and estar | 02 people (2) | `Hoy {estoy} cansado. / {Soy} profesora.` |
+| A1 | Present tense of regular verbs (-ar, -er, -ir) | 03 basic verbs (1) | `Nosotros habl{amos} español.` |
+| A1 | Important irregular verbs (ir, hacer, querer, poder) | 03 basic verbs (2) | `{Voy} al cine.` |
+| A1 | Plural of nouns and adjectives | 04 numbers (1) | `Las casas son {blancas}.` |
+| A1 | Possessives | 05 family (1) | `{Mi} hermano y {sus} hijos.` |
+| A1 | Question words and negation | 06 questions (1) | `¿{Dónde} vives? – {No} vivo aquí.` |
+| A1 | gustar | 10 drinks and meals (1) | `Me {gustan} las fresas.` |
+| A1 | tener and hay | 11 home (1) | `En la nevera {hay} leche.` |
+| A1 | Reflexive verbs | 12 daily routine (1) | `{Me} levanto a las siete.` |
+| A1 | Future with ir a + infinitive | 21 free time (1) | `{Voy a} viajar mañana.` |
+| A2 | Comparison (más … que, tan … como) | 03 appearance and character (1) | `Es {más} alto {que} yo.` |
+| A2 | Imperative with attached pronoun | 05 basic verbs (1) | `{Tráeme} un vaso de agua.` |
+| A2 | Pretérito perfecto (he hablado) | 07 daily routine (1) | `Hoy {he} {comido} pronto.` |
+| A2 | Direct and indirect object pronouns | 09 restaurant (1) | `¿La sopa? {La} tomo yo.` |
+| A2 | Pretérito indefinido (hablé) and irregular forms | 13 free time (1) | `Ayer {ganamos} tres a uno.` |
+| A2 | estar + gerundio | 14 media (1) | `Estoy {viendo} la tele.` |
+| A2 | por and para | 15 services (1) | `Gracias {por} todo. / Es {para} ti.` |
+| A2 | Imperfecto vs. indefinido | 18 travel (1) | `{Llovía} cuando {salimos}.` |
+| A2 | Future tense (hablaré) | 19 weather and nature (1) | `Mañana {lloverá}.` |
+| A2 | Subjuntivo after connectors and wishes | 24 connectors (1) | `Ojalá {haga} buen tiempo.` |
 
 ## 5.–8. Later
 Listening, dictation, phone/web version, speaking.
