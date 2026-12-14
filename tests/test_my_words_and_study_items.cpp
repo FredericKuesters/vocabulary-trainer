@@ -116,6 +116,13 @@ void testQuestionContextComesFromTheAskedTerm() {
     CHECK(studyItemFromTerms(es, de, Direction::TargetToNative, "es", "de").questionContext.empty());
 }
 
+void testStudyItemFromTermsHidesGapMarks() {
+    const Term es{"verbs_0001", "ser", "unregelmäßig", "{Soy} profesor.", ""};
+    const Term de{"verbs_0001", "sein", "Eigenschaft, Herkunft", "Ich bin Lehrer.", "dauerhaft"};
+    CHECK_EQ(studyItemFromTerms(es, de, Direction::TargetToNative, "es", "de").questionExample, std::string("Soy profesor."));
+    CHECK_EQ(studyItemFromTerms(es, de, Direction::NativeToTarget, "es", "de").answerExample, std::string("Soy profesor."));
+}
+
 } // namespace
 
 int main() {
@@ -129,5 +136,6 @@ int main() {
     testStudyItemFromMyWordBothDirections();
     testStudyItemFromTermsUsesHintOfAnswerLanguage();
     testQuestionContextComesFromTheAskedTerm();
+    testStudyItemFromTermsHidesGapMarks();
     return test_support::summary();
 }

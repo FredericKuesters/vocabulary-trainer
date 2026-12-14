@@ -19,7 +19,7 @@ struct Term {
     std::string id;
     std::string word;
     std::string hint;
-    std::string exampleSentence;
+    std::string exampleSentence;  // target languages: may hold gap marks, e.g. "{Soy} profesora." (GapText.h)
     std::string context;  // only for meaning pairs, e.g. "dauerhaft"; shown with the question
 };
 
@@ -52,6 +52,7 @@ StudyItem studyItemFromMyWord(const MyWord& word, Direction direction, const std
                               const std::string& native);
 
 // Question/answer for a master list entry (same ID in both languages).
+// Example sentences are shown without gap marks.
 // The hint comes from the entry of the answer language, because it helps to find that answer.
 StudyItem studyItemFromTerms(const Term& targetTerm, const Term& nativeTerm, Direction direction,
                              const std::string& target, const std::string& native);
