@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(trainer_core STATIC
         src/Engine/AnswerCheck.cpp
         src/Engine/Collisions.cpp
+        src/Engine/GapQuiz.cpp
         src/Engine/GapText.cpp
         src/Engine/Leitner.cpp
         src/Engine/LevelChain.cpp
