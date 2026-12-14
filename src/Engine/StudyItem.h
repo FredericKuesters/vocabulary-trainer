@@ -21,6 +21,7 @@ struct Term {
     std::string hint;
     std::string exampleSentence;  // target languages: may hold gap marks, e.g. "{Soy} profesora." (GapText.h)
     std::string context;  // only for meaning pairs, e.g. "dauerhaft"; shown with the question
+    std::vector<std::string> extraGapSentences;  // target languages: more gap sentences from gaps/ (may be empty)
 };
 
 struct StudyItem {

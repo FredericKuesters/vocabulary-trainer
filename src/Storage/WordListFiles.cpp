@@ -29,7 +29,7 @@ bool isZeroBytes(const fs::path& path) {
     return fs::file_size(path, error) == 0 && !error;
 }
 
-// Attaches the extra gap sentences of gaps/<file name> to the chapter.
+// Attaches the extra gap sentences of gaps/<file name> to the terms of the chapter.
 void attachGapSentences(Chapter& chapter, const fs::path& levelFolder, std::vector<std::string>& errors) {
     const fs::path file = levelFolder / kGapFolderName / chapter.fileName;
     GapSentencesLoad load = loadGapSentences(file);
@@ -38,13 +38,13 @@ void attachGapSentences(Chapter& chapter, const fs::path& levelFolder, std::vect
         return;
     }
     for (auto& [id, sentences] : load.byId) {
-        const bool known = std::any_of(chapter.terms.begin(), chapter.terms.end(),
-                                       [&id](const Term& term) { return term.id == id; });
-        if (!known) {
+        const auto term = std::find_if(chapter.terms.begin(), chapter.terms.end(),
+                                       [&id](const Term& t) { return t.id == id; });
+        if (term == chapter.terms.end()) {
             errors.push_back(file.string() + ": id " + id + " is not in the chapter");
             continue;
         }
-        chapter.extraGapSentences[id] = std::move(sentences);
+        term->extraGapSentences = std::move(sentences);
     }
 }
 

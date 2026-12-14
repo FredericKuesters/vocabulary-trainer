@@ -91,16 +91,15 @@ void testExtraGapSentencesAreAttached() {
     const LevelLoadResult result = loadLevel(folder.path(), "es", "A1");
     CHECK(result.errors.empty());
     CHECK_EQ(result.chapters.size(), 1u);  // the gaps folder is no chapter
-    const auto& extra = result.chapters.at(0).extraGapSentences;
-    CHECK_EQ(extra.size(), 1u);
-    CHECK(extra.at("verbs_0001") == std::vector<std::string>({"¿Me {traes} agua?", "Te {traigo} agua."}));
-    CHECK(extra.find("verbs_0002") == extra.end());
+    const auto& terms = result.chapters.at(0).terms;
+    CHECK(terms.at(0).extraGapSentences == std::vector<std::string>({"¿Me {traes} agua?", "Te {traigo} agua."}));
+    CHECK(terms.at(1).extraGapSentences.empty());
 }
 
 void testMissingGapFileMeansNoExtraSentences() {
     const LevelLoadResult result = loadLevel(kData, "es", "A1");
     CHECK(result.errors.empty());
-    CHECK(result.chapters.at(0).extraGapSentences.empty());
+    for (const Term& term : result.chapters.at(0).terms) CHECK(term.extraGapSentences.empty());
 }
 
 void testBrokenGapFileAndUnknownIdAreReported() {

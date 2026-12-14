@@ -5,7 +5,6 @@
 
 #include <array>
 #include <filesystem>
-#include <map>
 #include <string>
 #include <vector>
 
@@ -19,9 +18,7 @@ struct Chapter {
     std::string level;     // "A1"
     std::string fileName;  // "01_family.tsv"
     std::string topic;     // "family"
-    std::vector<Term> terms;
-    // Extra gap sentences per ID from gaps/<fileName> (target languages; empty if there is none).
-    std::map<std::string, std::vector<std::string>> extraGapSentences;
+    std::vector<Term> terms;  // with their extra gap sentences from gaps/<fileName>
 };
 
 struct LevelLoadResult {
