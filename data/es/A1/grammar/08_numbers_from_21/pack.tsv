@@ -1,0 +1,6 @@
+key	value
+title	Zahlen ab 21
+rule	Von 21 bis 29 schreibt man die Zahl in einem Wort: veintiuno, veintidós … Ab 31 verbindet man mit y: treinta y uno, cuarenta y cinco. Anders als im Deutschen kommt der Zehner zuerst. Genau 100 heißt cien, ab 101 ciento: ciento uno. 1000 heißt mil.
+mistake	dos y treinta
+correction	treinta y dos. Erst der Zehner, dann die Einer.
+forms_header	Zahl

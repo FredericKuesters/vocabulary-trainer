@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+subject_pronouns_0001	example	{Él} es mi amigo y {ella} es mi vecina.				Er ist mein Freund und sie ist meine Nachbarin.		people_0003 | people_0004 | basic_verbs_0001 | people_0013 | people_0015
+subject_pronouns_0002	example	{Nosotros} somos amigos.				Wir sind Freunde.		people_0005 | basic_verbs_0001 | people_0013
+subject_pronouns_0003	example	¿Es {usted} el vecino?				Sind Sie der Nachbar?		people_0006 | basic_verbs_0001 | people_0015
+subject_pronouns_0004	recognize	{Ella} es la amiga de Pedro.		Él | Ella		Sie ist die Freundin von Pedro.	eine Frau → ella	people_0004 | basic_verbs_0001 | people_0014
+subject_pronouns_0005	recognize	{Ellos} son mis vecinos.		Ellos | Nosotros		Sie sind meine Nachbarn.	sie (Mehrzahl) → ellos	basic_verbs_0001 | people_0015
+subject_pronouns_0006	recognize	Soy Pedro, ¿y {tú}?		tú | usted		Ich bin Pedro, und du?	zu einem Freund → tú	basic_verbs_0001 | people_0002
+subject_pronouns_0007	recognize	{Él} es un chico.		Él | Ella		Er ist ein Junge.	ein Junge → él	people_0003 | basic_verbs_0001 | people_0011
+subject_pronouns_0008	complete	{Yo} soy la amiga de Ana.	ich			Ich bin die Freundin von Ana.	ich → yo	people_0001 | basic_verbs_0001 | people_0014
+subject_pronouns_0009	complete	{Nosotras} somos vecinas.	wir, nur Frauen			Wir sind Nachbarinnen.	wir (nur Frauen) → nosotras	people_0005 | basic_verbs_0001 | people_0015
+subject_pronouns_0010	complete	¿Es {usted} la mujer de Pedro?	Sie, höflich			Sind Sie die Frau von Pedro?	Sie → usted	people_0006 | basic_verbs_0001 | people_0009
+subject_pronouns_0011	apply	Er ist mein Freund.			Él es mi amigo. | Es mi amigo.		er → él (oft weggelassen)	people_0003 | basic_verbs_0001 | people_0013
+subject_pronouns_0012	apply	Wir sind Nachbarn.			Somos vecinos. | Nosotros somos vecinos.		wir → nosotros, Verb: somos	people_0005 | basic_verbs_0001 | people_0015

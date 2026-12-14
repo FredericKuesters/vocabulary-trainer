@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+ser_0001	example	{Soy} Pedro.				Ich bin Pedro.		basic_verbs_0001
+ser_0002	example	¿{Eres} amiga de Ana?				Bist du eine Freundin von Ana?		basic_verbs_0001 | people_0014
+ser_0003	example	Ellos {son} de Berlín.				Sie sind aus Berlin.		basic_verbs_0001
+ser_0004	recognize	Nosotros {somos} vecinos.		somos | son		Wir sind Nachbarn.	nosotros → somos	basic_verbs_0001 | people_0005 | people_0015
+ser_0005	recognize	Tú {eres} mi amigo.		eres | es		Du bist mein Freund.	tú → eres	people_0002 | basic_verbs_0001 | people_0013
+ser_0006	recognize	Ella {es} de Madrid.		es | eres		Sie ist aus Madrid.	ella → es	people_0004 | basic_verbs_0001
+ser_0007	recognize	Ana y Pedro {son} amigos.		somos | son		Ana und Pedro sind Freunde.	Ana und Pedro = ellos → son	basic_verbs_0001 | people_0013
+ser_0008	complete	Yo {soy} el vecino de Ana.	ser			Ich bin der Nachbar von Ana.	yo → soy	people_0001 | basic_verbs_0001 | people_0015
+ser_0009	complete	Vosotros {sois} de Colonia.	ser			Ihr seid aus Köln.	vosotros → sois	basic_verbs_0001
+ser_0010	complete	Usted {es} el invitado, ¿verdad?	ser			Sie sind der Gast, oder?	usted → es	people_0006 | basic_verbs_0001 | people_0025
+ser_0011	apply	Ich bin aus Berlin.			Soy de Berlín. | Yo soy de Berlín.		Herkunft: ser de, yo → soy	basic_verbs_0001
+ser_0012	apply	Wir sind Freunde.			Somos amigos. | Nosotros somos amigos.		nosotros → somos	basic_verbs_0001 | people_0013

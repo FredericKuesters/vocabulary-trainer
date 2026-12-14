@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+question_words_0001	example	¿{Dónde} vives?				Wo wohnst du?		questions_0003 | basic_verbs_0006
+question_words_0002	example	¿{De dónde} eres?				Woher kommst du?		questions_0005 | basic_verbs_0001
+question_words_0003	example	¿{Cuántos} hermanos tienes?				Wie viele Geschwister hast du?		questions_0009 | family_0009 | basic_verbs_0003
+question_words_0004	recognize	¿{Quién} es el chico?		Quién | Qué		Wer ist der Junge?	wer → quién	questions_0001 | basic_verbs_0001 | people_0011
+question_words_0005	recognize	¿{Cuándo} vienes?		Cuándo | Cómo		Wann kommst du?	wann → cuándo	questions_0006 | basic_verbs_0005
+question_words_0006	recognize	¿{Qué} necesitas?		Qué | Quién		Was brauchst du?	was → qué	questions_0002 | basic_verbs_0017
+question_words_0007	recognize	¿{Cuántas} hermanas tienes?		Cuántos | Cuántas		Wie viele Schwestern hast du?	hermanas ist weiblich → cuántas	questions_0009 | family_0008 | basic_verbs_0003
+question_words_0008	complete	¿{Cómo} te llamas?	wie			Wie heißt du?	wie → cómo	questions_0007 | basic_verbs_0004
+question_words_0009	complete	¿{Dónde} vive tu abuela?	wo			Wo wohnt deine Großmutter?	wo → dónde	questions_0003 | basic_verbs_0006 | family_0011
+question_words_0010	complete	¿{Cuál} es tu nombre?	welcher			Wie ist dein Name?	welcher → cuál	questions_0010 | basic_verbs_0001 | people_0016
+question_words_0011	apply	Woher kommt Ana?			¿De dónde es Ana? | ¿De dónde viene Ana?		woher → de dónde	questions_0005 | basic_verbs_0001 | basic_verbs_0005
+question_words_0012	apply	Wer ist das?			¿Quién es?		wer → quién	questions_0001 | basic_verbs_0001

@@ -1,0 +1,6 @@
+key	value
+title	mi, tu, su
+rule	mi heißt „mein“, tu „dein“, su „sein“, „ihr“ oder „Ihr“. Vor einem Nomen im Plural kommt -s dazu: mis padres, tus hermanos, sus hijos. Anders als im Deutschen ändert sich mi nicht nach dem Geschlecht: mi padre, mi madre. tu (dein) hat keinen Akzent, tú (du) schon.
+mistake	Mi padres son de Berlín.
+correction	Mis padres son de Berlín. Vor einem Plural steht mis.
+forms_header	Singular | Plural

@@ -1,0 +1,6 @@
+key	value
+title	Artikel el / la, un / una
+rule	Spanische Nomen sind männlich oder weiblich, ein Neutrum gibt es nicht. Der bestimmte Artikel ist el (männlich) oder la (weiblich), der unbestimmte un oder una. Lerne jedes Nomen mit seinem Artikel, denn das Geschlecht ist oft anders als im Deutschen: das Mädchen → la chica.
+mistake	el chica
+correction	la chica. chica ist weiblich, auch wenn es im Deutschen „das Mädchen“ heißt.
+forms_header	bestimmt | unbestimmt

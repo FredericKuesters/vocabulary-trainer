@@ -1,0 +1,5 @@
+key	value
+title	Verneinung mit no
+rule	Verneint wird mit no direkt vor dem Verb: No hablo inglés. Anders als im Deutschen steht no immer vor dem Verb, nicht danach. Auf eine Frage antwortet man oft mit zwei no: ¿Tienes hermanos? – No, no tengo hermanos.
+mistake	Hablo no inglés.
+correction	No hablo inglés. no steht vor dem Verb.

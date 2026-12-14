@@ -287,3 +287,14 @@ Test folder where ser/estar is free (it appears in A1 11 Home):
 - [ ] Complete with a wrong form: `Gap 1: »son« -> sois`. Translate with a wrong word: `Your answer: mi madre »es« en la cocina` / `Correct: Mi madre »está« en la cocina.`
 - [ ] After the round the pack shows a percentage instead of `NEW`; switching direction keeps it.
 - [ ] Reward: with `es_de.tsv` where the ser/estar words are still in box 0, learn them in a word round to box 1; after the round a box `New grammar pack: ser und estar` names `A1 - 11 Home`.
+
+## Grammar packs G-M4 block 1 – A1 packs 01–14
+Test folder with A1 01–06 free and their words in box 1:
+`mkdir -p /tmp/vt/progress && cp -r data /tmp/vt/`, then
+`printf 'key\tvalue\nlevel\tA1\ntopic\tquestions\n' > /tmp/vt/progress/es_de_unlock.tsv` and
+`(printf 'id\tbox\n'; cat data/es/A1/0[1-6]_*.tsv | grep -v '^id' | cut -f1 | sed 's/$/\t1/') > /tmp/vt/progress/es_de.tsv`.
+- [ ] `python3 tools/validate_data.py`: 0 errors; the notes name the chapter of every pack (01 greetings … 06 questions).
+- [ ] Every chapter A1 01–06 shows `4. Grammar (n packs)` with the packs of the list, all `NEW`.
+- [ ] Each pack: the rule is short and correct, the table (if any) is right, examples and translations fit.
+- [ ] Spot check the Spanish of every pack (also with a learner): natural sentences, correct accents (`¿Cómo está usted?`, `veintidós`, `por qué`).
+- [ ] Practise each pack once: forms, recognize, complete and translate work; explanations make sense.

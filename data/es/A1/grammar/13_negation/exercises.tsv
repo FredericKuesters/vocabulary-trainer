@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+negation_0001	example	{No} hablo alemán.				Ich spreche kein Deutsch.		questions_0014 | basic_verbs_0009
+negation_0002	example	– ¿Eres Ana? – {No}, {no} soy Ana.				– Bist du Ana? – Nein, ich bin nicht Ana.		basic_verbs_0001 | questions_0017 | questions_0014
+negation_0003	example	Ana {no} es de Madrid.				Ana ist nicht aus Madrid.		questions_0014 | basic_verbs_0001
+negation_0004	recognize	Pedro {no} entiende.		no | sí		Pedro versteht nicht.	nicht → no vor dem Verb	questions_0014 | basic_verbs_0010
+negation_0005	recognize	– ¿Eres de Berlín? – {No}, soy de Colonia.		No | Sí		– Bist du aus Berlin? – Nein, ich bin aus Köln.	nein → no	basic_verbs_0001 | questions_0017
+negation_0006	recognize	– ¿Tienes hijos? – {Sí}, tengo una hija.		Sí | No		– Hast du Kinder? – Ja, ich habe eine Tochter.	ja → sí (mit Akzent)	basic_verbs_0003 | family_0005 | questions_0016 | family_0006
+negation_0007	recognize	Mi abuelo {no} oye bien.		no | sí		Mein Großvater hört nicht gut.	nicht → no vor dem Verb	family_0012 | questions_0014 | basic_verbs_0021
+negation_0008	complete	Yo {no} sé.	nicht			Ich weiß es nicht.	no vor dem Verb	questions_0014 | basic_verbs_0011
+negation_0009	complete	– ¿Vives en Madrid? – {No}, {no} vivo en Madrid.	nein, nicht			– Wohnst du in Madrid? – Nein, ich wohne nicht in Madrid.	nein → no, nicht → no vor dem Verb	basic_verbs_0006 | questions_0017 | questions_0014
+negation_0010	complete	Mi hermana {no} tiene hijos.	kein			Meine Schwester hat keine Kinder.	kein → no vor dem Verb	family_0008 | questions_0014 | basic_verbs_0003 | family_0005
+negation_0011	apply	Ich verstehe nicht.			No entiendo. | Yo no entiendo. | No comprendo. | Yo no comprendo.		no vor dem Verb	questions_0014 | basic_verbs_0010
+negation_0012	apply	Nein, ich habe keine Geschwister.			No, no tengo hermanos. | No, yo no tengo hermanos.		zweimal no: Antwort und Verneinung	questions_0017 | questions_0014 | basic_verbs_0003 | family_0009

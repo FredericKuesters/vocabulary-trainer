@@ -1,0 +1,6 @@
+key	value
+title	tener: Formen
+rule	tener heißt „haben“ und ist unregelmäßig: tengo, tienes, tiene, tenemos, tenéis, tienen. In den Formen mit Betonung auf dem Stamm wird e zu ie (tienes, tiene, tienen), nur yo hat tengo.
+mistake	Yo tieno un amigo.
+correction	Yo tengo un amigo. Die Form zu yo ist tengo.
+forms_header	tener

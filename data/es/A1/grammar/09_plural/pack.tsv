@@ -1,0 +1,6 @@
+key	value
+title	Plural der Nomen
+rule	Nomen auf Vokal bekommen -s: hermano → hermanos. Nomen auf Konsonant bekommen -es: país → países. Der Artikel geht mit: el → los, la → las. Gemischte Gruppen stehen in der männlichen Form: los padres sind Vater und Mutter, los hermanos Brüder und Schwestern.
+mistake	las hermanos
+correction	los hermanos. Zum männlichen Plural gehört los.
+forms_header	Singular | Plural

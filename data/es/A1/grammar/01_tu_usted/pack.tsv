@@ -1,0 +1,6 @@
+key	value
+title	tú oder usted
+rule	Für „du“ und „Sie“ gibt es tú und usted. tú sagst du zu Freunden, Familie und Kindern, usted zu Fremden, älteren Menschen und im Büro. usted steht mit der Verbform von él und ella: ¿Cómo está usted? In Spanien duzt man schneller als in Deutschland, im Zweifel ist usted aber höflicher.
+mistake	¿Cómo estás, señora?
+correction	¿Cómo está, señora? Eine fremde ältere Frau siezt man: usted → está.
+forms_header	tú | usted

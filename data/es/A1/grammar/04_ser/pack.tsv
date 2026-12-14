@@ -1,0 +1,6 @@
+key	value
+title	ser: Formen
+rule	ser heißt „sein“ für Dauerhaftes: wer jemand ist, Name, Herkunft, Beruf. Die Formen sind unregelmäßig und kommen sehr oft vor: soy, eres, es, somos, sois, son. Die Herkunft sagt man mit ser de: Soy de Berlín.
+mistake	Yo es Ana.
+correction	Yo soy Ana. Zu yo gehört soy.
+forms_header	ser
