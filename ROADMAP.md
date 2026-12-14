@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Grammar packs G-R1–G-R3 – forms table and form tasks, placement and unlocking by words (80 %), translations, explanations, marked mistakes, reward message; ser/estar revised (appears in A1 11 home)
-- **Nächster Schritt:** Frédéric tests ser/estar again (TESTPLAN.md, grammar revision); after that G-M4 (A1 content)
-- **Wartet auf Go:** yes – Frédéric's test of the revised ser/estar pack
+- **Meilenstein:** Grammar packs – ser/estar accepted (A1 11); extended A1 pack list (32 small packs in three blocks); item 10 more languages noted with a format check
+- **Nächster Schritt:** Frédéric checks the new A1 list; then G-M4 block 1 (packs 01–12, A1 02–06)
+- **Wartet auf Go:** yes – OK of the extended A1 pack list before writing the content
 - **Stand:** 2026-12-14, branch `valkyrie/grammatik`
 <!-- STATUS:END -->
 
@@ -61,7 +61,7 @@ the same marks, parser and later the same gap quiz; only word list sentences are
 - [x] G-R1 – data: forms table (`forms.tsv`), exercise columns `translation`, `explanation`, `words`; no `chapter`/`order` any more; loader, validator (word IDs exist, names the computed chapter); ser/estar pack migrated
 - [x] G-R2 – engine: form matching from the table, rounds with up to 4 forms, placement and unlocking by words (80 %), word-by-word comparison for translations
 - [x] G-R3 – presentation: forms table after the rule and on `?`, translations shown, explanation and marked mistakes, reward message for new packs; README and test plan
-- [ ] G-M4 – content: the A1 packs (in two blocks); ser/estar: mention the two typical exceptions briefly (estar muerto; ser for the place of events, e.g. `La fiesta es en mi casa.`)
+- [ ] G-M4 – content: the A1 packs in three blocks (list below; waiting for Frédéric's OK of the list)
 - [ ] G-M5 – content: the A2 packs (in two blocks)
 
 Unlocking (revised 2026-12-14, replaces the chapter rule): every example and exercise names the words it
@@ -81,21 +81,51 @@ grammar sentences may hold several gaps and gaps inside a word (`habl{amos}`). T
 expressions (`Echo mucho de menos a mi familia.`, `Hoy tienes muy buen aspecto.`) come back here as
 sentences with two gaps.
 
-**Rule list (starting point only; the chapter column was the first idea, the real chapter is computed from the words):**
+**A1 packs (revised 2026-12-14: more, smaller, easier packs; planned chapter = where their words are
+introduced, the validator computes the real one once the sentences exist):**
 
-| Level | Rule | Chapter (pack no.) | Example gap |
+| No. | Pack | Planned chapter | Block |
 |---|---|---|---|
-| A1 | Article and gender | 02 people (1) | `{La} mesa es nueva.` |
-| A1 | ser and estar | 02 people (2) | `Hoy {estoy} cansado. / {Soy} profesora.` |
-| A1 | Present tense of regular verbs (-ar, -er, -ir) | 03 basic verbs (1) | `Nosotros habl{amos} español.` |
-| A1 | Important irregular verbs (ir, hacer, querer, poder) | 03 basic verbs (2) | `{Voy} al cine.` |
-| A1 | Plural of nouns and adjectives | 04 numbers (1) | `Las casas son {blancas}.` |
-| A1 | Possessives | 05 family (1) | `{Mi} hermano y {sus} hijos.` |
-| A1 | Question words and negation | 06 questions (1) | `¿{Dónde} vives? – {No} vivo aquí.` |
-| A1 | gustar | 10 drinks and meals (1) | `Me {gustan} las fresas.` |
-| A1 | tener and hay | 11 home (1) | `En la nevera {hay} leche.` |
-| A1 | Reflexive verbs | 12 daily routine (1) | `{Me} levanto a las siete.` |
-| A1 | Future with ir a + infinitive | 21 free time (1) | `{Voy a} viajar mañana.` |
+| 01 | Subject pronouns (yo, tú, él …) | A1 02 people | 1 |
+| 02 | Articles el / la, un / una | A1 02 people | 1 |
+| 03 | ser: forms (soy, eres, es …) | A1 03 basic verbs | 1 |
+| 04 | Present tense -ar (hablar, escuchar, necesitar) | A1 03 basic verbs | 1 |
+| 05 | tener: forms | A1 03 basic verbs | 1 |
+| 06 | Numbers 0–20 | A1 04 numbers | 1 |
+| 07 | Numbers from 21 (veintiuno, treinta y dos, cien) | A1 04 numbers | 1 |
+| 08 | Plural of nouns (dos hermanos) | A1 05 family | 1 |
+| 09 | Possessives mi / tu / su | A1 05 family | 1 |
+| 10 | Question words (qué, quién, dónde, cuántos) | A1 06 questions | 1 |
+| 11 | Negation with no | A1 06 questions | 1 |
+| 12 | Age with tener (¿Cuántos años tienes?) | A1 06 questions | 1 |
+| 13 | Time of day (Es la una, son las tres y media) | A1 07 time | 2 |
+| 14 | Days and dates (el lunes, en mayo) | A1 08 calendar | 2 |
+| 15 | Gender of nouns (-o / -a and exceptions) | A1 09 food | 2 |
+| 16 | querer + noun or infinitive | A1 10 drinks and meals | 2 |
+| 17 | Present tense -er / -ir (comer, beber, vivir) | A1 10 drinks and meals | 2 |
+| 18 | gustar (me gusta, me gustan) | A1 10 drinks and meals | 2 |
+| 19 | hay (Hay una mesa en la cocina.) | A1 11 home | 2 |
+| 20 | estar: forms and place | A1 11 home | 2 |
+| 21 | ser and estar (done, sample pack) | A1 11 home (computed) | – |
+| 22 | Reflexive verbs (me levanto) | A1 12 daily routine | 3 |
+| 23 | Stem changes e→ie, o→ue (quiero, duermo) | A1 12 daily routine | 3 |
+| 24 | muy and mucho; ¿Cuánto cuesta? | A1 13 shopping | 3 |
+| 25 | Demonstratives este / esta / estos | A1 13 shopping | 3 |
+| 26 | ir a + place (al, a la) | A1 14 city | 3 |
+| 27 | Prepositions of place (delante de, al lado de) | A1 16 directions | 3 |
+| 28 | Adjective agreement (la camisa roja) | A1 17 clothing and colours | 3 |
+| 29 | tener que + infinitive | A1 19 work | 3 |
+| 30 | Future with ir a + infinitive | A1 21 free time | 3 |
+| 31 | Weather with hacer (hace sol, hace frío) | A1 22 weather and nature | 3 |
+| 32 | Adjectives: buen / bueno, gran / grande | A1 24 adjectives | 3 |
+
+The folder number is the pack number (`01_subject_pronouns` …); `02_ser_estar` becomes `21_ser_estar`
+when block 2 is written (its IDs stay `ser_estar_…`, so no progress is lost).
+
+**A2 packs (first list, will be split into smaller packs the same way before G-M5):**
+
+| Level | Rule | First idea for the chapter | Example gap |
+|---|---|---|---|
 | A2 | Comparison (más … que, tan … como) | 03 appearance and character (1) | `Es {más} alto {que} yo.` |
 | A2 | Imperative with attached pronoun | 05 basic verbs (1) | `{Tráeme} un vaso de agua.` |
 | A2 | Pretérito perfecto (he hablado) | 07 daily routine (1) | `Hoy {he} {comido} pronto.` |
@@ -118,3 +148,26 @@ Dictation, phone/web version, speaking.
 ## 9. Mini level test (later, noted 2026-12-14)
 A short final test per level, unlocked when every chapter of the level is in box 4 or 5. Not planned yet;
 see ANFORDERUNGEN-NEU.md item 9.
+
+## 10. More languages (later, noted 2026-12-14)
+French, Portuguese, Italian, Polish, Croatian, each with its own milestone series (ANFORDERUNGEN-NEU.md item 10).
+
+**Quick check of the data format (2026-12-14):** mostly ready.
+- Language profiles: a language without articles is already allowed (no `article` lines,
+  `answer_article optional`); letters like ł ś ż č ć đ š ž are lower-cased correctly; special letters can be
+  `accent` rules (only an accent mistake) or stay strict.
+- Cases (Polish, Croatian): a table of forms with the cases as rows and singular/plural (or genders) as
+  columns works today; gaps inside a word mark endings (`dom{u}`); word lists keep the nominative, gap
+  sentences the inflected form.
+
+**Open points (to solve in the series of the first language that needs them):**
+1. Several tables per pack (case × number × gender): today one table per pack; e.g. `forms_2.tsv`… or a
+   `table` column.
+2. Gap text choices for languages without articles: "noun or not" and "same gender and number after an
+   article" use the articles of the profile. Polish and Croatian need another source (e.g. an optional
+   word class/gender column) or fall back to "inflected or not".
+3. Upper case of the first letter of a choice handles only Latin-1 (Ł, Ś, Ž, Č stay lower case): extend
+   the UTF-8 helper.
+4. Elided articles (`l'acqua`, `l'eau`) and contractions (`au`, `do`, `da`, `del`): the answer check and the
+   article detection split at spaces only.
+5. Aspect pairs (Polish verbs) fit the meaning pairs with `context`; check the wording rule then.

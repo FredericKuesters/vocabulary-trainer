@@ -12,6 +12,7 @@
 7. Handy- und Web-Version
 8. Nachsprechen (nur wenn der Aufwand vertretbar ist)
 9. Mini-Zertifikatstest pro Niveau (neu, 14.12.2026, später)
+10. Weitere Sprachen (neu, 14.12.2026, später)
 
 ## 1. Menüführung
 - Aus jedem Menü direkt springen können, statt mehrfach 0 zu drücken: **Ende**, **zum Kapitel**, **zum Niveau**, **Hauptmenü**.
@@ -61,3 +62,8 @@ Welches Paket zu welchem Kapitel passt, wird in Phase 2 zugeordnet (z. B. Posses
 - Ein kurzer Abschlusstest pro Niveau (A1, A2, …).
 - Freigeschaltet, wenn alle Kapitel des Niveaus in Fach 4 oder 5 sind.
 - Noch nicht planen, nur festgehalten. Name und Inhalt eigenständig, nicht nach einer offiziellen Prüfung benannt (siehe CLAUDE.md).
+
+## 10. Weitere Sprachen (neu, 14.12.2026)
+- Neben Spanisch: Französisch, Portugiesisch, Italienisch, Polnisch, Kroatisch – je eine eigene Meilenstein-Reihe.
+- Polnisch und Kroatisch haben Fälle (Deklination): Das muss in Formentabellen und Grammatikpaketen abbildbar sein.
+- Noch nicht planen, nur festgehalten. Erste Prüfung des Datenformats und offene Punkte: siehe ROADMAP, Punkt 10.
