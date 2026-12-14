@@ -22,6 +22,10 @@ Term native(const std::string& id, const std::string& word, const std::string& c
     return Term{id, word, "Hinweis", "Satz.", context};
 }
 
+GapText parsed(const std::string& sentence) {
+    return parseGapText(sentence).text;
+}
+
 // Verbs and nouns of one chapter, like a real chapter file.
 LevelChapter verbsAndNouns() {
     LevelChapter chapter{"A1", "mixed", {}, {}};
@@ -77,13 +81,13 @@ void testDistractorsPreferTheSameKindOfWordAndItsCase() {
     for (unsigned seed = 0; seed < 20; ++seed) {
         std::mt19937 random(seed);
         // Asked: a verb at the start of the sentence -> other verbs, written with a capital letter.
-        const std::vector<std::string> verbs = gapDistractors(chapter, 0, {"Soy"}, kSpanish, random);
+        const std::vector<std::string> verbs = gapDistractors(chapter, 0, parsed("{Soy} profesora."), {"Soy"}, kSpanish, random);
         CHECK_EQ(verbs.size(), kChoiceCount - 1);
         for (const std::string& word : verbs) {
             CHECK(word == "Estoy" || word == "Tengo" || word == "Queremos" || word == "Voy");
         }
         // Asked: a noun -> other nouns, in lower case.
-        const std::vector<std::string> nouns = gapDistractors(chapter, 6, {"perro"}, kSpanish, random);
+        const std::vector<std::string> nouns = gapDistractors(chapter, 6, parsed("El {perro} duerme."), {"perro"}, kSpanish, random);
         CHECK(std::find(nouns.begin(), nouns.end(), "casa") != nouns.end());
         CHECK(std::find(nouns.begin(), nouns.end(), "mesa") != nouns.end());
     }
@@ -94,16 +98,67 @@ void testDistractorsPreferTheSameFormOfWord() {
     chapter.targetTerms[3].exampleSentence = "Voy a {querer} más.";  // infinitive, like its word list form
     for (unsigned seed = 0; seed < 20; ++seed) {
         std::mt19937 random(seed);
-        const std::vector<std::string> words = gapDistractors(chapter, 0, {"Soy"}, kSpanish, random);
+        const std::vector<std::string> words = gapDistractors(chapter, 0, parsed("{Soy} profesora."), {"Soy"}, kSpanish, random);
         CHECK(std::find(words.begin(), words.end(), "Querer") == words.end());  // inflected verbs come first
     }
+}
+
+// Nouns of both genders, singular and plural.
+LevelChapter drinksAndClothes() {
+    LevelChapter chapter{"A1", "nouns", {}, {}};
+    const std::vector<std::pair<std::string, std::string>> words = {
+        {"la cerveza", "Una {cerveza}, por favor."}, {"la sopa", "La {sopa} está caliente."},
+        {"la mesa", "La {mesa} es nueva."},          {"la taza", "Mi {taza} es azul."},
+        {"el vino", "El {vino} es tinto."},          {"el zumo", "Me gusta el {zumo}."},
+        {"el zapato", "Los {zapatos} son nuevos."},  {"el calcetín", "Los {calcetines} son blancos."},
+        {"la bota", "Me pongo las {botas}."},        {"el vaso", "Un {vaso} de agua."},
+    };
+    for (std::size_t i = 0; i < words.size(); ++i) {
+        const std::string id = "n_000" + std::to_string(i);
+        chapter.targetTerms.push_back(target(id, words[i].first, words[i].second));
+        chapter.nativeTerms.push_back(native(id, "Wort" + std::to_string(i)));
+    }
+    return chapter;
+}
+
+void testArticleBeforeTheGapKeepsGenderAndNumber() {
+    const LevelChapter chapter = drinksAndClothes();
+    for (unsigned seed = 0; seed < 20; ++seed) {
+        std::mt19937 random(seed);
+        // "Una ___": feminine singular words only (sopa, mesa, taza).
+        const std::vector<std::string> feminine =
+            gapDistractors(chapter, 0, parsed("Una {cerveza}, por favor."), {"cerveza"}, kSpanish, random);
+        CHECK(std::set<std::string>(feminine.begin(), feminine.end()) ==
+              std::set<std::string>({"sopa", "mesa", "taza"}));
+        // "Los ___" (plural of el zapato): the masculine plural first, then other plurals.
+        const std::vector<std::string> plural =
+            gapDistractors(chapter, 6, parsed("Los {zapatos} son nuevos."), {"zapatos"}, kSpanish, random);
+        CHECK_EQ(plural.at(0), std::string("calcetines"));
+        CHECK_EQ(plural.at(1), std::string("botas"));
+        // Article after "¿" and in capitals still counts.
+        const std::vector<std::string> asked =
+            gapDistractors(chapter, 0, parsed("¿UNA {cerveza}?"), {"cerveza"}, kSpanish, random);
+        CHECK(std::set<std::string>(asked.begin(), asked.end()) == std::set<std::string>({"sopa", "mesa", "taza"}));
+    }
+}
+
+void testWithoutArticleBeforeTheGapGenderDoesNotCount() {
+    const LevelChapter chapter = drinksAndClothes();
+    std::set<std::string> seen;
+    for (unsigned seed = 0; seed < 40; ++seed) {
+        std::mt19937 random(seed);
+        const std::vector<std::string> words =
+            gapDistractors(chapter, 3, parsed("Mi {taza} es azul."), {"taza"}, kSpanish, random);
+        seen.insert(words.begin(), words.end());
+    }
+    CHECK(seen.count("vino") == 1);  // "Mi ___" shows no gender, so masculine words appear too
 }
 
 void testDistractorsNeverRepeatAnAcceptedAnswer() {
     LevelChapter chapter = verbsAndNouns();
     chapter.targetTerms[2].exampleSentence = "{Estoy} aquí.";  // same form as an accepted answer
     std::mt19937 random(3);
-    const std::vector<std::string> words = gapDistractors(chapter, 0, {"Soy", "Estoy"}, kSpanish, random);
+    const std::vector<std::string> words = gapDistractors(chapter, 0, parsed("{Soy} profesora."), {"Soy", "Estoy"}, kSpanish, random);
     CHECK(std::find(words.begin(), words.end(), "Estoy") == words.end());
     CHECK_EQ(std::set<std::string>(words.begin(), words.end()).size(), words.size());
 }
@@ -210,6 +265,8 @@ int main() {
     testNewWordIsAChoiceWithFourDifferentOptions();
     testDistractorsPreferTheSameKindOfWordAndItsCase();
     testDistractorsPreferTheSameFormOfWord();
+    testArticleBeforeTheGapKeepsGenderAndNumber();
+    testWithoutArticleBeforeTheGapGenderDoesNotCount();
     testDistractorsNeverRepeatAnAcceptedAnswer();
     testHigherBoxIsTyping();
     testTooFewOptionsBecomeTyping();

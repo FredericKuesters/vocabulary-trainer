@@ -58,8 +58,10 @@ std::optional<GapItem> makeGapItem(const LevelChapter& chapter, std::size_t posi
 // (from their example sentences), never equal to an accepted answer and each only once. Words
 // like the answer come first: noun or not (by the article of the word), inflected or not (gap form
 // differs from the word list form, e.g. "Soy" for "ser"), same number of words. The first letter is
-// written like the answer's. Random among equally good words.
-std::vector<std::string> gapDistractors(const LevelChapter& chapter, std::size_t position,
+// written like the answer's. If an article of the profile stands directly before the gap in
+// `sentence` ("Una ___"), words with the same word list article (same gender) come first; with the
+// form rule above they also have the same number. Random among equally good words.
+std::vector<std::string> gapDistractors(const LevelChapter& chapter, std::size_t position, const GapText& sentence,
                                         const std::vector<std::string>& accepted, const LanguageProfile& target,
                                         std::mt19937& random);
 

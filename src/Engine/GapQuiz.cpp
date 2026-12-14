@@ -31,6 +31,41 @@ std::vector<std::string> baseForms(const std::string& word, const LanguageProfil
     return forms;
 }
 
+std::string lowerText(const std::string& text) {
+    return encodeUtf8(toLowerLatin(decodeUtf8(text)));
+}
+
+bool isArticle(const std::string& word, const LanguageProfile& language) {
+    const std::string lower = lowerText(word);
+    return std::any_of(language.articles.begin(), language.articles.end(),
+                       [&lower](const std::string& article) { return lowerText(article) == lower; });
+}
+
+// The article of a word list entry ("la cerveza | la birra" -> "la"), or "" for words without one.
+std::string dictionaryArticle(const std::string& word, const LanguageProfile& language) {
+    const std::vector<std::string> alternatives = splitAlternatives(word);
+    if (alternatives.empty()) return "";
+    const auto space = alternatives.front().find(' ');
+    if (space == std::string::npos) return "";
+    const std::string head = alternatives.front().substr(0, space);
+    return isArticle(head, language) ? lowerText(head) : "";
+}
+
+// The article written directly before the gap ("Una {cerveza}" -> "una"), or "" if there is none.
+std::string articleBeforeGap(const GapText& text, const LanguageProfile& language) {
+    for (std::size_t i = 1; i < text.segments.size(); ++i) {
+        if (!text.segments[i].isGap) continue;
+        const std::string& before = text.segments[i - 1].text;
+        if (before.empty() || before.back() != ' ') return "";  // gap inside a word
+        std::u32string letters = decodeUtf8(before);
+        while (!letters.empty() && letters.back() == U' ') letters.pop_back();
+        const auto start = letters.find_last_of(U" \u00BF\u00A1(\"");  // space, ¿, ¡, (, "
+        const std::string word = encodeUtf8(start == std::u32string::npos ? letters : letters.substr(start + 1));
+        return isArticle(word, language) ? lowerText(word) : "";
+    }
+    return "";
+}
+
 bool startsWithArticle(const std::string& word, const LanguageProfile& language) {
     const std::vector<std::string> alternatives = splitAlternatives(word);
     const std::string first = alternatives.empty() ? "" : alternatives.front();
@@ -110,13 +145,17 @@ std::vector<std::string> gapSentencePool(const Term& targetTerm) {
     return pool;
 }
 
-std::vector<std::string> gapDistractors(const LevelChapter& chapter, std::size_t position,
+std::vector<std::string> gapDistractors(const LevelChapter& chapter, std::size_t position, const GapText& sentence,
                                         const std::vector<std::string>& accepted, const LanguageProfile& target,
                                         std::mt19937& random) {
     const Term& asked = chapter.targetTerms.at(position);
     const bool askedIsNoun = startsWithArticle(asked.word, target);
     const std::string& answer = accepted.front();
     const bool askedIsInflected = isInflected(answer, asked.word, target);
+    // An article before the gap shows gender and number: then words with the same word list
+    // article (gender) and the same form (number: base form or not) come first.
+    const bool articleShown = !articleBeforeGap(sentence, target).empty();
+    const std::string askedArticle = dictionaryArticle(asked.word, target);
 
     std::vector<Candidate> candidates;
     std::vector<std::string> seen = accepted;
@@ -130,8 +169,11 @@ std::vector<std::string> gapDistractors(const LevelChapter& chapter, std::size_t
         seen.push_back(form);
         int score = 0;
         if (startsWithArticle(word, target) == askedIsNoun) score += 2;
-        if (isInflected(theGap(*text).text, word, target) == askedIsInflected) score += 2;
+        const bool sameForm = isInflected(theGap(*text).text, word, target) == askedIsInflected;
+        if (sameForm) score += 2;
         if (wordCount(form) == wordCount(answer)) score += 1;
+        const bool sameGender = !askedArticle.empty() && dictionaryArticle(word, target) == askedArticle;
+        if (articleShown && sameGender && sameForm) score += 4;  // fits the article before the gap
         candidates.push_back({form, score});
     }
     std::shuffle(candidates.begin(), candidates.end(), random);
@@ -167,7 +209,7 @@ std::optional<GapItem> makeGapItem(const LevelChapter& chapter, std::size_t posi
     item.mode = gapModeForBox(boxOf(gapProgress, item.id));
 
     if (item.mode == GapMode::Choice) {
-        item.choices = gapDistractors(chapter, position, item.answers, target, random);
+        item.choices = gapDistractors(chapter, position, item.sentence, item.answers, target, random);
         item.choices.push_back(item.answers.front());
         std::shuffle(item.choices.begin(), item.choices.end(), random);
         if (item.choices.size() < 2) {
