@@ -432,17 +432,19 @@ void testInvalidGapProgressBlocksLevelMode() {
 
 // ---------- grammar packs ----------
 
-// A1 family gets pack 1 "Artikel": recognize, complete and apply (one each, so the order is known).
+// Pack "Artikel" with the words of A1 01 family (so it appears there): recognize, complete and
+// apply (one each, so the order is known), no table of forms (its choices are random).
 void installGrammarPack(const std::filesystem::path& root) {
     const auto dir = root / "data" / "es" / "A1" / "grammar" / "01_articles";
     std::filesystem::create_directories(dir);
-    std::ofstream(dir / "pack.tsv") << "key\tvalue\ntitle\tArtikel\nchapter\tfamily\norder\t1\n"
-                                       "rule\tla vor femininen Nomen.\nmistake\tel madre\ncorrection\tla madre\n";
-    std::ofstream(dir / "exercises.tsv") << "id\tstage\tprompt\tcue\tchoices\tanswer\n"
-                                            "articles_0001\texample\t{La} madre cocina.\t\t\tDie Mutter kocht.\n"
-                                            "articles_0002\tapply\tIch bin Lehrerin.\t\t\tSoy profesora.\n"
-                                            "articles_0003\tcomplete\tMi {madre} cocina.\tMutter\t\t\n"
-                                            "articles_0004\trecognize\t{La} madre lee.\t\tEl | La\t\n";
+    std::ofstream(dir / "pack.tsv") << "key\tvalue\ntitle\tArtikel\nrule\tla vor femininen Nomen.\n"
+                                       "mistake\tel madre\ncorrection\tla madre\n";
+    std::ofstream(dir / "exercises.tsv")
+        << "id\tstage\tprompt\tcue\tchoices\tanswer\ttranslation\texplanation\twords\n"
+           "articles_0001\texample\t{La} madre cocina.\t\t\t\tDie Mutter kocht.\t\tfamily_0001\n"
+           "articles_0002\tapply\tMein Vater liest.\t\t\tMi padre lee.\t\tmi + Nomen\tfamily_0002\n"
+           "articles_0003\tcomplete\tMi {madre} cocina.\tMutter\t\t\tMeine Mutter kocht.\tla madre\tfamily_0001\n"
+           "articles_0004\trecognize\t{La} madre lee.\t\tEl | La\t\tDie Mutter liest.\tfeminin → la\tfamily_0001\n";
 }
 
 void testLockedGrammarPack() {
@@ -451,8 +453,8 @@ void testLockedGrammarPack() {
     installGrammarPack(root.path());
     const std::string out = runSession(root.path(), "1\n1\n1\n4\n1\n0\n0\n0\n0\nq\n");
     CHECK(contains(out, "4. Grammar (1 pack)\n"));
-    CHECK(contains(out, "--- Grammar: A1 - 01 Family ---\n1. Artikel   [locked: every word out of box 0]\n0. Back\n" + kBar));
-    CHECK(contains(out, "[Info] This pack is locked. It unlocks when every word of the chapter is out of box 0"));
+    CHECK(contains(out, "--- Grammar: A1 - 01 Family ---\n1. Artikel   [locked: 0 of 2 words learned, 2 needed]\n0. Back\n" + kBar));
+    CHECK(contains(out, "[Info] This pack is locked: 0 of 2 words learned, 2 needed."));
     CHECK(!std::filesystem::exists(root.path() / "progress" / "es_grammar.tsv"));
 }
 
@@ -461,24 +463,24 @@ void testGrammarPackReadAndPractise() {
     installChainData(root.path());
     installGrammarPack(root.path());
     std::filesystem::create_directories(root.path() / "progress");
-    // Unlocked by the other direction (DE -> ES): every family word is out of box 0 there.
+    // Unlocked by the other direction (DE -> ES): both words are in box 1 or higher there.
     std::ofstream(root.path() / "progress" / "de_es.tsv") << "id\tbox\nfamily_0001\t1\nfamily_0002\t2\n";
-    const std::string input = "1\n1\n1\n4\n1\n2\n?\n2\nmadre\nsoy profesora\n0\n0\n0\n0\n0\nq\n";
+    const std::string input = "1\n1\n1\n4\n1\n2\n?\n2\nmadre\nmi padre es\n0\n0\n0\n0\n0\nq\n";
     const std::string out = runSession(root.path(), input);
-    CHECK(contains(out, "1. Artikel   0 %"));
+    CHECK(contains(out, "1. Artikel   NEW\n"));
     CHECK(contains(out, "=== Artikel ===\nla vor femininen Nomen.\n\nExamples:\n  La madre cocina.  -  Die Mutter kocht.\n"));
     CHECK(contains(out, "Typical mistake:\n  Wrong: el madre\n  Right: la madre\n"));
-    CHECK(contains(out, "Choose: ___ madre lee.\n1. El   2. La\n"));
+    CHECK(contains(out, "Choose: ___ madre lee.\n        (Die Mutter liest.)\n1. El   2. La\n"));
     CHECK(contains(out, "[Rule] la vor femininen Nomen."));
-    CHECK(contains(out, "Correct! La madre lee."));
-    CHECK(contains(out, "Complete: Mi ___ cocina.  (Mutter)"));
-    CHECK(contains(out, "Translate: Ich bin Lehrerin."));
-    CHECK(contains(out, "Correct! Soy profesora."));
-    CHECK(contains(out, "You solved 3 of 3 exercises."));
-    CHECK(contains(out, "Artikel: 0 % -> 17 %"));
+    CHECK(contains(out, "Correct! La madre lee.\n-> feminin → la\n"));
+    CHECK(contains(out, "Complete: Mi ___ cocina.  [Mutter]\n          (Meine Mutter kocht.)"));
+    CHECK(contains(out, "Translate: Mein Vater liest."));
+    CHECK(contains(out, "Your answer: mi padre »es«\nCorrect:     Mi padre »lee«.\n-> mi + Nomen\n"));
+    CHECK(contains(out, "You solved 2 of 3 exercises."));
+    CHECK(contains(out, "Artikel: 0 % -> 11 %"));
     const ProgressMap grammar = loadProgressFile(root.path() / "progress" / "es_grammar.tsv").progress;
-    CHECK_EQ(boxOf(grammar, "articles_0002"), 1);
     CHECK_EQ(boxOf(grammar, "articles_0004"), 1);
+    CHECK_EQ(boxOf(grammar, "articles_0002"), 0);
     CHECK(grammar.count("articles_0001") == 0);  // examples have no progress
     CHECK(!std::filesystem::exists(progressFilePath(root.path(), "es_de")));  // word progress untouched
 }
@@ -489,20 +491,8 @@ void testWordRoundAnnouncesAnUnlockedPack() {
     installGrammarPack(root.path());
     seedFamily(root.path());
     const std::string out = runSession(root.path(), "1\n1\n1\n1\nMutter\nVater\n" + kBackToMainAndQuit);
-    CHECK(contains(out, "*** Grammar pack \"Artikel\" unlocked! ***"));
-    CHECK(contains(out, "4. Grammar (1 pack)"));
-}
-
-void testGrammarRoundJumpToMainMenu() {
-    test_support::TempDir root;
-    installChainData(root.path());
-    installGrammarPack(root.path());
-    std::filesystem::create_directories(root.path() / "progress");
-    std::ofstream(root.path() / "progress" / "es_grammar.tsv") << "id\tbox\narticles_0002\t0\n";
-    const std::string out = runSession(root.path(), "1\n1\n1\n4\n1\n2\n2\n/m\nq\n");
-    CHECK(contains(out, "You solved 1 of 1 exercises."));
-    CHECK_EQ(countOf(out, "--- Main menu ---"), 2u);
-    CHECK_EQ(boxOf(loadProgressFile(root.path() / "progress" / "es_grammar.tsv").progress, "articles_0004"), 1);
+    CHECK(contains(out, "******************************************\n*  New grammar pack: Artikel\n"
+                        "*  A1 - 01 Family, menu item 4 \"Grammar\"\n******************************************\n"));
 }
 
 void testGrammarRoundJumpBackToChapter() {
@@ -517,6 +507,18 @@ void testGrammarRoundJumpBackToChapter() {
     CHECK_EQ(countOf(out, "--- A1 - 01 Family (ES -> DE) ---"), 2u);  // back in the chapter menu
     CHECK_EQ(countOf(out, "--- Grammar: A1 - 01 Family ---"), 1u);  // directly, not through the pack list
     CHECK_EQ(countOf(out, "--- Artikel --- "), 1u);
+}
+
+void testGrammarRoundJumpToMainMenu() {
+    test_support::TempDir root;
+    installChainData(root.path());
+    installGrammarPack(root.path());
+    std::filesystem::create_directories(root.path() / "progress");
+    std::ofstream(root.path() / "progress" / "es_grammar.tsv") << "id\tbox\narticles_0002\t0\n";
+    const std::string out = runSession(root.path(), "1\n1\n1\n4\n1\n2\n2\n/m\nq\n");
+    CHECK(contains(out, "You solved 1 of 1 exercises."));
+    CHECK_EQ(countOf(out, "--- Main menu ---"), 2u);
+    CHECK_EQ(boxOf(loadProgressFile(root.path() / "progress" / "es_grammar.tsv").progress, "articles_0004"), 1);
 }
 
 } // namespace

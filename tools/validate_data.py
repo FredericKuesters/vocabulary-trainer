@@ -22,6 +22,16 @@ Checks
   hints        a hint must not contain its own answer word (article removed, case ignored)
   gaps         example sentences: gap marks {…} (answers separated by " | ") only in target
                languages, well formed (no nesting, nothing empty), exactly one gap per target sentence
+  extra gaps   data/<lang>/<level>/gaps/<NN_topic>.tsv (id, sentence): target languages only,
+               a chapter file of the same name must exist and contain the id, one gap per
+               sentence, no sentence twice (also not the word's example sentence)
+  grammar      data/<lang>/<level>/grammar/<NN_rule>/pack.tsv (key/value: title, rule, mistake,
+               correction, optional forms_header), optional forms.tsv (label, forms) and
+               exercises.tsv (id, stage, prompt, cue, choices, answer, translation, explanation,
+               words): target languages only, ids <rule>_<NNNN> unique, 3-5 examples and at least
+               one exercise of each stage, per stage the rules in check_exercise, every word id
+               exists; the note names the chapter where each pack appears (first chapter of the
+               chain from which 80 % of its words are introduced)
 
 Exit code 0 if there are no errors, 1 otherwise. Warnings and notes do not fail the run.
 """
@@ -39,11 +49,13 @@ GAP_HEADER = ["id", "sentence"]
 GAP_FOLDER = "gaps"
 GRAMMAR_FOLDER = "grammar"
 PACK_HEADER = ["key", "value"]
-PACK_KEYS = ["title", "chapter", "order", "rule", "mistake", "correction"]
-EXERCISE_HEADER = ["id", "stage", "prompt", "cue", "choices", "answer"]
+PACK_KEYS = ["title", "rule", "mistake", "correction"]
+FORMS_KEY = "forms_header"
+FORMS_HEADER = ["label", "forms"]
+EXERCISE_HEADER = ["id", "stage", "prompt", "cue", "choices", "answer", "translation", "explanation", "words"]
+WORD_SHARE = 0.8  # a pack appears and unlocks when 80 % of its words are introduced / learned
 STAGES = ["example", "recognize", "complete", "apply"]
 PACK_FOLDER = re.compile(r"^\d\d_([a-z0-9]+(?:_[a-z0-9]+)*)$")
-MAX_ORDER = 6
 OPTIONAL_COLUMNS = {"context"}
 PROFILE_HEADER = ["key", "value"]
 CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
@@ -489,8 +501,9 @@ def first_gap_answers(text: str) -> list[str]:
     return [a.strip() for a in match.group(1).split("|")] if match else []
 
 
-def check_exercise(where: str, stage: str, prompt: str, choices: str, answer: str, report: Report) -> None:
+def check_exercise(where: str, stage: str, fields: dict[str, str], known_words: set[str], report: Report) -> None:
     """Rules per stage. Gaps {…} mark the grammar point in target sentences."""
+    prompt, choices, answer = fields["prompt"], fields["choices"], fields["answer"]
     gaps, error = parse_gaps(prompt)
     if error:
         report.error(f"{where}: prompt: {error}")
@@ -498,10 +511,14 @@ def check_exercise(where: str, stage: str, prompt: str, choices: str, answer: st
     options = alternatives(choices)
     if stage != "recognize" and options:
         report.error(f"{where}: only recognize exercises have choices")
-    if stage in ("recognize", "complete") and answer:
-        report.error(f"{where}: {stage} exercises take their answer from the gaps, answer must be empty")
-    if stage == "example" and not answer:
-        report.error(f"{where}: example needs its translation in answer")
+    if stage != "apply" and answer:
+        report.error(f"{where}: only apply exercises have an answer (the others take it from the gaps)")
+    if stage != "apply" and not fields["translation"]:
+        report.error(f"{where}: {stage} needs a translation")
+    if stage == "apply" and fields["translation"]:
+        report.error(f"{where}: apply prompts are the translation already, leave translation empty")
+    if stage != "example" and not fields["explanation"]:
+        report.error(f"{where}: {stage} needs a short explanation")
     if stage == "recognize":
         if gaps != 1:
             report.error(f"{where}: recognize needs exactly one gap, found {gaps}")
@@ -518,6 +535,12 @@ def check_exercise(where: str, stage: str, prompt: str, choices: str, answer: st
             report.error(f"{where}: apply needs its solutions in answer")
     if any(mark in answer for mark in "{}"):
         report.error(f"{where}: answer must not contain gap marks")
+    words = alternatives(fields["words"])
+    if not words:
+        report.error(f"{where}: words must name the word list ids used in the sentence")
+    for word in words:
+        if word not in known_words:
+            report.error(f"{where}: word id {word} does not exist")
 
 
 def read_pack_info(path: Path, report: Report) -> dict[str, str] | None:
@@ -526,7 +549,7 @@ def read_pack_info(path: Path, report: Report) -> dict[str, str] | None:
         return None
     values: dict[str, str] = {}
     for number, (key, value) in rows:
-        if key not in PACK_KEYS:
+        if key not in PACK_KEYS and key != FORMS_KEY:
             report.error(f"{path}:{number}: unknown key '{key}'")
         elif key in values:
             report.error(f"{path}:{number}: key '{key}' appears twice")
@@ -539,8 +562,28 @@ def read_pack_info(path: Path, report: Report) -> dict[str, str] | None:
     return values
 
 
-def check_pack(folder: Path, rule: str, topics: set[str], used_ids: set[str], report: Report) -> tuple[str, str, int] | None:
-    """Checks one pack folder. Returns (chapter, order, exercise count) or None if it is invalid."""
+def check_forms(folder: Path, header: str, report: Report) -> None:
+    path = folder / "forms.tsv"
+    columns = alternatives(header)
+    if not path.exists():
+        if columns:
+            report.error(f"{folder}: pack.tsv has forms_header but forms.tsv is missing")
+        return
+    if not columns:
+        report.error(f"{folder}: forms.tsv needs forms_header in pack.tsv (e.g. ser | estar)")
+        return
+    rows = read_tsv(path, FORMS_HEADER, report)
+    if rows is None:
+        return
+    if not rows:
+        report.error(f"{path}: no rows")
+    for number, (label, forms) in rows:
+        if not label or len(alternatives(forms)) != len(columns):
+            report.error(f"{path}:{number}: needs a label and {len(columns)} forms ({' | '.join(columns)})")
+
+
+def check_pack(folder: Path, rule: str, known_words: set[str], used_ids: set[str], report: Report) -> list[str] | None:
+    """Checks one pack folder. Returns the word ids of the pack (in order, once) or None if it is invalid."""
     if not (folder / "pack.tsv").exists() or not (folder / "exercises.tsv").exists():
         report.error(f"{folder}: needs pack.tsv and exercises.tsv")
         return None
@@ -548,14 +591,13 @@ def check_pack(folder: Path, rule: str, topics: set[str], used_ids: set[str], re
     rows = read_tsv(folder / "exercises.tsv", EXERCISE_HEADER, report)
     if info is None or rows is None:
         return None
-    if info["chapter"] not in topics:
-        report.error(f"{folder}/pack.tsv: chapter '{info['chapter']}' is not a chapter of {folder.parent.parent.name}")
-    order = info["order"]
-    if not (order.isdigit() and 1 <= int(order) <= MAX_ORDER):
-        report.error(f"{folder}/pack.tsv: order must be a number from 1 to {MAX_ORDER}")
+    check_forms(folder, info.get(FORMS_KEY, ""), report)
     counts = {stage: 0 for stage in STAGES}
-    for number, (entry_id, stage, prompt, _cue, choices, answer) in rows:
+    words: list[str] = []
+    for number, values in rows:
+        fields = dict(zip(EXERCISE_HEADER, values))
         where = f"{folder}/exercises.tsv:{number}"
+        entry_id, stage = fields["id"], fields["stage"]
         match = ID_PATTERN.match(entry_id)
         if not match or match.group(1) != rule:
             report.error(f"{where}: id '{entry_id}' must be {rule}_<NNNN>")
@@ -565,35 +607,49 @@ def check_pack(folder: Path, rule: str, topics: set[str], used_ids: set[str], re
         if stage not in STAGES:
             report.error(f"{where}: unknown stage '{stage}' (expected one of {', '.join(STAGES)})")
             continue
-        if not prompt:
+        if not fields["prompt"]:
             report.error(f"{where}: prompt is empty")
             continue
         counts[stage] += 1
-        check_exercise(where, stage, prompt, choices, answer, report)
+        check_exercise(where, stage, fields, known_words, report)
+        words += [w for w in alternatives(fields["words"]) if w not in words]
     if not 3 <= counts["example"] <= 5:
         report.error(f"{folder}: needs 3-5 examples, found {counts['example']}")
     for stage in STAGES[1:]:
         if counts[stage] == 0:
             report.error(f"{folder}: needs at least one {stage} exercise")
-    return info["chapter"], order, sum(counts.values())
+    return words
+
+
+def chain_positions(entries: list[Entry]) -> tuple[dict[str, int], list[str]]:
+    """Word id -> position of its chapter in the chain (levels in CEFR order, chapters by file name)."""
+    chapters = sorted({(CEFR_LEVELS.index(e.level), e.chapter, e.level) for e in entries})
+    names = [f"{level} {chapter.removesuffix('.tsv')}" for _, chapter, level in chapters]
+    index = {(level, chapter): i for i, (_, chapter, level) in enumerate(chapters)}
+    return {e.id: index[(e.level, e.chapter)] for e in entries}, names
+
+
+def home_chapter(words: list[str], positions: dict[str, int]) -> int | None:
+    """First chapter position from which 80 % of the words are introduced, or None."""
+    known = sorted(positions[w] for w in words if w in positions)
+    needed = max(1, -(-len(words) * 4 // 5))  # ceil(0.8 * n)
+    if not words or len(known) < needed:
+        return None
+    return known[needed - 1]
 
 
 def check_grammar(data: Path, code: str, is_native: bool, entries: list[Entry], report: Report) -> tuple[int, int]:
     """Checks data/<code>/<level>/grammar/. Returns (packs, exercises)."""
-    topics_by_level: dict[str, set[str]] = {}
-    for entry in entries:
-        topic = CHAPTER_NAME.match(entry.chapter)
-        if topic:
-            topics_by_level.setdefault(entry.level, set()).add(topic.group(2))
+    positions, chapter_names = chain_positions(entries)
     packs = exercises = 0
     used_ids: set[str] = set()
-    for grammar in sorted((data / code).glob(f"*/{GRAMMAR_FOLDER}")):
-        if not grammar.is_dir() or grammar.parent.name not in CEFR_LEVELS:
+    for level in CEFR_LEVELS:
+        grammar = data / code / level / GRAMMAR_FOLDER
+        if not grammar.is_dir():
             continue
         if is_native:
             report.error(f"{grammar}: grammar packs are only allowed in target languages")
             continue
-        places: dict[tuple[str, str], str] = {}
         for folder in sorted(grammar.iterdir()):
             match = PACK_FOLDER.match(folder.name)
             if not folder.is_dir():
@@ -602,15 +658,17 @@ def check_grammar(data: Path, code: str, is_native: bool, entries: list[Entry], 
             if not match:
                 report.error(f"{folder}: folder name must be NN_<rule> (lower case, digits, _)")
                 continue
-            result = check_pack(folder, match.group(1), topics_by_level.get(grammar.parent.name, set()), used_ids, report)
-            if result is None:
+            before = len(used_ids)
+            words = check_pack(folder, match.group(1), set(positions), used_ids, report)
+            if words is None:
                 continue
-            chapter, order, count = result
-            if (chapter, order) in places:
-                report.error(f"{folder}: pack {order} of chapter '{chapter}' is already {places[(chapter, order)]}")
-            places[(chapter, order)] = folder.name
+            home = home_chapter(words, positions)
+            if home is None:
+                report.error(f"{folder}: less than 80 % of its words exist, so it never appears")
+            else:
+                report.note(f"{code}: grammar pack {level}/{folder.name} appears in {chapter_names[home]}")
             packs += 1
-            exercises += count
+            exercises += len(used_ids) - before
     return packs, exercises
 
 

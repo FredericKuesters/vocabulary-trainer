@@ -46,6 +46,15 @@ std::string chapterTitle(const LevelChain& chain, std::size_t position) {
     return twoDigits(number) + " " + topicDisplayName(chapter.topic);
 }
 
+// "A1 - 11 Home" for every chain position (index = position - 1).
+std::vector<std::string> chapterTitles(const LevelChain& chain) {
+    std::vector<std::string> titles;
+    for (std::size_t position = 1; position <= chain.size(); ++position) {
+        titles.push_back(chain[position - 1].level + " - " + chapterTitle(chain, position));
+    }
+    return titles;
+}
+
 bool levelUnlocked(const LevelData& data, const std::string& level) {
     const std::vector<std::size_t> positions = levelPositions(data.chain, level);
     return !positions.empty() && positions.front() <= data.unlocked;
@@ -103,7 +112,7 @@ Jump playRound(Context& c, std::size_t position, const std::vector<std::size_t>&
     }
     const LevelChapter& chapter = c.data.chain[position - 1];
     const long before = percent(chapterPercent(chapter, c.data.progress));
-    const std::vector<std::string> packsBefore = unlockedPackTitles(c.data, chapter);
+    const std::vector<std::string> packsBefore = unlockedPackKeys(c.data);
     const StudySummary summary = runStudyQuiz(roundItems(c, position, words), c.data.progress, c.session.profiles,
                                               c.in, c.out);
     if (summary.cancelled) c.out << "\n[Info] Round cancelled (input ended). The current word was not graded.\n";
@@ -118,11 +127,7 @@ Jump playRound(Context& c, std::size_t position, const std::vector<std::size_t>&
     if (summary.answered == 0) return summary.jump;
 
     if (!saveLevelProgress(c.session.root, c.data)) c.out << "[Error] Could not save the progress.\n";
-    for (const std::string& pack : unlockedPackTitles(c.data, chapter)) {
-        if (std::find(packsBefore.begin(), packsBefore.end(), pack) == packsBefore.end()) {
-            c.out << "*** Grammar pack \"" << pack << "\" unlocked! ***\n";
-        }
-    }
+    announceNewPacks(c.data, packsBefore, chapterTitles(c.data.chain), c.out);
     const std::size_t unlockedBefore = c.data.unlocked;
     c.data.unlocked = unlockedChapterCount(c.data.chain, c.data.progress, unlockedBefore);
     if (c.data.unlocked > unlockedBefore) {
@@ -173,7 +178,7 @@ void showChapterMenu(const Context& c, std::size_t position) {
     c.out << "\n1. Learn a round (" << kRoundSize << " words, lowest boxes first)\n";
     c.out << "2. Learn one box (0-6)\n";
     c.out << "3. Gap text round (" << kRoundSize << " sentences, choose or type the missing word)\n";
-    c.out << "4. " << grammarMenuLabel(c.data, chapter) << "\n";
+    c.out << "4. " << grammarMenuLabel(c.data, position) << "\n";
     c.out << "0. Back\n" << jumpBar() << "\nYour choice: ";
 }
 

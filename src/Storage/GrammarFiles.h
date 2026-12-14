@@ -8,13 +8,19 @@
 #include <vector>
 
 // Read-only access to the grammar packs: data/<lang>/<level>/grammar/<NN_rule>/ with
-//   pack.tsv       key/value: title, chapter, order, rule, mistake, correction (each once)
-//   exercises.tsv  id, stage, prompt, cue, choices, answer (choices separated by " | ")
-// The loader checks the structure only; tools/validate_data.py checks the content rules.
+//   pack.tsv       key/value: title, rule, mistake, correction (each once), forms_header (optional)
+//   forms.tsv      label, forms (optional; forms separated by " | ", one per forms_header column)
+//   exercises.tsv  id, stage, prompt, cue, choices, answer, translation, explanation, words
+//                  (choices and words separated by " | ")
+// The loader checks the structure only; tools/validate_data.py checks the content rules. The
+// level folder only groups the packs; where a pack appears is computed from its words.
 
 inline const std::string kGrammarFolderName = "grammar";
 inline const std::vector<std::string> kGrammarPackHeader = {"key", "value"};
-inline const std::vector<std::string> kGrammarExerciseHeader = {"id", "stage", "prompt", "cue", "choices", "answer"};
+inline const std::vector<std::string> kGrammarFormsHeader = {"label", "forms"};
+inline const std::vector<std::string> kGrammarExerciseHeader = {"id",     "stage",       "prompt",
+                                                                "cue",    "choices",     "answer",
+                                                                "translation", "explanation", "words"};
 
 struct GrammarLoad {
     std::vector<GrammarPack> packs;   // sorted by folder name

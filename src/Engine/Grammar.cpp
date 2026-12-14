@@ -1,6 +1,7 @@
 #include "Engine/Grammar.h"
 
 #include <array>
+#include <cctype>
 #include <utility>
 
 namespace {
@@ -26,4 +27,10 @@ std::string grammarStageName(GrammarStage stage) {
         if (known == stage) return name;
     }
     return "";
+}
+
+std::string packRuleName(const std::string& folder) {
+    const bool numbered = folder.size() > 3 && std::isdigit(static_cast<unsigned char>(folder[0])) &&
+                          std::isdigit(static_cast<unsigned char>(folder[1])) && folder[2] == '_';
+    return numbered ? folder.substr(3) : folder;
 }

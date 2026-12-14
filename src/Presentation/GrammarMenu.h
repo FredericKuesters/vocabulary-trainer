@@ -12,15 +12,21 @@
 #include <string>
 #include <vector>
 
-// The grammar packs of one chapter: list, reading a pack and practising it.
+// The grammar packs of one chapter: list, reading a pack and practising it. A pack appears in the
+// chapter computed from its words (GrammarQuiz.h).
 
 // Menu line of the chapter menu, e.g. "Grammar (2 packs)" or "Grammar (no packs yet)".
-std::string grammarMenuLabel(const LevelData& data, const LevelChapter& chapter);
+std::string grammarMenuLabel(const LevelData& data, std::size_t position);
 
-// Titles of the packs of `chapter` that are unlocked now (for "unlocked!" messages).
-std::vector<std::string> unlockedPackTitles(const LevelData& data, const LevelChapter& chapter);
+// All packs that are unlocked now, as "<level>/<folder>" keys (to find newly unlocked ones).
+std::vector<std::string> unlockedPackKeys(const LevelData& data);
 
-// Pack list of the chapter (chain position `position`); `title` is e.g. "A1 - 02 People".
+// The reward message for packs that are unlocked now but not in `before` (keys as above).
+// `chapterTitles[i]` names chain position i + 1, e.g. "A1 - 11 Home".
+void announceNewPacks(const LevelData& data, const std::vector<std::string>& before,
+                      const std::vector<std::string>& chapterTitles, std::ostream& out);
+
+// Pack list of the chapter at chain position `position`; `title` is e.g. "A1 - 11 Home".
 // Returns Jump::None for "back" (0); every other jump goes to the caller. Progress is saved
 // after every round.
 Jump runGrammarMenu(AppSession& session, LevelData& data, std::size_t position, const std::string& title,

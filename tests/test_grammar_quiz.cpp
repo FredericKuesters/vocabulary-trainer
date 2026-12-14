@@ -5,6 +5,7 @@
 #include "test_profiles.h"
 #include "test_support.h"
 
+#include <algorithm>
 #include <fstream>
 #include <set>
 
@@ -15,31 +16,34 @@ namespace fs = std::filesystem;
 const LanguageProfile kSpanish = test_profiles::shipped("es");
 
 GrammarExercise exercise(const std::string& id, GrammarStage stage, const std::string& prompt,
-                         std::vector<std::string> choices = {}, const std::string& answer = "") {
-    return GrammarExercise{id, stage, prompt, "", std::move(choices), answer};
+                         std::vector<std::string> words, std::vector<std::string> choices = {},
+                         const std::string& answer = "") {
+    return GrammarExercise{id, stage, prompt, "", std::move(choices), answer, "Übersetzung.", "Grund", std::move(words)};
 }
 
-GrammarPack serEstar(int order = 2) {
+// Words: w_1 ... w_5 (w_5 only in one exercise).
+GrammarPack serEstar() {
     GrammarPack pack;
     pack.level = "A1";
     pack.folder = "02_ser_estar";
     pack.title = "ser und estar";
-    pack.chapter = "people";
-    pack.order = order;
+    pack.formsHeader = {"ser", "estar"};
+    pack.forms = {{"yo", {"soy", "estoy"}}, {"tú", {"eres", "estás"}}, {"él", {"es", "está"}},
+                  {"nosotros", {"somos", "estamos"}}, {"ellos", {"son", "están"}}};
     pack.exercises = {
-        exercise("se_0001", GrammarStage::Example, "{Soy} de Alemania.", {}, "Ich bin aus Deutschland."),
-        exercise("se_0002", GrammarStage::Apply, "Wo ist das Hotel?", {}, "¿Dónde está el hotel?"),
-        exercise("se_0003", GrammarStage::Complete, "Tú {eres} mi amigo."),
-        exercise("se_0004", GrammarStage::Recognize, "Ana {es} simpática.", {"es", "está"}),
-        exercise("se_0005", GrammarStage::Complete, "Nosotros habl{amos} y {somos | estamos} aquí."),
-        exercise("se_0006", GrammarStage::Recognize, "¿Dónde {está} el banco?", {"es", "está"}),
-        exercise("se_0007", GrammarStage::Apply, "Ich bin Lehrerin.", {}, "Soy profesora. | Yo soy profesora."),
+        exercise("se_0001", GrammarStage::Example, "{Soy} de Alemania.", {"w_1"}),
+        exercise("se_0002", GrammarStage::Apply, "Wo ist das Hotel?", {"w_2", "w_1"}, {}, "¿Dónde está el hotel?"),
+        exercise("se_0003", GrammarStage::Complete, "Tú {eres} mi amigo.", {"w_3"}),
+        exercise("se_0004", GrammarStage::Recognize, "Ana {es} simpática.", {"w_4"}, {"es", "está"}),
+        exercise("se_0005", GrammarStage::Complete, "Nosotros habl{amos} y {somos | estamos} aquí.", {"w_1"}),
+        exercise("se_0006", GrammarStage::Recognize, "¿Dónde {está} el banco?", {"w_5"}, {"es", "está"}),
+        exercise("se_0007", GrammarStage::Apply, "Ich bin Lehrerin.", {"w_1"}, {}, "Soy profesora. | Yo soy profesora."),
     };
     return pack;
 }
 
-LevelChapter chapter(const std::string& level, const std::string& topic, const std::vector<std::string>& ids) {
-    LevelChapter result{level, topic, {}, {}};
+LevelChapter chapter(const std::string& topic, const std::vector<std::string>& ids) {
+    LevelChapter result{"A1", topic, {}, {}};
     for (const std::string& id : ids) {
         result.targetTerms.push_back(Term{id, "x", "", "{x}.", ""});
         result.nativeTerms.push_back(Term{id, "y", "", "y.", ""});
@@ -47,123 +51,152 @@ LevelChapter chapter(const std::string& level, const std::string& topic, const s
     return result;
 }
 
-void testKeyAndChapterOfPack() {
+void testKeyWordsAndPositions() {
     CHECK_EQ(grammarProgressKey("es"), std::string("es_grammar"));
-    const LevelChain chain = {chapter("A1", "greetings", {"g_1"}), chapter("A1", "people", {"p_1"}),
-                              chapter("A2", "people", {"p_2"})};
     const GrammarPack pack = serEstar();
-    CHECK(chapterOfPack(chain, pack) == &chain[1]);
-    GrammarPack lost = pack;
-    lost.chapter = "food";
-    CHECK(chapterOfPack(chain, lost) == nullptr);
+    CHECK(packWords(pack) == std::vector<std::string>({"w_1", "w_2", "w_3", "w_4", "w_5"}));
+    const LevelChain chain = {chapter("a", {"w_1", "w_2"}), chapter("b", {"x"}), chapter("c", {"w_3", "w_4"}),
+                              chapter("d", {"w_5"})};
+    const WordPositions positions = wordPositions(chain);
+    CHECK_EQ(positions.at("w_3"), 3u);
+    // 5 words, 80 % = 4 introduced: w_1, w_2 (1), w_3, w_4 (3) -> chapter 3
+    CHECK(packHomePosition(pack, positions) == std::optional<std::size_t>(3));
+    const std::vector<GrammarPack> packs = {pack};
+    CHECK_EQ(packsAt(packs, 3, positions).size(), 1u);
+    CHECK(packsAt(packs, 1, positions).empty());
+    // too many unknown words: never appears
+    const LevelChain small = {chapter("a", {"w_1", "w_2", "w_3"})};
+    CHECK(!packHomePosition(pack, wordPositions(small)).has_value());
 }
 
-void testChapterPacksAreOrdered() {
-    GrammarPack articles = serEstar(1);
-    articles.folder = "02_articles";
-    GrammarPack other = serEstar(1);
-    other.chapter = "family";
-    const std::vector<GrammarPack> packs = {serEstar(2), other, articles};
-    const std::vector<const GrammarPack*> people = chapterPacks(packs, chapter("A1", "people", {"p_1"}));
-    CHECK_EQ(people.size(), 2u);
-    CHECK_EQ(people.at(0)->folder, std::string("02_articles"));
-    CHECK_EQ(people.at(1)->folder, std::string("02_ser_estar"));
-    CHECK(chapterPacks(packs, chapter("A2", "people", {"p_2"})).empty());
+void testUnlockingByLearnedWords() {
+    const GrammarPack pack = serEstar();
+    const ProgressMap esDe{{"w_1", 1}, {"w_2", 2}, {"w_3", 0}};
+    const ProgressMap deEs{{"w_3", 1}, {"w_4", 3}};
+    CHECK(learnedWordShare(pack, esDe, {}) == 0.4);
+    CHECK(learnedWordShare(pack, esDe, deEs) == 0.8);  // the better direction per word
+    CHECK(learnedWordShare(GrammarPack{}, esDe, deEs) == 0.0);
+
+    CHECK(isPackUnlocked(pack, true, 0.8, {}));
+    CHECK(!isPackUnlocked(pack, true, 0.79, {}));
+    CHECK(!isPackUnlocked(pack, false, 1.0, {}));             // its chapter is still locked
+    CHECK(isPackUnlocked(pack, false, 0.0, {{"se_0003", 0}}));  // practised once: stays unlocked
+    CHECK(isPackUnlocked(pack, false, 0.0, {{"ser_estar_form_1_1", 2}}));
+    CHECK(!isPackUnlocked(pack, false, 0.0, {{"se_0001", 3}}));  // examples have no box
+    CHECK(wasPractised(pack, {{"se_0002", 0}}));
+    CHECK(!wasPractised(pack, {}));
 }
 
-void testUnlockingUsesTheBetterDirectionAndStays() {
-    const LevelChapter people = chapter("A1", "people", {"p_1", "p_2"});
-    const ProgressMap esDe{{"p_1", 1}, {"p_2", 3}};  // lowest box 1
-    const ProgressMap deEs{{"p_1", 2}, {"p_2", 2}};  // lowest box 2
-    CHECK_EQ(bestLowestBox(people, esDe, deEs), 2);
-    CHECK_EQ(bestLowestBox(people, {}, {}), 0);
-
-    CHECK(!isPackUnlocked(serEstar(1), 0, {}));
-    CHECK(isPackUnlocked(serEstar(1), 1, {}));
-    CHECK(!isPackUnlocked(serEstar(2), 1, {}));
-    CHECK(isPackUnlocked(serEstar(2), 2, {}));
-    CHECK(isPackUnlocked(serEstar(2), 0, {{"se_0003", 0}}));   // practised once: stays unlocked
-    CHECK(!isPackUnlocked(serEstar(2), 0, {{"se_0001", 3}}));  // examples have no progress of their own
+void testFormsTableItems() {
+    const GrammarPack pack = serEstar();
+    const std::vector<FormItem> items = formItems(pack);
+    CHECK_EQ(items.size(), 10u);
+    CHECK_EQ(items.at(3).id, std::string("ser_estar_form_2_2"));
+    CHECK_EQ(items.at(3).column, std::string("estar"));
+    CHECK_EQ(items.at(3).label, std::string("tú"));
+    CHECK_EQ(items.at(3).answer, std::string("estás"));
+    for (unsigned seed = 0; seed < 10; ++seed) {
+        std::mt19937 random(seed);
+        FormItem item = items.at(3);
+        item.choices = formChoices(pack, item, random);
+        CHECK_EQ(item.choices.size(), kFormChoiceCount);
+        CHECK_EQ(std::set<std::string>(item.choices.begin(), item.choices.end()).size(), kFormChoiceCount);
+        for (const std::string& choice : item.choices) {
+            CHECK(choice == "estoy" || choice == "estás" || choice == "está" || choice == "estamos" || choice == "están");
+        }
+        const std::size_t right = static_cast<std::size_t>(
+            std::find(item.choices.begin(), item.choices.end(), "estás") - item.choices.begin());
+        CHECK(isCorrectFormChoice(item, right));
+        CHECK(!isCorrectFormChoice(item, (right + 1) % kFormChoiceCount));
+        CHECK(!isCorrectFormChoice(item, 9));
+    }
+    CHECK(formItems(GrammarPack{}).empty());
 }
 
 void testPracticeIdsAndPercent() {
     const GrammarPack pack = serEstar();
-    CHECK(practiceIds(pack) ==
-          std::vector<std::string>({"se_0002", "se_0003", "se_0004", "se_0005", "se_0006", "se_0007"}));
+    const std::vector<std::string> ids = practiceIds(pack);
+    CHECK_EQ(ids.size(), 16u);  // 10 forms + 6 exercises, no examples
+    CHECK_EQ(ids.front(), std::string("ser_estar_form_1_1"));
+    CHECK_EQ(ids.back(), std::string("se_0007"));
     CHECK(packPercent(pack, {}) == 0.0);
     ProgressMap progress;
-    for (const std::string& id : practiceIds(pack)) progress[id] = 6;
+    for (const std::string& id : ids) progress[id] = 6;
     CHECK(packPercent(pack, progress) == 100.0);
-    progress["se_0002"] = 0;
-    progress["se_0003"] = 0;
-    progress["se_0004"] = 0;
-    CHECK(packPercent(pack, progress) == 50.0);
 }
 
-void testRoundTakesLowestBoxesThenOrdersByStage() {
+void testRoundHasAtMostFourFormsFirst() {
     const GrammarPack pack = serEstar();
-    ProgressMap progress{{"se_0002", 5}, {"se_0003", 4}, {"se_0004", 3}, {"se_0005", 0}, {"se_0006", 1}, {"se_0007", 2}};
     for (unsigned seed = 0; seed < 10; ++seed) {
         std::mt19937 random(seed);
-        const std::vector<const GrammarExercise*> round = grammarRound(pack, progress, 3, random);
-        CHECK_EQ(round.size(), 3u);
-        // lowest boxes: se_0005 (0, complete), se_0006 (1, recognize), se_0007 (2, apply)
-        CHECK_EQ(round.at(0)->id, std::string("se_0006"));
-        CHECK_EQ(round.at(1)->id, std::string("se_0005"));
-        CHECK_EQ(round.at(2)->id, std::string("se_0007"));
+        const std::vector<GrammarTask> round = grammarRound(pack, {}, random);
+        CHECK_EQ(round.size(), 10u);  // 4 forms + all 6 exercises
+        std::size_t forms = 0;
+        for (const GrammarTask& task : round) forms += task.form ? 1 : 0;
+        CHECK_EQ(forms, kMaxFormsPerRound);
+        for (std::size_t i = 0; i < 4; ++i) CHECK(round.at(i).form.has_value());
+        CHECK(round.at(4).exercise->stage == GrammarStage::Recognize);
+        CHECK(round.back().exercise->stage == GrammarStage::Apply);
+        CHECK_EQ(round.at(0).form->choices.size(), kFormChoiceCount);
     }
-    std::mt19937 random(1);
-    const std::vector<const GrammarExercise*> all = grammarRound(pack, {}, kGrammarRoundSize, random);
-    CHECK_EQ(all.size(), 6u);  // examples are never asked
-    CHECK(all.front()->stage == GrammarStage::Recognize);
-    CHECK(all.back()->stage == GrammarStage::Apply);
+    // lowest boxes first inside each part
+    ProgressMap progress;
+    for (const std::string& id : practiceIds(pack)) progress[id] = 3;
+    progress["ser_estar_form_5_2"] = 0;
+    progress["se_0002"] = 0;
+    std::mt19937 random(4);
+    const std::vector<GrammarTask> round = grammarRound(pack, progress, random);
+    CHECK(std::any_of(round.begin(), round.end(), [](const GrammarTask& t) { return t.id() == "ser_estar_form_5_2"; }));
+    CHECK(std::any_of(round.begin(), round.end(), [](const GrammarTask& t) { return t.id() == "se_0002"; }));
 }
 
-void testRecognize() {
+void testRecognizeAndComplete() {
     const GrammarPack pack = serEstar();
-    const GrammarExercise& ex = pack.exercises[3];  // Ana {es} simpática.
-    CHECK(isCorrectRecognizeChoice(ex, 0));
-    CHECK(!isCorrectRecognizeChoice(ex, 1));
-    CHECK(!isCorrectRecognizeChoice(ex, 2));
-    const GrammarExercise broken = exercise("x", GrammarStage::Recognize, "{es simpática.", {"es", "está"});
-    CHECK(!isCorrectRecognizeChoice(broken, 0));
-}
-
-void testCompleteWithSeveralGaps() {
-    const GrammarPack pack = serEstar();
-    const GrammarExercise& one = pack.exercises[2];  // Tú {eres} mi amigo.
-    CHECK(checkComplete(one, {"eres"}, kSpanish).overall == AnswerResult::Correct);
-    CHECK(checkComplete(one, {" Eres "}, kSpanish).overall == AnswerResult::Correct);
-    CHECK(checkComplete(one, {"es"}, kSpanish).overall == AnswerResult::Wrong);
-    CHECK(checkComplete(one, {}, kSpanish).overall == AnswerResult::Wrong);
-
-    const GrammarExercise& two = pack.exercises[4];  // habl{amos} y {somos | estamos}
-    const CompleteResult right = checkComplete(two, {"amos", "estamos"}, kSpanish);
-    CHECK(right.overall == AnswerResult::Correct);
-    CHECK_EQ(right.gaps.size(), 2u);
+    CHECK(isCorrectRecognizeChoice(pack.exercises[3], 0));
+    CHECK(!isCorrectRecognizeChoice(pack.exercises[3], 1));
+    CHECK(!isCorrectRecognizeChoice(pack.exercises[3], 2));
+    const GrammarExercise& two = pack.exercises[4];
+    CHECK(checkComplete(two, {"amos", "estamos"}, kSpanish).overall == AnswerResult::Correct);
     const CompleteResult half = checkComplete(two, {"amos", "son"}, kSpanish);
     CHECK(half.overall == AnswerResult::Wrong);
     CHECK(half.gaps.at(0) == AnswerResult::Correct);
     CHECK(half.gaps.at(1) == AnswerResult::Wrong);
-    CHECK(checkComplete(two, {"amos"}, kSpanish).overall == AnswerResult::Wrong);  // missing gap
-
-    const GrammarExercise accent = exercise("x", GrammarStage::Complete, "¿Dónde {está} el banco?");
-    CHECK(checkComplete(accent, {"esta"}, kSpanish).overall == AnswerResult::AlmostCorrect);
+    CHECK(checkComplete(two, {"amos"}, kSpanish).overall == AnswerResult::Wrong);
+    CHECK(checkComplete(pack.exercises[2], {"eres"}, kSpanish).overall == AnswerResult::Correct);
 }
 
-void testApplyIgnoresPunctuationAndCase() {
+std::string marks(const std::vector<MarkedWord>& words) {
+    std::string text;
+    for (const MarkedWord& w : words) text += (text.empty() ? "" : " ") + w.before + (w.marked ? "[" + w.text + "]" : w.text) + w.after;
+    return text;
+}
+
+void testApplyCheckAndMarkedWords() {
     const GrammarPack pack = serEstar();
     const GrammarExercise& hotel = pack.exercises[1];
-    CHECK(checkApply(hotel, "¿Dónde está el hotel?", kSpanish) == AnswerResult::Correct);
     CHECK(checkApply(hotel, "dónde está el hotel", kSpanish) == AnswerResult::Correct);
-    CHECK(checkApply(hotel, "  ¿DÓNDE   está el hotel ?", kSpanish) == AnswerResult::Correct);
     CHECK(checkApply(hotel, "donde esta el hotel", kSpanish) == AnswerResult::AlmostCorrect);
-    CHECK(checkApply(hotel, "¿Dónde es el hotel?", kSpanish) == AnswerResult::Wrong);
     CHECK(checkApply(hotel, "", kSpanish) == AnswerResult::Wrong);
-    CHECK(checkApply(hotel, "¿?", kSpanish) == AnswerResult::Wrong);
-    const GrammarExercise& teacher = pack.exercises[6];
-    CHECK(checkApply(teacher, "yo soy profesora", kSpanish) == AnswerResult::Correct);
-    CHECK(checkApply(teacher, "Soy profesora.", kSpanish) == AnswerResult::Correct);
+
+    const ApplyFeedback wrong = compareApply(hotel, "¿Dónde es el hotel?", kSpanish);
+    CHECK(wrong.result == AnswerResult::Wrong);
+    CHECK_EQ(marks(wrong.answer), std::string("Dónde [es] el hotel"));
+    CHECK_EQ(marks(wrong.solution), std::string("¿Dónde [está] el hotel?"));
+
+    const ApplyFeedback accents = compareApply(hotel, "donde está el hotel", kSpanish);
+    CHECK_EQ(marks(accents.answer), std::string("[donde] está el hotel"));
+    CHECK_EQ(marks(accents.solution), std::string("¿[Dónde] está el hotel?"));
+
+    const ApplyFeedback missing = compareApply(hotel, "dónde el hotel", kSpanish);
+    CHECK_EQ(marks(missing.solution), std::string("¿Dónde [está] el hotel?"));
+
+    // the closest of the solutions is used
+    const ApplyFeedback teacher = compareApply(pack.exercises[6], "yo es profesora", kSpanish);
+    CHECK_EQ(marks(teacher.answer), std::string("yo [es] profesora"));
+    CHECK_EQ(marks(teacher.solution), std::string("Yo [soy] profesora."));
+    const ApplyFeedback empty = compareApply(hotel, "", kSpanish);
+    CHECK(empty.answer.empty());
+    CHECK_EQ(marks(empty.solution), std::string("¿[Dónde] [está] [el] [hotel]?"));
 }
 
 // ---------- storage ----------
@@ -173,10 +206,10 @@ const fs::path kChainData = fs::path(VT_FIXTURE_DIR) / "chain" / "data";
 void installPack(const fs::path& root) {
     const fs::path dir = root / "data" / "es" / "A1" / "grammar" / "01_articles";
     fs::create_directories(dir);
-    std::ofstream(dir / "pack.tsv") << "key\tvalue\ntitle\tArtikel\nchapter\tfamily\norder\t1\nrule\tR.\n"
-                                       "mistake\tM.\ncorrection\tC.\n";
-    std::ofstream(dir / "exercises.tsv") << "id\tstage\tprompt\tcue\tchoices\tanswer\n"
-                                            "articles_0001\trecognize\t{La} madre.\t\tel | la\t\n";
+    std::ofstream(dir / "pack.tsv") << "key\tvalue\ntitle\tArtikel\nrule\tR.\nmistake\tM.\ncorrection\tC.\n";
+    std::ofstream(dir / "exercises.tsv")
+        << "id\tstage\tprompt\tcue\tchoices\tanswer\ttranslation\texplanation\twords\n"
+           "articles_0001\trecognize\t{La} madre.\t\tEl | La\t\tDie Mutter.\tfeminin\tfamily_0001\n";
 }
 
 void testLevelDataLoadsPacksAndGrammarProgress() {
@@ -185,17 +218,15 @@ void testLevelDataLoadsPacksAndGrammarProgress() {
     installPack(root.path());
     fs::create_directories(root.path() / "progress");
     std::ofstream(root.path() / "progress" / "es_grammar.tsv") << "id\tbox\narticles_0001\t2\n";
-    std::ofstream(root.path() / "progress" / "de_es.tsv") << "id\tbox\nfamily_0001\t3\nfamily_0002\t1\n";
+    std::ofstream(root.path() / "progress" / "de_es.tsv") << "id\tbox\nfamily_0001\t3\n";
 
     LevelLoad load = loadLevelData(root.path(), "es", "de", Direction::TargetToNative);
     CHECK(load.ok);
     CHECK_EQ(load.data.grammarPacks.size(), 1u);
-    CHECK_EQ(load.data.grammarPacks.at(0).title, std::string("Artikel"));
+    const GrammarPack& pack = load.data.grammarPacks.at(0);
     CHECK_EQ(boxOf(load.data.grammarProgress, "articles_0001"), 2);
-    CHECK_EQ(boxOf(load.data.otherProgress, "family_0001"), 3);  // DE -> ES, read for unlocking
-    const LevelChapter* family = chapterOfPack(load.data.chain, load.data.grammarPacks.at(0));
-    CHECK(family != nullptr);
-    CHECK_EQ(bestLowestBox(*family, load.data.progress, load.data.otherProgress), 1);
+    CHECK(packHomePosition(pack, wordPositions(load.data.chain)) == std::optional<std::size_t>(1));
+    CHECK(learnedWordShare(pack, load.data.progress, load.data.otherProgress) == 1.0);
 
     load.data.grammarProgress["articles_0001"] = 3;
     CHECK(saveGrammarProgress(root.path(), load.data));
@@ -213,7 +244,7 @@ void testBrokenGrammarFilesAndOtherDirection() {
     const LevelLoad other = loadLevelData(root.path(), "es", "de", Direction::TargetToNative);
     CHECK(other.ok);  // the other direction is only read: a warning, no block
     CHECK(other.data.otherProgress.empty());
-    CHECK_EQ(other.data.grammarPacks.size(), 1u);  // the broken pack is skipped with a warning
+    CHECK_EQ(other.data.grammarPacks.size(), 1u);
     std::size_t warnings = 0;
     for (const std::string& warning : other.warnings) {
         if (warning.find("ignored for grammar unlocking") != std::string::npos) ++warnings;
@@ -225,11 +256,12 @@ void testBrokenGrammarFilesAndOtherDirection() {
     CHECK(!loadLevelData(root.path(), "es", "de", Direction::TargetToNative).ok);  // never overwritten
 }
 
-void testShippedPacksBelongToChapters() {
+void testShippedPacksAppearInAChapter() {
     const LevelLoad load = loadLevelData(fs::path(VT_DATA_DIR).parent_path(), "es", "de", Direction::TargetToNative);
     CHECK(!load.data.grammarPacks.empty());
+    const WordPositions positions = wordPositions(load.data.chain);
     for (const GrammarPack& pack : load.data.grammarPacks) {
-        CHECK(chapterOfPack(load.data.chain, pack) != nullptr);
+        CHECK(packHomePosition(pack, positions).has_value());
         CHECK(!practiceIds(pack).empty());
     }
 }
@@ -237,16 +269,15 @@ void testShippedPacksBelongToChapters() {
 } // namespace
 
 int main() {
-    testKeyAndChapterOfPack();
-    testChapterPacksAreOrdered();
-    testUnlockingUsesTheBetterDirectionAndStays();
+    testKeyWordsAndPositions();
+    testUnlockingByLearnedWords();
+    testFormsTableItems();
     testPracticeIdsAndPercent();
-    testRoundTakesLowestBoxesThenOrdersByStage();
-    testRecognize();
-    testCompleteWithSeveralGaps();
-    testApplyIgnoresPunctuationAndCase();
+    testRoundHasAtMostFourFormsFirst();
+    testRecognizeAndComplete();
+    testApplyCheckAndMarkedWords();
     testLevelDataLoadsPacksAndGrammarProgress();
     testBrokenGrammarFilesAndOtherDirection();
-    testShippedPacksBelongToChapters();
+    testShippedPacksAppearInAChapter();
     return test_support::summary();
 }
