@@ -2,7 +2,7 @@
 
 An advanced, logistically planned vocabulary training application based on the **Leitner flashcard system** (boxes 0–6), fed exclusively by the project's own word lists.
 
-> **Status: v0.1 – a complete, playable Spanish ⇄ German trainer for level A1; level A2 is added on top.** More levels follow.  
+> **Status: v0.3.0 – a playable Spanish ⇄ German trainer for levels A1 and A2, with gap texts and grammar packs for A1.** Grammar for A2 and more levels follow.  
 > *Code, comments and UI are in English.*
 
 ## 🧠 Development Methodology & Learning Focus
@@ -28,6 +28,7 @@ This repository acts as an educational project to understand complex state behav
 * **Progress in Percent:** sum of boxes / (number of words × 6), shown per direction.
 * **Level Mode:** Choose level → chapter → *Learn a round* (17 words, lowest boxes first) or *Learn one box*. All chapters of all levels form one chain. Chapter 1 is free; a chapter k unlocks up to k + (lowest box in k), so chapter 1 completely in box 6 unlocks chapters 1–7. Newly unlocked chapters and levels are announced after a round and stay unlocked. Progress in percent per chapter, level and language, separately per direction. The word lists are read-only; only `progress/` is written.
 * **Gap texts:** In every chapter, *Gap text round* shows the example sentences with the word missing (`___ profesora.`) and the German word (`sein (dauerhaft)`). New gaps (boxes 0–1): choose from 4 words of the chapter; from box 2: type the word. Gap texts have their own boxes per word (`progress/es_gap.tsv`) and do not change the word percentages or the unlocking.
+* **Grammar packs:** Chapters can have grammar packs (menu item 4): a short rule in German with a table of forms, examples with translation and a typical mistake, then exercises – *forms* (pick the form from the table), *recognize* (choose the right form), *complete* (type the missing forms) and *translate*. After every answer a short reason is shown (`tú → eres`); wrong words of a translation are marked with `»…«`. A pack appears in the chapter from which 80 % of its words are introduced and unlocks when 80 % of its words are in box 1 or higher; a new pack is announced after the round and marked `NEW`. Own boxes per exercise (`progress/es_grammar.tsv`).
 * **Planned:** *Blitz Mode* (rapid randomized review).
 
 ## 🛠️ Tech Stack & Current Architecture
@@ -90,6 +91,15 @@ Word: das Bier
 Your choice (1-4) [? for a hint]: 1
 Correct!
 ```
+6. *Grammar* (menu item 4): choose an unlocked pack; it starts with the rule and the table of forms, then *Practise* asks up to 10 tasks (at most 4 forms, then recognize → complete → translate, lowest boxes first). `?` shows the rule and the table again. Translations ignore case and punctuation; missing accents count as wrong.
+```
+Choose: La sopa ___ fría.
+        (Die Suppe ist kalt.)
+1. es   2. está
+Your choice (1-2) [? for the rule]: 2
+Correct! La sopa está fría.
+-> Zustand (gerade kalt) → estar
+```
 
 **My Words**
 * Add your own word pairs (both words required, hint and two example sentences optional), edit or delete them (with `y/n` confirmation), and learn them box by box in both directions.
@@ -107,10 +117,12 @@ Correct!
 | `data/<lang>/language.tsv` | Language profile (`key`, `value`): `name`, `article`, `answer_article` (required/optional), `spelling` (`ä=ae`), `accent` (`á=a`) | yes (CC BY 4.0) |
 | `data/<lang>/<level>/<NN_topic>.tsv` | Master word lists (`id`, `word`, `context`, `hint`, `example_sentence`; `context` only for meaning pairs; target sentences mark the asked word as a gap, e.g. `{Soy} profesora.`); level and chapter come from the path | yes (CC BY 4.0) |
 | `data/<lang>/<level>/gaps/<NN_topic>.tsv` | Extra gap sentences for words of the chapter (`id`, `sentence`), e.g. `¿Me {traes} un vaso de agua?`; the gap text round picks one sentence per word at random | yes (CC BY 4.0) |
+| `data/<lang>/<level>/grammar/<NN_rule>/` | Grammar pack: `pack.tsv` (title, rule, typical mistake, columns of the table), `forms.tsv` (table of forms) and `exercises.tsv` (examples and exercises with translation, explanation and the word IDs they use) | yes (CC BY 4.0) |
 | `user/my_words_<target>_<native>.tsv` | My Words (`id`, `<target>_word`, `<native>_word`, `hint`, `<target>_example`, `<native>_example`), IDs `custom_0001…` | no |
 | `progress/<from>_<to>.tsv` | Box per word ID and direction (`id`, `box`), e.g. `es_de.tsv`, `de_es.tsv` | no |
 | `progress/<from>_<to>_unlock.tsv` | Highest unlocked Level Mode chapter per direction (`key`/`value`: `level`, `topic`) | no |
 | `progress/<target>_gap.tsv` | Gap text box per word ID (`id`, `box`), e.g. `es_gap.tsv`; shared by both directions | no |
+| `progress/<target>_grammar.tsv` | Box per grammar exercise ID (`id`, `box`), e.g. `es_grammar.tsv`; shared by both directions | no |
 
 **Adding a language:** create `data/<code>/language.tsv` (and later its word lists) – no code changes needed.
 
@@ -138,6 +150,7 @@ Done after v0.1:
 - [x] **Menu navigation:** shortcuts `q`, `m`, `l`, `c` in every menu, `/q` … in the quiz, `0` always goes back.
 - [x] **A2 word lists:** 24 chapters in German and Spanish, with new meaning pairs (Freund, bringen, finden, leihen, Decke, Schloss).
 - [x] **Gap texts:** every Spanish example sentence marks its word as a gap; gap text rounds with choices or typing and their own boxes.
+- [ ] **Grammar packs:** menu, unlocking and exercises done; the packs for A1 and A2 follow (one sample pack: ser and estar).
 
 ### Ideas after v0.1
 - Chapter names in the target language (e.g. "Saludos" instead of "Greetings").

@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+articles_0001	example	{El} chico y {la} chica son amigos.				Der Junge und das Mädchen sind Freunde.		people_0011 | people_0012 | basic_verbs_0001 | people_0013
+articles_0002	example	{Un} hombre y {una} mujer.				Ein Mann und eine Frau.		people_0008 | people_0009
+articles_0003	example	{El} nombre de {la} chica es Ana.				Der Name des Mädchens ist Ana.		people_0016 | people_0012 | basic_verbs_0001
+articles_0004	recognize	{La} mujer es mi vecina.		El | La		Die Frau ist meine Nachbarin.	mujer ist weiblich → la	people_0009 | people_0015 | basic_verbs_0001
+articles_0005	recognize	Es {un} amigo de Pedro.		un | una		Er ist ein Freund von Pedro.	amigo ist männlich → un	basic_verbs_0001 | people_0013
+articles_0006	recognize	Tengo {una} amiga en Madrid.		un | una		Ich habe eine Freundin in Madrid.	amiga ist weiblich → una	basic_verbs_0003 | people_0014
+articles_0007	recognize	{El} nombre del chico es Pedro.		El | La		Der Name des Jungen ist Pedro.	nombre ist männlich → el	people_0016 | people_0011 | basic_verbs_0001
+articles_0008	complete	{La} chica es mi amiga.	die			Das Mädchen ist meine Freundin.	chica ist weiblich → la (anders als „das Mädchen“)	people_0012 | people_0014 | basic_verbs_0001
+articles_0009	complete	Es {un} hombre.	ein			Er ist ein Mann.	hombre ist männlich → un	basic_verbs_0001 | people_0008
+articles_0010	complete	Es {una} persona.	eine			Es ist eine Person.	persona ist weiblich → una (auch für Männer)	basic_verbs_0001 | people_0024
+articles_0011	apply	Der Junge ist mein Freund.			El chico es mi amigo.		chico ist männlich → el	people_0011 | basic_verbs_0001 | people_0013
+articles_0012	apply	Eine Frau und ein Mann.			Una mujer y un hombre.		mujer → una, hombre → un	people_0009 | people_0008

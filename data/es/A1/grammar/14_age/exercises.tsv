@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+age_0001	example	{Tengo} veinte años.				Ich bin zwanzig Jahre alt.		basic_verbs_0003 | numbers_0014 | calendar_0011
+age_0002	example	¿Cuántos años {tienes}?				Wie alt bist du?		questions_0009 | calendar_0011 | basic_verbs_0003
+age_0003	example	Mi abuela {tiene} ochenta años.				Meine Großmutter ist achtzig Jahre alt.		family_0011 | basic_verbs_0003 | calendar_0011
+age_0004	recognize	Mi hijo {tiene} cinco años.		es | tiene		Mein Sohn ist fünf Jahre alt.	Alter → tener	family_0005 | basic_verbs_0003 | numbers_0006 | calendar_0011
+age_0005	recognize	¿{Cuántos} años tiene tu hermana?		Cuántos | Cuántas		Wie alt ist deine Schwester?	años ist männlich → cuántos	questions_0009 | calendar_0011 | basic_verbs_0003 | family_0008
+age_0006	recognize	Nosotros {tenemos} treinta años.		somos | tenemos		Wir sind dreißig Jahre alt.	Alter → tener: nosotros → tenemos	basic_verbs_0003 | numbers_0015 | calendar_0011
+age_0007	recognize	¿Cuántos años {tiene} usted?		tiene | tienes		Wie alt sind Sie?	usted → tiene	questions_0009 | calendar_0011 | basic_verbs_0003 | people_0006
+age_0008	complete	Mi padre {tiene} cincuenta años.	tener			Mein Vater ist fünfzig Jahre alt.	él → tiene	family_0004 | basic_verbs_0003 | numbers_0016 | calendar_0011
+age_0009	complete	Mis primos {tienen} doce años.	tener			Meine Cousins sind zwölf Jahre alt.	ellos → tienen	family_0015 | basic_verbs_0003 | numbers_0013 | calendar_0011
+age_0010	complete	El bebé {tiene} un año.	tener			Das Baby ist ein Jahr alt.	Alter → tener	family_0024 | basic_verbs_0003 | numbers_0002 | calendar_0011
+age_0011	apply	Ich bin zehn Jahre alt.			Tengo diez años. | Yo tengo diez años.		Alter → tener	basic_verbs_0003 | numbers_0011 | calendar_0011
+age_0012	apply	Wie alt ist dein Bruder?			¿Cuántos años tiene tu hermano?		wie alt → ¿cuántos años …?, él → tiene	questions_0009 | calendar_0011 | basic_verbs_0003 | family_0007

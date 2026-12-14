@@ -1,0 +1,7 @@
+key	value
+title	Wochentage und Datum
+rule	Wochentage und Monate schreibt man klein: el lunes, mayo. „Am Montag“ heißt el lunes, ohne Präposition; „montags“ heißt los lunes. „Im Mai“ heißt en mayo. Das Datum: el cinco de mayo. Welcher Tag ist heute? ¿Qué día es hoy? – Hoy es martes.
+mistake	En el lunes voy a Madrid.
+correction	El lunes voy a Madrid. „Am Montag“ ohne Präposition.
+forms_header	Wochentag
+key_words	calendar_0001 | calendar_0018

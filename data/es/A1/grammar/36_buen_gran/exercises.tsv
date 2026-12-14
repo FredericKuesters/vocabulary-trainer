@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+buen_gran_0001	example	Hoy es un {buen} día.				Heute ist ein guter Tag.		time_0012 | basic_verbs_0001 | adjectives_0003 | calendar_0008
+buen_gran_0002	example	Madrid es una {gran} ciudad.				Madrid ist eine großartige Stadt.		basic_verbs_0001 | adjectives_0001 | city_0001
+buen_gran_0003	example	Es un libro {bueno}.				Es ist ein gutes Buch.		basic_verbs_0001 | school_0008 | adjectives_0003
+buen_gran_0004	recognize	Tengo un {mal} día.		mal | malo		Ich habe einen schlechten Tag.	vor männlichem Nomen: malo → mal („un malo día“ ist falsch)	basic_verbs_0003 | adjectives_0004 | calendar_0008
+buen_gran_0005	recognize	Es una {buena} película.		buen | buena		Es ist ein guter Film.	película ist weiblich → buena („buen película“ ist falsch)	basic_verbs_0001 | adjectives_0003 | free_time_0012
+buen_gran_0006	recognize	Vivimos en una casa {grande}.		gran | grande		Wir wohnen in einem großen Haus.	nach dem Nomen → grande	basic_verbs_0006 | home_0002 | adjectives_0001
+buen_gran_0007	recognize	Pedro es un {buen} amigo.		buen | bueno		Pedro ist ein guter Freund.	vor männlichem Nomen: bueno → buen („un bueno amigo“ ist falsch)	basic_verbs_0001 | adjectives_0003 | people_0013
+buen_gran_0008	complete	Es un {buen} profesor.	gut			Er ist ein guter Lehrer.	vor männlichem Nomen → buen	basic_verbs_0001 | adjectives_0003 | school_0004
+buen_gran_0009	complete	Berlín es una {gran} ciudad.	groß, vor dem Nomen			Berlin ist eine großartige Stadt.	vor dem Nomen: grande → gran	basic_verbs_0001 | adjectives_0001 | city_0001
+buen_gran_0010	complete	Hace {mal} tiempo.	schlecht			Es ist schlechtes Wetter.	vor männlichem Nomen: malo → mal	weather_nature_0001 | adjectives_0004
+buen_gran_0011	apply	Er ist ein guter Arzt.			Es un buen médico.		vor männlichem Nomen → buen	basic_verbs_0001 | adjectives_0003 | body_health_0020
+buen_gran_0012	apply	Es ist ein schlechter Tag.			Es un mal día.		vor männlichem Nomen → mal	basic_verbs_0001 | adjectives_0004 | calendar_0008

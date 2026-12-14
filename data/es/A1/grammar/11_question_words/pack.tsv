@@ -1,0 +1,6 @@
+key	value
+title	Fragewörter
+rule	Fragewörter haben immer einen Akzent: qué (was), quién (wer), dónde (wo), de dónde (woher), cuándo (wann), cómo (wie), cuál (welcher), cuánto (wie viel). Fragen beginnen mit ¿ und enden mit ?. cuánto passt sich an: ¿cuántos hermanos?, ¿cuántas hermanas?
+mistake	¿Donde vives?
+correction	¿Dónde vives? Fragewörter haben einen Akzent.
+forms_header	Fragewort

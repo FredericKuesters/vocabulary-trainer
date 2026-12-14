@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+tu_usted_0001	example	Hola, Ana. ¿Cómo {estás}?				Hallo, Ana. Wie geht es dir?	Freundin → tú → estás	greetings_0001 | questions_0007 | basic_verbs_0002
+tu_usted_0002	example	Buenos días, señor. Encantado. ¿Cómo {está} usted?				Guten Tag. Freut mich. Wie geht es Ihnen?	Fremder → usted → está	greetings_0002 | greetings_0019 | questions_0007 | basic_verbs_0002 | people_0006
+tu_usted_0003	example	Adiós, Pedro, hasta mañana. ¡Gracias a {ti}!				Tschüss, Pedro, bis morgen. Danke dir!	Freund → tú → ti	greetings_0007 | greetings_0009 | greetings_0010
+tu_usted_0004	recognize	Buenas tardes y bienvenida, señora. ¿Cómo {está}?		estás | está		Guten Tag und willkommen. Wie geht es Ihnen?	fremde Frau → usted → está	greetings_0003 | greetings_0014 | questions_0007 | basic_verbs_0002
+tu_usted_0005	recognize	¡Hola, Pedro! ¿Cómo {estás}?		estás | está		Hallo, Pedro! Wie geht es dir?	Freund → tú → estás	greetings_0001 | questions_0007 | basic_verbs_0002
+tu_usted_0006	recognize	Buen viaje y gracias a {usted}, señor.		ti | usted		Gute Reise und danke Ihnen.	höflich → usted	greetings_0024 | greetings_0010 | people_0006
+tu_usted_0007	recognize	{Perdone}, señora, ¿cómo dice?		Perdona | Perdone		Entschuldigen Sie, wie bitte?	fremde Frau → usted → perdone	greetings_0012 | greetings_0013
+tu_usted_0008	complete	Buenas noches, señor. ¿Cómo {está} usted?	estar			Guten Abend. Wie geht es Ihnen?	usted → está	greetings_0004 | questions_0007 | basic_verbs_0002 | people_0006
+tu_usted_0009	complete	Con gusto, Ana. ¡Gracias a {ti}!	du			Gern, Ana. Danke dir!	Freundin → tú → ti	greetings_0020 | greetings_0010
+tu_usted_0010	complete	¡{Perdona}, Luis!	Entschuldigung, du			Entschuldige, Luis!	Freund → tú → perdona	greetings_0012
+tu_usted_0011	apply	Wie geht es dir?			¿Cómo estás? | ¿Qué tal estás? | ¿Cómo estás tú?		du → tú → estás	questions_0007 | basic_verbs_0002
+tu_usted_0012	apply	Guten Tag, wie geht es Ihnen?			Buenos días, ¿cómo está usted? | Buenos días, ¿cómo está? | Buenas tardes, ¿cómo está usted? | Buenas tardes, ¿cómo está?		Sie → usted → está	greetings_0002 | questions_0007 | basic_verbs_0002 | people_0006

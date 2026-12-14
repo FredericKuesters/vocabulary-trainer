@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+porque_0001	example	¿{Por qué} no vienes?				Warum kommst du nicht?		questions_0008 | questions_0014 | basic_verbs_0005
+porque_0002	example	No vengo {porque} necesito ayudar a mi madre.				Ich komme nicht, weil ich meiner Mutter helfen muss.		questions_0014 | basic_verbs_0005 | questions_0025 | basic_verbs_0017 | basic_verbs_0025 | family_0003
+porque_0003	example	¿{Por qué} hablas español? – {Porque} mi padre es de Madrid.				Warum sprichst du Spanisch? – Weil mein Vater aus Madrid ist.		questions_0008 | basic_verbs_0009 | questions_0025 | family_0004 | basic_verbs_0001
+porque_0004	recognize	¿{Por qué} preguntas?		Por qué | Porque		Warum fragst du?	Frage → por qué	questions_0008 | basic_verbs_0023
+porque_0005	recognize	Pregunto {porque} no entiendo.		por qué | porque		Ich frage, weil ich es nicht verstehe.	Begründung → porque	basic_verbs_0023 | questions_0025 | questions_0014 | basic_verbs_0010
+porque_0006	recognize	¿{Por qué} no hablas?		Por qué | Porque		Warum sprichst du nicht?	Frage → por qué	questions_0008 | questions_0014 | basic_verbs_0009
+porque_0007	recognize	Hablo español {porque} mi madre es de Sevilla.		por qué | porque		Ich spreche Spanisch, weil meine Mutter aus Sevilla ist.	weil → porque	basic_verbs_0009 | questions_0025 | family_0003 | basic_verbs_0001
+porque_0008	complete	¿{Por qué} necesitas el número?	warum			Warum brauchst du die Nummer?	Frage → por qué	questions_0008 | basic_verbs_0017 | numbers_0020
+porque_0009	complete	Ayudo a Ana {porque} es mi amiga.	weil			Ich helfe Ana, weil sie meine Freundin ist.	weil → porque	basic_verbs_0025 | questions_0025 | basic_verbs_0001 | people_0014
+porque_0010	complete	– ¿{Por qué} preguntas? – {Porque} no sé.	warum, weil			– Warum fragst du? – Weil ich es nicht weiß.	Frage → por qué, Antwort → porque	questions_0008 | basic_verbs_0023 | questions_0025 | questions_0014 | basic_verbs_0011
+porque_0011	apply	Warum hilfst du nicht?			¿Por qué no ayudas?		warum → por qué	questions_0008 | questions_0014 | basic_verbs_0025
+porque_0012	apply	Weil ich Spanisch spreche.			Porque hablo español. | Porque yo hablo español.		weil → porque	questions_0025 | basic_verbs_0009

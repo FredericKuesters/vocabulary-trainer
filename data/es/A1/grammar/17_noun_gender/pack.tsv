@@ -1,0 +1,6 @@
+key	value
+title	Geschlecht der Nomen
+rule	Nomen auf -o sind meist männlich (el queso), Nomen auf -a meist weiblich (la manzana). Es gibt Ausnahmen wie el día. Bei anderen Endungen hilft nur der Artikel: el café, la leche, el pan, la sal. Oft ist das Geschlecht anders als im Deutschen: das Salz → la sal, die Tomate → el tomate.
+mistake	la día
+correction	el día. día endet auf -a, ist aber männlich.
+forms_header	Artikel

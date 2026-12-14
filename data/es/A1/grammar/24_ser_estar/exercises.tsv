@@ -1,0 +1,17 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+ser_estar_0001	example	{Soy} de Alemania.				Ich bin aus Deutschland.	Herkunft → ser	basic_verbs_0001
+ser_estar_0002	example	Mi hermano {es} médico.				Mein Bruder ist Arzt.	Beruf → ser	basic_verbs_0001 | family_0007 | body_health_0020
+ser_estar_0003	example	Hoy {estoy} muy cansada.				Heute bin ich sehr müde.	Zustand → estar	basic_verbs_0002 | time_0012 | questions_0019 | adjectives_0020
+ser_estar_0004	example	Mis padres {están} en casa.				Meine Eltern sind zu Hause.	Ort → estar	basic_verbs_0002 | family_0002 | home_0002
+ser_estar_0005	example	La fiesta {es} en mi casa.				Die Party ist bei mir zu Hause.	Ort eines Ereignisses → ser (Ausnahme)	basic_verbs_0001 | free_time_0015 | home_0002
+ser_estar_0006	recognize	Mi amiga {es} de Madrid.		es | está		Meine Freundin ist aus Madrid.	Herkunft → ser	basic_verbs_0001 | people_0014
+ser_estar_0007	recognize	¿Dónde {está} la cocina?		es | está		Wo ist die Küche?	Ort → estar	basic_verbs_0002 | questions_0003 | home_0004
+ser_estar_0008	recognize	Nosotros {somos} hermanos.		somos | estamos		Wir sind Geschwister.	Wer jemand ist → ser: nosotros → somos	basic_verbs_0001 | people_0005 | family_0009
+ser_estar_0009	recognize	La sopa {está} fría.		es | está		Die Suppe ist kalt.	Zustand (gerade kalt) → estar	basic_verbs_0002 | food_0024 | weather_nature_0008
+ser_estar_0010	complete	Los niños {están} en el jardín.	estar			Die Kinder sind im Garten.	Ort → estar: ellos → están	basic_verbs_0002 | people_0010 | home_0010
+ser_estar_0011	complete	Tú {eres} mi mejor amigo.	ser			Du bist mein bester Freund.	Wer jemand ist → ser: tú → eres	basic_verbs_0001 | people_0002 | people_0013
+ser_estar_0012	complete	¿Cómo {estás} hoy?	estar			Wie geht es dir heute?	Befinden → estar: tú → estás	basic_verbs_0002 | questions_0007 | time_0012
+ser_estar_0013	complete	Vosotros {sois} de Madrid.	ser			Ihr seid aus Madrid.	Herkunft → ser: vosotros → sois	basic_verbs_0001
+ser_estar_0014	apply	Meine Mutter ist in der Küche.			Mi madre está en la cocina.		Ort → estar: ella → está	basic_verbs_0002 | family_0003 | home_0004
+ser_estar_0015	apply	Wo ist das Bad?			¿Dónde está el baño?		Ort → estar: él → está	basic_verbs_0002 | questions_0003 | home_0005
+ser_estar_0016	apply	Die Party ist im Garten.			La fiesta es en el jardín.		Ort eines Ereignisses → ser	basic_verbs_0001 | free_time_0015 | home_0010

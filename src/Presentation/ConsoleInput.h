@@ -1,6 +1,7 @@
 #ifndef VOCABULARY_TRAINER_PRESENTATION_CONSOLEINPUT_H
 #define VOCABULARY_TRAINER_PRESENTATION_CONSOLEINPUT_H
 
+#include <cstddef>
 #include <iostream>
 #include <optional>
 #include <string>
@@ -13,6 +14,9 @@ std::string trimmed(const std::string& text);
 
 // Parses a whole (trimmed) text as a non-negative number. Anything else returns nothing.
 std::optional<int> parseNumber(const std::string& text);
+
+// A choice number 1..count (surrounding spaces ignored); anything else returns nothing.
+std::optional<std::size_t> parseChoice(const std::string& text, std::size_t count);
 
 // Reads one menu line, trimmed. Returns nothing when the input has ended.
 std::optional<std::string> readMenuText(std::istream& in);

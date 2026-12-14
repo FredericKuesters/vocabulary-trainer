@@ -27,6 +27,18 @@ void testParseNumber() {
     CHECK(!parseNumber("99999999999999999999"));  // too large
 }
 
+void testParseChoice() {
+    CHECK(parseChoice("1", 4) == std::optional<std::size_t>(1));
+    CHECK(parseChoice(" 4 ", 4) == std::optional<std::size_t>(4));
+    CHECK(!parseChoice("0", 4).has_value());
+    CHECK(!parseChoice("5", 4).has_value());
+    CHECK(!parseChoice("", 4).has_value());
+    CHECK(!parseChoice("1a", 4).has_value());
+    CHECK(!parseChoice("-1", 4).has_value());
+    CHECK(!parseChoice("100", 200).has_value());  // at most two digits
+    CHECK(!parseChoice("1", 0).has_value());
+}
+
 void testReadMenuTextTrimsAndDetectsEnd() {
     std::istringstream in("  q  \n\n");
     CHECK(readMenuText(in) == std::optional<std::string>("q"));
@@ -37,6 +49,7 @@ void testReadMenuTextTrimsAndDetectsEnd() {
 } // namespace
 
 int main() {
+    testParseChoice();
     testReadLineKeepsSpacesAndStopsAtLineBreak();
     testParseNumber();
     testReadMenuTextTrimsAndDetectsEnd();

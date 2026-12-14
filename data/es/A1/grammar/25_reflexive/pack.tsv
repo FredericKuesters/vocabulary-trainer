@@ -1,0 +1,7 @@
+key	value
+title	Reflexive Verben
+rule	Reflexive Verben haben ein Pronomen, das zur Person passt: me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan. Das Pronomen steht vor dem konjugierten Verb; im Infinitiv hängt es hinten an: levantarse. Oft ist das Verb auch im Deutschen reflexiv (sich waschen), manchmal nicht (aufstehen → levantarse).
+mistake	Yo levanto a las siete.
+correction	Yo me levanto a las siete. Ohne me hieße es „Ich hebe (etwas) hoch“.
+forms_header	Pronomen | levantarse
+key_words	daily_routine_0001

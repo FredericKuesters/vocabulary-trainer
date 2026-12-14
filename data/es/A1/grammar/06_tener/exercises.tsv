@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+tener_0001	example	{Tengo} un amigo en Madrid.				Ich habe einen Freund in Madrid.		basic_verbs_0003 | people_0013
+tener_0002	example	¿{Tienes} el número de teléfono de Ana?				Hast du die Telefonnummer von Ana?		basic_verbs_0003 | people_0023
+tener_0003	example	Los vecinos {tienen} invitados.				Die Nachbarn haben Gäste.		people_0015 | basic_verbs_0003 | people_0025
+tener_0004	recognize	Ella {tiene} una amiga en Berlín.		tiene | tienes		Sie hat eine Freundin in Berlin.	ella → tiene	people_0004 | basic_verbs_0003 | people_0014
+tener_0005	recognize	Nosotros {tenemos} invitados.		tenemos | tienen		Wir haben Gäste.	nosotros → tenemos	people_0005 | basic_verbs_0003 | people_0025
+tener_0006	recognize	¿Usted {tiene} la dirección?		tiene | tienes		Haben Sie die Adresse?	usted → tiene	people_0006 | basic_verbs_0003 | people_0022
+tener_0007	recognize	Yo {tengo} un invitado.		tengo | tiene		Ich habe einen Gast.	yo → tengo	people_0001 | basic_verbs_0003 | people_0025
+tener_0008	complete	Tú {tienes} un amigo en España.	tener			Du hast einen Freund in Spanien.	tú → tienes	people_0002 | basic_verbs_0003 | people_0013
+tener_0009	complete	Vosotros {tenéis} la dirección.	tener			Ihr habt die Adresse.	vosotros → tenéis	basic_verbs_0003 | people_0022
+tener_0010	complete	Las chicas {tienen} amigas en Madrid.	tener			Die Mädchen haben Freundinnen in Madrid.	las chicas = ellas → tienen	people_0012 | basic_verbs_0003 | people_0014
+tener_0011	apply	Ich habe einen Freund.			Tengo un amigo. | Yo tengo un amigo.		yo → tengo	basic_verbs_0003 | people_0013
+tener_0012	apply	Hast du die Adresse?			¿Tienes la dirección? | ¿Tú tienes la dirección?		tú → tienes	basic_verbs_0003 | people_0022

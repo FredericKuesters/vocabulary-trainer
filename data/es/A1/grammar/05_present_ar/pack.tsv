@@ -1,0 +1,6 @@
+key	value
+title	Präsens auf -ar
+rule	Viele Verben enden auf -ar: hablar, escuchar, necesitar, ayudar, preguntar. Man nimmt -ar weg und hängt die Endung an: -o, -as, -a, -amos, -áis, -an. Aus hablar wird hablo, hablas, habla, hablamos, habláis, hablan.
+mistake	Yo hablar español.
+correction	Yo hablo español. Das Verb wird konjugiert: yo → -o.
+forms_header	hablar | escuchar

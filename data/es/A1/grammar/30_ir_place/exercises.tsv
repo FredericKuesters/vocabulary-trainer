@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+ir_place_0001	example	{Voy} a la farmacia.				Ich gehe in die Apotheke.		basic_verbs_0008 | city_0009
+ir_place_0002	example	Mañana vamos {al} museo.				Morgen gehen wir ins Museum.		time_0013 | basic_verbs_0008 | city_0012
+ir_place_0003	example	¿Adónde {vas}?				Wohin gehst du?		questions_0004 | basic_verbs_0008
+ir_place_0004	recognize	Los domingos vamos {a la} iglesia.		a la | al		Sonntags gehen wir in die Kirche.	la iglesia → a la	calendar_0007 | basic_verbs_0008 | city_0011
+ir_place_0005	recognize	Mi padre va {al} banco.		al | a el		Mein Vater geht zur Bank.	a + el → al („a el“ ist falsch)	family_0004 | basic_verbs_0008 | city_0007
+ir_place_0006	recognize	¿{Vais} a la estación?		Vais | Van		Fahrt ihr zum Bahnhof?	vosotros → vais	basic_verbs_0008 | city_0006
+ir_place_0007	recognize	Ellos {van} al parque.		van | vamos		Sie gehen in den Park.	ellos → van	basic_verbs_0008 | city_0005
+ir_place_0008	complete	Yo {voy} a la biblioteca.	ir			Ich gehe in die Bibliothek.	yo → voy	basic_verbs_0008 | city_0021
+ir_place_0009	complete	Vamos {al} centro.	a + el			Wir gehen ins Zentrum.	a + el → al	basic_verbs_0008 | city_0018
+ir_place_0010	complete	Ana {va} a la panadería.	ir			Ana geht zur Bäckerei.	ella → va	basic_verbs_0008 | city_0016
+ir_place_0011	apply	Ich gehe zur Bank.			Voy al banco. | Yo voy al banco.		a + el → al	basic_verbs_0008 | city_0007
+ir_place_0012	apply	Wir gehen in den Park.			Vamos al parque. | Nosotros vamos al parque.		nosotros → vamos, a + el → al	basic_verbs_0008 | city_0005

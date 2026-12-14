@@ -1,0 +1,7 @@
+key	value
+title	Zukunft mit ir a + Infinitiv
+rule	Was man vorhat, sagt man mit ir a + Infinitiv: Voy a nadar heißt „Ich werde schwimmen“ oder „Ich gehe schwimmen“. ir wird konjugiert (voy, vas, va, vamos, vais, van), a bleibt immer gleich.
+mistake	Voy nadar.
+correction	Voy a nadar. a darf nicht fehlen.
+forms_header	ir a
+key_words	free_time_0005

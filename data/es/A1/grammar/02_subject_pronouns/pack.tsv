@@ -1,0 +1,6 @@
+key	value
+title	Subjektpronomen
+rule	Die Subjektpronomen sind yo, tú, él, ella, usted, nosotros, vosotros, ellos, ellas, ustedes. Anders als im Deutschen lässt man sie meist weg, weil die Verbform die Person zeigt: Soy Ana. Man benutzt sie zur Betonung oder zum Unterscheiden: Yo soy de Madrid, ¿y tú?
+mistake	Yo soy Ana. Yo soy de Madrid. Yo tengo un hermano.
+correction	Soy Ana. Soy de Madrid. Tengo un hermano. Das Pronomen braucht man nicht in jedem Satz.
+forms_header	Singular | Plural

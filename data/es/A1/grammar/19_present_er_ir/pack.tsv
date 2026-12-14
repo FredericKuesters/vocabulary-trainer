@@ -1,0 +1,7 @@
+key	value
+title	Präsens auf -er / -ir
+rule	Verben auf -er (comer, beber) haben die Endungen -o, -es, -e, -emos, -éis, -en. Verben auf -ir (vivir) sind fast gleich, nur bei nosotros und vosotros steht i: vivimos, vivís.
+mistake	Nosotros vivemos en Berlín.
+correction	Nosotros vivimos en Berlín. Bei -ir: nosotros → -imos.
+forms_header	comer | vivir
+key_words	drinks_meals_0009 | drinks_meals_0010

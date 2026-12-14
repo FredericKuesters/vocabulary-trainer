@@ -1,0 +1,6 @@
+key	value
+title	gustar
+rule	Mit gustar sagt man, was einem gefällt. Anders als im Deutschen ist das, was gefällt, das Subjekt: Me gusta el café (wörtlich: Mir gefällt der Kaffee). Bei einem Plural steht gustan: Me gustan las manzanas. Vor einem Verb steht gusta: Me gusta comer. Davor steht, wem es gefällt: me, te, le, nos, os, les.
+mistake	Yo gusto el café.
+correction	Me gusta el café. Wörtlich: Der Kaffee gefällt mir.
+forms_header	gusta | gustan

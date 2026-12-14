@@ -1,0 +1,6 @@
+key	value
+title	ser und estar
+rule	Spanisch hat zwei Verben für „sein“. ser steht für Dauerhaftes: wer jemand ist, Herkunft, Beruf und Eigenschaften. estar steht für Ort und Zustand: wo etwas ist und wie es jemandem gerade geht. Anders als im Deutschen musst du also jedes Mal entscheiden, ob etwas bleibt oder sich ändert. Zwei Ausnahmen: „tot sein“ heißt estar muerto, und der Ort eines Ereignisses steht mit ser: La fiesta es en mi casa.
+mistake	Estoy profesora.
+correction	Soy profesora. Der Beruf ist etwas Dauerhaftes, deshalb ser.
+forms_header	ser | estar

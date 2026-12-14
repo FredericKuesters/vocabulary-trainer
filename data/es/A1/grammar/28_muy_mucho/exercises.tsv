@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+muy_mucho_0001	example	El pan es {muy} barato.				Das Brot ist sehr billig.		food_0001 | basic_verbs_0001 | questions_0019 | shopping_0011
+muy_mucho_0002	example	Tengo {mucho} dinero.				Ich habe viel Geld.		basic_verbs_0003 | numbers_0022 | shopping_0006
+muy_mucho_0003	example	¿{Cuánto} cuesta la botella?				Wie viel kostet die Flasche?		questions_0009 | shopping_0005 | shopping_0021
+muy_mucho_0004	recognize	La tienda es {muy} cara.		muy | mucha		Der Laden ist sehr teuer.	vor einem Adjektiv → muy („mucha cara“ ist falsch)	shopping_0012 | basic_verbs_0001 | questions_0019 | shopping_0010
+muy_mucho_0005	recognize	En el mercado hay {mucha} fruta.		mucho | mucha		Auf dem Markt gibt es viel Obst.	fruta ist weiblich → mucha	shopping_0014 | numbers_0022 | food_0013
+muy_mucho_0006	recognize	Compro {muchas} botellas.		muchos | muchas		Ich kaufe viele Flaschen.	botellas: weiblich, Plural → muchas	shopping_0002 | numbers_0022 | shopping_0021
+muy_mucho_0007	recognize	¿Cuánto {cuestan} los tomates?		cuesta | cuestan		Wie viel kosten die Tomaten?	los tomates (Plural) → cuestan	questions_0009 | shopping_0005 | food_0017
+muy_mucho_0008	complete	El supermercado tiene {muchas} ofertas.	mucho			Der Supermarkt hat viele Angebote.	ofertas: weiblich, Plural → muchas	shopping_0013 | basic_verbs_0003 | numbers_0022 | shopping_0017
+muy_mucho_0009	complete	La oferta es {muy} buena.	sehr			Das Angebot ist sehr gut.	vor einem Adjektiv → muy	shopping_0017 | basic_verbs_0001 | questions_0019 | adjectives_0003
+muy_mucho_0010	complete	Hay {muchos} clientes en la caja.	mucho			An der Kasse sind viele Kunden.	clientes: männlich, Plural → muchos	numbers_0022 | shopping_0023 | shopping_0015
+muy_mucho_0011	apply	Wie viel kostet das Brot?			¿Cuánto cuesta el pan?		Preis: ¿Cuánto cuesta …?	questions_0009 | shopping_0005 | food_0001
+muy_mucho_0012	apply	Der Käse ist sehr teuer.			El queso es muy caro.		vor einem Adjektiv → muy	food_0004 | basic_verbs_0001 | questions_0019 | shopping_0010

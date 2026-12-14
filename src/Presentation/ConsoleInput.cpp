@@ -57,3 +57,11 @@ std::optional<std::string> readInputLine(std::istream& in) {
     }
     return line;
 }
+
+std::optional<std::size_t> parseChoice(const std::string& text, std::size_t count) {
+    const std::string digits = trimmed(text);
+    if (digits.size() > 2) return std::nullopt;  // 1-99 is enough for any choice
+    const std::optional<int> number = parseNumber(digits);
+    if (!number || *number < 1 || static_cast<std::size_t>(*number) > count) return std::nullopt;
+    return static_cast<std::size_t>(*number);
+}

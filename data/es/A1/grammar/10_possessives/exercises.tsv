@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+possessives_0001	example	{Mi} madre y {mi} padre.				Meine Mutter und mein Vater.		family_0003 | family_0004
+possessives_0002	example	¿Es {tu} hermana?				Ist das deine Schwester?		basic_verbs_0001 | family_0008
+possessives_0003	example	Ana y {sus} hijos.				Ana und ihre Kinder.		family_0005
+possessives_0004	recognize	{Mis} abuelos son de Sevilla.		Mi | Mis		Meine Großeltern sind aus Sevilla.	Plural → mis	family_0010 | basic_verbs_0001
+possessives_0005	recognize	¿Cómo se llama {tu} hermano?		tu | tú		Wie heißt dein Bruder?	dein → tu ohne Akzent	questions_0007 | basic_verbs_0004 | family_0007
+possessives_0006	recognize	Pedro y {su} mujer.		su | sus		Pedro und seine Frau.	eine Frau → su	people_0009
+possessives_0007	recognize	{Tus} hermanas son mis amigas.		Tu | Tus		Deine Schwestern sind meine Freundinnen.	Plural → tus	family_0008 | basic_verbs_0001 | people_0014
+possessives_0008	complete	{Mi} hermano tiene dos hijos.	mein			Mein Bruder hat zwei Kinder.	mein → mi	family_0007 | basic_verbs_0003 | numbers_0003 | family_0005
+possessives_0009	complete	Ana y {sus} padres.	ihre			Ana und ihre Eltern.	ihre (Plural) → sus	family_0002
+possessives_0010	complete	¿Es {tu} abuela?	deine			Ist das deine Großmutter?	dein → tu	basic_verbs_0001 | family_0011
+possessives_0011	apply	Meine Eltern sind aus Berlin.			Mis padres son de Berlín.		Plural → mis	family_0002 | basic_verbs_0001
+possessives_0012	apply	Das ist mein Bruder.			Es mi hermano. | Este es mi hermano.		mein → mi	basic_verbs_0001 | family_0007

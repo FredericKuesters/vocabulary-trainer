@@ -1,0 +1,6 @@
+key	value
+title	Zahlen 0–20
+rule	Die Zahlen von 0 bis 20 lernt man auswendig. Von 16 bis 19 werden sie aus diez y … zusammengezogen: dieciséis, diecisiete, dieciocho, diecinueve. Vor einem männlichen Nomen wird uno zu un, vor einem weiblichen zu una: un amigo, una amiga.
+mistake	Tengo uno amigo.
+correction	Tengo un amigo. Vor einem Nomen wird uno zu un.
+forms_header	Zahl

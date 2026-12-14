@@ -1,0 +1,6 @@
+key	value
+title	hay oder estar
+rule	hay sagt, dass es etwas gibt; estar sagt, wo etwas Bestimmtes ist. hay steht mit un, una, einer Zahl oder ohne Artikel: Hay una mesa. estar steht mit el, la, mi, tu oder einem Namen: La mesa está en la cocina. Faustregel: Neues → hay, Bekanntes → estar.
+mistake	Está una mesa en la cocina.
+correction	Hay una mesa en la cocina. Mit una → hay.
+key_words	basic_verbs_0002

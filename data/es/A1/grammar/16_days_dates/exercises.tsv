@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+days_dates_0001	example	Hoy es {martes}.				Heute ist Dienstag.		time_0012 | basic_verbs_0001 | calendar_0002
+days_dates_0002	example	{El} lunes voy a Madrid.				Am Montag fahre ich nach Madrid.		calendar_0001 | basic_verbs_0008
+days_dates_0003	example	La boda es el cinco {de} mayo.				Die Hochzeit ist am fünften Mai.		family_0025 | basic_verbs_0001 | numbers_0006 | calendar_0018
+days_dates_0004	recognize	{Los} domingos como con mis padres.		El | Los		Sonntags esse ich bei meinen Eltern.	jeden Sonntag → los domingos	calendar_0007 | drinks_meals_0009 | family_0002
+days_dates_0005	recognize	Mis abuelos vienen {en} agosto.		en | el		Meine Großeltern kommen im August.	im Monat → en	family_0010 | basic_verbs_0005 | calendar_0021
+days_dates_0006	recognize	{El} sábado no vengo.		El | En el		Am Samstag komme ich nicht.	am + Wochentag → el, ohne en	calendar_0006 | questions_0014 | basic_verbs_0005
+days_dates_0007	recognize	Hoy es {jueves}.		jueves | viernes		Heute ist Donnerstag.	Donnerstag → jueves	time_0012 | basic_verbs_0001 | calendar_0004
+days_dates_0008	complete	El fin de semana tiene dos días: el sábado y el {domingo}.	Sonntag			Das Wochenende hat zwei Tage: Samstag und Sonntag.	Sonntag → domingo	calendar_0012 | basic_verbs_0003 | numbers_0003 | calendar_0008 | calendar_0006 | calendar_0007
+days_dates_0009	complete	La boda es {en} junio.	im			Die Hochzeit ist im Juni.	im Monat → en	family_0025 | basic_verbs_0001 | calendar_0019
+days_dates_0010	complete	Hoy es el diez {de} marzo.	Datum			Heute ist der zehnte März.	Datum: el diez de marzo	time_0012 | basic_verbs_0001 | numbers_0011 | calendar_0016
+days_dates_0011	apply	Heute ist Montag.			Hoy es lunes.		Wochentag klein: lunes	time_0012 | basic_verbs_0001 | calendar_0001
+days_dates_0012	apply	Am Freitag komme ich.			El viernes vengo. | Vengo el viernes. | El viernes yo vengo.		am Freitag → el viernes	calendar_0005 | basic_verbs_0005

@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+hay_0001	example	En la cocina {hay} una mesa.				In der Küche gibt es einen Tisch.		home_0004 | home_0016
+hay_0002	example	{Hay} dos sillas.				Es gibt zwei Stühle.		numbers_0003 | home_0017
+hay_0003	example	¿{Hay} pan?				Gibt es Brot?		food_0001
+hay_0004	recognize	En el salón {hay} un sofá.		hay | está		Im Wohnzimmer gibt es ein Sofa.	es gibt + un → hay	home_0007 | home_0018
+hay_0005	recognize	{Hay} tres habitaciones.		Hay | Están		Es gibt drei Zimmer.	hay bleibt auch im Plural gleich	numbers_0004 | home_0003
+hay_0006	recognize	Hay {una} lámpara en la mesa.		una | la		Auf dem Tisch steht eine Lampe.	nach hay → una, nicht la	home_0022 | home_0016
+hay_0007	recognize	En la nevera no {hay} leche.		hay | es		Im Kühlschrank ist keine Milch.	es gibt keine → no hay	home_0023 | questions_0014 | drinks_meals_0004
+hay_0008	complete	En el baño {hay} una ventana.	es gibt			Im Bad gibt es ein Fenster.	es gibt → hay	home_0005 | home_0012
+hay_0009	complete	¿{Hay} una cama en el dormitorio?	gibt es			Gibt es ein Bett im Schlafzimmer?	Frage: ¿Hay …?	home_0019 | home_0006
+hay_0010	complete	En el armario hay {una} llave.	ein			Im Schrank liegt ein Schlüssel.	nach hay → un / una; llave ist weiblich	home_0020 | home_0024
+hay_0011	apply	Es gibt zwei Betten.			Hay dos camas.		es gibt → hay	numbers_0003 | home_0019
+hay_0012	apply	Gibt es einen Balkon?			¿Hay un balcón? | ¿Hay balcón?		Frage: ¿Hay …?	home_0009

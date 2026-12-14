@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+numbers_to_20_0001	example	Tengo {dos} amigos.				Ich habe zwei Freunde.		basic_verbs_0003 | numbers_0003 | people_0013
+numbers_to_20_0002	example	Mi número es el {cinco}.				Meine Nummer ist die Fünf.		numbers_0020 | numbers_0006
+numbers_to_20_0003	example	{Un} chico y {una} chica.				Ein Junge und ein Mädchen.		numbers_0002 | people_0011 | people_0012
+numbers_to_20_0004	recognize	Tengo {tres} invitados.		tres | trece		Ich habe drei Gäste.	3 → tres (13 → trece)	basic_verbs_0003 | numbers_0004 | people_0025
+numbers_to_20_0005	recognize	Somos {doce} personas.		doce | dos		Wir sind zwölf Personen.	12 → doce	basic_verbs_0001 | numbers_0013 | people_0024
+numbers_to_20_0006	recognize	Tengo {un} amigo en Madrid.		un | uno		Ich habe einen Freund in Madrid.	vor einem Nomen: uno → un	basic_verbs_0003 | numbers_0002 | people_0013
+numbers_to_20_0007	recognize	Cuento hasta {diez}.		diez | doce		Ich zähle bis zehn.	10 → diez	numbers_0021 | numbers_0011
+numbers_to_20_0008	complete	Somos {cuatro} amigos.	4			Wir sind vier Freunde.	4 → cuatro	basic_verbs_0001 | numbers_0005 | people_0013
+numbers_to_20_0009	complete	Tengo {siete} vecinos.	7			Ich habe sieben Nachbarn.	7 → siete	basic_verbs_0003 | numbers_0008 | people_0015
+numbers_to_20_0010	complete	La chica cuenta hasta {veinte}.	20			Das Mädchen zählt bis zwanzig.	20 → veinte	people_0012 | numbers_0021 | numbers_0014
+numbers_to_20_0011	apply	Ich habe zwei Freundinnen.			Tengo dos amigas. | Yo tengo dos amigas.		2 → dos	basic_verbs_0003 | numbers_0003 | people_0014
+numbers_to_20_0012	apply	Wir sind zehn Personen.			Somos diez personas. | Nosotros somos diez personas.		10 → diez	basic_verbs_0001 | numbers_0011 | people_0024

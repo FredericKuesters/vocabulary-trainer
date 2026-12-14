@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+ir_a_future_0001	example	Mañana {voy a} nadar.				Morgen gehe ich schwimmen.		time_0013 | basic_verbs_0008 | free_time_0005
+ir_a_future_0002	example	¿{Vas a} bailar en la fiesta?				Wirst du auf der Party tanzen?		basic_verbs_0008 | free_time_0006 | free_time_0015
+ir_a_future_0003	example	Este fin de semana {vamos a} hacer senderismo.				Dieses Wochenende gehen wir wandern.		calendar_0012 | basic_verbs_0008 | free_time_0016
+ir_a_future_0004	recognize	Mis amigos van {a} jugar al fútbol.		a | de		Meine Freunde werden Fußball spielen.	ir a + Infinitiv („van de jugar“ ist falsch)	people_0013 | basic_verbs_0008 | free_time_0008 | free_time_0004
+ir_a_future_0005	recognize	Ana {va a} cantar en el concierto.		va a | van a		Ana wird im Konzert singen.	ella → va a	basic_verbs_0008 | free_time_0007 | free_time_0013
+ir_a_future_0006	recognize	Esta noche voy a {ver} una película.		ver | veo		Heute Abend sehe ich mir einen Film an.	nach ir a → Infinitiv	time_0010 | basic_verbs_0008 | basic_verbs_0020 | free_time_0012
+ir_a_future_0007	recognize	¿{Vais a} ir al cine?		Vais a | Vamos a		Geht ihr ins Kino?	vosotros → vais a	basic_verbs_0008 | free_time_0011
+ir_a_future_0008	complete	Nosotros {vamos a} tocar la guitarra.	ir a			Wir werden Gitarre spielen.	nosotros → vamos a	basic_verbs_0008 | free_time_0009 | free_time_0023
+ir_a_future_0009	complete	El sábado van {a} visitar el museo.	ir + ?			Am Samstag besuchen sie das Museum.	ir a + Infinitiv	calendar_0006 | basic_verbs_0008 | free_time_0020 | city_0012
+ir_a_future_0010	complete	Voy a {correr} en el parque.	laufen			Ich gehe im Park laufen.	nach ir a → Infinitiv	basic_verbs_0008 | free_time_0025 | city_0005
+ir_a_future_0011	apply	Morgen werde ich tanzen.			Mañana voy a bailar. | Voy a bailar mañana. | Mañana yo voy a bailar.		Zukunft: voy a + Infinitiv	time_0013 | basic_verbs_0008 | free_time_0006
+ir_a_future_0012	apply	Wir werden einen Ausflug machen.			Vamos a hacer una excursión. | Nosotros vamos a hacer una excursión.		nosotros → vamos a + Infinitiv	basic_verbs_0008 | basic_verbs_0007 | free_time_0022

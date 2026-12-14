@@ -244,3 +244,75 @@ Use a test folder: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`, start with `./buil
 - [ ] `/m` during the round: "Round stopped. The current sentence was not graded.", the answered gaps are saved; `/c`, `/l`, `/q` work as in the word quiz.
 - [ ] Switch direction (DE -> ES): the gap boxes are the same (one gap file per target language).
 - [ ] A broken `progress/es_gap.tsv` (e.g. one line `broken`): Level Mode reports the invalid file and does not overwrite it.
+
+## Grammar packs G-M1 – data format and sample pack
+No visible change in the program yet (the menu comes in G-M3).
+- [ ] All tests pass, including `test_grammar_files` and the validator tests for grammar packs.
+- [ ] `python3 tools/validate_data.py`: 0 errors, 0 warnings; note "es: 1 grammar packs with 14 exercises".
+- [ ] Read `data/es/A1/grammar/02_ser_estar/`: rule, typical mistake, 4 examples, 4 recognize, 4 complete and 2 apply exercises are correct Spanish and correct German.
+- [ ] In a test folder: a pack with a wrong chapter, order 7, a recognize answer missing in the choices or only 2 examples makes the validator fail.
+
+## Grammar packs G-M2 – engine
+No visible change in the program yet (the menu comes in G-M3).
+- [ ] All tests pass, including `test_grammar_quiz` (unlocking, rounds, the three checks, loading `progress/es_grammar.tsv`).
+- [ ] Level Mode still opens normally with the real data; a broken `progress/de_es.tsv` while learning ES -> DE only gives a warning.
+
+## Grammar packs G-M3 – menu and exercises
+Test folder with A1 02 People unlocked and its words out of box 1, so pack 2 (ser und estar) is free:
+`mkdir -p /tmp/vt/progress && cp -r data /tmp/vt/`, then
+`printf 'key\tvalue\nlevel\tA1\ntopic\tpeople\n' > /tmp/vt/progress/es_de_unlock.tsv` and
+`(printf 'id\tbox\n'; tail -n +2 data/es/A1/02_people.tsv | cut -f1 | sed 's/$/\t2/') > /tmp/vt/progress/es_de.tsv`.
+- [ ] Chapter menu of A1 02 People: `4. Grammar (1 pack)`; other chapters: `4. Grammar (no packs yet)`, choosing it gives an info.
+- [ ] Pack list shows `1. ser und estar   0 %`; with fresh progress (no `es_de.tsv`) it shows `[locked: every word out of box 1]` and choosing it explains the lock.
+- [ ] Opening the pack shows the rule, 4 examples with translation and the typical mistake (Wrong/Right).
+- [ ] *Practise*: recognize first (numbers only, `?` shows the rule), then complete (with the help in brackets), then translate; after each answer "Correct!/Wrong." and the full sentence.
+- [ ] Translate: `donde esta el hotel` gives "Almost - check the accents"; `¿Dónde está el hotel?` and `dónde está el hotel` are correct.
+- [ ] After the round: "You solved x of y exercises." and the pack percentage; `/tmp/vt/progress/es_grammar.tsv` exists; word percentages are unchanged.
+- [ ] `/m` in a grammar round goes straight to the main menu, `/c` back to the chapter menu; answered exercises are saved.
+- [ ] A word round that moves every word of a chapter out of box 0/1 shows `*** Grammar pack "…" unlocked! ***` (needs a chapter with a pack of that number).
+- [ ] Switch direction (DE -> ES): the pack stays unlocked and keeps its percentage.
+
+## Grammar packs G-R1–G-R3 – revision (forms, unlocking by words, feedback)
+Test folder where ser/estar is free (it appears in A1 11 Home):
+`mkdir -p /tmp/vt/progress && cp -r data /tmp/vt/`, then
+`printf 'key\tvalue\nlevel\tA1\ntopic\thome\n' > /tmp/vt/progress/es_de_unlock.tsv` and
+`(printf 'id\tbox\n'; cat data/es/A1/*.tsv | grep -v '^id' | cut -f1 | sed 's/$/\t1/') > /tmp/vt/progress/es_de.tsv`.
+- [ ] `python3 tools/validate_data.py`: 0 errors; note "grammar pack A1/02_ser_estar appears in A1 11_home".
+- [ ] A1 11 Home: `4. Grammar (1 pack)`; the pack list shows `1. ser und estar   NEW`. Other chapters: `no packs yet`.
+- [ ] Without the `es_de.tsv` above the pack shows `[locked: x of 24 words learned, 20 needed]`.
+- [ ] Opening the pack: rule with the two exceptions (estar muerto, La fiesta es en mi casa), the table of forms, 5 examples with translation, the typical mistake.
+- [ ] Practise: first up to 4 form tasks (`Form: ser - tú -> ?`), then recognize and complete with the German translation in brackets, then translate.
+- [ ] `?` shows the rule and the table of forms.
+- [ ] After every answer a line `-> …` with the reason (e.g. `Ort → estar: ellos → están`).
+- [ ] Complete with a wrong form: `Gap 1: »son« -> sois`. Translate with a wrong word: `Your answer: mi madre »es« en la cocina` / `Correct: Mi madre »está« en la cocina.`
+- [ ] After the round the pack shows a percentage instead of `NEW`; switching direction keeps it.
+- [ ] Reward: with `es_de.tsv` where the ser/estar words are still in box 0, learn them in a word round to box 1; after the round a box `New grammar pack: ser und estar` names `A1 - 11 Home`.
+
+## Grammar packs G-M4 block 1 – A1 packs 01–14
+Test folder with A1 01–06 free and their words in box 1:
+`mkdir -p /tmp/vt/progress && cp -r data /tmp/vt/`, then
+`printf 'key\tvalue\nlevel\tA1\ntopic\tquestions\n' > /tmp/vt/progress/es_de_unlock.tsv` and
+`(printf 'id\tbox\n'; cat data/es/A1/0[1-6]_*.tsv | grep -v '^id' | cut -f1 | sed 's/$/\t1/') > /tmp/vt/progress/es_de.tsv`.
+- [ ] `python3 tools/validate_data.py`: 0 errors; the notes name the chapter of every pack (01 greetings … 06 questions).
+- [ ] Every chapter A1 01–06 shows `4. Grammar (n packs)` with the packs of the list, all `NEW`.
+- [ ] Each pack: the rule is short and correct, the table (if any) is right, examples and translations fit.
+- [ ] Spot check the Spanish of every pack (also with a learner): natural sentences, correct accents (`¿Cómo está usted?`, `veintidós`, `por qué`).
+- [ ] Practise each pack once: forms, recognize, complete and translate work; explanations make sense.
+
+## Grammar packs – key words and G-M4 block 2 (A1 packs 15–23)
+Test folder with all A1 words in box 1 and A1 11 unlocked:
+`(printf 'id\tbox\n'; cat data/es/A1/*.tsv | grep -v '^id' | cut -f1 | sed 's/$/\t1/') > /tmp/vt/progress/es_de.tsv`,
+`printf 'key\tvalue\nlevel\tA1\ntopic\thome\n' > /tmp/vt/progress/es_de_unlock.tsv`.
+- [ ] `python3 tools/validate_data.py`: 0 errors; ser and tener appear in A1 03, porque, negation and age in A1 06, block 2 in A1 07–11.
+- [ ] A pack whose key word is still in box 0 shows `[locked: …, key words not learned yet]`.
+- [ ] A1 11 Home lists: hay, estar: Formen und Ort, hay oder estar, ser und estar (in this order).
+- [ ] Uhrzeit: "Es ist halb drei" → las dos y media (the German "halb" trap is explained).
+- [ ] Every recognize exercise with two grammatical choices (jueves/viernes, dos/tres) is decided by the translation.
+- [ ] Spot check the Spanish and German of every pack of block 2.
+
+## Grammar packs G-M4 block 3 (A1 packs 25–36)
+Test folder as for block 2, but `topic` = `adjectives` in `es_de_unlock.tsv` (all A1 chapters free).
+- [ ] `python3 tools/validate_data.py`: 0 errors; packs 25–36 appear in A1 12, 13, 14, 16, 17, 19, 21, 22, 24 as in the ROADMAP list; 36 packs with 436 exercises.
+- [ ] A1 12 Daily routine lists: Reflexive Verben, Stammwechsel, poder + Infinitiv (in this order).
+- [ ] Wrong choices that do not exist (dorme, costan, duermís, queres, puedemos, poden, azuls, grisa) are explained in the `->` line; also vivéis (19), veinte y dos and uno y treinta (08).
+- [ ] Spot check the Spanish and German of every pack of block 3 (also with a learner).

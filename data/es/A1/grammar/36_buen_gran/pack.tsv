@@ -1,0 +1,7 @@
+key	value
+title	buen, bueno, gran, grande
+rule	bueno und malo verlieren vor einem männlichen Nomen im Singular das -o: un buen día, un mal día. grande wird vor einem Nomen im Singular zu gran und heißt dann meist „großartig“: una gran ciudad. Nach dem Nomen bleibt die volle Form: un libro bueno, una casa grande.
+mistake	un bueno día
+correction	un buen día. Vor einem männlichen Nomen steht buen.
+forms_header	vor dem Nomen | nach dem Nomen
+key_words	adjectives_0003 | adjectives_0001

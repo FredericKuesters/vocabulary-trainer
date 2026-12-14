@@ -415,6 +415,122 @@ class ExtraGapFileTests(ValidatorTestCase):
         self.assertError(self.gaps("verbs_0001\tBring {mir} Wasser.", lang="de"), "only allowed in target languages")
 
 
+PACK = ("key\tvalue\ntitle\tser und estar\nrule\tZwei Verben.\n"
+        "mistake\tEstoy profesora.\ncorrection\tSoy profesora.\nforms_header\tser | estar\n")
+FORMS = "label\tforms\nyo\tsoy | estoy\ntú\teres | estás\n"
+EXERCISE_HEADER = "id\tstage\tprompt\tcue\tchoices\tanswer\ttranslation\texplanation\twords\n"
+W = "people_0001"
+EXERCISES = [
+    f"ser_estar_0001\texample\t{{Soy}} de Alemania.\t\t\t\tIch bin aus Deutschland.\t\t{W}",
+    f"ser_estar_0002\texample\tEl hombre {{es}} médico.\t\t\t\tDer Mann ist Arzt.\tBeruf → ser\t{W}",
+    f"ser_estar_0003\texample\tHoy {{estoy}} cansada.\t\t\t\tHeute bin ich müde.\t\t{W}",
+    f"ser_estar_0004\trecognize\tEl hombre {{es}} simpático.\t\tes | está\t\tDer Mann ist nett.\tEigenschaft → ser\t{W}",
+    f"ser_estar_0005\tcomplete\tTú {{eres}} mi amigo.\tser\t\t\tDu bist mein Freund.\ttú → eres\t{W}",
+    f"ser_estar_0006\tapply\tIch bin ein Mann.\t\t\tSoy un hombre. | Yo soy un hombre.\t\tyo → soy\t{W}",
+]
+
+
+class GrammarTests(ValidatorTestCase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.data.chapter("de", "02_people.tsv", "people_0001\tder Mann\t\tmännliche Person\tDer Mann liest.")
+        self.data.chapter("es", "02_people.tsv", "people_0001\tel hombre\t\tmaskulin\tEl {hombre} lee.")
+
+    def pack(self, *rows: str, pack: str = PACK, forms: str | None = FORMS, folder: str = "02_ser_estar",
+             lang: str = "es") -> validate_data.Report:
+        base = f"{lang}/A1/grammar/{folder}"
+        self.data.write(f"{base}/pack.tsv", pack)
+        if forms is not None:
+            self.data.write(f"{base}/forms.tsv", forms)
+        self.data.write(f"{base}/exercises.tsv", EXERCISE_HEADER + "".join(row + "\n" for row in rows))
+        return self.data.validate()
+
+    def test_valid_pack_and_its_chapter(self) -> None:
+        report = self.pack(*EXERCISES)
+        self.assertClean(report)
+        self.assertEqual(report.warnings, [])
+        self.assertTrue(any("1 grammar packs with 6 exercises" in n for n in report.notes))
+        self.assertTrue(any("grammar pack A1/02_ser_estar appears in A1 02_people" in n for n in report.notes))
+
+    def test_chapter_is_where_80_percent_of_the_words_are_introduced(self) -> None:
+        self.data.chapter("de", "05_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
+        self.data.chapter("es", "05_family.tsv", "family_0001\tla madre\t\tfeminin\tMi {madre}.")
+        rows = [row.replace(W, f"{W} | family_0001") for row in EXERCISES]  # 50 % of the words are in 05
+        self.assertTrue(any("appears in A1 05_family" in n for n in self.pack(*rows).notes))
+
+    def test_key_words_move_the_pack_and_must_exist(self) -> None:
+        self.data.chapter("de", "05_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
+        self.data.chapter("es", "05_family.tsv", "family_0001\tla madre\t\tfeminin\tMi {madre}.")
+        report = self.pack(*EXERCISES, pack=PACK + "key_words\tfamily_0001\n")
+        self.assertClean(report)
+        self.assertTrue(any("appears in A1 05_family" in n for n in report.notes))
+        self.assertError(self.pack(*EXERCISES, pack=PACK + "key_words\tfood_0009\n"), "key word id food_0009 does not exist")
+
+    def test_same_sentence_twice_in_a_pack(self) -> None:
+        twice = f"ser_estar_0007\tapply\tIch bin aus Deutschland.\t\t\tSoy de Alemania.\t\tser\t{W}"
+        self.assertError(self.pack(*EXERCISES, twice), "the sentence 'Soy de Alemania.' is already used in ser_estar_0001")
+        again = f"ser_estar_0007\tcomplete\t¿{{Soy}} de Alemania?\t\t\t\tBin ich aus Deutschland?\tser\t{W}"
+        self.assertError(self.pack(*EXERCISES, again), "already used in ser_estar_0001")  # punctuation does not count
+
+    def test_pack_info_rules(self) -> None:
+        self.assertError(self.pack(*EXERCISES, pack=PACK.replace("rule\tZwei Verben.\n", "")), "missing or empty: rule")
+        self.assertError(self.pack(*EXERCISES, pack=PACK + "chapter\tpeople\n"), "unknown key 'chapter'")
+
+    def test_forms_table(self) -> None:
+        self.assertError(self.pack(*EXERCISES, forms=None), "has forms_header but forms.tsv is missing")
+        self.assertError(self.pack(*EXERCISES, forms="label\tforms\nyo\tsoy\n"), "needs a label and 2 forms")
+        no_header = PACK.replace("forms_header\tser | estar\n", "")
+        self.assertError(self.pack(*EXERCISES, pack=no_header), "forms.tsv needs forms_header")
+        (self.data.root / "es/A1/grammar/02_ser_estar/forms.tsv").unlink()  # left over from the cases above
+        self.assertClean(self.pack(*EXERCISES, pack=no_header, forms=None))  # a pack without a table
+
+    def test_folder_and_ids(self) -> None:
+        self.assertError(self.pack(*EXERCISES, folder="ser_estar"), "folder name must be NN_<rule>")
+        self.assertError(self.pack(*EXERCISES, folder="02_ser"), "id 'ser_estar_0001' must be ser_<NNNN>")
+        self.assertError(self.pack(*EXERCISES, EXERCISES[3]), "id ser_estar_0004 is used twice")
+
+    def test_stage_counts(self) -> None:
+        self.assertError(self.pack(*EXERCISES[1:]), "needs 3-5 examples, found 2")
+        self.assertError(self.pack(*EXERCISES[:5]), "needs at least one apply exercise")
+        self.assertError(self.pack(*EXERCISES, f"ser_estar_0007\tread\tX.\t\t\t\t\t\t{W}"), "unknown stage 'read'")
+
+    def test_stage_rules(self) -> None:
+        base = EXERCISES[:3] + EXERCISES[4:]
+        r = "ser_estar_0009"
+        cases = [
+            (f"{r}\trecognize\tEs simpático.\t\tes | está\t\tEr ist nett.\tser\t{W}", "recognize needs exactly one gap"),
+            (f"{r}\trecognize\t{{Es}} simpático.\t\tEs\t\tEr ist nett.\tser\t{W}", "at least two different choices"),
+            (f"{r}\trecognize\t{{Es}} simpático.\t\tson | está\t\tEr ist nett.\tser\t{W}", "'Es' is not among the choices"),
+            (f"{r}\trecognize\t{{Es}} simpático.\t\tEs | Está\tEs\tEr ist nett.\tser\t{W}", "only apply exercises have an answer"),
+            (f"{r}\trecognize\t{{Es}} simpático.\t\tEs | Está\t\t\tser\t{W}", "recognize needs a translation"),
+            (f"{r}\trecognize\t{{Es}} simpático.\t\tEs | Está\t\tEr ist nett.\t\t{W}", "recognize needs a short explanation"),
+            (f"{r}\tcomplete\tTú eres mi amigo.\tser\t\t\tDu bist mein Freund.\tser\t{W}", "complete needs at least one gap"),
+            (f"{r}\tcomplete\tTú {{eres}} mi amigo.\t\teres | es\t\tDu bist mein Freund.\tser\t{W}", "only recognize exercises have choices"),
+            (f"{r}\tapply\tIch {{bin}} ein Mann.\t\t\tSoy un hombre.\t\tser\t{W}", "apply prompts are native sentences"),
+            (f"{r}\tapply\tIch bin ein Mann.\t\t\t\t\tser\t{W}", "apply needs its solutions"),
+            (f"{r}\tapply\tIch bin ein Mann.\t\t\tSoy un hombre.\tIch bin ein Mann.\tser\t{W}", "leave translation empty"),
+            (f"{r}\tapply\tIch bin ein Mann.\t\t\t{{Soy}} un hombre.\t\tser\t{W}", "answer must not contain gap marks"),
+            (f"{r}\texample\t{{Soy}} de aquí.\t\t\t\t\t\t{W}", "example needs a translation"),
+            (f"{r}\tcomplete\tTú {{eres mi amigo.\t\t\t\tDu.\tser\t{W}", "is never closed"),
+            (f"{r}\tcomplete\tTú {{eres}} mi amigo.\tser\t\t\tDu bist mein Freund.\tser\t", "words must name the word list ids"),
+            (f"{r}\tcomplete\tTú {{eres}} mi amigo.\tser\t\t\tDu bist mein Freund.\tser\t{W} | food_0009", "word id food_0009 does not exist"),
+        ]
+        for row, error in cases:
+            with self.subTest(error=error):
+                self.assertError(self.pack(*base, EXERCISES[3], row), error)
+
+    def test_pack_whose_words_are_unknown_never_appears(self) -> None:
+        rows = [row.replace(W, "people_0001 | x_0001 | x_0002") for row in EXERCISES]
+        self.assertError(self.pack(*rows), "less than 80 % of its words exist")
+
+    def test_several_gaps_and_gaps_inside_words_are_allowed(self) -> None:
+        row = f"ser_estar_0007\tcomplete\tNosotros habl{{amos}} y {{somos}} amigos.\t\t\t\tWir sprechen und sind Freunde.\tser\t{W}"
+        self.assertClean(self.pack(*EXERCISES, row))
+
+    def test_native_language_has_no_packs(self) -> None:
+        self.assertError(self.pack(*EXERCISES, lang="de"), "only allowed in target languages")
+
+
 class CommandLineTests(ValidatorTestCase):
     def test_exit_codes_and_summary(self) -> None:
         self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")

@@ -30,17 +30,6 @@ void showHint(const GapItem& item, std::ostream& out) {
     out << (item.hint.empty() ? "[Hint] No hint available.\n" : "[Hint] " + item.hint + "\n");
 }
 
-// The choice number 1..n (surrounding spaces ignored), or nothing for any other text.
-std::optional<std::size_t> choiceNumber(const std::string& text, std::size_t count) {
-    const auto first = text.find_first_not_of(' ');
-    if (first == std::string::npos) return std::nullopt;
-    const std::string digits = text.substr(first, text.find_last_not_of(' ') - first + 1);
-    if (digits.size() > 2 || digits.find_first_not_of("0123456789") != std::string::npos) return std::nullopt;
-    const std::size_t number = std::stoul(digits);
-    if (number < 1 || number > count) return std::nullopt;
-    return number;
-}
-
 // Asks until the input is an answer, a shortcut or the end of input. "?" shows the hint; in a
 // choice, anything but a valid number asks again.
 GapInput askGapAnswer(const GapItem& item, const LanguageProfile& target, std::istream& in, std::ostream& out) {
@@ -57,7 +46,7 @@ GapInput askGapAnswer(const GapItem& item, const LanguageProfile& target, std::i
             showHint(item, out);
             continue;
         }
-        if (item.mode == GapMode::Choice && !choiceNumber(*input, item.choices.size())) {
+        if (item.mode == GapMode::Choice && !parseChoice(*input, item.choices.size())) {
             out << "[Error] Please type a number from 1 to " << item.choices.size() << ".\n";
             continue;
         }
@@ -67,7 +56,7 @@ GapInput askGapAnswer(const GapItem& item, const LanguageProfile& target, std::i
 
 AnswerResult grade(const GapItem& item, const std::string& text, const LanguageProfile& target) {
     if (item.mode == GapMode::Typing) return checkGapAnswer(item, text, target);
-    const std::size_t number = *choiceNumber(text, item.choices.size());
+    const std::size_t number = *parseChoice(text, item.choices.size());
     return isCorrectGapChoice(item, number - 1) ? AnswerResult::Correct : AnswerResult::Wrong;
 }
 

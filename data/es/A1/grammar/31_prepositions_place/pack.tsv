@@ -1,0 +1,7 @@
+key	value
+title	Präpositionen des Ortes
+rule	Orte beschreibt man mit delante de (vor), detrás de (hinter), al lado de (neben), enfrente de (gegenüber), cerca de (nahe bei), lejos de (weit weg von) und entre … y … (zwischen). de + el wird zu del: al lado del banco. Den Ort sagt man mit estar: La farmacia está al lado del banco.
+mistake	La farmacia está al lado de el banco.
+correction	La farmacia está al lado del banco. de + el wird zu del.
+forms_header	Ort
+key_words	directions_0006 | directions_0008

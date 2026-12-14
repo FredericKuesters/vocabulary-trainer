@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+time_of_day_0001	example	¿Qué hora es? – {Es la una}.				Wie spät ist es? – Es ist ein Uhr.		questions_0002 | time_0003 | basic_verbs_0001 | numbers_0002
+time_of_day_0002	example	{Son las once y media}.				Es ist halb zwölf.		basic_verbs_0001 | numbers_0012
+time_of_day_0003	example	Vengo {a las ocho}.				Ich komme um acht.		basic_verbs_0005 | numbers_0009
+time_of_day_0004	recognize	{Es} la una y diez.		Es | Son		Es ist zehn nach eins.	bei una → es la	basic_verbs_0001 | numbers_0002 | numbers_0011
+time_of_day_0005	recognize	Son las cuatro {y} cuarto.		y | menos		Es ist Viertel nach vier.	nach der vollen Stunde → y	basic_verbs_0001 | numbers_0005
+time_of_day_0006	recognize	Son las nueve {menos} cinco.		y | menos		Es ist fünf vor neun.	vor der vollen Stunde → menos	basic_verbs_0001 | numbers_0010 | numbers_0006
+time_of_day_0007	recognize	Son las {dos} y media.		dos | tres		Es ist halb drei.	halb drei = 2:30 → las dos y media	basic_verbs_0001 | numbers_0003
+time_of_day_0008	complete	{Son} las cinco.	ser			Es ist fünf Uhr.	ab zwei Uhr → son las	basic_verbs_0001 | numbers_0006
+time_of_day_0009	complete	¿{Qué} hora es?	was / wie viel			Wie spät ist es?	Uhrzeit: ¿Qué hora es?	questions_0002 | time_0003 | basic_verbs_0001
+time_of_day_0010	complete	Vengo a las siete y {media}.	halb			Ich komme um halb acht.	halb acht = 7:30 → las siete y media	basic_verbs_0005 | numbers_0008
+time_of_day_0011	apply	Es ist ein Uhr.			Es la una.		ein Uhr → es la una	basic_verbs_0001 | numbers_0002
+time_of_day_0012	apply	Es ist Viertel nach drei.			Son las tres y cuarto.		Viertel nach → y cuarto	basic_verbs_0001 | numbers_0004

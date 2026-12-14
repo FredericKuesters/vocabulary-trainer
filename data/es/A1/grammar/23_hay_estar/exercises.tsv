@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+hay_estar_0001	example	{Hay} una llave. La llave {está} en la mesa.				Da ist ein Schlüssel. Der Schlüssel liegt auf dem Tisch.		home_0024 | basic_verbs_0002 | home_0016
+hay_estar_0002	example	¿{Hay} un baño en el piso?				Gibt es ein Bad in der Wohnung?		home_0005 | home_0001
+hay_estar_0003	example	¿Dónde {está} el baño?				Wo ist das Bad?		questions_0003 | basic_verbs_0002 | home_0005
+hay_estar_0004	recognize	En el salón {hay} dos sofás.		hay | están		Im Wohnzimmer gibt es zwei Sofas.	Zahl → hay	home_0007 | numbers_0003 | home_0018
+hay_estar_0005	recognize	Mi llave {está} en la mesa.		hay | está		Mein Schlüssel liegt auf dem Tisch.	mi llave (bekannt) → estar	home_0024 | basic_verbs_0002 | home_0016
+hay_estar_0006	recognize	¿{Hay} una nevera en la cocina?		Hay | Está		Gibt es einen Kühlschrank in der Küche?	una → hay	home_0023 | home_0004
+hay_estar_0007	recognize	La cama {está} en el dormitorio.		hay | está		Das Bett steht im Schlafzimmer.	la cama (bestimmt) → estar	home_0019 | basic_verbs_0002 | home_0006
+hay_estar_0008	complete	En el jardín {hay} dos sillas.	hay oder estar			Im Garten gibt es zwei Stühle.	Zahl → hay	home_0010 | numbers_0003 | home_0017
+hay_estar_0009	complete	La lámpara {está} en el salón.	hay oder estar			Die Lampe steht im Wohnzimmer.	la lámpara → estar	home_0022 | basic_verbs_0002 | home_0007
+hay_estar_0010	complete	¿Dónde {están} las llaves?	hay oder estar			Wo sind die Schlüssel?	las llaves (bestimmt, Plural) → están	questions_0003 | basic_verbs_0002 | home_0024
+hay_estar_0011	apply	Gibt es ein Sofa?			¿Hay un sofá? | ¿Hay sofá?		un → hay	home_0018
+hay_estar_0012	apply	Das Sofa steht im Wohnzimmer.			El sofá está en el salón.		el sofá → estar	home_0018 | basic_verbs_0002 | home_0007

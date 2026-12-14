@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+plural_0001	example	Tengo dos {hermanos}.				Ich habe zwei Geschwister.		basic_verbs_0003 | numbers_0003 | family_0009
+plural_0002	example	{Las} hijas de Ana.				Die Töchter von Ana.		family_0006
+plural_0003	example	Dos {mujeres} y tres {hombres}.				Zwei Frauen und drei Männer.		numbers_0003 | people_0009 | numbers_0004 | people_0008
+plural_0004	recognize	Mis {abuelos} son de Madrid.		abuelo | abuelos		Meine Großeltern sind aus Madrid.	mehrere → -s	family_0010 | basic_verbs_0001
+plural_0005	recognize	Tengo tres {hijas}.		hija | hijas		Ich habe drei Töchter.	drei → Plural: hijas	basic_verbs_0003 | numbers_0004 | family_0006
+plural_0006	recognize	{Los} primos de Pedro.		Los | Las		Die Cousins von Pedro.	primos ist männlich → los	family_0015
+plural_0007	recognize	Hablo dos {idiomas}.		idioma | idiomas		Ich spreche zwei Sprachen.	zwei → Plural: -s	basic_verbs_0009 | numbers_0003 | people_0021
+plural_0008	complete	Tengo cuatro {primos}.	primo			Ich habe vier Cousins.	Vokal → -s: primos	basic_verbs_0003 | numbers_0005 | family_0015
+plural_0009	complete	Conozco dos {países}.	país			Ich kenne zwei Länder.	Konsonant → -es: países	basic_verbs_0012 | numbers_0003 | people_0020
+plural_0010	complete	{Las} tías de Ana.	la			Die Tanten von Ana.	la → las	family_0014
+plural_0011	apply	Ich habe zwei Schwestern.			Tengo dos hermanas. | Yo tengo dos hermanas.		hermana → hermanas	basic_verbs_0003 | numbers_0003 | family_0008
+plural_0012	apply	Die Kinder sind Freunde.			Los niños son amigos.		niño → niños, el → los	people_0010 | basic_verbs_0001 | people_0013

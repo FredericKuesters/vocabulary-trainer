@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+poder_0001	example	¿{Puedo} ducharme ahora?				Darf ich jetzt duschen?		basic_verbs_0013 | daily_routine_0003 | time_0015
+poder_0002	example	No {puedo} dormir.				Ich kann nicht schlafen.		questions_0014 | basic_verbs_0013 | daily_routine_0014
+poder_0003	example	¿{Puedes} limpiar la cocina?				Kannst du die Küche putzen?		basic_verbs_0013 | daily_routine_0011 | home_0004
+poder_0004	recognize	Hoy no {podemos} cocinar.		podemos | puedemos		Heute können wir nicht kochen.	nosotros → podemos, kein ue („puedemos“ gibt es nicht)	time_0012 | questions_0014 | basic_verbs_0013 | daily_routine_0010
+poder_0005	recognize	¿{Puede} usted llamar por teléfono mañana?		Puede | Puedes		Können Sie morgen anrufen?	usted → puede	basic_verbs_0013 | people_0006 | daily_routine_0016 | time_0013
+poder_0006	recognize	Los niños {pueden} ver la tele.		pueden | poden		Die Kinder dürfen fernsehen.	ellos → pueden („poden“ gibt es nicht)	people_0010 | basic_verbs_0013 | daily_routine_0015
+poder_0007	recognize	Puedo {descansar} un poco.		descansar | descanso		Ich kann mich ein bisschen ausruhen.	nach poder → Infinitiv	basic_verbs_0013 | daily_routine_0017 | numbers_0023
+poder_0008	complete	Yo {puedo} ordenar mi habitación.	poder			Ich kann mein Zimmer aufräumen.	yo → puedo (o → ue)	basic_verbs_0013 | daily_routine_0012 | home_0003
+poder_0009	complete	¿{Podéis} fregar hoy?	poder			Könnt ihr heute abwaschen?	vosotros → podéis (kein ue)	basic_verbs_0013 | daily_routine_0013 | time_0012
+poder_0010	complete	Mi hermano no puede {desayunar} en casa.	frühstücken			Mein Bruder kann nicht zu Hause frühstücken.	nach poder → Infinitiv: desayunar	family_0007 | questions_0014 | basic_verbs_0013 | daily_routine_0009 | home_0002
+poder_0011	apply	Kannst du kochen?			¿Puedes cocinar? | ¿Tú puedes cocinar?		tú → puedes + Infinitiv	basic_verbs_0013 | daily_routine_0010
+poder_0012	apply	Wir können morgen putzen.			Podemos limpiar mañana. | Mañana podemos limpiar. | Nosotros podemos limpiar mañana.		nosotros → podemos + Infinitiv	basic_verbs_0013 | daily_routine_0011 | time_0013

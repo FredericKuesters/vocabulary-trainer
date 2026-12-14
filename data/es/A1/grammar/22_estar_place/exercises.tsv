@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+estar_place_0001	example	La llave {está} en la mesa.				Der Schlüssel liegt auf dem Tisch.		home_0024 | basic_verbs_0002 | home_0016
+estar_place_0002	example	{Estamos} en la cocina.				Wir sind in der Küche.		basic_verbs_0002 | home_0004
+estar_place_0003	example	¿Dónde {estás}?				Wo bist du?		questions_0003 | basic_verbs_0002
+estar_place_0004	recognize	Los niños {están} en el balcón.		están | estamos		Die Kinder sind auf dem Balkon.	ellos → están	people_0010 | basic_verbs_0002 | home_0009
+estar_place_0005	recognize	Yo {estoy} en el baño.		estoy | está		Ich bin im Bad.	yo → estoy	basic_verbs_0002 | home_0005
+estar_place_0006	recognize	¿{Estáis} en casa?		Estáis | Están		Seid ihr zu Hause?	vosotros → estáis	basic_verbs_0002 | home_0002
+estar_place_0007	recognize	El sofá {está} en el salón.		está | están		Das Sofa steht im Wohnzimmer.	el sofá → está	home_0018 | basic_verbs_0002 | home_0007
+estar_place_0008	complete	Mi padre {está} en el jardín.	estar			Mein Vater ist im Garten.	él → está	family_0004 | basic_verbs_0002 | home_0010
+estar_place_0009	complete	Las sillas {están} en la cocina.	estar			Die Stühle stehen in der Küche.	ellas → están	home_0017 | basic_verbs_0002 | home_0004
+estar_place_0010	complete	Tú {estás} en el dormitorio.	estar			Du bist im Schlafzimmer.	tú → estás	basic_verbs_0002 | home_0006
+estar_place_0011	apply	Wo ist der Schlüssel?			¿Dónde está la llave?		Ort → estar: está	questions_0003 | basic_verbs_0002 | home_0024
+estar_place_0012	apply	Wir sind im Garten.			Estamos en el jardín. | Nosotros estamos en el jardín.		nosotros → estamos	basic_verbs_0002 | home_0010
