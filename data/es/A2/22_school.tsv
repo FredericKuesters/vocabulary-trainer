@@ -1,31 +1,31 @@
 id	word	context	hint	example_sentence
-school_0026	la formación profesional | la formación		feminin, endet auf -ción	Hace una formación profesional de cocinero.
-school_0027	el boletín de notas | las notas		maskulin, Ausdruck aus drei Wörtern	Hoy los niños reciben el boletín de notas.
-school_0028	la nota		feminin, bedeutet auch Notiz	He sacado una buena nota en el examen.
-school_0029	aprobar		Verb auf -ar, o wird zu ue	¡He aprobado el examen!
-school_0030	suspender | reprobar		Verb auf -er	Suspendió el examen de matemáticas.
-school_0031	la asignatura | la materia		feminin	Mi asignatura favorita es la historia.
-school_0032	los estudios		maskulin, Mehrzahl	Después de los estudios quiere viajar.
-school_0033	el título		maskulin, mit Akzent	Tiene un título de ingeniera.
-school_0034	el bachillerato		maskulin, endet auf -ato	Este año termino el bachillerato.
-school_0035	la escuela primaria | la primaria		feminin, Ausdruck aus zwei Wörtern	Mi hija va a la escuela primaria.
-school_0036	la guardería | el jardín de infancia | el jardín de niños		feminin, mit Akzent	El pequeño va a la guardería.
-school_0037	el semestre		maskulin, fast wie im Deutschen	El semestre empieza en octubre.
-school_0038	la clase magistral		feminin, Ausdruck aus zwei Wörtern	La clase magistral empieza a las nueve.
-school_0039	la enseñanza | las clases		feminin, endet auf -anza	La enseñanza en esta escuela es muy buena.
-school_0040	el horario		maskulin, stummes h	Según el horario, el lunes tenemos inglés.
-school_0041	las vacaciones		feminin, Mehrzahl	En las vacaciones de verano vamos a la playa.
-school_0042	el diccionario		maskulin, endet auf -ario	Busca la palabra en el diccionario.
-school_0043	la goma de borrar | la goma		feminin, Ausdruck aus drei Wörtern	¿Me dejas tu goma de borrar?
-school_0044	la regla		feminin, bedeutet auch Regel	Necesito una regla para dibujar la línea.
-school_0045	las tijeras | la tijera		feminin, meist in der Mehrzahl	Corta el papel con las tijeras.
-school_0046	las matemáticas | las mates		feminin, Mehrzahl, mit Akzent	Las matemáticas me resultan difíciles.
-school_0047	la biología		feminin, mit Akzent	En biología estudiamos las plantas.
-school_0048	la física		feminin, mit Akzent	El profesor de física es muy simpático.
-school_0049	la lengua extranjera | el idioma extranjero		feminin, Ausdruck aus zwei Wörtern	El inglés es mi primera lengua extranjera.
-school_0050	la gramática		feminin, mit Akzent	La gramática española no es tan difícil.
-school_0051	deletrear		Verb auf -ar	¿Puede deletrear su apellido?
-school_0052	el profesor		maskulin, mit nur einem s	El profesor explica la lección.
-school_0053	el comedor universitario | el comedor		maskulin, Ausdruck aus zwei Wörtern	Comemos en el comedor universitario.
-school_0054	el error | la falta		maskulin	El texto tiene tres errores.
-school_0055	traducir		Verb auf -ir, c wird in der 1. Person zu zc	¿Puedes traducir esta carta?
+school_0026	la formación profesional | la formación		feminin, endet auf -ción	Hace una {formación profesional | formación} de cocinero.
+school_0027	el boletín de notas | las notas		maskulin, Ausdruck aus drei Wörtern	Hoy los niños reciben el {boletín de notas}.
+school_0028	la nota		feminin, bedeutet auch Notiz	He sacado una buena {nota} en el examen.
+school_0029	aprobar		Verb auf -ar, o wird zu ue	¡He {aprobado} el examen!
+school_0030	suspender | reprobar		Verb auf -er	{Suspendió | Reprobó} el examen de matemáticas.
+school_0031	la asignatura | la materia		feminin	Mi {asignatura | materia} favorita es la historia.
+school_0032	los estudios		maskulin, Mehrzahl	Después de los {estudios} quiere viajar.
+school_0033	el título		maskulin, mit Akzent	Tiene un {título} de ingeniera.
+school_0034	el bachillerato		maskulin, endet auf -ato	Este año termino el {bachillerato}.
+school_0035	la escuela primaria | la primaria		feminin, Ausdruck aus zwei Wörtern	Mi hija va a la {escuela primaria | primaria}.
+school_0036	la guardería | el jardín de infancia | el jardín de niños		feminin, mit Akzent	El pequeño va a la {guardería}.
+school_0037	el semestre		maskulin, fast wie im Deutschen	El {semestre} empieza en octubre.
+school_0038	la clase magistral		feminin, Ausdruck aus zwei Wörtern	La {clase magistral} empieza a las nueve.
+school_0039	la enseñanza | las clases		feminin, endet auf -anza	La {enseñanza} en esta escuela es muy buena.
+school_0040	el horario		maskulin, stummes h	Según el {horario}, el lunes tenemos inglés.
+school_0041	las vacaciones		feminin, Mehrzahl	En las {vacaciones} de verano vamos a la playa.
+school_0042	el diccionario		maskulin, endet auf -ario	Busca la palabra en el {diccionario}.
+school_0043	la goma de borrar | la goma		feminin, Ausdruck aus drei Wörtern	¿Me dejas tu {goma de borrar | goma}?
+school_0044	la regla		feminin, bedeutet auch Regel	Necesito una {regla} para dibujar la línea.
+school_0045	las tijeras | la tijera		feminin, meist in der Mehrzahl	Corta el papel con las {tijeras}.
+school_0046	las matemáticas | las mates		feminin, Mehrzahl, mit Akzent	Las {matemáticas | mates} me resultan difíciles.
+school_0047	la biología		feminin, mit Akzent	En {biología} estudiamos las plantas.
+school_0048	la física		feminin, mit Akzent	El profesor de {física} es muy simpático.
+school_0049	la lengua extranjera | el idioma extranjero		feminin, Ausdruck aus zwei Wörtern	El inglés es mi primera {lengua extranjera}.
+school_0050	la gramática		feminin, mit Akzent	La {gramática} española no es tan difícil.
+school_0051	deletrear		Verb auf -ar	¿Puede {deletrear} su apellido?
+school_0052	el profesor		maskulin, mit nur einem s	El {profesor} explica la lección.
+school_0053	el comedor universitario | el comedor		maskulin, Ausdruck aus zwei Wörtern	Comemos en el {comedor universitario | comedor}.
+school_0054	el error | la falta		maskulin	El texto tiene tres {errores | faltas}.
+school_0055	traducir		Verb auf -ir, c wird in der 1. Person zu zc	¿Puedes {traducir} esta carta?

@@ -1,31 +1,31 @@
 id	word	context	hint	example_sentence
-media_0001	el periódico		maskulin, mit Akzent	Mi padre lee el periódico en el desayuno.
-media_0002	la revista		feminin	En la sala de espera hay muchas revistas.
-media_0003	el mensaje		maskulin, endet auf -aje	Te he mandado un mensaje.
-media_0004	las noticias		feminin, Mehrzahl	Vemos las noticias a las nueve.
-media_0005	internet | el internet		meist ohne Artikel und kleingeschrieben	Busco la información en internet.
-media_0006	la página web		feminin, Ausdruck aus zwei Wörtern	La dirección está en la página web del hotel.
-media_0007	descargar | bajar		Verb auf -ar, g wird vor e zu gu	Puedes descargar el horario en el móvil.
-media_0008	subir		Verb auf -ir, bedeutet auch hinaufgehen	Subo las fotos esta noche.
-media_0009	la contraseña		feminin, mit ñ	He olvidado mi contraseña.
-media_0010	la pantalla		feminin, mit ll	La pantalla del portátil es muy pequeña.
-media_0011	el teclado		maskulin, Partizip als Nomen	El teclado español tiene la letra ñ.
-media_0012	la impresora		feminin, endet auf -ora	La impresora no tiene papel.
-media_0013	el portátil | la laptop		maskulin, mit Akzent; Lateinamerika: englisches Wort, feminin	Trabajo con el portátil en el tren.
-media_0014	el programa		maskulin, endet trotzdem auf -a	Este programa es muy fácil de usar.
-media_0015	la emisión | el programa		feminin, endet auf -sión; auch ein maskulines Wort ist richtig	La emisión empieza a las diez.
-media_0016	la radio		feminin, anders als im Deutschen	Por la mañana escucho la radio.
-media_0017	el televisor | la tele		maskulin, endet auf -or	El televisor está en el salón.
-media_0018	la publicidad | el anuncio		feminin, endet auf -dad	Hay demasiada publicidad en la tele.
-media_0019	el vídeo | el video		maskulin, in Spanien mit Akzent	Mira este vídeo de mi gato.
-media_0020	la aplicación | la app		feminin, endet auf -ción	Compro los billetes con una aplicación.
-media_0021	llamar		Verb auf -ar, mit ll	Te llamo esta tarde.
-media_0022	la llamada		feminin, Partizip als Nomen	Tengo tres llamadas perdidas.
-media_0023	el archivo | el fichero		maskulin	Te mando el archivo por correo.
-media_0024	guardar		Verb auf -ar, bedeutet auch aufbewahren	No olvides guardar el documento.
-media_0025	borrar | eliminar		Verb auf -ar	He borrado las fotos por error.
-media_0026	la batería		feminin, mit Akzent	La batería del móvil está casi vacía.
-media_0027	cargar		Verb auf -ar, g wird vor e zu gu	Tengo que cargar el móvil.
-media_0028	el wifi | la wifi		maskulin oder feminin, englisches Wort	¿Cuál es la contraseña del wifi?
-media_0029	el artículo		maskulin, mit Akzent	He leído un artículo sobre el cambio climático.
-media_0030	la cámara		feminin, mit Akzent	La cámara de mi móvil es muy buena.
+media_0001	el periódico		maskulin, mit Akzent	Mi padre lee el {periódico} en el desayuno.
+media_0002	la revista		feminin	En la sala de espera hay muchas {revistas}.
+media_0003	el mensaje		maskulin, endet auf -aje	Te he mandado un {mensaje}.
+media_0004	las noticias		feminin, Mehrzahl	Vemos las {noticias} a las nueve.
+media_0005	internet | el internet		meist ohne Artikel und kleingeschrieben	Busco la información en {internet}.
+media_0006	la página web		feminin, Ausdruck aus zwei Wörtern	La dirección está en la {página web} del hotel.
+media_0007	descargar | bajar		Verb auf -ar, g wird vor e zu gu	Puedes {descargar | bajar} el horario en el móvil.
+media_0008	subir		Verb auf -ir, bedeutet auch hinaufgehen	{Subo} las fotos esta noche.
+media_0009	la contraseña		feminin, mit ñ	He olvidado mi {contraseña}.
+media_0010	la pantalla		feminin, mit ll	La {pantalla} del portátil es muy pequeña.
+media_0011	el teclado		maskulin, Partizip als Nomen	El {teclado} español tiene la letra ñ.
+media_0012	la impresora		feminin, endet auf -ora	La {impresora} no tiene papel.
+media_0013	el portátil | la laptop		maskulin, mit Akzent; Lateinamerika: englisches Wort, feminin	Trabajo con el {portátil} en el tren.
+media_0014	el programa		maskulin, endet trotzdem auf -a	Este {programa} es muy fácil de usar.
+media_0015	la emisión | el programa		feminin, endet auf -sión; auch ein maskulines Wort ist richtig	La {emisión} empieza a las diez.
+media_0016	la radio		feminin, anders als im Deutschen	Por la mañana escucho la {radio}.
+media_0017	el televisor | la tele		maskulin, endet auf -or	El {televisor} está en el salón.
+media_0018	la publicidad | el anuncio		feminin, endet auf -dad	Hay demasiada {publicidad} en la tele.
+media_0019	el vídeo | el video		maskulin, in Spanien mit Akzent	Mira este {vídeo | video} de mi gato.
+media_0020	la aplicación | la app		feminin, endet auf -ción	Compro los billetes con una {aplicación | app}.
+media_0021	llamar		Verb auf -ar, mit ll	Te {llamo} esta tarde.
+media_0022	la llamada		feminin, Partizip als Nomen	Tengo tres {llamadas} perdidas.
+media_0023	el archivo | el fichero		maskulin	Te mando el {archivo | fichero} por correo.
+media_0024	guardar		Verb auf -ar, bedeutet auch aufbewahren	No olvides {guardar} el documento.
+media_0025	borrar | eliminar		Verb auf -ar	He {borrado | eliminado} las fotos por error.
+media_0026	la batería		feminin, mit Akzent	La {batería} del móvil está casi vacía.
+media_0027	cargar		Verb auf -ar, g wird vor e zu gu	Tengo que {cargar} el móvil.
+media_0028	el wifi | la wifi		maskulin oder feminin, englisches Wort	¿Cuál es la contraseña del {wifi}?
+media_0029	el artículo		maskulin, mit Akzent	He leído un {artículo} sobre el cambio climático.
+media_0030	la cámara		feminin, mit Akzent	La {cámara} de mi móvil es muy buena.

@@ -1,31 +1,31 @@
 id	word	context	hint	example_sentence
-shopping_0026	el descuento		maskulin	Con la tarjeta de cliente tiene un cinco por ciento de descuento.
-shopping_0027	rebajado		Adjektiv, Partizip	Los abrigos de invierno están muy rebajados.
-shopping_0028	cambiar		Verb auf -ar, bedeutet auch ändern	¿Puedo cambiar el pantalón por otra talla?
-shopping_0029	devolver		Verb auf -er, o wird zu ue	Quiero devolver los zapatos, son pequeños.
-shopping_0030	el recibo | el tique		maskulin	Guarde el recibo, por favor.
-shopping_0031	quejarse		reflexives Verb auf -arse, mit de	Quiero quejarme del servicio.
-shopping_0032	la queja | la reclamación		feminin	Hemos escrito una reclamación a la empresa.
-shopping_0033	roto | estropeado		Adjektiv, Partizip	La tostadora ya está rota después de una semana.
-shopping_0034	la garantía		feminin, mit Akzent	El móvil tiene dos años de garantía.
-shopping_0035	la selección | el surtido		feminin, endet auf -ción	La tienda tiene una gran selección de zapatos.
-shopping_0036	elegir		Verb auf -ir, e wird zu i	¡Elige un helado!
-shopping_0037	los grandes almacenes		maskulin, Mehrzahl mit Adjektiv	En los grandes almacenes hay ropa, juguetes y muebles.
-shopping_0038	la carnicería		feminin, mit Akzent	La carnicería cierra los lunes.
-shopping_0039	el quiosco | el kiosco		maskulin	En el quiosco me compro un periódico.
-shopping_0040	el mercadillo | el rastro		maskulin	En el mercadillo encontré una lámpara antigua.
-shopping_0041	la tarjeta de crédito		feminin, Ausdruck aus drei Wörtern	¿Puedo pagar con tarjeta de crédito?
-shopping_0042	el cambio | la vuelta		maskulin; in Spanien auch feminin	Me ha dado poco cambio.
-shopping_0043	el horario de apertura		maskulin, Ausdruck aus drei Wörtern	El horario de apertura está en la puerta.
-shopping_0044	la cesta | la canasta		feminin	Pongo la fruta en la cesta.
-shopping_0045	el escaparate | la vitrina		maskulin; Lateinamerika feminin	Me gusta el vestido del escaparate.
-shopping_0046	la marca		feminin	¿De qué marca es el móvil?
-shopping_0047	económico		Adjektiv mit Akzent	Hoy la fruta está muy económica en el supermercado.
-shopping_0048	gratis | gratuito		unveränderlich oder Adjektiv	La bolsa es gratis.
-shopping_0049	ahorrar		Verb auf -ar, stummes h	Ahorro para una bicicleta nueva.
-shopping_0050	en total		Ausdruck aus zwei Wörtern	Son 23 euros en total.
-shopping_0051	entregar		Verb auf -ar	El sofá se entrega el viernes.
-shopping_0052	el vale | el cupón		maskulin	Para mi cumpleaños me regalaron un vale para un libro.
-shopping_0053	agotado		Adjektiv, Partizip, bedeutet auch erschöpft	Las entradas del concierto están agotadas.
-shopping_0054	el gramo		maskulin	Querría 200 gramos de queso.
-shopping_0055	la lata		feminin	Compro dos latas de judías.
+shopping_0026	el descuento		maskulin	Con la tarjeta de cliente tiene un cinco por ciento de {descuento}.
+shopping_0027	rebajado		Adjektiv, Partizip	Los abrigos de invierno están muy {rebajados}.
+shopping_0028	cambiar		Verb auf -ar, bedeutet auch ändern	¿Puedo {cambiar} el pantalón por otra talla?
+shopping_0029	devolver		Verb auf -er, o wird zu ue	Quiero {devolver} los zapatos, son pequeños.
+shopping_0030	el recibo | el tique		maskulin	Guarde el {recibo | tique}, por favor.
+shopping_0031	quejarse		reflexives Verb auf -arse, mit de	Quiero {quejar}me del servicio.
+shopping_0032	la queja | la reclamación		feminin	Hemos escrito una {reclamación | queja} a la empresa.
+shopping_0033	roto | estropeado		Adjektiv, Partizip	La tostadora ya está {rota | estropeada} después de una semana.
+shopping_0034	la garantía		feminin, mit Akzent	El móvil tiene dos años de {garantía}.
+shopping_0035	la selección | el surtido		feminin, endet auf -ción	La tienda tiene una gran {selección} de zapatos.
+shopping_0036	elegir		Verb auf -ir, e wird zu i	¡{Elige} un helado!
+shopping_0037	los grandes almacenes		maskulin, Mehrzahl mit Adjektiv	En los {grandes almacenes} hay ropa, juguetes y muebles.
+shopping_0038	la carnicería		feminin, mit Akzent	La {carnicería} cierra los lunes.
+shopping_0039	el quiosco | el kiosco		maskulin	En el {quiosco | kiosco} me compro un periódico.
+shopping_0040	el mercadillo | el rastro		maskulin	En el {mercadillo | rastro} encontré una lámpara antigua.
+shopping_0041	la tarjeta de crédito		feminin, Ausdruck aus drei Wörtern	¿Puedo pagar con {tarjeta de crédito}?
+shopping_0042	el cambio | la vuelta		maskulin; in Spanien auch feminin	Me ha dado poco {cambio}.
+shopping_0043	el horario de apertura		maskulin, Ausdruck aus drei Wörtern	El {horario de apertura} está en la puerta.
+shopping_0044	la cesta | la canasta		feminin	Pongo la fruta en la {cesta | canasta}.
+shopping_0045	el escaparate | la vitrina		maskulin; Lateinamerika feminin	Me gusta el vestido del {escaparate}.
+shopping_0046	la marca		feminin	¿De qué {marca} es el móvil?
+shopping_0047	económico		Adjektiv mit Akzent	Hoy la fruta está muy {económica} en el supermercado.
+shopping_0048	gratis | gratuito		unveränderlich oder Adjektiv	La bolsa es {gratis | gratuita}.
+shopping_0049	ahorrar		Verb auf -ar, stummes h	{Ahorro} para una bicicleta nueva.
+shopping_0050	en total		Ausdruck aus zwei Wörtern	Son 23 euros {en total}.
+shopping_0051	entregar		Verb auf -ar	El sofá se {entrega} el viernes.
+shopping_0052	el vale | el cupón		maskulin	Para mi cumpleaños me regalaron un {vale | cupón} para un libro.
+shopping_0053	agotado		Adjektiv, Partizip, bedeutet auch erschöpft	Las entradas del concierto están {agotadas}.
+shopping_0054	el gramo		maskulin	Querría 200 {gramos} de queso.
+shopping_0055	la lata		feminin	Compro dos {latas} de judías.

@@ -1,31 +1,31 @@
 id	word	context	hint	example_sentence
-weather_nature_0026	la niebla		feminin	Por la mañana hay mucha niebla.
-weather_nature_0027	el rayo | el relámpago		maskulin	Un rayo cayó en el árbol.
-weather_nature_0028	el trueno		maskulin	Al niño le dan miedo los truenos.
-weather_nature_0029	el temporal | la tempestad		maskulin, bedeutet als Adjektiv auch vorübergehend	Esta noche viene un temporal fuerte.
-weather_nature_0030	la helada		feminin, Partizip als Nomen	La helada ha dañado las flores.
-weather_nature_0031	llover		Verb auf -er, o wird zu ue, nur in der 3. Person	En el norte llueve mucho.
-weather_nature_0032	nevar		Verb auf -ar, e wird zu ie, nur in der 3. Person	En las montañas nieva en invierno.
-weather_nature_0033	el calor		maskulin	En agosto el calor es terrible.
-weather_nature_0034	nublado		Adjektiv, Partizip, männliche Form	Hoy el cielo está nublado.
-weather_nature_0035	soleado		Adjektiv, Partizip, männliche Form	Mañana será un día soleado.
-weather_nature_0036	mojado		Adjektiv, Partizip, männliche Form	Mi chaqueta está mojada por la lluvia.
-weather_nature_0037	seco		Adjektiv, männliche Form	En verano el campo está muy seco.
-weather_nature_0038	el pronóstico del tiempo | el pronóstico		maskulin, Ausdruck aus drei Wörtern	Según el pronóstico del tiempo, mañana llueve.
-weather_nature_0039	el clima		maskulin, endet trotzdem auf -a	El clima de Canarias es suave.
-weather_nature_0040	la costa		feminin	Pasamos las vacaciones en la costa.
-weather_nature_0041	la isla		feminin	Mallorca es una isla muy bonita.
-weather_nature_0042	el valle		maskulin, mit ll	El pueblo está en un valle verde.
-weather_nature_0043	la colina		feminin	Desde la colina se ve el mar.
-weather_nature_0044	el prado		maskulin	Las vacas comen en el prado.
-weather_nature_0045	el campo		maskulin, bedeutet auch Land im Gegensatz zur Stadt	El agricultor trabaja en el campo.
-weather_nature_0046	la granja		feminin	En la granja hay cerdos y gallinas.
-weather_nature_0047	el paisaje		maskulin, endet auf -aje	El paisaje de Asturias es muy verde.
-weather_nature_0048	la orilla		feminin, mit ll	Nos sentamos en la orilla del río.
-weather_nature_0049	el desierto		maskulin	En el desierto casi no llueve.
-weather_nature_0050	la piedra		feminin	La casa es de piedra.
-weather_nature_0051	la hierba | el pasto		feminin, stummes h	Los niños juegan en la hierba.
-weather_nature_0052	la planta		feminin	Riego las plantas cada dos días.
-weather_nature_0053	la luna		feminin	Esta noche hay luna llena.
-weather_nature_0054	la estrella		feminin, mit ll	En el campo se ven muchas estrellas.
-weather_nature_0055	el grado		maskulin, endet auf -o	Hoy estamos a treinta grados.
+weather_nature_0026	la niebla		feminin	Por la mañana hay mucha {niebla}.
+weather_nature_0027	el rayo | el relámpago		maskulin	Un {rayo | relámpago} cayó en el árbol.
+weather_nature_0028	el trueno		maskulin	Al niño le dan miedo los {truenos}.
+weather_nature_0029	el temporal | la tempestad		maskulin, bedeutet als Adjektiv auch vorübergehend	Esta noche viene un {temporal} fuerte.
+weather_nature_0030	la helada		feminin, Partizip als Nomen	La {helada} ha dañado las flores.
+weather_nature_0031	llover		Verb auf -er, o wird zu ue, nur in der 3. Person	En el norte {llueve} mucho.
+weather_nature_0032	nevar		Verb auf -ar, e wird zu ie, nur in der 3. Person	En las montañas {nieva} en invierno.
+weather_nature_0033	el calor		maskulin	En agosto el {calor} es terrible.
+weather_nature_0034	nublado		Adjektiv, Partizip, männliche Form	Hoy el cielo está {nublado}.
+weather_nature_0035	soleado		Adjektiv, Partizip, männliche Form	Mañana será un día {soleado}.
+weather_nature_0036	mojado		Adjektiv, Partizip, männliche Form	Mi chaqueta está {mojada} por la lluvia.
+weather_nature_0037	seco		Adjektiv, männliche Form	En verano el campo está muy {seco}.
+weather_nature_0038	el pronóstico del tiempo | el pronóstico		maskulin, Ausdruck aus drei Wörtern	Según el {pronóstico del tiempo | pronóstico}, mañana llueve.
+weather_nature_0039	el clima		maskulin, endet trotzdem auf -a	El {clima} de Canarias es suave.
+weather_nature_0040	la costa		feminin	Pasamos las vacaciones en la {costa}.
+weather_nature_0041	la isla		feminin	Mallorca es una {isla} muy bonita.
+weather_nature_0042	el valle		maskulin, mit ll	El pueblo está en un {valle} verde.
+weather_nature_0043	la colina		feminin	Desde la {colina} se ve el mar.
+weather_nature_0044	el prado		maskulin	Las vacas comen en el {prado}.
+weather_nature_0045	el campo		maskulin, bedeutet auch Land im Gegensatz zur Stadt	El agricultor trabaja en el {campo}.
+weather_nature_0046	la granja		feminin	En la {granja} hay cerdos y gallinas.
+weather_nature_0047	el paisaje		maskulin, endet auf -aje	El {paisaje} de Asturias es muy verde.
+weather_nature_0048	la orilla		feminin, mit ll	Nos sentamos en la {orilla} del río.
+weather_nature_0049	el desierto		maskulin	En el {desierto} casi no llueve.
+weather_nature_0050	la piedra		feminin	La casa es de {piedra}.
+weather_nature_0051	la hierba | el pasto		feminin, stummes h	Los niños juegan en la {hierba}.
+weather_nature_0052	la planta		feminin	Riego las {plantas} cada dos días.
+weather_nature_0053	la luna		feminin	Esta noche hay {luna} llena.
+weather_nature_0054	la estrella		feminin, mit ll	En el campo se ven muchas {estrellas}.
+weather_nature_0055	el grado		maskulin, endet auf -o	Hoy estamos a treinta {grados}.

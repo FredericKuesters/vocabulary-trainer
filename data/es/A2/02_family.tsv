@@ -1,31 +1,31 @@
 id	word	context	hint	example_sentence
-family_0026	el sobrino		maskulin	Mi sobrino cumple diez años mañana.
-family_0027	la sobrina		feminin	Mi sobrina juega al fútbol.
-family_0028	el suegro		maskulin	Mi suegro cocina muy bien.
-family_0029	la suegra		feminin	El domingo visitamos a mi suegra.
-family_0030	el cuñado		maskulin, mit ñ	Mi cuñado nos ayuda con la mudanza.
-family_0031	la cuñada		feminin, mit ñ	Mi cuñada vive en Hamburgo.
-family_0032	el pariente | el familiar		maskulin	En Navidad vienen todos los parientes.
-family_0033	el gemelo | el mellizo		maskulin	Los gemelos son idénticos.
-family_0034	el hijo único		Nomen mit Adjektiv	Como hijo único tenía mi propia habitación.
-family_0035	el padrastro		maskulin, endet auf -astro	Mi padrastro es muy simpático.
-family_0036	la madrastra		feminin, endet auf -astra	Su madrastra es de Italia.
-family_0037	el medio hermano		Nomen mit vorangestelltem Adjektiv	Mi medio hermano es ocho años menor que yo.
-family_0038	la media hermana		Nomen mit vorangestelltem Adjektiv	Su media hermana vive en España.
-family_0039	la generación		feminin, endet auf -ción	En nuestra casa viven tres generaciones.
-family_0040	la infancia		feminin	Tuve una infancia feliz en el campo.
-family_0041	la juventud		feminin, endet auf -tud	En mi juventud hacía mucho deporte.
-family_0042	el adolescente		maskulin, endet auf -ente	En el parque se reúnen muchos adolescentes.
-family_0043	el adulto		maskulin	La entrada cuesta diez euros para adultos.
-family_0044	crecer		Verb auf -er, mit z in der 1. Person	Crecí en un pueblo pequeño.
-family_0045	el nacimiento		maskulin, endet auf -miento	Después del nacimiento, la madre estaba muy cansada.
-family_0046	nacido		Partizip, männliche Form	Mi sobrino ha nacido esta mañana.
-family_0047	morir		unregelmäßiges Verb, o wird zu ue	Mi abuelo murió el año pasado.
-family_0048	la muerte		feminin	La muerte del gato puso muy tristes a los niños.
-family_0049	la vida		feminin	La vida en la ciudad es cara.
-family_0050	educar		Verb auf -ar	Educan a sus hijos de forma muy estricta.
-family_0051	embarazada		Adjektiv, nur weibliche Form	Mi compañera está embarazada de cinco meses.
-family_0052	el jubilado		maskulin, Partizip als Nomen	Mi padre es jubilado desde hace un año.
-family_0053	monoparental		Adjektiv, meist bei familia	Es una familia monoparental con dos hijos.
-family_0054	la viuda		feminin	La viuda vive sola en la casa grande.
-family_0055	la familia numerosa		Nomen mit Adjektiv	Viene de una familia numerosa con ocho hijos.
+family_0026	el sobrino		maskulin	Mi {sobrino} cumple diez años mañana.
+family_0027	la sobrina		feminin	Mi {sobrina} juega al fútbol.
+family_0028	el suegro		maskulin	Mi {suegro} cocina muy bien.
+family_0029	la suegra		feminin	El domingo visitamos a mi {suegra}.
+family_0030	el cuñado		maskulin, mit ñ	Mi {cuñado} nos ayuda con la mudanza.
+family_0031	la cuñada		feminin, mit ñ	Mi {cuñada} vive en Hamburgo.
+family_0032	el pariente | el familiar		maskulin	En Navidad vienen todos los {parientes | familiares}.
+family_0033	el gemelo | el mellizo		maskulin	Los {gemelos | mellizos} son idénticos.
+family_0034	el hijo único		Nomen mit Adjektiv	Como {hijo único} tenía mi propia habitación.
+family_0035	el padrastro		maskulin, endet auf -astro	Mi {padrastro} es muy simpático.
+family_0036	la madrastra		feminin, endet auf -astra	Su {madrastra} es de Italia.
+family_0037	el medio hermano		Nomen mit vorangestelltem Adjektiv	Mi {medio hermano} es ocho años menor que yo.
+family_0038	la media hermana		Nomen mit vorangestelltem Adjektiv	Su {media hermana} vive en España.
+family_0039	la generación		feminin, endet auf -ción	En nuestra casa viven tres {generaciones}.
+family_0040	la infancia		feminin	Tuve una {infancia} feliz en el campo.
+family_0041	la juventud		feminin, endet auf -tud	En mi {juventud} hacía mucho deporte.
+family_0042	el adolescente		maskulin, endet auf -ente	En el parque se reúnen muchos {adolescentes}.
+family_0043	el adulto		maskulin	La entrada cuesta diez euros para {adultos}.
+family_0044	crecer		Verb auf -er, mit z in der 1. Person	{Crecí} en un pueblo pequeño.
+family_0045	el nacimiento		maskulin, endet auf -miento	Después del {nacimiento}, la madre estaba muy cansada.
+family_0046	nacido		Partizip, männliche Form	Mi sobrino ha {nacido} esta mañana.
+family_0047	morir		unregelmäßiges Verb, o wird zu ue	Mi abuelo {murió} el año pasado.
+family_0048	la muerte		feminin	La {muerte} del gato puso muy tristes a los niños.
+family_0049	la vida		feminin	La {vida} en la ciudad es cara.
+family_0050	educar		Verb auf -ar	{Educan} a sus hijos de forma muy estricta.
+family_0051	embarazada		Adjektiv, nur weibliche Form	Mi compañera está {embarazada} de cinco meses.
+family_0052	el jubilado		maskulin, Partizip als Nomen	Mi padre es {jubilado} desde hace un año.
+family_0053	monoparental		Adjektiv, meist bei familia	Es una familia {monoparental} con dos hijos.
+family_0054	la viuda		feminin	La {viuda} vive sola en la casa grande.
+family_0055	la familia numerosa		Nomen mit Adjektiv	Viene de una {familia numerosa} con ocho hijos.

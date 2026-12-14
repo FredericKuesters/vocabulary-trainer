@@ -1,34 +1,34 @@
 id	word	context	hint	example_sentence
-home_0026	el casero | el propietario		maskulin	El casero repara la calefacción.
-home_0027	el inquilino		maskulin	Los inquilinos del segundo piso son muy tranquilos.
-home_0028	alquilar | rentar		Verb auf -ar; Lateinamerika: ein anderes Verb auf -ar	Alquilamos un piso en el casco antiguo.
-home_0029	mudarse		reflexives Verb auf -arse	El mes que viene nos mudamos a Berlín.
-home_0030	los gastos adicionales		maskulin, Mehrzahl	Los gastos adicionales han subido este año.
-home_0031	la calefacción		feminin, endet auf -ción	La calefacción no funciona.
-home_0032	los muebles		maskulin, Mehrzahl	Necesitamos muebles nuevos para el salón.
-home_0033	el sótano		maskulin, mit Akzent	Las bicicletas están en el sótano.
-home_0034	el tejado		maskulin, von außen gesehen	En el tejado hay un gato.
-home_0035	la planta		feminin, bedeutet auch Pflanze	Vivimos en la tercera planta.
-home_0036	el ascensor		maskulin	El ascensor está estropeado.
-home_0037	la planta baja		Nomen mit Adjektiv	La panadería está en la planta baja.
-home_0038	el compañero de piso		maskulin, Ausdruck aus drei Wörtern	Mi compañero de piso cocina cada noche.
-home_0039	el piso compartido		Nomen mit Partizip	De estudiante viví en un piso compartido.
-home_0040	la alfombra		feminin	La alfombra del pasillo es nueva.
-home_0041	la cortina		feminin	Cierra la cortina, por favor, el sol deslumbra.
-home_0042	el espejo		maskulin	En el baño hay un espejo grande.
-home_0043	el cojín | la almohada		maskulin mit Akzent; fürs Bett feminin	En el sofá hay cojines de colores.
-home_0044	el sillón		maskulin, mit Akzent	El abuelo está sentado en el sillón leyendo el periódico.
-home_0045	la cocina | el fogón		feminin, bedeutet auch Küche	La sopa está en el fogón.
-home_0046	el horno		maskulin, stummes h	El pastel todavía está en el horno.
-home_0047	el enchufe		maskulin	Al lado de la cama no hay enchufe.
-home_0048	la luz		feminin, Mehrzahl mit -ces	Apaga la luz, por favor.
-home_0049	el conserje | el portero		maskulin	Llama al conserje, el agua no se va.
-home_0050	acogedor		Adjektiv auf -dor	Nuestro salón es pequeño pero acogedor.
-home_0051	luminoso | claro		Adjektiv	El piso es muy luminoso.
-home_0052	oscuro		Adjektiv	En invierno ya está oscuro a las cinco.
-home_0053	el metro cuadrado		Nomen mit Adjektiv	El piso tiene 60 metros cuadrados.
-home_0054	el garaje		maskulin, anders als im Deutschen	El coche está en el garaje.
-home_0055	el buzón		maskulin, mit Akzent	En el buzón hoy solo había publicidad.
-home_0056	la manta | la cobija		feminin; Lateinamerika: ein anderes Wort	Tengo frío, dame otra manta, por favor.
-home_0057	el techo		maskulin, im Raum	La lámpara cuelga del techo.
-home_0058	la cerradura		feminin, endet auf -dura	La cerradura de la puerta se atasca.
+home_0026	el casero | el propietario		maskulin	El {casero | propietario} repara la calefacción.
+home_0027	el inquilino		maskulin	Los {inquilinos} del segundo piso son muy tranquilos.
+home_0028	alquilar | rentar		Verb auf -ar; Lateinamerika: ein anderes Verb auf -ar	{Alquilamos | Rentamos} un piso en el casco antiguo.
+home_0029	mudarse		reflexives Verb auf -arse	El mes que viene nos {mudamos} a Berlín.
+home_0030	los gastos adicionales		maskulin, Mehrzahl	Los {gastos adicionales} han subido este año.
+home_0031	la calefacción		feminin, endet auf -ción	La {calefacción} no funciona.
+home_0032	los muebles		maskulin, Mehrzahl	Necesitamos {muebles} nuevos para el salón.
+home_0033	el sótano		maskulin, mit Akzent	Las bicicletas están en el {sótano}.
+home_0034	el tejado		maskulin, von außen gesehen	En el {tejado} hay un gato.
+home_0035	la planta		feminin, bedeutet auch Pflanze	Vivimos en la tercera {planta}.
+home_0036	el ascensor		maskulin	El {ascensor} está estropeado.
+home_0037	la planta baja		Nomen mit Adjektiv	La panadería está en la {planta baja}.
+home_0038	el compañero de piso		maskulin, Ausdruck aus drei Wörtern	Mi {compañero de piso} cocina cada noche.
+home_0039	el piso compartido		Nomen mit Partizip	De estudiante viví en un {piso compartido}.
+home_0040	la alfombra		feminin	La {alfombra} del pasillo es nueva.
+home_0041	la cortina		feminin	Cierra la {cortina}, por favor, el sol deslumbra.
+home_0042	el espejo		maskulin	En el baño hay un {espejo} grande.
+home_0043	el cojín | la almohada		maskulin mit Akzent; fürs Bett feminin	En el sofá hay {cojines | almohadas} de colores.
+home_0044	el sillón		maskulin, mit Akzent	El abuelo está sentado en el {sillón} leyendo el periódico.
+home_0045	la cocina | el fogón		feminin, bedeutet auch Küche	La sopa está en el {fogón}.
+home_0046	el horno		maskulin, stummes h	El pastel todavía está en el {horno}.
+home_0047	el enchufe		maskulin	Al lado de la cama no hay {enchufe}.
+home_0048	la luz		feminin, Mehrzahl mit -ces	Apaga la {luz}, por favor.
+home_0049	el conserje | el portero		maskulin	Llama al {conserje | portero}, el agua no se va.
+home_0050	acogedor		Adjektiv auf -dor	Nuestro salón es pequeño pero {acogedor}.
+home_0051	luminoso | claro		Adjektiv	El piso es muy {luminoso | claro}.
+home_0052	oscuro		Adjektiv	En invierno ya está {oscuro} a las cinco.
+home_0053	el metro cuadrado		Nomen mit Adjektiv	El piso tiene 60 {metros cuadrados}.
+home_0054	el garaje		maskulin, anders als im Deutschen	El coche está en el {garaje}.
+home_0055	el buzón		maskulin, mit Akzent	En el {buzón} hoy solo había publicidad.
+home_0056	la manta | la cobija		feminin; Lateinamerika: ein anderes Wort	Tengo frío, dame otra {manta | cobija}, por favor.
+home_0057	el techo		maskulin, im Raum	La lámpara cuelga del {techo}.
+home_0058	la cerradura		feminin, endet auf -dura	La {cerradura} de la puerta se atasca.

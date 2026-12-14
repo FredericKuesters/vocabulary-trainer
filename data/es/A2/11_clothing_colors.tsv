@@ -1,31 +1,31 @@
 id	word	context	hint	example_sentence
-clothing_colors_0026	el algodón		maskulin, mit Akzent	La camisa es de algodón.
-clothing_colors_0027	la lana		feminin	Mi jersey es de lana.
-clothing_colors_0028	el cuero		maskulin	La chaqueta es de cuero auténtico.
-clothing_colors_0029	la seda		feminin	Lleva un vestido de seda.
-clothing_colors_0030	de rayas | rayado		Ausdruck: von + Mehrzahl, oder Partizip	Lleva una camisa de rayas azules y blancas.
-clothing_colors_0031	de cuadros		Ausdruck: von + Mehrzahl	La blusa es de cuadros rojos y blancos.
-clothing_colors_0032	de lunares		Ausdruck: von + Mehrzahl	La niña lleva una falda de lunares.
-clothing_colors_0033	liso		Adjektiv, bedeutet auch glatt	Prefiero las camisetas lisas.
-clothing_colors_0034	quedar bien		Ausdruck mit Dativ: es steht mir gut	Los zapatos no me quedan bien.
-clothing_colors_0035	la talla		feminin	¿Tiene este pantalón en la talla 40?
-clothing_colors_0036	estrecho | apretado		Adjektiv	Los vaqueros me quedan estrechos.
-clothing_colors_0037	cómodo		Adjektiv mit Akzent	Estos zapatos son muy cómodos.
-clothing_colors_0038	el traje		maskulin	Para la boda lleva un traje oscuro.
-clothing_colors_0039	la corbata		feminin	¿Tengo que llevar corbata?
-clothing_colors_0040	el cinturón		maskulin, mit Akzent	El cinturón es de cuero marrón.
-clothing_colors_0041	la bufanda		feminin	En invierno llevo una bufanda calentita.
-clothing_colors_0042	el guante		maskulin	He perdido un guante en el autobús.
-clothing_colors_0043	la bota		feminin	Cuando nieva me pongo botas.
-clothing_colors_0044	el sombrero		maskulin	En verano el abuelo lleva sombrero contra el sol.
-clothing_colors_0045	el pijama		maskulin, endet auf -a	Los niños ya están en pijama.
-clothing_colors_0046	el collar		maskulin	Lleva un collar de plata.
-clothing_colors_0047	el anillo		maskulin	Él le ha regalado un anillo.
-clothing_colors_0048	la moda		feminin	Le interesa mucho la moda.
-clothing_colors_0049	moderno		Adjektiv, fast wie im Deutschen	La chaqueta es muy moderna.
-clothing_colors_0050	elegante		Adjektiv, gleich für m. und f.	Para el concierto se viste muy elegante.
-clothing_colors_0051	el botón		maskulin, mit Akzent	A mi chaqueta le falta un botón.
-clothing_colors_0052	la cremallera | el cierre		feminin; Lateinamerika maskulin	La cremallera se atasca.
-clothing_colors_0053	lila | morado		Farbadjektiv	A mi hija le encanta el color lila.
-clothing_colors_0054	rosa | rosado		Farbadjektiv	El bebé lleva un gorro rosa.
-clothing_colors_0055	beige		Farbadjektiv, unveränderlich	El abrigo es beige.
+clothing_colors_0026	el algodón		maskulin, mit Akzent	La camisa es de {algodón}.
+clothing_colors_0027	la lana		feminin	Mi jersey es de {lana}.
+clothing_colors_0028	el cuero		maskulin	La chaqueta es de {cuero} auténtico.
+clothing_colors_0029	la seda		feminin	Lleva un vestido de {seda}.
+clothing_colors_0030	de rayas | rayado		Ausdruck: von + Mehrzahl, oder Partizip	Lleva una camisa {de rayas} azules y blancas.
+clothing_colors_0031	de cuadros		Ausdruck: von + Mehrzahl	La blusa es {de cuadros} rojos y blancos.
+clothing_colors_0032	de lunares		Ausdruck: von + Mehrzahl	La niña lleva una falda {de lunares}.
+clothing_colors_0033	liso		Adjektiv, bedeutet auch glatt	Prefiero las camisetas {lisas}.
+clothing_colors_0034	quedar bien		Ausdruck mit Dativ: es steht mir gut	Los zapatos no me {quedan bien}.
+clothing_colors_0035	la talla		feminin	¿Tiene este pantalón en la {talla} 40?
+clothing_colors_0036	estrecho | apretado		Adjektiv	Los vaqueros me quedan {estrechos | apretados}.
+clothing_colors_0037	cómodo		Adjektiv mit Akzent	Estos zapatos son muy {cómodos}.
+clothing_colors_0038	el traje		maskulin	Para la boda lleva un {traje} oscuro.
+clothing_colors_0039	la corbata		feminin	¿Tengo que llevar {corbata}?
+clothing_colors_0040	el cinturón		maskulin, mit Akzent	El {cinturón} es de cuero marrón.
+clothing_colors_0041	la bufanda		feminin	En invierno llevo una {bufanda} calentita.
+clothing_colors_0042	el guante		maskulin	He perdido un {guante} en el autobús.
+clothing_colors_0043	la bota		feminin	Cuando nieva me pongo {botas}.
+clothing_colors_0044	el sombrero		maskulin	En verano el abuelo lleva {sombrero} contra el sol.
+clothing_colors_0045	el pijama		maskulin, endet auf -a	Los niños ya están en {pijama}.
+clothing_colors_0046	el collar		maskulin	Lleva un {collar} de plata.
+clothing_colors_0047	el anillo		maskulin	Él le ha regalado un {anillo}.
+clothing_colors_0048	la moda		feminin	Le interesa mucho la {moda}.
+clothing_colors_0049	moderno		Adjektiv, fast wie im Deutschen	La chaqueta es muy {moderna}.
+clothing_colors_0050	elegante		Adjektiv, gleich für m. und f.	Para el concierto se viste muy {elegante}.
+clothing_colors_0051	el botón		maskulin, mit Akzent	A mi chaqueta le falta un {botón}.
+clothing_colors_0052	la cremallera | el cierre		feminin; Lateinamerika maskulin	La {cremallera} se atasca.
+clothing_colors_0053	lila | morado		Farbadjektiv	A mi hija le encanta el color {lila | morado}.
+clothing_colors_0054	rosa | rosado		Farbadjektiv	El bebé lleva un gorro {rosa | rosado}.
+clothing_colors_0055	beige		Farbadjektiv, unveränderlich	El abrigo es {beige}.
