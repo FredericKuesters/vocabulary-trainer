@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Grammar packs G-M1 – data format (`grammar/<NN_rule>/pack.tsv` + `exercises.tsv`), loader, validator, sample pack ser/estar (A1 02 people, pack 2)
-- **Nächster Schritt:** Grammar packs G-M2 – engine: unlocking per chapter (better direction, stays unlocked), rounds of 10, checks for the three stages, progress `progress/es_grammar.tsv`
-- **Wartet auf Go:** yes – go for G-M2
+- **Meilenstein:** Grammar packs G-M2 – engine `GrammarQuiz`: unlocking (better direction, stays unlocked), rounds of 10, checks for recognize/complete/apply, progress `progress/es_grammar.tsv`
+- **Nächster Schritt:** Grammar packs G-M3 – chapter menu "Grammar", read a pack, practise round; README and test plan
+- **Wartet auf Go:** yes – go for G-M3
 - **Stand:** 2026-12-14, branch `valkyrie/grammatik`
 <!-- STATUS:END -->
 
@@ -55,9 +55,9 @@ the same marks, parser and later the same gap quiz; only word list sentences are
 ## 4. Grammar packs (`valkyrie/grammatik`, planned)
 - [x] Phase 1 – analysis and plan; rule list, chapters and all seven answers approved
 - [x] G-M1 – data format (`data/<target>/<level>/grammar/<NN_rule>/pack.tsv` + `exercises.tsv`), loader, validator, rule in CLAUDE.md; one sample pack (ser and estar)
-- [ ] G-M2 – engine: pack unlocking per chapter, rounds, checks for the three stages (choice, gaps, sentence), progress `progress/<target>_grammar.tsv`
+- [x] G-M2 – engine: pack unlocking per chapter, rounds, checks for the three stages (choice, gaps, sentence), progress `progress/<target>_grammar.tsv`
 - [ ] G-M3 – chapter menu "Grammar", read a pack, practise round; README and test plan
-- [ ] G-M4 – content: the A1 packs (in two blocks)
+- [ ] G-M4 – content: the A1 packs (in two blocks); ser/estar: mention the two typical exceptions briefly (estar muerto; ser for the place of events, e.g. `La fiesta es en mi casa.`)
 - [ ] G-M5 – content: the A2 packs (in two blocks)
 
 Unlocking (approved): all words of a chapter out of box 0 → pack 1 of the chapter, out of box 1 → pack 2, and so on.

@@ -112,6 +112,7 @@ Correct!
 | `progress/<from>_<to>.tsv` | Box per word ID and direction (`id`, `box`), e.g. `es_de.tsv`, `de_es.tsv` | no |
 | `progress/<from>_<to>_unlock.tsv` | Highest unlocked Level Mode chapter per direction (`key`/`value`: `level`, `topic`) | no |
 | `progress/<target>_gap.tsv` | Gap text box per word ID (`id`, `box`), e.g. `es_gap.tsv`; shared by both directions | no |
+| `progress/<target>_grammar.tsv` | Box per grammar exercise ID (`id`, `box`), e.g. `es_grammar.tsv`; shared by both directions | no |
 
 **Adding a language:** create `data/<code>/language.tsv` (and later its word lists) – no code changes needed.
 
