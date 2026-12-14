@@ -378,6 +378,43 @@ class GapTests(ValidatorTestCase):
         self.assertError(self.target("{Soy} profesora."), "only allowed in target languages")
 
 
+class ExtraGapFileTests(ValidatorTestCase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.data.chapter("de", "01_verbs.tsv", "verbs_0001\tbringen\t\tzum Sprecher\tBring mir Wasser.")
+        self.data.chapter("es", "01_verbs.tsv", "verbs_0001\ttraer\t\tunregelmäßig\t{Tráeme} agua.")
+
+    def gaps(self, *rows: str, lang: str = "es", name: str = "01_verbs.tsv") -> validate_data.Report:
+        self.data.write(f"{lang}/A1/gaps/{name}", "id\tsentence\n" + "".join(row + "\n" for row in rows))
+        return self.data.validate()
+
+    def test_valid_extra_sentences(self) -> None:
+        report = self.gaps("verbs_0001\t¿Me {traes} agua?", "verbs_0001\tTe {traigo} agua.")
+        self.assertClean(report)
+        self.assertEqual(report.warnings, [])
+        self.assertTrue(any("2 extra gap sentences" in n for n in report.notes))
+
+    def test_unknown_id_and_missing_chapter(self) -> None:
+        self.assertError(self.gaps("verbs_0009\t¿Me {traes} agua?"), "id verbs_0009 is not in A1/01_verbs.tsv")
+        self.assertError(self.gaps("verbs_0001\t¿Me {traes} agua?", name="02_food.tsv"), "no chapter file A1/02_food.tsv")
+
+    def test_gap_rules_apply(self) -> None:
+        self.assertError(self.gaps("verbs_0001\t¿Me traes agua?"), "has 0 gaps")
+        self.assertError(self.gaps("verbs_0001\t¿Me {traes} {agua}?"), "has 2 gaps")
+        self.assertError(self.gaps("verbs_0001\t¿Me {traes agua?"), "is never closed")
+
+    def test_duplicate_sentences(self) -> None:
+        self.assertError(self.gaps("verbs_0001\tTráeme {agua}."), "already used for this word")  # same as main
+        self.assertError(self.gaps("verbs_0001\t¿Me {traes} agua?", "verbs_0001\t¿Me traes {agua}?"),
+                         "already used for this word")
+
+    def test_header_empty_file_and_native(self) -> None:
+        self.data.write("es/A1/gaps/01_verbs.tsv", "id\tword\n")
+        self.assertError(self.data.validate(), "header must be")
+        self.assertError(self.gaps(), "file has no sentences")
+        self.assertError(self.gaps("verbs_0001\tBring {mir} Wasser.", lang="de"), "only allowed in target languages")
+
+
 class CommandLineTests(ValidatorTestCase):
     def test_exit_codes_and_summary(self) -> None:
         self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
