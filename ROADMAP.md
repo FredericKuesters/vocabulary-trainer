@@ -1,9 +1,9 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Item 3 gap texts – Phase 1 (analysis and plan) done; A2 content (M1–M6) tested by Frédéric, PR text ready
-- **Nächster Schritt:** Frédéric pushes and merges `valkyrie/a2-inhalte`; he decides on the gap text plan (open questions), then gap texts M1 on `valkyrie/lueckentexte` from `main`
-- **Wartet auf Go:** yes – decisions on the gap text plan and merge of A2
-- **Stand:** 2026-12-14, branch `valkyrie/a2-inhalte`
+- **Meilenstein:** Gap texts M1 – gap marks `{…}`: format rule, validator, engine parser (`GapText`); examples shown without braces
+- **Nächster Schritt:** Gap texts M2 – mark the gaps in Spanish A1 (602 sentences)
+- **Wartet auf Go:** yes – go for M2
+- **Stand:** 2026-12-14, branch `valkyrie/lueckentexte`
 <!-- STATUS:END -->
 
 # Roadmap
@@ -33,12 +33,22 @@ Each item gets its own milestones with Phase 1/2 and Frédéric's go.
 - Done in M5: finden (Meinung) → `parecer | creer | opinar`. Fits the format (` | ` alternatives); creer and opinar also translate glauben and meinen, so they become collisions (every answer counts).
 
 ## 3. Gap texts (`valkyrie/lueckentexte`, planned)
-- [x] Phase 1 – analysis and plan (waiting for decisions)
-- [ ] M1 – gap marking `{…}` in target example sentences: format rule, validator, engine parser; examples are shown without braces
+- [x] Phase 1 – analysis and plan; all six recommendations approved
+- [x] M1 – gap marking `{…}` in target example sentences: format rule, validator, engine parser; examples are shown without braces
 - [ ] M2 – mark the gaps in Spanish A1 (script marks exact matches, the rest by hand; split expressions rewritten)
 - [ ] M3 – mark the gaps in Spanish A2
 - [ ] M4 – engine: gap items, 4 choices from the same chapter, mode by gap box, own gap progress
 - [ ] M5 – chapter menu "Gap text round", quiz with choices or typing, README and test plan
+- After M3, sentences without a gap become a validator error (today a warning).
+
+Decisions: gaps `{…}` in target sentences only, split expressions rewritten into one gap, own gap boxes
+(`progress/<target>_gap.tsv`, no effect on word percentages and unlocking), choices in boxes 0–1 and typing
+from box 2, the native word (with context) is shown with the gap.
+
+**Reuse by the grammar packs (item 4):** the gap format is not tied to word lists. `src/Engine/GapText.h`
+parses any text with gaps: several gaps per text, gaps inside a word (verb endings: `habl{amos}`), and
+alternatives (`{es | está}`). Grammar packs keep their own files and rules (e.g. ser/estar or endings) but use
+the same marks, parser and later the same gap quiz; only word list sentences are limited to one gap.
 
 ## 4.–8. Later
 Grammar packs, listening, dictation, phone/web version, speaking.

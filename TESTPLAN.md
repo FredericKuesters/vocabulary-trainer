@@ -196,3 +196,10 @@ Test folder with A2 unlocked, as in M5 (`topic` = `connectors` unlocks all A2 ch
 - [ ] Collisions accept every fitting answer, e.g. ES -> DE "perder": "verlieren" and "verpassen"; "el sello": "Briefmarke" and "Stempel".
 - [ ] Chapter 24 Connectors: hints give grammar notes only (e.g. "danach Subjuntivo"), never the Spanish word.
 - [ ] Spot checks in `data/es/A2/13_…` to `24_…`: no hint gives away the answer or a part of it.
+
+## Gap texts M1 – gap marks in example sentences
+No visible change yet (the data has no gaps; the quiz comes in M4/M5).
+- [ ] All tests pass, including `test_gap_text` and the validator tests for gaps.
+- [ ] `python3 tools/validate_data.py`: 0 errors; one warning "1329 example sentences without a gap".
+- [ ] Try it in a test folder (`cp -r data /tmp/vt/`): mark `{Soy}` in `es/A1` (ser), start `./build/vocabulary_trainer /tmp/vt`: the quiz shows "Soy profesora." without braces.
+- [ ] In the test folder, `{Soy profesora.` or `{Soy} {profesora}.` makes the validator report an error; braces in a German sentence too.
