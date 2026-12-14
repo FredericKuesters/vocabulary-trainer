@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Gap texts M4 – engine `GapQuiz`: sentence pool, 4 choices (boxes 0–1) or typing, own progress key `es_gap`
-- **Nächster Schritt:** Gap texts M5 – chapter menu "Gap text round", quiz dialog with choices or typing, saving `progress/es_gap.tsv`, README and test plan
-- **Wartet auf Go:** yes – go for M5
+- **Meilenstein:** Gap texts M5 – chapter menu "3. Gap text round", choose or type, own progress `progress/es_gap.tsv`; item 3 (gap texts) complete
+- **Nächster Schritt:** Frédéric tests the gap texts (TESTPLAN.md, gap texts M5); after that a PR text for `valkyrie/lueckentexte` → `main`
+- **Wartet auf Go:** yes – Frédéric's manual test of the gap texts
 - **Stand:** 2026-12-14, branch `valkyrie/lueckentexte`
 <!-- STATUS:END -->
 
@@ -39,8 +39,8 @@ Each item gets its own milestones with Phase 1/2 and Frédéric's go.
 - [x] M3 – mark the gaps in Spanish A2
 - [x] Phase 1b – plan for extra gap sentences; all six answers approved
 - [x] M3b – extra gap sentences: file `data/<lang>/<level>/gaps/<NN_topic>.tsv` (`id`, `sentence`), loader, validator; the 7 rewritten imperative sentences move there, the main sentences get their original form back (the 2 split expressions keep the rewritten main sentence)
-- [x] M4 – engine: gap items, 4 choices from the same chapter, mode by gap box, own gap progress
-- [ ] M5 – chapter menu "Gap text round", quiz with choices or typing, README and test plan
+- [x] M4 – engine: gap items, 4 choices from the same chapter, mode by gap box, own gap progress; after an article before the gap the choices keep its gender and number
+- [x] M5 – chapter menu "Gap text round", quiz with choices or typing, README and test plan
 - Done in M3: a target sentence without exactly one gap is a validator error.
 
 Decisions: gaps `{…}` in target sentences only, split expressions rewritten into one gap, own gap boxes

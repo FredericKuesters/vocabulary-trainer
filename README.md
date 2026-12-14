@@ -27,6 +27,7 @@ This repository acts as an educational project to understand complex state behav
 * **Hints and Examples:** `?` shows a hint that never reveals the answer. Before answering only the example sentence in the question language is shown, the one in the answer language afterwards.
 * **Progress in Percent:** sum of boxes / (number of words × 6), shown per direction.
 * **Level Mode:** Choose level → chapter → *Learn a round* (17 words, lowest boxes first) or *Learn one box*. All chapters of all levels form one chain. Chapter 1 is free; a chapter k unlocks up to k + (lowest box in k), so chapter 1 completely in box 6 unlocks chapters 1–7. Newly unlocked chapters and levels are announced after a round and stay unlocked. Progress in percent per chapter, level and language, separately per direction. The word lists are read-only; only `progress/` is written.
+* **Gap texts:** In every chapter, *Gap text round* shows the example sentences with the word missing (`___ profesora.`) and the German word (`sein (dauerhaft)`). New gaps (boxes 0–1): choose from 4 words of the chapter; from box 2: type the word. Gap texts have their own boxes per word (`progress/es_gap.tsv`) and do not change the word percentages or the unlocking.
 * **Planned:** *Blitz Mode* (rapid randomized review).
 
 ## 🛠️ Tech Stack & Current Architecture
@@ -81,6 +82,14 @@ Level Mode: 12 % (A1 18 %)   |   My Words: 3 words, 17 %
 2. *Learn a round* asks 17 words of the chapter, lowest boxes first. *Learn one box* asks every word of one box.
 3. Answer the word; type `?` for a hint. Words with two meanings show a note, e.g. `sein (vorübergehend)`. To leave a round early, type a shortcut with a slash: `/q`, `/m`, `/l`, `/c` (a plain letter is an answer here). Answered words are saved; the current word is not graded.
 4. After the round you see your result, the chapter's new percentage and newly unlocked chapters, e.g. `*** Chapter 02 People (A1) unlocked! ***`.
+5. *Gap text round* (menu item 3): fill the gap in up to 17 sentences, lowest gap boxes first. Type the number of a word (boxes 0–1) or the word itself (from box 2); `?` shows the hint, `/q`, `/m`, `/l`, `/c` leave the round. After each answer the full sentence is shown.
+```
+Sentence: Una ___, por favor.
+Word: das Bier
+1. cerveza   2. leche   3. cuchara   4. cuenta
+Your choice (1-4) [? for a hint]: 1
+Correct!
+```
 
 **My Words**
 * Add your own word pairs (both words required, hint and two example sentences optional), edit or delete them (with `y/n` confirmation), and learn them box by box in both directions.
@@ -97,9 +106,11 @@ Level Mode: 12 % (A1 18 %)   |   My Words: 3 words, 17 %
 |---|---|---|
 | `data/<lang>/language.tsv` | Language profile (`key`, `value`): `name`, `article`, `answer_article` (required/optional), `spelling` (`ä=ae`), `accent` (`á=a`) | yes (CC BY 4.0) |
 | `data/<lang>/<level>/<NN_topic>.tsv` | Master word lists (`id`, `word`, `context`, `hint`, `example_sentence`; `context` only for meaning pairs; target sentences mark the asked word as a gap, e.g. `{Soy} profesora.`); level and chapter come from the path | yes (CC BY 4.0) |
+| `data/<lang>/<level>/gaps/<NN_topic>.tsv` | Extra gap sentences for words of the chapter (`id`, `sentence`), e.g. `¿Me {traes} un vaso de agua?`; the gap text round picks one sentence per word at random | yes (CC BY 4.0) |
 | `user/my_words_<target>_<native>.tsv` | My Words (`id`, `<target>_word`, `<native>_word`, `hint`, `<target>_example`, `<native>_example`), IDs `custom_0001…` | no |
 | `progress/<from>_<to>.tsv` | Box per word ID and direction (`id`, `box`), e.g. `es_de.tsv`, `de_es.tsv` | no |
 | `progress/<from>_<to>_unlock.tsv` | Highest unlocked Level Mode chapter per direction (`key`/`value`: `level`, `topic`) | no |
+| `progress/<target>_gap.tsv` | Gap text box per word ID (`id`, `box`), e.g. `es_gap.tsv`; shared by both directions | no |
 
 **Adding a language:** create `data/<code>/language.tsv` (and later its word lists) – no code changes needed.
 
@@ -126,6 +137,7 @@ Done after v0.1:
 
 - [x] **Menu navigation:** shortcuts `q`, `m`, `l`, `c` in every menu, `/q` … in the quiz, `0` always goes back.
 - [x] **A2 word lists:** 24 chapters in German and Spanish, with new meaning pairs (Freund, bringen, finden, leihen, Decke, Schloss).
+- [x] **Gap texts:** every Spanish example sentence marks its word as a gap; gap text rounds with choices or typing and their own boxes.
 
 ### Ideas after v0.1
 - Chapter names in the target language (e.g. "Saludos" instead of "Greetings").

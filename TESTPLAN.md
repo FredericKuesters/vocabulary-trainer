@@ -230,3 +230,17 @@ No visible change yet (the data has no gaps; the quiz comes in M4/M5).
 No visible change yet (the menu comes in M5).
 - [ ] All tests pass, including `test_gap_quiz` (it also builds a gap item for all 1329 Spanish words: new words get 4 choices, 7 words have extra sentences).
 - [ ] `python3 tools/validate_data.py`: 0 errors, 0 warnings.
+
+## Gap texts M5 – gap text round
+Use a test folder: `mkdir -p /tmp/vt && cp -r data /tmp/vt/`, start with `./build/vocabulary_trainer /tmp/vt`.
+- [ ] Chapter menu shows `Gap texts: 0 %` and `3. Gap text round (17 sentences, choose or type the missing word)`.
+- [ ] A new chapter: every question shows `Sentence: … ___ …`, `Word: …` (with the meaning note, e.g. `sein (dauerhaft)`) and 4 numbered words; exactly one fits.
+- [ ] After an article before the gap (`Una ___`, `Los ___`) the other words have the same gender and number.
+- [ ] `?` shows the hint; `0`, `5` or a typed word in a choice give "Please type a number from 1 to 4." and ask again.
+- [ ] After each answer: "Correct!" or "Wrong. Correct answer: …", then the full sentence.
+- [ ] After the round: "You knew x of y gaps." and `Gap texts 01 Greetings: 0 % -> …`; `/tmp/vt/progress/es_gap.tsv` exists, `es_de.tsv` is not changed by gap rounds; no chapter is unlocked by gap texts.
+- [ ] A word answered correctly twice (box 2) is asked by typing: `Your answer (Spanish)`; `traeme` for `Tráeme` gives "Almost - check the accents" (counts as wrong).
+- [ ] A2 05 Basic verbs: "Tráeme un vaso de agua" and "¿Me traes un vaso de agua?" both appear over several rounds (sentence pool).
+- [ ] `/m` during the round: "Round stopped. The current sentence was not graded.", the answered gaps are saved; `/c`, `/l`, `/q` work as in the word quiz.
+- [ ] Switch direction (DE -> ES): the gap boxes are the same (one gap file per target language).
+- [ ] A broken `progress/es_gap.tsv` (e.g. one line `broken`): Level Mode reports the invalid file and does not overwrite it.
