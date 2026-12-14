@@ -2,7 +2,7 @@
 
 An advanced, logistically planned vocabulary training application based on the **Leitner flashcard system** (boxes 0–6), fed exclusively by the project's own word lists.
 
-> **Status: v0.1 – a complete, playable Spanish ⇄ German trainer for level A1; level A2 is added on top.** More levels follow.  
+> **Status: v0.3.0 – a playable Spanish ⇄ German trainer for levels A1 and A2, with gap texts and grammar packs for A1.** Grammar for A2 and more levels follow.  
 > *Code, comments and UI are in English.*
 
 ## 🧠 Development Methodology & Learning Focus
