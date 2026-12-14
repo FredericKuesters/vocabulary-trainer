@@ -1,0 +1,15 @@
+id	stage	prompt	cue	choices	answer
+ser_estar_0001	example	{Soy} de Alemania.			Ich bin aus Deutschland.
+ser_estar_0002	example	Mi hermano {es} médico.			Mein Bruder ist Arzt.
+ser_estar_0003	example	Hoy {estoy} muy cansada.			Heute bin ich sehr müde.
+ser_estar_0004	example	El banco {está} en la plaza.			Die Bank ist am Platz.
+ser_estar_0005	recognize	Ana {es} muy simpática.		es | está	
+ser_estar_0006	recognize	¿Dónde {está} la estación?		es | está	
+ser_estar_0007	recognize	Nosotros {somos} estudiantes.		somos | estamos	
+ser_estar_0008	recognize	La sopa {está} fría.		es | está	
+ser_estar_0009	complete	Mis padres {están} en casa.	estar		
+ser_estar_0010	complete	Tú {eres} mi mejor amigo.	ser		
+ser_estar_0011	complete	Hoy {estoy} enfermo.	estar		
+ser_estar_0012	complete	Vosotros {sois} de Madrid.	ser		
+ser_estar_0013	apply	Ich bin Lehrerin.			Soy profesora. | Yo soy profesora.
+ser_estar_0014	apply	Wo ist das Hotel?			¿Dónde está el hotel?
