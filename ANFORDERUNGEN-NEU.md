@@ -11,6 +11,7 @@
 6. Diktat
 7. Handy- und Web-Version
 8. Nachsprechen (nur wenn der Aufwand vertretbar ist)
+9. Mini-Zertifikatstest pro Niveau (neu, 14.12.2026, später)
 
 ## 1. Menüführung
 - Aus jedem Menü direkt springen können, statt mehrfach 0 zu drücken: **Ende**, **zum Kapitel**, **zum Niveau**, **Hauptmenü**.
@@ -55,3 +56,8 @@ Welches Paket zu welchem Kapitel passt, wird in Phase 2 zugeordnet (z. B. Posses
 
 ## 8. Nachsprechen
 - Letzte Stufe, nur wenn die Komplexität vertretbar ist: Spracheingabe (z. B. Whisper) und Vergleich mit dem erwarteten Wort.
+
+## 9. Mini-Zertifikatstest pro Niveau (neu, 14.12.2026)
+- Ein kurzer Abschlusstest pro Niveau (A1, A2, …).
+- Freigeschaltet, wenn alle Kapitel des Niveaus in Fach 4 oder 5 sind.
+- Noch nicht planen, nur festgehalten. Name und Inhalt eigenständig, nicht nach einer offiziellen Prüfung benannt (siehe CLAUDE.md).

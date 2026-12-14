@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Grammar packs G-M3 – chapter menu "4. Grammar", pack list with lock state, read the rule, practise rounds; unlock message after word rounds
-- **Nächster Schritt:** Grammar packs G-M4 – content of the A1 packs (11, in two blocks), including the ser/estar exceptions
-- **Wartet auf Go:** yes – go for G-M4
+- **Meilenstein:** Grammar packs – Phase 1 of the didactic revision (forms table, unlocking by words, translations, feedback) after Frédéric's G-M3 test; G-M1–G-M3 done
+- **Nächster Schritt:** Frédéric decides on the revision plan (open questions); then G-R1 to G-R3, then G-M4 (A1 content)
+- **Wartet auf Go:** yes – decisions on the grammar revision plan
 - **Stand:** 2026-12-14, branch `valkyrie/grammatik`
 <!-- STATUS:END -->
 
@@ -57,6 +57,10 @@ the same marks, parser and later the same gap quiz; only word list sentences are
 - [x] G-M1 – data format (`data/<target>/<level>/grammar/<NN_rule>/pack.tsv` + `exercises.tsv`), loader, validator, rule in CLAUDE.md; one sample pack (ser and estar)
 - [x] G-M2 – engine: pack unlocking per chapter, rounds, checks for the three stages (choice, gaps, sentence), progress `progress/<target>_grammar.tsv`
 - [x] G-M3 – chapter menu "Grammar", read a pack, practise round; README and test plan
+- [x] Phase 1b – plan for the didactic revision after Frédéric's G-M3 test (waiting for decisions)
+- [ ] G-R1 – data: forms table (`forms.tsv`), exercise columns `translation`, `explanation`, `words`; loader, validator (word IDs exist, none from a later chapter); ser/estar pack migrated
+- [ ] G-R2 – engine: form matching from the table, rounds with up to 4 forms, unlocking by words (80 % in box 1 or higher), word-by-word comparison for translations
+- [ ] G-R3 – presentation: forms table after the rule and on `?`, translations shown, explanation and marked mistakes, reward message for new packs; README and test plan
 - [ ] G-M4 – content: the A1 packs (in two blocks); ser/estar: mention the two typical exceptions briefly (estar muerto; ser for the place of events, e.g. `La fiesta es en mi casa.`)
 - [ ] G-M5 – content: the A2 packs (in two blocks)
 
@@ -99,5 +103,14 @@ sentences with two gaps.
 | A2 | Future tense (hablaré) | 19 weather and nature (1) | `Mañana {lloverá}.` |
 | A2 | Subjuntivo after connectors and wishes | 24 connectors (1) | `Ojalá {haga} buen tiempo.` |
 
-## 5.–8. Later
-Listening, dictation, phone/web version, speaking.
+## 5. Listening (later)
+- Noted 2026-12-14: after a correct answer the full sentence is read aloud with real pronunciation (a reward).
+  Every quiz (words, gap texts, grammar) shows the solved sentence in one place (the result step), so the
+  speech output can be called there later without changing the quiz logic.
+
+## 6.–8. Later
+Dictation, phone/web version, speaking.
+
+## 9. Mini level test (later, noted 2026-12-14)
+A short final test per level, unlocked when every chapter of the level is in box 4 or 5. Not planned yet;
+see ANFORDERUNGEN-NEU.md item 9.
