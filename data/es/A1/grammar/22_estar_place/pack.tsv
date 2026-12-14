@@ -1,0 +1,7 @@
+key	value
+title	estar: Formen und Ort
+rule	estar heißt „sein“, wenn es um den Ort oder den Zustand geht: ¿Dónde está la llave? – Está en la mesa. Die Formen sind estoy, estás, está, estamos, estáis, están. Im Deutschen sagt man oft „liegen“ oder „stehen“: El sofá está en el salón – Das Sofa steht im Wohnzimmer.
+mistake	La llave es en la mesa.
+correction	La llave está en la mesa. Ort → estar.
+forms_header	estar
+key_words	basic_verbs_0002

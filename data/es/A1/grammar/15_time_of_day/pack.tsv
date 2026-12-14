@@ -1,0 +1,7 @@
+key	value
+title	Uhrzeit
+rule	Nach der Uhrzeit fragt man ¿Qué hora es? Bei ein Uhr sagt man es la una, sonst son las …: son las tres. Minuten nach der vollen Stunde kommen mit y, vor der Stunde mit menos: son las cuatro y cuarto, son las cinco menos diez. Achtung: „halb drei“ heißt las dos y media. „Um acht“ heißt a las ocho.
+mistake	Son las una.
+correction	Es la una. Bei ein Uhr steht es la (Einzahl).
+forms_header	Uhrzeit
+key_words	time_0003

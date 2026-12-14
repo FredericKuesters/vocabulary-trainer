@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Grammar packs G-M4 block 1 – A1 packs 01–14 (168 exercises), computed chapters A1 01–06; ser/estar renumbered to 24
-- **Nächster Schritt:** Frédéric checks block 1 (list with computed chapters and examples) and the key word question; then block 2 (packs 15–23)
-- **Wartet auf Go:** yes – review of block 1 and decision on key words
+- **Meilenstein:** Grammar packs G-M4 block 2 – A1 packs 15–23 (108 exercises), all in their planned chapters A1 07–11; key words and the duplicate check added after block 1
+- **Nächster Schritt:** Frédéric reviews block 2; then block 3 (packs 25–36, A1 12–24)
+- **Wartet auf Go:** yes – review of block 2
 - **Stand:** 2026-12-14, branch `valkyrie/grammatik`
 <!-- STATUS:END -->
 
@@ -61,7 +61,7 @@ the same marks, parser and later the same gap quiz; only word list sentences are
 - [x] G-R1 – data: forms table (`forms.tsv`), exercise columns `translation`, `explanation`, `words`; no `chapter`/`order` any more; loader, validator (word IDs exist, names the computed chapter); ser/estar pack migrated
 - [x] G-R2 – engine: form matching from the table, rounds with up to 4 forms, placement and unlocking by words (80 %), word-by-word comparison for translations
 - [x] G-R3 – presentation: forms table after the rule and on `?`, translations shown, explanation and marked mistakes, reward message for new packs; README and test plan
-- [ ] G-M4 – content: the A1 packs in three blocks (block 1 done: packs 01–14)
+- [ ] G-M4 – content: the A1 packs in three blocks (block 1: packs 01–14 and block 2: packs 15–23 done)
 - [ ] G-M5 – content: the A2 packs (in two blocks)
 
 Unlocking (revised 2026-12-14, replaces the chapter rule): every example and exercise names the words it
@@ -89,26 +89,26 @@ computed chapter comes from the validator once the sentences exist):**
 | 01 | tú or usted | A1 01 greetings | A1 01 greetings | 1 ✓ |
 | 02 | Subject pronouns (yo, tú, él …) | A1 02 people | A1 02 people | 1 ✓ |
 | 03 | Articles el / la, un / una | A1 02 people | A1 02 people | 1 ✓ |
-| 04 | ser: forms (soy, eres, es …) | A1 03 basic verbs | A1 02 people | 1 ✓ |
+| 04 | ser: forms (soy, eres, es …) | A1 03 basic verbs | A1 03 basic verbs | 1 ✓ |
 | 05 | Present tense -ar (hablar, escuchar, necesitar) | A1 03 basic verbs | A1 03 basic verbs | 1 ✓ |
-| 06 | tener: forms | A1 03 basic verbs | A1 02 people | 1 ✓ |
+| 06 | tener: forms | A1 03 basic verbs | A1 03 basic verbs | 1 ✓ |
 | 07 | Numbers 0–20 | A1 04 numbers | A1 04 numbers | 1 ✓ |
 | 08 | Numbers from 21 (veintiuno, treinta y dos, cien) | A1 04 numbers | A1 04 numbers | 1 ✓ |
 | 09 | Plural of nouns (dos hermanos) | A1 05 family | A1 05 family | 1 ✓ |
 | 10 | Possessives mi / tu / su | A1 05 family | A1 05 family | 1 ✓ |
 | 11 | Question words (qué, quién, dónde, cuántos) | A1 06 questions | A1 06 questions | 1 ✓ |
-| 12 | porque or por qué | A1 06 questions | A1 05 family | 1 ✓ |
-| 13 | Negation with no | A1 06 questions | A1 05 family | 1 ✓ |
-| 14 | Age with tener (¿Cuántos años tienes?) | A1 06 questions | A1 05 family | 1 ✓ |
-| 15 | Time of day (Es la una, son las tres y media) | A1 07 time | | 2 |
-| 16 | Days and dates (el lunes, en mayo) | A1 08 calendar | | 2 |
-| 17 | Gender of nouns (-o / -a and exceptions) | A1 09 food | | 2 |
-| 18 | querer + noun or infinitive | A1 10 drinks and meals | | 2 |
-| 19 | Present tense -er / -ir (comer, beber, vivir) | A1 10 drinks and meals | | 2 |
-| 20 | gustar (me gusta, me gustan) | A1 10 drinks and meals | | 2 |
-| 21 | hay (Hay una mesa en la cocina.) | A1 11 home | | 2 |
-| 22 | estar: forms and place | A1 11 home | | 2 |
-| 23 | hay or estar | A1 11 home | | 2 |
+| 12 | porque or por qué | A1 06 questions | A1 06 questions | 1 ✓ |
+| 13 | Negation with no | A1 06 questions | A1 06 questions | 1 ✓ |
+| 14 | Age with tener (¿Cuántos años tienes?) | A1 06 questions | A1 06 questions | 1 ✓ |
+| 15 | Time of day (Es la una, son las tres y media) | A1 07 time | A1 07 time | 2 ✓ |
+| 16 | Days and dates (el lunes, en mayo) | A1 08 calendar | A1 08 calendar | 2 ✓ |
+| 17 | Gender of nouns (-o / -a and exceptions) | A1 09 food | A1 09 food | 2 ✓ |
+| 18 | querer + noun or infinitive | A1 10 drinks and meals | A1 10 drinks and meals | 2 ✓ |
+| 19 | Present tense -er / -ir (comer, beber, vivir) | A1 10 drinks and meals | A1 10 drinks and meals | 2 ✓ |
+| 20 | gustar (me gusta, me gustan) | A1 10 drinks and meals | A1 10 drinks and meals | 2 ✓ |
+| 21 | hay (Hay una mesa en la cocina.) | A1 11 home | A1 11 home | 2 ✓ |
+| 22 | estar: forms and place | A1 11 home | A1 11 home | 2 ✓ |
+| 23 | hay or estar | A1 11 home | A1 11 home | 2 ✓ |
 | 24 | ser and estar (done) | A1 11 home | A1 11 home | – |
 | 25 | Reflexive verbs (me levanto) | A1 12 daily routine | | 3 |
 | 26 | Stem changes e→ie, o→ue (quiero, duermo) | A1 12 daily routine | | 3 |
@@ -124,8 +124,10 @@ computed chapter comes from the validator once the sentences exist):**
 | 36 | Adjectives: buen / bueno, gran / grande | A1 24 adjectives | | 3 |
 
 The folder number is the pack number; `02_ser_estar` is now `24_ser_estar` (its IDs stay `ser_estar_…`).
-Open question after block 1: with the 80 % rule some packs come one chapter before their key word
-(ser/tener in 02 before basic verbs 03, porque/no/age in 05 before questions 06), see the block 1 report.
+Decided after block 1: optional `key_words` in `pack.tsv` (a pack appears at the earliest in the chapter of
+its key words and needs them in box 1 or higher); set for ser, tener, porque/por qué, negation, age and the
+packs of block 2 where a key word exists. No sentence twice in a pack (validator). Recognize exercises with two
+grammatical choices get a translation that decides.
 
 **A2 packs (first list, will be split into smaller packs the same way before G-M5):**
 

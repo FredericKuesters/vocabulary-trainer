@@ -1,0 +1,5 @@
+key	value
+title	hay
+rule	hay heißt „es gibt“ und bleibt immer gleich, auch im Plural: Hay una mesa. Hay dos sillas. Nach hay steht kein el oder la, sondern un, una, eine Zahl oder gar kein Artikel: Hay pan. Die Frage heißt ¿Hay …?
+mistake	Hay la mesa en la cocina.
+correction	Hay una mesa en la cocina. Nach hay steht kein el oder la.

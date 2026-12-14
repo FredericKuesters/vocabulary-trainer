@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+gustar_0001	example	Me {gusta} el chocolate.				Ich mag Schokolade.		food_0023
+gustar_0002	example	Me {gustan} las manzanas.				Ich mag Äpfel.		food_0014
+gustar_0003	example	¿Te {gusta} comer pescado?				Isst du gern Fisch?		drinks_meals_0009 | food_0007
+gustar_0004	recognize	Me {gustan} los tomates.		gusta | gustan		Ich mag Tomaten.	Plural → gustan	food_0017
+gustar_0005	recognize	A Ana le {gusta} el té.		gusta | gustan		Ana mag Tee.	el té (Einzahl) → gusta	drinks_meals_0003
+gustar_0006	recognize	{Nos} gusta la pasta.		Nos | Me		Wir mögen Nudeln.	uns → nos	food_0010
+gustar_0007	recognize	¿{Te} gusta el vino?		Te | Le		Magst du Wein?	dir → te	drinks_meals_0007
+gustar_0008	complete	Me {gusta} beber café.	gustar			Ich trinke gern Kaffee.	vor einem Verb → gusta	drinks_meals_0010 | drinks_meals_0002
+gustar_0009	complete	A mis padres {les} gusta el pescado.	ihnen			Meine Eltern mögen Fisch.	ihnen → les	family_0002 | food_0007
+gustar_0010	complete	No me {gustan} las cebollas.	gustar			Ich mag keine Zwiebeln.	Plural → gustan	questions_0014 | food_0019
+gustar_0011	apply	Ich mag Kaffee.			Me gusta el café.		der Kaffee (Einzahl) → me gusta el café	drinks_meals_0002
+gustar_0012	apply	Magst du Orangen?			¿Te gustan las naranjas?		Plural → te gustan	food_0016

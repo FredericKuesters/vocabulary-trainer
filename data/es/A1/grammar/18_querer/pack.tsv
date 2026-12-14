@@ -1,0 +1,7 @@
+key	value
+title	querer + Nomen oder Infinitiv
+rule	querer heißt „wollen“ oder höflich „möchten“. Danach steht ein Nomen (Quiero un café) oder ein Infinitiv (Quiero comer). In den Formen mit Betonung auf dem Stamm wird e zu ie: quiero, quieres, quiere, quieren; aber queremos, queréis.
+mistake	Quero un café.
+correction	Quiero un café. Bei querer wird e zu ie.
+forms_header	querer
+key_words	basic_verbs_0015

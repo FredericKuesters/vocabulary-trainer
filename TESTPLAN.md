@@ -298,3 +298,14 @@ Test folder with A1 01–06 free and their words in box 1:
 - [ ] Each pack: the rule is short and correct, the table (if any) is right, examples and translations fit.
 - [ ] Spot check the Spanish of every pack (also with a learner): natural sentences, correct accents (`¿Cómo está usted?`, `veintidós`, `por qué`).
 - [ ] Practise each pack once: forms, recognize, complete and translate work; explanations make sense.
+
+## Grammar packs – key words and G-M4 block 2 (A1 packs 15–23)
+Test folder with all A1 words in box 1 and A1 11 unlocked:
+`(printf 'id\tbox\n'; cat data/es/A1/*.tsv | grep -v '^id' | cut -f1 | sed 's/$/\t1/') > /tmp/vt/progress/es_de.tsv`,
+`printf 'key\tvalue\nlevel\tA1\ntopic\thome\n' > /tmp/vt/progress/es_de_unlock.tsv`.
+- [ ] `python3 tools/validate_data.py`: 0 errors; ser and tener appear in A1 03, porque, negation and age in A1 06, block 2 in A1 07–11.
+- [ ] A pack whose key word is still in box 0 shows `[locked: …, key words not learned yet]`.
+- [ ] A1 11 Home lists: hay, estar: Formen und Ort, hay oder estar, ser und estar (in this order).
+- [ ] Uhrzeit: "Es ist halb drei" → las dos y media (the German "halb" trap is explained).
+- [ ] Every recognize exercise with two grammatical choices (jueves/viernes, dos/tres) is decided by the translation.
+- [ ] Spot check the Spanish and German of every pack of block 2.

@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+noun_gender_0001	example	{El} queso y {la} mantequilla.				Der Käse und die Butter.		food_0004 | food_0003
+noun_gender_0002	example	{El} día de la boda.				Der Tag der Hochzeit.		calendar_0008 | family_0025
+noun_gender_0003	example	{La} leche y {el} café.				Die Milch und der Kaffee.		drinks_meals_0004 | drinks_meals_0002
+noun_gender_0004	recognize	Como {una} manzana.		un | una		Ich esse einen Apfel.	-a → weiblich: una manzana	drinks_meals_0009 | food_0014
+noun_gender_0005	recognize	{El} pescado es de hoy.		El | La		Der Fisch ist von heute.	-o → männlich: el pescado	food_0007 | basic_verbs_0001 | time_0012
+noun_gender_0006	recognize	Necesito {la} sal.		el | la		Ich brauche das Salz.	sal ist weiblich (anders als „das Salz“)	basic_verbs_0017 | food_0021
+noun_gender_0007	recognize	¿Tienes {un} tomate?		un | una		Hast du eine Tomate?	tomate ist männlich (anders als „die Tomate“)	basic_verbs_0003 | food_0017
+noun_gender_0008	complete	{La} carne es de hoy.	Artikel			Das Fleisch ist von heute.	carne ist weiblich	food_0006 | basic_verbs_0001 | time_0012
+noun_gender_0009	complete	Quiero {un} plátano.	Artikel			Ich möchte eine Banane.	-o → männlich: un plátano	basic_verbs_0015 | food_0015
+noun_gender_0010	complete	{La} naranja y {el} pan.	Artikel			Die Orange und das Brot.	-a → la; pan → el	food_0016 | food_0001
+noun_gender_0011	apply	Ich brauche das Brot.			Necesito el pan.		pan ist männlich → el	basic_verbs_0017 | food_0001
+noun_gender_0012	apply	Ich habe eine Orange.			Tengo una naranja. | Yo tengo una naranja.		-a → una	basic_verbs_0003 | food_0016

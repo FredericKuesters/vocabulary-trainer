@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+querer_0001	example	{Quiero} un café, por favor.				Ich möchte einen Kaffee, bitte.		basic_verbs_0015 | drinks_meals_0002 | greetings_0011
+querer_0002	example	¿{Quieres} comer?				Möchtest du essen?		basic_verbs_0015 | drinks_meals_0009
+querer_0003	example	Los niños {quieren} leche.				Die Kinder wollen Milch.		people_0010 | basic_verbs_0015 | drinks_meals_0004
+querer_0004	recognize	Nosotros {queremos} agua.		queremos | quieren		Wir möchten Wasser.	nosotros → queremos (ohne ie)	basic_verbs_0015 | drinks_meals_0001
+querer_0005	recognize	Ana {quiere} un té.		quiere | quiero		Ana möchte einen Tee.	Ana = ella → quiere	basic_verbs_0015 | drinks_meals_0003
+querer_0006	recognize	¿{Queréis} vino?		Queréis | Quieren		Wollt ihr Wein?	vosotros → queréis	basic_verbs_0015 | drinks_meals_0007
+querer_0007	recognize	Quiero {beber} agua.		beber | bebo		Ich möchte Wasser trinken.	nach querer → Infinitiv	basic_verbs_0015 | drinks_meals_0010 | drinks_meals_0001
+querer_0008	complete	Yo {quiero} la carta, por favor.	querer			Ich möchte die Speisekarte, bitte.	yo → quiero	basic_verbs_0015 | drinks_meals_0016 | greetings_0011
+querer_0009	complete	Mis padres {quieren} cerveza.	querer			Meine Eltern wollen Bier.	ellos → quieren	family_0002 | basic_verbs_0015 | drinks_meals_0006
+querer_0010	complete	¿Quieres {comer} con nosotros?	essen			Möchtest du mit uns essen?	nach querer → Infinitiv: comer	basic_verbs_0015 | drinks_meals_0009 | questions_0021 | people_0005
+querer_0011	apply	Ich möchte einen Tee, bitte.			Quiero un té, por favor. | Yo quiero un té, por favor.		yo → quiero	basic_verbs_0015 | drinks_meals_0003 | greetings_0011
+querer_0012	apply	Wir wollen essen.			Queremos comer. | Nosotros queremos comer.		nosotros → queremos + Infinitiv	basic_verbs_0015 | drinks_meals_0009
