@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Gap texts M2 – all 602 Spanish A1 example sentences have one gap (1 sentence rewritten)
-- **Nächster Schritt:** Gap texts M3 – mark the gaps in Spanish A2 (727 sentences); then missing gaps become a validator error
-- **Wartet auf Go:** yes – go for M3
+- **Meilenstein:** Gap texts M3 – all 727 Spanish A2 sentences have one gap (8 rewritten); a missing gap is now a validator error
+- **Nächster Schritt:** Gap texts M4 – engine: gap items, 4 choices from the same chapter, mode by gap box, own gap progress
+- **Wartet auf Go:** yes – go for M4
 - **Stand:** 2026-12-14, branch `valkyrie/lueckentexte`
 <!-- STATUS:END -->
 
@@ -36,10 +36,10 @@ Each item gets its own milestones with Phase 1/2 and Frédéric's go.
 - [x] Phase 1 – analysis and plan; all six recommendations approved
 - [x] M1 – gap marking `{…}` in target example sentences: format rule, validator, engine parser; examples are shown without braces
 - [x] M2 – mark the gaps in Spanish A1 (script marks exact matches, the rest by hand; split expressions rewritten)
-- [ ] M3 – mark the gaps in Spanish A2
+- [x] M3 – mark the gaps in Spanish A2
 - [ ] M4 – engine: gap items, 4 choices from the same chapter, mode by gap box, own gap progress
 - [ ] M5 – chapter menu "Gap text round", quiz with choices or typing, README and test plan
-- After M3, sentences without a gap become a validator error (today a warning).
+- Done in M3: a target sentence without exactly one gap is a validator error.
 
 Decisions: gaps `{…}` in target sentences only, split expressions rewritten into one gap, own gap boxes
 (`progress/<target>_gap.tsv`, no effect on word percentages and unlocking), choices in boxes 0–1 and typing

@@ -210,3 +210,10 @@ No visible change yet (the data has no gaps; the quiz comes in M4/M5).
 - [ ] Alternatives in a gap fit the sentence: `Mi {coche | carro} es rojo.`, `{Tomo | Cojo} el autobús de las ocho.`
 - [ ] Rewritten: `basic_verbs_0024` "Por favor, {contesta | responde} pronto." (was "Por favor, contéstame pronto.").
 - [ ] Level Mode A1, ES -> DE and DE -> ES: the example sentences appear without braces.
+
+## Gap texts M3 – gaps in Spanish A2, missing gap is an error
+- [ ] `python3 tools/validate_data.py`: 0 errors, 0 warnings.
+- [ ] In a test folder, remove the braces of one Spanish sentence: the validator reports "has 0 gaps, word lists need exactly one" and exits with code 1.
+- [ ] Spot checks in `data/es/A2/`: one gap per sentence, pronouns outside (`Me {alegro} mucho de tu visita.`), alternatives fit the sentence (`Estas setas son {tóxicas | venenosas}.`).
+- [ ] Rewritten sentences (see the M3 report): e.g. `relationships_0019` "{Echo de menos | Extraño} mucho a mi familia.", `transport_0054` "Me {abrocho el cinturón | pongo el cinturón} antes de salir."
+- [ ] Level Mode A2: the example sentences appear without braces.
