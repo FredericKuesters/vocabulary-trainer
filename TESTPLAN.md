@@ -217,3 +217,11 @@ No visible change yet (the data has no gaps; the quiz comes in M4/M5).
 - [ ] Spot checks in `data/es/A2/`: one gap per sentence, pronouns outside (`Me {alegro} mucho de tu visita.`), alternatives fit the sentence (`Estas setas son {tóxicas | venenosas}.`).
 - [ ] Rewritten sentences (see the M3 report): e.g. `relationships_0019` "{Echo de menos | Extraño} mucho a mi familia.", `transport_0054` "Me {abrocho el cinturón | pongo el cinturón} antes de salir."
 - [ ] Level Mode A2: the example sentences appear without braces.
+
+## Gap texts M3b – extra gap sentences
+- [ ] `python3 tools/validate_data.py`: 0 errors, 0 warnings; a note "es: 7 extra gap sentences in gaps/".
+- [ ] Main sentences have their imperative back, the whole word in the gap: `{Tráeme} un vaso de agua, por favor.`, `{Siéntese}, por favor.`, `Por favor, {contéstame | respóndeme} pronto.`
+- [ ] `data/es/A1/gaps/03_basic_verbs.tsv` and `data/es/A2/gaps/*.tsv` hold the rewritten sentences (`¿Me {traes} un vaso de agua, por favor?` …).
+- [ ] Attached pronouns: `¿Puede {repetirlo}, por favor?`, `Quiero {quejarme} del servicio.`
+- [ ] Level Mode: the vocabulary quiz shows only the main sentence (e.g. "Tráeme un vaso de agua, por favor."), without braces; the program starts without errors.
+- [ ] In a test folder: a row in `gaps/` with an unknown id, two gaps or the main sentence again makes the validator fail.

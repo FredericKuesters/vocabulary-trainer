@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Gap texts – Phase 1 for extra gap sentences (several sentences per word) done; M1–M3 done
-- **Nächster Schritt:** Frédéric decides on the extra gap sentence plan (open questions); then M3b, before M4
-- **Wartet auf Go:** yes – decisions on extra gap sentences
+- **Meilenstein:** Gap texts M3b – extra gap sentences in `gaps/` (7 sentences), imperatives restored in the main sentences, loader and validator
+- **Nächster Schritt:** Gap texts M4 – engine: gap items with the sentence pool, 4 choices from the same chapter, mode by gap box, own gap progress
+- **Wartet auf Go:** yes – go for M4
 - **Stand:** 2026-12-14, branch `valkyrie/lueckentexte`
 <!-- STATUS:END -->
 
@@ -37,8 +37,8 @@ Each item gets its own milestones with Phase 1/2 and Frédéric's go.
 - [x] M1 – gap marking `{…}` in target example sentences: format rule, validator, engine parser; examples are shown without braces
 - [x] M2 – mark the gaps in Spanish A1 (script marks exact matches, the rest by hand; split expressions rewritten)
 - [x] M3 – mark the gaps in Spanish A2
-- [x] Phase 1b – plan for extra gap sentences (waiting for decisions)
-- [ ] M3b – extra gap sentences: file `data/<lang>/<level>/gaps/<NN_topic>.tsv` (`id`, `sentence`), loader, validator; the 9 rewritten sentences move there, the main sentences get their original form back
+- [x] Phase 1b – plan for extra gap sentences; all six answers approved
+- [x] M3b – extra gap sentences: file `data/<lang>/<level>/gaps/<NN_topic>.tsv` (`id`, `sentence`), loader, validator; the 7 rewritten imperative sentences move there, the main sentences get their original form back (the 2 split expressions keep the rewritten main sentence)
 - [ ] M4 – engine: gap items, 4 choices from the same chapter, mode by gap box, own gap progress
 - [ ] M5 – chapter menu "Gap text round", quiz with choices or typing, README and test plan
 - Done in M3: a target sentence without exactly one gap is a validator error.
@@ -52,5 +52,40 @@ parses any text with gaps: several gaps per text, gaps inside a word (verb endin
 alternatives (`{es | está}`). Grammar packs keep their own files and rules (e.g. ser/estar or endings) but use
 the same marks, parser and later the same gap quiz; only word list sentences are limited to one gap.
 
-## 4.–8. Later
-Grammar packs, listening, dictation, phone/web version, speaking.
+## 4. Grammar packs (later, own Phase 1/2)
+Unlocking (approved): all words of a chapter out of box 0 → pack 1, out of box 1 → pack 2, and so on.
+
+**Goal (Frédéric, 2026-12-14):** every important grammar rule gets its own gap sentences, e.g. ser/estar,
+imperative with pronoun, subjuntivo after connectors. They use the gap format `{…}` and the gap quiz;
+grammar sentences may hold several gaps and gaps inside a word (`habl{amos}`). The originals of the split
+expressions (`Echo mucho de menos a mi familia.`, `Hoy tienes muy buen aspecto.`) come back here as
+sentences with two gaps.
+
+**First list of important rules (proposal, to be agreed in Phase 2):**
+
+| Level | Rule | Example gap |
+|---|---|---|
+| A1 | Article and gender | `{La} mesa es nueva.` |
+| A1 | Plural of nouns and adjectives | `Las casas son {blancas}.` |
+| A1 | Present tense of regular verbs (-ar, -er, -ir) | `Nosotros habl{amos} español.` |
+| A1 | ser and estar | `Hoy {estoy} cansado. / {Soy} profesora.` |
+| A1 | tener and hay | `En la nevera {hay} leche.` |
+| A1 | Question words and negation | `¿{Dónde} vives? – {No} vivo aquí.` |
+| A1 | Possessives | `{Mi} hermano y {sus} hijos.` |
+| A1 | Important irregular verbs (ir, hacer, querer, poder) | `{Voy} al cine.` |
+| A1 | gustar | `Me {gustan} las fresas.` |
+| A1 | Reflexive verbs | `{Me} levanto a las siete.` |
+| A1 | Future with ir a + infinitive | `{Voy a} viajar mañana.` |
+| A2 | Pretérito perfecto (he hablado) | `{He} {comido} ya.` |
+| A2 | Pretérito indefinido (hablé) and its irregular forms | `Ayer {fui} al médico.` |
+| A2 | Imperfecto vs. indefinido | `{Llovía} cuando {salí}.` |
+| A2 | Direct and indirect object pronouns | `¿El libro? {Lo} tengo yo.` |
+| A2 | Imperative with attached pronoun | `{Tráeme} un vaso de agua.` |
+| A2 | por and para | `Gracias {por} todo. / Es {para} ti.` |
+| A2 | Comparison (más … que, tan … como) | `Es {más} alto {que} yo.` |
+| A2 | Subjuntivo after connectors and wishes (para que, ojalá, espero que) | `Ojalá {haga} buen tiempo.` |
+| A2 | estar + gerundio | `Estoy {comiendo}.` |
+| A2 | Future tense (hablaré) | `Mañana {lloverá}.` |
+
+## 5.–8. Later
+Listening, dictation, phone/web version, speaking.
