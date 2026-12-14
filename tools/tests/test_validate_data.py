@@ -67,7 +67,7 @@ class ValidDataTests(ValidatorTestCase):
     def test_untranslated_master_ids_are_a_warning(self) -> None:
         self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.",
                           "family_0002\tder Vater\t\tmännliches Elternteil\tSatz.")
-        self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\t\tfeminin\tFrase.")
+        self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\t\tfeminin\t{Frase}.")
         report = self.data.validate()
         self.assertClean(report)
         self.assertTrue(any("1 master ids not translated" in w for w in report.warnings))
@@ -169,7 +169,7 @@ class IdTests(ValidatorTestCase):
                           "family_0003\tder Vater\t\tmännliches Elternteil\tSatz.")
         self.data.chapter("de", "01_family.tsv", "family_0002\tdie Nichte\t\tTochter von Bruder oder Schwester\tSatz.",
                           level="A2")
-        self.data.chapter("es", "01_family.tsv", "family_0002\tla sobrina\t\tfeminin\tFrase.", level="A2")
+        self.data.chapter("es", "01_family.tsv", "family_0002\tla sobrina\t\tfeminin\t{Frase}.", level="A2")
         report = self.data.validate()
         self.assertEqual(sum("numbers continue" in e for e in report.errors), 1)
         self.assertTrue(all(e.startswith("de/") for e in report.errors if "numbers continue" in e))
@@ -188,8 +188,8 @@ class IdTests(ValidatorTestCase):
     def test_translation_ids_must_match_master(self) -> None:
         self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
         self.data.chapter("de", "02_food.tsv", "food_0001\tdas Brot\t\tGebäck aus Mehl\tSatz.")
-        self.data.chapter("es", "01_family.tsv", "family_0009\tla tía\t\tfeminin\tFrase.")
-        self.data.chapter("es", "02_food.tsv", "food_0001\tel pan\t\tmaskulin\tFrase.", level="A2")
+        self.data.chapter("es", "01_family.tsv", "family_0009\tla tía\t\tfeminin\t{Frase}.")
+        self.data.chapter("es", "02_food.tsv", "food_0001\tel pan\t\tmaskulin\t{Frase}.", level="A2")
         report = self.data.validate()
         self.assertError(report, "id family_0009 does not exist in the master list")
         self.assertError(report, "id food_0001 belongs to de/A1/02_food.tsv")
@@ -240,8 +240,8 @@ class DuplicateWordTests(ValidatorTestCase):
     def test_target_collision_is_a_note(self) -> None:
         self.data.chapter("de", "01_weather.tsv", "weather_0001\tdas Wetter\t\tSonne oder Regen\tSatz.",
                           "weather_0002\tdie Zeit\t\tläuft immer weiter\tSatz.")
-        self.data.chapter("es", "01_weather.tsv", "weather_0001\tel tiempo\t\tmaskulin\tFrase.",
-                          "weather_0002\tel tiempo\t\tmaskulin\tFrase.")
+        self.data.chapter("es", "01_weather.tsv", "weather_0001\tel tiempo\t\tmaskulin\t{Frase}.",
+                          "weather_0002\tel tiempo\t\tmaskulin\t{Frase}.")
         report = self.data.validate()
         self.assertClean(report)
         self.assertTrue(any("collision 'el tiempo': weather_0001, weather_0002" in n for n in report.notes))
@@ -250,15 +250,15 @@ class DuplicateWordTests(ValidatorTestCase):
         # Spanish requires the article: "la tarde" and "tarde" are different questions, no collision.
         self.data.chapter("de", "01_time.tsv", "time_0001\tder Nachmittag\t\tZeit nach dem Mittag\tSatz.",
                           "time_0002\tspät\t\tnach der richtigen Zeit\tSatz.")
-        self.data.chapter("es", "01_time.tsv", "time_0001\tla tarde\t\tfeminin\tFrase.",
-                          "time_0002\ttarde\t\tAdverb\tFrase.")
+        self.data.chapter("es", "01_time.tsv", "time_0001\tla tarde\t\tfeminin\t{Frase}.",
+                          "time_0002\ttarde\t\tAdverb\t{Frase}.")
         report = self.data.validate()
         self.assertClean(report)
         self.assertFalse(any("collision" in n for n in report.notes), report.notes)
 
     def test_target_language_has_no_context(self) -> None:
         self.data.chapter("de", "01_weather.tsv", "weather_0001\tdas Wetter\t\tSonne oder Regen\tSatz.")
-        self.data.chapter("es", "01_weather.tsv", "weather_0001\tel tiempo\tclima\tmaskulin\tFrase.")
+        self.data.chapter("es", "01_weather.tsv", "weather_0001\tel tiempo\tclima\tmaskulin\t{Frase}.")
         self.assertError(self.data.validate(), "context is only used in the native language")
 
     def test_context_must_not_reveal_target_answer(self) -> None:
@@ -266,8 +266,8 @@ class DuplicateWordTests(ValidatorTestCase):
                           "basic_verbs_0001\tsein\twie ser\tEigenschaft\tIch bin Lehrer.",
                           "basic_verbs_0002\tsein\tvorübergehend\tOrt\tIch bin müde.")
         self.data.chapter("es", "03_basic_verbs.tsv",
-                          "basic_verbs_0001\tser\t\tunregelmäßig\tSoy profesor.",
-                          "basic_verbs_0002\testar\t\tunregelmäßig\tEstoy cansado.")
+                          "basic_verbs_0001\tser\t\tunregelmäßig\t{Soy} profesor.",
+                          "basic_verbs_0002\testar\t\tunregelmäßig\t{Estoy} cansado.")
         self.assertError(self.data.validate(), "context 'wie ser' reveals the es answer 'ser'")
 
 
@@ -308,7 +308,7 @@ class HintTests(ValidatorTestCase):
 
     def test_spanish_hint_uses_spanish_articles(self) -> None:
         self.data.chapter("de", "01_family.tsv", "family_0001\tdie Mutter\t\tweibliches Elternteil\tSatz.")
-        self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\t\tfeminin, Mehrzahl: las madres\tFrase.")
+        self.data.chapter("es", "01_family.tsv", "family_0001\tla madre\t\tfeminin, Mehrzahl: las madres\t{Frase}.")
         self.assertError(self.data.validate(), "es/A1/01_family.tsv:2: hint 'feminin, Mehrzahl: las madres'")
 
     def _fresh(self, word: str, hint: str) -> DataFolder:
@@ -357,11 +357,9 @@ class GapTests(ValidatorTestCase):
         self.assertClean(self.target("{Soy | Estoy} aquí."))
         self.assertClean(self.target("Nosotros {s}omos de aquí."))
 
-    def test_missing_gap_is_a_warning(self) -> None:
+    def test_missing_gap_is_an_error(self) -> None:
         self.master()
-        report = self.target("Soy profesora.")
-        self.assertClean(report)
-        self.assertTrue(any("1 example sentences without a gap" in w for w in report.warnings))
+        self.assertError(self.target("Soy profesora."), "has 0 gaps, word lists need exactly one")
 
     def test_two_gaps_are_an_error(self) -> None:
         self.master()

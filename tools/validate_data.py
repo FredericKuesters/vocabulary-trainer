@@ -21,8 +21,7 @@ Checks
                reveal the target answer of the same ID
   hints        a hint must not contain its own answer word (article removed, case ignored)
   gaps         example sentences: gap marks {…} (answers separated by " | ") only in target
-               languages, well formed (no nesting, nothing empty), exactly one gap per sentence;
-               target sentences without a gap yet are a warning
+               languages, well formed (no nesting, nothing empty), exactly one gap per target sentence
 
 Exit code 0 if there are no errors, 1 otherwise. Warnings and notes do not fail the run.
 """
@@ -415,20 +414,14 @@ def parse_gaps(text: str) -> tuple[int, str]:
 
 
 def check_gaps(entries: list[Entry], code: str, is_native: bool, report: Report) -> None:
-    unmarked: list[str] = []
     for entry in entries:
         count, error = parse_gaps(entry.example)
         if error:
             report.error(f"{code}/{entry.where}: example sentence: {error}")
         elif is_native and count:
             report.error(f"{code}/{entry.where}: gap marks {{…}} are only allowed in target languages")
-        elif not is_native and count > 1:
+        elif not is_native and count != 1:
             report.error(f"{code}/{entry.where}: example sentence has {count} gaps, word lists need exactly one")
-        elif not is_native and count == 0:
-            unmarked.append(entry.id)
-    if unmarked:
-        report.warning(f"{code}: {len(unmarked)} example sentences without a gap {{…}} yet "
-                       f"(e.g. {', '.join(unmarked[:3])})")
 
 
 def chapter_summary(entries: list[Entry]) -> dict[str, int]:
