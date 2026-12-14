@@ -203,3 +203,10 @@ No visible change yet (the data has no gaps; the quiz comes in M4/M5).
 - [ ] `python3 tools/validate_data.py`: 0 errors; one warning "1329 example sentences without a gap".
 - [ ] Try it in a test folder (`cp -r data /tmp/vt/`): mark `{Soy}` in `es/A1` (ser), start `./build/vocabulary_trainer /tmp/vt`: the quiz shows "Soy profesora." without braces.
 - [ ] In the test folder, `{Soy profesora.` or `{Soy} {profesora}.` makes the validator report an error; braces in a German sentence too.
+
+## Gap texts M2 – gaps in Spanish A1
+- [ ] `python3 tools/validate_data.py`: 0 errors; the warning now lists 727 sentences without a gap (only A2 left).
+- [ ] Spot checks in `data/es/A1/`: every sentence has one gap around the asked word, in the form used in the sentence (`{Soy} profesora.`, `Me {levanto} a las siete.`, `Los {zapatos} son nuevos.`); the article stays outside.
+- [ ] Alternatives in a gap fit the sentence: `Mi {coche | carro} es rojo.`, `{Tomo | Cojo} el autobús de las ocho.`
+- [ ] Rewritten: `basic_verbs_0024` "Por favor, {contesta | responde} pronto." (was "Por favor, contéstame pronto.").
+- [ ] Level Mode A1, ES -> DE and DE -> ES: the example sentences appear without braces.
