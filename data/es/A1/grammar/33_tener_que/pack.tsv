@@ -1,0 +1,7 @@
+key	value
+title	tener que + Infinitiv
+rule	tener que + Infinitiv heißt „müssen“: Tengo que trabajar. tener wird konjugiert, que bleibt immer gleich, danach steht der Infinitiv. Verneint heißt No tengo que trabajar „Ich muss nicht arbeiten“.
+mistake	Tengo trabajar.
+correction	Tengo que trabajar. que darf nicht fehlen.
+forms_header	tener que
+key_words	basic_verbs_0014

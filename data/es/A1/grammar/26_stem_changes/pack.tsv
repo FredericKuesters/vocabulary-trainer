@@ -1,0 +1,7 @@
+key	value
+title	Stammwechsel e → ie, o → ue
+rule	Bei manchen Verben ändert sich der Stammvokal, wenn er betont ist: e → ie (querer: quiero, empezar: empiezo), o → ue (dormir: duermo, costar: cuesta). Bei nosotros und vosotros ist der Stamm nicht betont und bleibt gleich: dormimos, queremos.
+mistake	Nosotros duermimos ocho horas.
+correction	Nosotros dormimos ocho horas. Bei nosotros bleibt o.
+forms_header	dormir | empezar
+key_words	daily_routine_0014

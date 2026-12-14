@@ -1,0 +1,7 @@
+key	value
+title	Wetter mit hacer
+rule	Für viele Wetterlagen benutzt man hacer: hace sol, hace calor, hace frío, hace viento, hace buen tiempo. Regen und Schnee haben eigene Verben: llueve, nieva. Die Frage heißt ¿Qué tiempo hace? el tiempo heißt hier „das Wetter“.
+mistake	Es frío hoy.
+correction	Hace frío hoy. Beim Wetter steht hacer.
+forms_header	Wetter
+key_words	weather_nature_0001

@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+tener_que_0001	example	{Tengo que} trabajar hoy.				Ich muss heute arbeiten.		basic_verbs_0014 | work_0002 | time_0012
+tener_que_0002	example	El jefe {tiene que} escribir un correo electrónico.				Der Chef muss eine E-Mail schreiben.		work_0005 | basic_verbs_0014 | school_0015 | work_0019
+tener_que_0003	example	No {tenemos que} ir a la oficina.				Wir müssen nicht ins Büro gehen.		questions_0014 | basic_verbs_0014 | basic_verbs_0008 | work_0004
+tener_que_0004	recognize	Tienes {que} empezar a las ocho.		que | de		Du musst um acht anfangen.	müssen → tener que („tener de“ ist falsch)	basic_verbs_0014 | work_0021 | numbers_0009
+tener_que_0005	recognize	Mis compañeros {tienen} que hacer una pausa.		tienen | tiene		Meine Kollegen müssen eine Pause machen.	ellos → tienen que	work_0006 | basic_verbs_0014 | basic_verbs_0007 | work_0014
+tener_que_0006	recognize	Tengo que {terminar} el trabajo.		terminar | termino		Ich muss die Arbeit beenden.	nach tener que → Infinitiv	basic_verbs_0014 | work_0022 | work_0001
+tener_que_0007	recognize	¿{Tenéis} que trabajar el sábado?		Tenéis | Tienen		Müsst ihr am Samstag arbeiten?	vosotros → tenéis que	basic_verbs_0014 | work_0002 | calendar_0006
+tener_que_0008	complete	La camarera {tiene que} trabajar hasta las once.	müssen			Die Kellnerin muss bis elf arbeiten.	ella → tiene que	work_0008 | basic_verbs_0014 | work_0002 | numbers_0012
+tener_que_0009	complete	Nosotros {tenemos que} ir a una reunión.	müssen			Wir müssen zu einer Besprechung.	nosotros → tenemos que	basic_verbs_0014 | basic_verbs_0008 | work_0017
+tener_que_0010	complete	El mecánico tiene que {trabajar} mucho.	arbeiten			Der Mechaniker muss viel arbeiten.	nach tener que → Infinitiv	work_0023 | basic_verbs_0014 | work_0002 | numbers_0022
+tener_que_0011	apply	Ich muss arbeiten.			Tengo que trabajar. | Yo tengo que trabajar.		müssen → tener que + Infinitiv	basic_verbs_0014 | work_0002
+tener_que_0012	apply	Du musst nicht kommen.			No tienes que venir. | Tú no tienes que venir.		nicht müssen → no tener que	questions_0014 | basic_verbs_0014 | basic_verbs_0005

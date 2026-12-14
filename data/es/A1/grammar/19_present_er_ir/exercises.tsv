@@ -3,7 +3,7 @@ present_er_ir_0001	example	Com{o} pan con queso.				Ich esse Brot mit Käse.		dr
 present_er_ir_0002	example	¿Beb{es} café?				Trinkst du Kaffee?		drinks_meals_0010 | drinks_meals_0002
 present_er_ir_0003	example	Viv{imos} en Madrid.				Wir wohnen in Madrid.		basic_verbs_0006
 present_er_ir_0004	recognize	Mi hermano {come} mucho.		come | comes		Mein Bruder isst viel.	él → -e	family_0007 | drinks_meals_0009 | numbers_0022
-present_er_ir_0005	recognize	Vosotros {vivís} en Berlín.		vivís | vivéis		Ihr wohnt in Berlin.	-ir: vosotros → -ís	basic_verbs_0006
+present_er_ir_0005	recognize	Vosotros {vivís} en Berlín.		vivís | vivéis		Ihr wohnt in Berlin.	-ir: vosotros → -ís („vivéis“ gibt es nicht)	basic_verbs_0006
 present_er_ir_0006	recognize	Los niños {beben} leche.		beben | bebe		Die Kinder trinken Milch.	ellos → -en	people_0010 | drinks_meals_0010 | drinks_meals_0004
 present_er_ir_0007	recognize	Nosotros {comemos} a las dos.		comemos | comen		Wir essen um zwei.	nosotros → -emos	drinks_meals_0009 | numbers_0003
 present_er_ir_0008	complete	Yo beb{o} agua.	beber			Ich trinke Wasser.	yo → -o	drinks_meals_0010 | drinks_meals_0001

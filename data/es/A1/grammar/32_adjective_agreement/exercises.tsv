@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+adjective_agreement_0001	example	La falda {roja}.				Der rote Rock.		clothing_colors_0010 | clothing_colors_0016
+adjective_agreement_0002	example	Los zapatos {negros}.				Die schwarzen Schuhe.		clothing_colors_0011 | clothing_colors_0020
+adjective_agreement_0003	example	Una camisa {verde}.				Ein grünes Hemd.		clothing_colors_0003 | clothing_colors_0018
+adjective_agreement_0004	recognize	Llevo una chaqueta {blanca}.		blanco | blanca		Ich trage eine weiße Jacke.	chaqueta ist weiblich → blanca	clothing_colors_0024 | clothing_colors_0007 | clothing_colors_0021
+adjective_agreement_0005	recognize	Los pantalones son {azules}.		azules | azuls		Die Hose ist blau.	Konsonant → -es: azules („azuls“ gibt es nicht)	clothing_colors_0002 | basic_verbs_0001 | clothing_colors_0017
+adjective_agreement_0006	recognize	La blusa {gris} es nueva.		gris | grisa		Die graue Bluse ist neu.	gris hat keine weibliche Form („grisa“ gibt es nicht)	clothing_colors_0004 | clothing_colors_0022 | basic_verbs_0001 | adjectives_0005
+adjective_agreement_0007	recognize	Las camisetas son {amarillas}.		amarillos | amarillas		Die T-Shirts sind gelb.	camisetas: weiblich, Plural → amarillas	clothing_colors_0005 | basic_verbs_0001 | clothing_colors_0019
+adjective_agreement_0008	complete	Tengo un vestido {negro}.	schwarz			Ich habe ein schwarzes Kleid.	vestido ist männlich → negro	basic_verbs_0003 | clothing_colors_0009 | clothing_colors_0020
+adjective_agreement_0009	complete	Me gustan las faldas {rojas}.	rot			Ich mag rote Röcke.	faldas: weiblich, Plural → rojas	clothing_colors_0010 | clothing_colors_0016
+adjective_agreement_0010	complete	Mi bolso es {marrón}.	braun			Meine Tasche ist braun.	marrón hat keine weibliche Form	clothing_colors_0014 | basic_verbs_0001 | clothing_colors_0023
+adjective_agreement_0011	apply	Ich trage eine rote Jacke.			Llevo una chaqueta roja. | Yo llevo una chaqueta roja.		chaqueta ist weiblich → roja	clothing_colors_0024 | clothing_colors_0007 | clothing_colors_0016
+adjective_agreement_0012	apply	Die Schuhe sind weiß.			Los zapatos son blancos.		zapatos: männlich, Plural → blancos	clothing_colors_0011 | basic_verbs_0001 | clothing_colors_0021

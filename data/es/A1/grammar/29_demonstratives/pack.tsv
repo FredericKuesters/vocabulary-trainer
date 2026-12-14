@@ -1,0 +1,6 @@
+key	value
+title	este, esta, estos, estas
+rule	este und esta (dieser, diese) zeigen auf etwas in der Nähe. Sie passen sich an das Nomen an: este paquete, esta bolsa, estos euros, estas botellas. Ohne Nomen heißt esto „das hier“: ¿Qué es esto?
+mistake	esta paquete
+correction	este paquete. paquete ist männlich → este.
+forms_header	männlich | weiblich

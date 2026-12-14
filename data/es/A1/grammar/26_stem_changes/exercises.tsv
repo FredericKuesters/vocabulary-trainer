@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+stem_changes_0001	example	{Duermo} ocho horas.				Ich schlafe acht Stunden.		daily_routine_0014 | numbers_0009 | time_0003
+stem_changes_0002	example	El pan {cuesta} un euro.				Das Brot kostet einen Euro.		food_0001 | shopping_0005 | numbers_0002 | shopping_0007
+stem_changes_0003	example	Nosotros {dormimos} poco.				Wir schlafen wenig.		daily_routine_0014 | numbers_0023
+stem_changes_0004	recognize	Mi abuelo {duerme} mucho.		duerme | dorme		Mein Großvater schläft viel.	o → ue: duerme („dorme“ gibt es nicht)	family_0012 | daily_routine_0014 | numbers_0022
+stem_changes_0005	recognize	¿Cuánto {cuestan} las manzanas?		cuestan | costan		Wie viel kosten die Äpfel?	o → ue: cuestan („costan“ gibt es nicht)	questions_0009 | shopping_0005 | food_0014
+stem_changes_0006	recognize	Vosotros {dormís} en el salón.		dormís | duermís		Ihr schlaft im Wohnzimmer.	bei vosotros kein Stammwechsel („duermís“ gibt es nicht)	daily_routine_0014 | home_0007
+stem_changes_0007	recognize	¿{Quieres} un café?		Quieres | Queres		Möchtest du einen Kaffee?	e → ie: quieres („queres“ gibt es nicht)	basic_verbs_0015 | drinks_meals_0002
+stem_changes_0008	complete	Los niños {duermen} en el dormitorio.	dormir			Die Kinder schlafen im Schlafzimmer.	ellos → duermen (o → ue)	people_0010 | daily_routine_0014 | home_0006
+stem_changes_0009	complete	Nosotros {queremos} pan.	querer			Wir möchten Brot.	nosotros → queremos (kein ie)	basic_verbs_0015 | food_0001
+stem_changes_0010	complete	¿Cuánto {cuesta} el café?	costar			Wie viel kostet der Kaffee?	él → cuesta (o → ue)	questions_0009 | shopping_0005 | drinks_meals_0002
+stem_changes_0011	apply	Ich schlafe viel.			Duermo mucho. | Yo duermo mucho.		o → ue: duermo	daily_routine_0014 | numbers_0022
+stem_changes_0012	apply	Wir schlafen im Garten.			Dormimos en el jardín. | Nosotros dormimos en el jardín.		nosotros → dormimos, ohne ue	daily_routine_0014 | home_0010

@@ -1,0 +1,7 @@
+key	value
+title	Adjektive angleichen
+rule	Adjektive stehen meist nach dem Nomen und passen sich in Geschlecht und Zahl an: el vestido rojo, la falda roja, los zapatos rojos, las faldas rojas. Adjektive auf -e oder auf Konsonant haben keine weibliche Form: la camisa verde, la blusa gris. Im Plural: verdes, grises, azules.
+mistake	la camisa rojo
+correction	la camisa roja. camisa ist weiblich → roja.
+forms_header	männlich | weiblich
+key_words	clothing_colors_0016

@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+weather_hacer_0001	example	Hoy {hace} sol.				Heute ist es sonnig.		time_0012 | weather_nature_0002
+weather_hacer_0002	example	En invierno {hace} frío.				Im Winter ist es kalt.		weather_nature_0013 | weather_nature_0008
+weather_hacer_0003	example	¿Qué tiempo {hace} en la playa?				Wie ist das Wetter am Strand?		questions_0002 | weather_nature_0001 | weather_nature_0018
+weather_hacer_0004	recognize	En la montaña {hace} viento.		hace | es		Auf dem Berg ist es windig.	Wetter → hacer („es viento“ ist falsch)	weather_nature_0021 | weather_nature_0005
+weather_hacer_0005	recognize	En primavera {hace} buen tiempo.		hace | está		Im Frühling ist schönes Wetter.	Wetter → hace buen tiempo („está buen tiempo“ ist falsch)	weather_nature_0010 | weather_nature_0001
+weather_hacer_0006	recognize	Hoy no {llueve}.		llueve | hace lluvia		Heute regnet es nicht.	regnen → llover: llueve („hace lluvia“ sagt man nicht)	time_0012 | questions_0014 | weather_nature_0003
+weather_hacer_0007	recognize	En verano {hace} calor.		hace | tiene		Im Sommer ist es heiß.	Wetter → hace calor („tiene calor“ heißt: jemandem ist heiß)	weather_nature_0011
+weather_hacer_0008	complete	En otoño {hace} viento.	Wetter			Im Herbst ist es windig.	Wetter → hace	weather_nature_0012 | weather_nature_0005
+weather_hacer_0009	complete	¿Qué tiempo hace? – {Hace} frío.	hacer			Wie ist das Wetter? – Es ist kalt.	kalt → hace frío	questions_0002 | weather_nature_0001 | weather_nature_0008
+weather_hacer_0010	complete	En el norte {nieva} en invierno.	schneien			Im Norden schneit es im Winter.	schneien → nevar: nieva	directions_0020 | weather_nature_0013 | weather_nature_0004
+weather_hacer_0011	apply	Heute ist es kalt.			Hoy hace frío. | Hace frío hoy.		kalt → hace frío	time_0012 | weather_nature_0008
+weather_hacer_0012	apply	Am Meer ist es sonnig.			En el mar hace sol. | Hace sol en el mar.		sonnig → hace sol	weather_nature_0002 | weather_nature_0017

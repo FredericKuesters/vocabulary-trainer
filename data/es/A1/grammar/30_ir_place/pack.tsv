@@ -1,0 +1,6 @@
+key	value
+title	ir a + Ort
+rule	ir heißt „gehen“ oder „fahren“ und ist unregelmäßig: voy, vas, va, vamos, vais, van. Das Ziel steht mit a: Voy a la farmacia. a + el wird zu al: Voy al banco. „Wohin?“ heißt ¿Adónde?
+mistake	Voy a el banco.
+correction	Voy al banco. a + el wird zu al.
+forms_header	ir

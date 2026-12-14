@@ -309,3 +309,10 @@ Test folder with all A1 words in box 1 and A1 11 unlocked:
 - [ ] Uhrzeit: "Es ist halb drei" → las dos y media (the German "halb" trap is explained).
 - [ ] Every recognize exercise with two grammatical choices (jueves/viernes, dos/tres) is decided by the translation.
 - [ ] Spot check the Spanish and German of every pack of block 2.
+
+## Grammar packs G-M4 block 3 (A1 packs 25–36)
+Test folder as for block 2, but `topic` = `adjectives` in `es_de_unlock.tsv` (all A1 chapters free).
+- [ ] `python3 tools/validate_data.py`: 0 errors; packs 25–36 appear in A1 12, 13, 14, 16, 17, 19, 21, 22, 24 as in the ROADMAP list; 36 packs with 436 exercises.
+- [ ] A1 12 Daily routine lists: Reflexive Verben, Stammwechsel, poder + Infinitiv (in this order).
+- [ ] Wrong choices that do not exist (dorme, costan, duermís, queres, puedemos, poden, azuls, grisa) are explained in the `->` line; also vivéis (19), veinte y dos and uno y treinta (08).
+- [ ] Spot check the Spanish and German of every pack of block 3 (also with a learner).

@@ -4,8 +4,8 @@ numbers_from_21_0002	example	Mi número es el {cien}.				Meine Nummer ist die Hu
 numbers_from_21_0003	example	{Mil} personas.				Tausend Personen.		numbers_0018 | people_0024
 numbers_from_21_0004	recognize	Tengo {cincuenta} invitados.		cincuenta | quince		Ich habe fünfzig Gäste.	50 → cincuenta (15 → quince)	basic_verbs_0003 | numbers_0016 | people_0025
 numbers_from_21_0005	recognize	Somos {cien} personas.		cien | ciento		Wir sind hundert Personen.	genau 100 → cien	basic_verbs_0001 | numbers_0017 | people_0024
-numbers_from_21_0006	recognize	Cuento hasta {treinta y uno}.		treinta y uno | uno y treinta		Ich zähle bis einunddreißig.	Zehner zuerst: treinta y uno	numbers_0021 | numbers_0015 | numbers_0002
-numbers_from_21_0007	recognize	Mi número es el {veintidós}.		veintidós | veinte y dos		Meine Nummer ist die Zweiundzwanzig.	21–29 in einem Wort: veintidós	numbers_0020 | numbers_0014 | numbers_0003
+numbers_from_21_0006	recognize	Cuento hasta {treinta y uno}.		treinta y uno | uno y treinta		Ich zähle bis einunddreißig.	Zehner zuerst: treinta y uno („uno y treinta“ gibt es nicht)	numbers_0021 | numbers_0015 | numbers_0002
+numbers_from_21_0007	recognize	Mi número es el {veintidós}.		veintidós | veinte y dos		Meine Nummer ist die Zweiundzwanzig.	21–29 in einem Wort: veintidós („veinte y dos“ gibt es nicht)	numbers_0020 | numbers_0014 | numbers_0003
 numbers_from_21_0008	complete	Tengo {treinta} vecinos.	30			Ich habe dreißig Nachbarn.	30 → treinta	basic_verbs_0003 | numbers_0015 | people_0015
 numbers_from_21_0009	complete	Somos {cincuenta y dos} personas.	52			Wir sind 52 Personen.	52 → cincuenta y dos	basic_verbs_0001 | numbers_0016 | numbers_0003 | people_0024
 numbers_from_21_0010	complete	Cuento hasta {mil}.	1000			Ich zähle bis tausend.	1000 → mil	numbers_0021 | numbers_0018

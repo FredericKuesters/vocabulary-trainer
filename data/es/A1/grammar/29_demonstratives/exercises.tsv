@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+demonstratives_0001	example	{Esta} bolsa es muy barata.				Diese Tüte ist sehr billig.		shopping_0016 | basic_verbs_0001 | questions_0019 | shopping_0011
+demonstratives_0002	example	¿Cuánto cuesta {este} paquete?				Wie viel kostet dieses Paket?		questions_0009 | shopping_0005 | shopping_0020
+demonstratives_0003	example	¿Qué es {esto}?				Was ist das hier?		questions_0002 | basic_verbs_0001
+demonstratives_0004	recognize	Compro {estas} botellas.		estos | estas		Ich kaufe diese Flaschen.	botellas: weiblich, Plural → estas	shopping_0002 | shopping_0021
+demonstratives_0005	recognize	{Este} precio es bueno.		Este | Esta		Dieser Preis ist gut.	precio ist männlich → este	shopping_0009 | basic_verbs_0001 | adjectives_0003
+demonstratives_0006	recognize	Necesito {estos} euros.		estos | estas		Ich brauche diese Euros.	euros: männlich, Plural → estos	basic_verbs_0017 | shopping_0007
+demonstratives_0007	recognize	{Esta} tienda está cerrada.		Este | Esta		Dieser Laden ist geschlossen.	tienda ist weiblich → esta	shopping_0012 | basic_verbs_0002 | shopping_0025
+demonstratives_0008	complete	{Este} mercado es muy grande.	dieser			Dieser Markt ist sehr groß.	mercado ist männlich → este	shopping_0014 | basic_verbs_0001 | questions_0019 | adjectives_0001
+demonstratives_0009	complete	¿Son buenas {estas} ofertas?	diese			Sind diese Angebote gut?	ofertas: weiblich, Plural → estas	basic_verbs_0001 | adjectives_0003 | shopping_0017
+demonstratives_0010	complete	Quiero {este} trozo.	dieses			Ich möchte dieses Stück.	trozo ist männlich → este	basic_verbs_0015 | shopping_0019
+demonstratives_0011	apply	Diese Flasche kostet zwei Euro.			Esta botella cuesta dos euros.		botella ist weiblich → esta	shopping_0021 | shopping_0005 | numbers_0003 | shopping_0007
+demonstratives_0012	apply	Ich kaufe diese Tüten.			Compro estas bolsas. | Yo compro estas bolsas.		bolsas: weiblich, Plural → estas	shopping_0002 | shopping_0016

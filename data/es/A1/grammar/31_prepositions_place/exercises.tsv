@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+prepositions_place_0001	example	La farmacia está {al lado del} banco.				Die Apotheke ist neben der Bank.		city_0009 | basic_verbs_0002 | directions_0008 | city_0007
+prepositions_place_0002	example	El parque está {cerca de} la estación.				Der Park ist nahe am Bahnhof.		city_0005 | basic_verbs_0002 | directions_0011 | city_0006
+prepositions_place_0003	example	El hotel está {entre} el museo y la iglesia.				Das Hotel liegt zwischen dem Museum und der Kirche.		city_0013 | basic_verbs_0002 | directions_0009 | city_0012 | city_0011
+prepositions_place_0004	recognize	El coche está {delante de} la casa.		delante de | detrás de		Das Auto steht vor dem Haus.	vor → delante de	transport_0003 | basic_verbs_0002 | directions_0006 | home_0002
+prepositions_place_0005	recognize	El jardín está {detrás de} la casa.		delante de | detrás de		Der Garten ist hinter dem Haus.	hinter → detrás de	home_0010 | basic_verbs_0002 | directions_0007 | home_0002
+prepositions_place_0006	recognize	La parada está {enfrente del} hotel.		enfrente del | enfrente de el		Die Haltestelle ist gegenüber dem Hotel.	de + el → del („de el“ ist falsch)	transport_0010 | basic_verbs_0002 | directions_0010 | city_0013
+prepositions_place_0007	recognize	Mi casa está {lejos de} la ciudad.		cerca de | lejos de		Mein Haus ist weit weg von der Stadt.	weit weg → lejos de	home_0002 | basic_verbs_0002 | directions_0012 | city_0001
+prepositions_place_0008	complete	El banco está {al lado de} la farmacia.	neben			Die Bank ist neben der Apotheke.	neben → al lado de	city_0007 | basic_verbs_0002 | directions_0008 | city_0009
+prepositions_place_0009	complete	El museo está {cerca del} centro.	nahe bei + el			Das Museum ist nahe am Zentrum.	cerca de + el → cerca del	city_0012 | basic_verbs_0002 | directions_0011 | city_0018
+prepositions_place_0010	complete	La iglesia está {enfrente de} la plaza.	gegenüber			Die Kirche ist gegenüber dem Platz.	gegenüber → enfrente de	city_0011 | basic_verbs_0002 | directions_0010 | city_0004
+prepositions_place_0011	apply	Die Bank ist neben dem Hotel.			El banco está al lado del hotel.		neben dem → al lado del	city_0007 | basic_verbs_0002 | directions_0008 | city_0013
+prepositions_place_0012	apply	Der Bahnhof ist weit weg.			La estación está lejos.		weit weg → lejos (ohne Ziel kein de)	city_0006 | basic_verbs_0002 | directions_0012

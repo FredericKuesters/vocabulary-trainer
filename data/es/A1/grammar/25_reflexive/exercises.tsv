@@ -1,0 +1,13 @@
+id	stage	prompt	cue	choices	answer	translation	explanation	words
+reflexive_0001	example	{Me} levanto a las siete.				Ich stehe um sieben auf.		daily_routine_0001 | numbers_0008
+reflexive_0002	example	¿A qué hora {te} duchas?				Um wie viel Uhr duschst du?		questions_0002 | time_0003 | daily_routine_0003
+reflexive_0003	example	Los niños {se} lavan las manos.				Die Kinder waschen sich die Hände.		people_0010 | daily_routine_0004 | body_health_0012
+reflexive_0004	recognize	Nosotros {nos} vestimos rápido.		nos | se		Wir ziehen uns schnell an.	nosotros → nos	daily_routine_0005 | adjectives_0012
+reflexive_0005	recognize	Mi hermana {se} peina.		se | te		Meine Schwester kämmt sich.	ella → se	family_0008 | daily_routine_0007
+reflexive_0006	recognize	¿{Te} despiertas temprano?		Te | Se		Wachst du früh auf?	tú → te	daily_routine_0002 | time_0016
+reflexive_0007	recognize	Yo {me} ducho por la mañana.		me | se		Ich dusche morgens.	yo → me („yo se ducho“ ist falsch, se gehört zu él und ellos)	daily_routine_0003 | time_0006
+reflexive_0008	complete	Vosotros {os} levantáis tarde.	Pronomen			Ihr steht spät auf.	vosotros → os	daily_routine_0001 | time_0017
+reflexive_0009	complete	Mis padres {se} levantan a las seis.	Pronomen			Meine Eltern stehen um sechs auf.	ellos → se	family_0002 | daily_routine_0001 | numbers_0007
+reflexive_0010	complete	Me lav{o} los dientes.	lavarse			Ich putze mir die Zähne.	yo → me lavo	daily_routine_0008
+reflexive_0011	apply	Ich stehe früh auf.			Me levanto temprano. | Yo me levanto temprano.		yo → me levanto	daily_routine_0001 | time_0016
+reflexive_0012	apply	Wir duschen.			Nos duchamos. | Nosotros nos duchamos.		nosotros → nos duchamos	daily_routine_0003

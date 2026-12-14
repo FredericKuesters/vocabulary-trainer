@@ -1,0 +1,6 @@
+key	value
+title	muy und mucho
+rule	muy steht vor Adjektiven und bleibt gleich: muy caro, muy barata. mucho steht vor Nomen und passt sich an: mucho dinero, mucha fruta, muchos euros, muchas botellas. Nach einem Verb heißt mucho „viel“ und bleibt gleich: Compro mucho. Nach dem Preis fragt man ¿Cuánto cuesta? oder bei Plural ¿Cuánto cuestan?
+mistake	Es mucho caro.
+correction	Es muy caro. Vor einem Adjektiv steht muy.
+forms_header	männlich | weiblich

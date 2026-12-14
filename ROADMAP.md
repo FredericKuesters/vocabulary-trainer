@@ -1,8 +1,8 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Grammar packs G-M4 block 2 – A1 packs 15–23 (108 exercises), all in their planned chapters A1 07–11; key words and the duplicate check added after block 1
-- **Nächster Schritt:** Frédéric reviews block 2; then block 3 (packs 25–36, A1 12–24)
-- **Wartet auf Go:** yes – review of block 2
+- **Meilenstein:** Grammar packs G-M4 done – block 3: A1 packs 25–36 (144 exercises), all 36 A1 packs in their planned chapters (436 exercises)
+- **Nächster Schritt:** Frédéric reviews block 3; then the A2 pack list split into small packs (before G-M5)
+- **Wartet auf Go:** yes – review of block 3
 - **Stand:** 2026-12-14, branch `valkyrie/grammatik`
 <!-- STATUS:END -->
 
@@ -61,7 +61,7 @@ the same marks, parser and later the same gap quiz; only word list sentences are
 - [x] G-R1 – data: forms table (`forms.tsv`), exercise columns `translation`, `explanation`, `words`; no `chapter`/`order` any more; loader, validator (word IDs exist, names the computed chapter); ser/estar pack migrated
 - [x] G-R2 – engine: form matching from the table, rounds with up to 4 forms, placement and unlocking by words (80 %), word-by-word comparison for translations
 - [x] G-R3 – presentation: forms table after the rule and on `?`, translations shown, explanation and marked mistakes, reward message for new packs; README and test plan
-- [ ] G-M4 – content: the A1 packs in three blocks (block 1: packs 01–14 and block 2: packs 15–23 done)
+- [x] G-M4 – content: the 36 A1 packs in three blocks (436 exercises), all in their planned chapters
 - [ ] G-M5 – content: the A2 packs (in two blocks)
 
 Unlocking (revised 2026-12-14, replaces the chapter rule): every example and exercise names the words it
@@ -110,24 +110,25 @@ computed chapter comes from the validator once the sentences exist):**
 | 22 | estar: forms and place | A1 11 home | A1 11 home | 2 ✓ |
 | 23 | hay or estar | A1 11 home | A1 11 home | 2 ✓ |
 | 24 | ser and estar (done) | A1 11 home | A1 11 home | – |
-| 25 | Reflexive verbs (me levanto) | A1 12 daily routine | | 3 |
-| 26 | Stem changes e→ie, o→ue (quiero, duermo) | A1 12 daily routine | | 3 |
-| 27 | poder + infinitive (own table of forms) | A1 12 daily routine | | 3 |
-| 28 | muy and mucho; ¿Cuánto cuesta? | A1 13 shopping | | 3 |
-| 29 | Demonstratives este / esta / estos | A1 13 shopping | | 3 |
-| 30 | ir a + place (al, a la) | A1 14 city | | 3 |
-| 31 | Prepositions of place (delante de, al lado de) | A1 16 directions | | 3 |
-| 32 | Adjective agreement (la camisa roja) | A1 17 clothing and colours | | 3 |
-| 33 | tener que + infinitive | A1 19 work | | 3 |
-| 34 | Future with ir a + infinitive | A1 21 free time | | 3 |
-| 35 | Weather with hacer (hace sol, hace frío) | A1 22 weather and nature | | 3 |
-| 36 | Adjectives: buen / bueno, gran / grande | A1 24 adjectives | | 3 |
+| 25 | Reflexive verbs (me levanto) | A1 12 daily routine | A1 12 daily routine | 3 ✓ |
+| 26 | Stem changes e→ie, o→ue (quiero, duermo) | A1 12 daily routine | A1 12 daily routine | 3 ✓ |
+| 27 | poder + infinitive (own table of forms) | A1 12 daily routine | A1 12 daily routine | 3 ✓ |
+| 28 | muy and mucho; ¿Cuánto cuesta? | A1 13 shopping | A1 13 shopping | 3 ✓ |
+| 29 | Demonstratives este / esta / estos | A1 13 shopping | A1 13 shopping | 3 ✓ |
+| 30 | ir a + place (al, a la) | A1 14 city | A1 14 city | 3 ✓ |
+| 31 | Prepositions of place (delante de, al lado de) | A1 16 directions | A1 16 directions | 3 ✓ |
+| 32 | Adjective agreement (la camisa roja) | A1 17 clothing and colours | A1 17 clothing and colours | 3 ✓ |
+| 33 | tener que + infinitive | A1 19 work | A1 19 work | 3 ✓ |
+| 34 | Future with ir a + infinitive | A1 21 free time | A1 21 free time | 3 ✓ |
+| 35 | Weather with hacer (hace sol, hace frío) | A1 22 weather and nature | A1 22 weather and nature | 3 ✓ |
+| 36 | Adjectives: buen / bueno, gran / grande | A1 24 adjectives | A1 24 adjectives | 3 ✓ |
 
 The folder number is the pack number; `02_ser_estar` is now `24_ser_estar` (its IDs stay `ser_estar_…`).
 Decided after block 1: optional `key_words` in `pack.tsv` (a pack appears at the earliest in the chapter of
 its key words and needs them in box 1 or higher); set for ser, tener, porque/por qué, negation, age and the
 packs of block 2 where a key word exists. No sentence twice in a pack (validator). Recognize exercises with two
-grammatical choices get a translation that decides.
+grammatical choices get a translation that decides. If a wrong choice is a form that does not exist (vivéis,
+dorme, azuls), the explanation names the typical mistake.
 
 **A2 packs (first list, will be split into smaller packs the same way before G-M5):**
 
