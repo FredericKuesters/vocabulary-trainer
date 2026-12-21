@@ -1,12 +1,14 @@
 <!-- STATUS:BEGIN -->
 ## Status
-- **Meilenstein:** Grammar packs for A1 complete (36 packs, 436 exercises); release v0.3.0 prepared (gap texts and A1 grammar); A2 packs postponed
-- **Nächster Schritt:** Frédéric pushes `valkyrie/grammatik`, opens and merges the PR and publishes v0.3.0; afterwards the next item on his go (A2 packs, spaced repetition or chapter progress)
-- **Wartet auf Go:** yes – push, PR, merge and release v0.3.0 are done by Frédéric
-- **Stand:** 2026-12-14, branch `valkyrie/grammatik`
+- **Meilenstein:** License changed after v0.3.0: code PolyForm Noncommercial 1.0.0, data CC BY-NC 4.0 (README, CLAUDE.md, ROADMAP updated)
+- **Nächster Schritt:** Frédéric pushes `valkyrie/license-polyform-nc` and merges it; afterwards the next item on his go (A2 packs, spaced repetition or chapter progress)
+- **Wartet auf Go:** yes – push and PR by Frédéric
+- **Stand:** 2026-12-21, branch `valkyrie/license-polyform-nc`
 <!-- STATUS:END -->
 
 # Roadmap
+
+Lizenz: PolyForm Noncommercial 1.0.0 / CC BY-NC 4.0, bestätigt von Frédéric, 21.12.
 
 New requirements and their order: see [`ANFORDERUNGEN-NEU.md`](ANFORDERUNGEN-NEU.md).
 Each item gets its own milestones with Phase 1/2 and Frédéric's go.

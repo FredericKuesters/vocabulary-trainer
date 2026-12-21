@@ -54,7 +54,7 @@ Welches Paket zu welchem Kapitel passt, wird in Phase 2 zugeordnet (z. B. Posses
 ## 7. Handy- und Web-Version (wichtig)
 - Ursprünglicher Wunsch: Frédérics Freund soll den Trainer auf **Handy und Steam Deck** testen können; später Familie und Freunde.
 - Ohne App Store: Web-App, die man auf dem Handy installieren kann (PWA), Lernstand pro Gerät.
-- Offen: Wo läuft sie für Personen außerhalb von Tailscale? (z. B. GitHub Pages; Wortlisten sind CC BY 4.0)
+- Offen: Wo läuft sie für Personen außerhalb von Tailscale? (z. B. GitHub Pages; Wortlisten sind CC BY-NC 4.0)
 - Die Engine-Regeln bleiben gleich, damit Terminal- und Web-Version dieselbe Logik nutzen (Weg dafür in Phase 1 klären, der Kern ist C++).
 
 ## 8. Nachsprechen
